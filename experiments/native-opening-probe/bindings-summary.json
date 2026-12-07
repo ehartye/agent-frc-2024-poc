@@ -1,0 +1,47 @@
+{
+  "pieces": {
+    "piece.note": {
+      "radius": null,
+      "mass": 0.2353010419375
+    }
+  },
+  "supplies": [
+    {
+      "key": "thing.spike-mark-wing blue 1",
+      "piece": "piece.note",
+      "count": 3,
+      "alliance": null
+    }
+  ],
+  "preloads": [
+    {
+      "supply": "supply.notes-preload",
+      "robot": "B1",
+      "piece": "piece.note",
+      "count": 1,
+      "alliance": null
+    }
+  ],
+  "items": {
+    "thing.amp blue 1": {
+      "kind": "SHAPE",
+      "hasOutline": false,
+      "hasThrough": false
+    },
+    "thing.speaker blue 1": {
+      "kind": "SHAPE",
+      "hasOutline": false,
+      "hasThrough": false
+    },
+    "thing.spike-mark-wing blue 1": {
+      "kind": "SHAPE",
+      "hasOutline": false,
+      "hasThrough": false
+    },
+    "thing.trap blue 1": {
+      "kind": "SHAPE",
+      "hasOutline": false,
+      "hasThrough": false
+    }
+  }
+}

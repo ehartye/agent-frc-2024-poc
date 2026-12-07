@@ -1,0 +1,129 @@
+{
+  "id": "wing-pickup-probe",
+  "season": "2024",
+  "events": [
+    "event.regional-district"
+  ],
+  "level": "QUALIFICATION",
+  "ground": "thing.carpet none 1",
+  "basis": "Probe: can a 2024 NOTE released toward the SPEAKER or AMP be credited natively? Positions from the kernel 2024 field (blue SPEAKER AprilTag 7 at x 8.31, y -1.44; blue AMP AprilTag 6 at x 6.43, y -4.10).",
+  "supplies": [
+    {
+      "supply": "supply.notes-wing",
+      "key": "thing.spike-mark-wing blue 1",
+      "piece": "piece.note",
+      "count": 3,
+      "alliance": "BLUE",
+      "positions": [
+        [
+          5.37,
+          0
+        ],
+        [
+          5.37,
+          -1.45
+        ],
+        [
+          5.37,
+          -2.9
+        ]
+      ]
+    }
+  ],
+  "targets": [
+    "thing.speaker blue 1"
+  ],
+  "body": {
+    "length": 0.8,
+    "width": 0.8,
+    "height": 0.6,
+    "speed": 3,
+    "bumper": 0.08,
+    "bumperBand": [
+      0.08,
+      0.2
+    ],
+    "capacity": 1,
+    "intake": {
+      "widthM": 0.5,
+      "extensionM": 0.1
+    }
+  },
+  "robots": [
+    {
+      "alliance": "BLUE",
+      "slot": 1,
+      "start": [
+        6.9,
+        -1.44
+      ],
+      "heading": 0,
+      "program": [
+        {
+          "label": "Pick up the wing NOTE",
+          "operation": "acquire",
+          "station": "thing.spike-mark-wing blue 1",
+          "at": [
+            5.9,
+            -1.45
+          ],
+          "requiredHeading": 180,
+          "notBefore": 0.5
+        }
+      ]
+    },
+    {
+      "alliance": "BLUE",
+      "slot": 2,
+      "start": [
+        7.2,
+        1.5
+      ],
+      "heading": 180,
+      "program": []
+    },
+    {
+      "alliance": "BLUE",
+      "slot": 3,
+      "start": [
+        7.2,
+        2.5
+      ],
+      "heading": 180,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 1,
+      "start": [
+        -7.2,
+        0
+      ],
+      "heading": 0,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 2,
+      "start": [
+        -7.2,
+        1.5
+      ],
+      "heading": 0,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 3,
+      "start": [
+        -7.2,
+        2.5
+      ],
+      "heading": 0,
+      "program": []
+    }
+  ],
+  "observations": [],
+  "preloads": [],
+  "returns": []
+}
