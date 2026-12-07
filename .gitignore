@@ -1,6 +1,0 @@
-artifacts/
-**/build/
-**/.gradle/
-**/__pycache__/
-*.pyc
-2024/preliminary-review-lan/greenfield-retained/_w-*/
