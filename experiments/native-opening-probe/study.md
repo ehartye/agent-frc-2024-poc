@@ -15,3 +15,5 @@
 **Why.** The kernel records the NOTE's 14 in outside diameter on `thing.note-outside`, a part of the NOTE, not on `piece.note`, so the plugin finds no size. The 2024 field has no authored openings; only 2026 does, at this revision and at kernel main `dbf91e7`.
 
 Positions in the scenarios come from the kernel's 2024 field: blue SPEAKER AprilTag 7 at x 8.31, y −1.44 m; blue AMP AprilTag 6 at x 6.43, y −4.10 m; blue wing spike marks 2.8956 m from the alliance wall.
+
+**Retired commands.** Agent FRC 0.165.0 removed `kickoff.mjs` and `field-lab-bindings.py`, and its rehearsal reads a different scenario format, so these probes no longer run as written. The 2024 field gaps they found are unchanged at kernel `dbf91e7`; see `../new-engine-probe/study.md`.

@@ -1,0 +1,13 @@
+{
+  "schema": "agent-frc-2024-poc/kernel-copy@1",
+  "kernelRepository": "https://github.com/ehartye/frc-design-kernel.git",
+  "kernelRevision": "dbf91e7e05d74f64ea184ec51bedd8c72eb46eae",
+  "season": "2024",
+  "basis": "Verbatim copies of game_model_seasons/2024 from the runtime prepared by Agent FRC 0.165.0; concept-rehearsal scenarios name a snapshot path and field directory, not a season key.",
+  "files": {
+    "field/authored.json": "d1bcaa2b222603146a881c83923c76c210da7ba2d003a726a7c45e3136a52a16",
+    "field/cad.json": "97503af5629caed902b476fa189656e1ada30eb173a1e301e559ab8986b4279a",
+    "field/extracted.json": "51a829148a88f498a7c2de2ce7b248843710f5ae9de8663a099ea8e48884853e",
+    "snapshot.json": "60cb614790d68a806db50e8eb5aec9d92a14c717c5739878ebb6d29eacb78cf3"
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "crescendo-2024-probe",
+ "title": "probe",
+ "scope": "match",
+ "basis": "probe",
+ "seasonSnapshot": "../../kickoff/game/2024/snapshot.json",
+ "fieldGeometryDir": "../../kickoff/game/2024/field",
+ "corridorGraph": "corridor-graph.json",
+ "nativeAreas": [
+  "zone.wing blue 1",
+  "zone.wing red 1"
+ ],
+ "matchLevel": "QUALIFICATION",
+ "physicalEvents": [
+  "event.regional-district"
+ ],
+ "pieceRadiusM": 0.1778,
+ "pieceMassKg": 0.2353,
+ "fieldSeed": 1,
+ "robots": [
+  {
+   "id": "B1",
+   "alliance": "BLUE",
+   "slot": 1,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    6.6,
+    -1.44
+   ]
+  },
+  {
+   "id": "B2",
+   "alliance": "BLUE",
+   "slot": 2,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    7.0,
+    1.5
+   ]
+  },
+  {
+   "id": "B3",
+   "alliance": "BLUE",
+   "slot": 3,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    7.0,
+    2.8
+   ]
+  },
+  {
+   "id": "R1",
+   "alliance": "RED",
+   "slot": 1,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    -7.0,
+    -1.44
+   ]
+  },
+  {
+   "id": "R2",
+   "alliance": "RED",
+   "slot": 2,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    -7.0,
+    1.5
+   ]
+  },
+  {
+   "id": "R3",
+   "alliance": "RED",
+   "slot": 3,
+   "bot": "bot.json",
+   "behavior": "behavior.json",
+   "driver": "veteran",
+   "startXY": [
+    -7.0,
+    2.8
+   ]
+  }
+ ],
+ "stock": [
+  {
+   "id": "pre-b1",
+   "kind": "piece.note",
+   "at": [
+    6.6,
+    -1.44,
+    0.025
+   ],
+   "area": "zone.wing blue 1"
+  },
+  {
+   "id": "w-b2",
+   "kind": "piece.note",
+   "at": [
+    5.37,
+    -1.45,
+    0.025
+   ],
+   "area": "zone.wing blue 1"
+  }
+ ],
+ "scoringTargets": {
+  "BLUE": {
+   "openingKey": "thing.speaker blue 1",
+   "centerXYZ": [
+    7.85,
+    -1.44,
+    2.05
+   ],
+   "shootXY": [
+    6.6,
+    -1.44
+   ],
+   "returnXM": -6.8
+  },
+  "RED": {
+   "openingKey": "thing.speaker red 1",
+   "centerXYZ": [
+    -7.85,
+    -1.44,
+    2.05
+   ],
+   "shootXY": [
+    -6.6,
+    -1.44
+   ],
+   "returnXM": 6.8
+  }
+ }
+}
