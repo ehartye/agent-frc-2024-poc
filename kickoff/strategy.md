@@ -1,6 +1,6 @@
 # 2024 CRESCENDO strategy brief (provisional)
 
-**Status: provisional. The role below was chosen by the agent to frame the concept study. The team has not chosen it.** Reopen it when the team picks a role, when the rules basis changes, or when the endgame can be scored natively.
+**Status: provisional. The role below was chosen by the agent to frame the concept study. The team has not chosen it.** Reopen it when the team picks a role, when the rules basis changes, or when the endgame can be scored natively. The documented role step was not run: no `meta:discover` round-robin and no saved `role-selection.json`. At 90–140 s per 2024 match a five-alliance round-robin would have taken hours, so the role comes from `proposal:check` box scores and the rehearsal diagnostics below.
 
 ## Rules basis
 
@@ -18,7 +18,7 @@ Whiteboard box scores checked against the native rules, piece supply and match c
 | The same, each robot climbing (3 fewer TELEOP NOTES, ONSTAGE ×3) | open: ONSTAGE depends on the disputed reading | PASS |
 | A faster alliance: 7 AUTO and 30 TELEOP NOTES | 101 points, 3 RP | FAIL: AUTO needs 46.8 robot-s of 45 available |
 
-With a 14 m SOURCE-to-SPEAKER trip, AUTO caps an alliance at about 6 NOTES. TELEOP has room for many more NOTES than a median alliance scores, so drive speed and range decide the match.
+`proposal:check` priced every NOTE at its default 14 m round trip, which is a TELEOP trip, so its AUTO limits (7 and 9 AUTO NOTES rejected) are conservative. The rehearsed alliances scored 5–7 AUTO NOTES from preloads and the nearby WING NOTES. TELEOP has room for many more NOTES than a median alliance scores, so drive speed and range decide the match.
 
 ## The rehearsal
 

@@ -1,6 +1,6 @@
 # 2024 conceptual design record
 
-**Status: three candidates studied, none selected.** The evidence does not pick a winner: every candidate's margin over the median reference is within seed noise overall, and the leader changes with the partners. Selection belongs to the team (`concept:select` records its reason). This page says what each candidate is, what the evidence shows, where each breaks even and what to measure first.
+**Status: three candidates studied, none selected.** No candidate separates from the median reference. In matched runs each scored about the same number of its own NOTES as the reference (8.7–9.3 a match), and every margin difference is inside seed noise or comes from how the other five robots played. Some cells are suggestive; none is confirmed. The one break-even that is settled is arithmetic: the climb. Selection belongs to the team (`concept:select` records its reason). This page says what each candidate is, what the evidence shows, where each breaks even, and what to measure or rerun first.
 
 Basis: Agent FRC 0.169.0 (`3040791`), frc-design-kernel `8bd82df` (model 33, answers 3), native season `2024`, event `event.regional-district`, kinematic tier. Role: the provisional [strategy brief](strategy.md). Walk-through: the [concept of operations](conops.md).
 
@@ -25,46 +25,51 @@ All three pass the native limit screen ([limits](limits/)): `limit.g413-a` (in-p
 
 ### 1. Across partners ([`study/partners.json`](study/partners.json) → [`results/partners.json`](results/partners.json), [page](results/partners.html))
 
-Four roles × five partner sets × seeds 1–3, 60 native matches. Mean margin across all fifteen contexts:
+Four roles × five partner sets × seeds 1–3, 60 native matches. The native study averages all five sets. The same-role set puts three copies of the candidate against three references, a three-robot effect, so the last column leaves it out:
 
-| Candidate | Mean margin | 95% CI | Lift over reference | Seed SE | Partner SD | Worst partners |
-| --- | ---: | --- | ---: | ---: | ---: | --- |
-| under-stage-pivot | +5.5 | −1.7 to +12.7 | +2.1 | 11.9 | 11.2 | mid (−8.3) |
-| reference | +3.3 | −4.1 to +10.8 | 0 | | | |
-| subwoofer-dasher | −0.5 | −7.4 to +6.4 | −3.9 | 11.3 | 13.2 | weak (−26.7) |
-| turret-wing | −4.3 | −11.5 to +3.0 | −7.6 | 11.8 | 6.9 | weak (−19.3) |
+| Candidate | Mean margin, all sets | 95% CI (native, 1.96 × SE over 15 pairs) | Lift over reference, all sets | Lift, single-robot sets only |
+| --- | ---: | --- | ---: | ---: |
+| under-stage-pivot | +5.5 | −1.7 to +12.7 | +2.1 | −2.3 |
+| reference | +3.3 | −4.1 to +10.8 | 0 | 0 |
+| subwoofer-dasher | −0.5 | −7.4 to +6.4 | −3.9 | −7.3 |
+| turret-wing | −4.3 | −11.5 to +3.0 | −7.6 | −9.8 |
 
-Lift over the reference, by BLUE's partners (paired over seeds; SE in brackets):
+Lift over the reference, by BLUE's partners (paired over three seeds; paired SE in brackets). With three seeds a 95% interval is about ±4.3 SE:
 
 | Partners | under-stage-pivot | turret-wing | subwoofer-dasher |
 | --- | ---: | ---: | ---: |
-| weak: two kit-class SUBWOOFER shooters | −6.7 (12.0) | −19.3 (8.8) | **−26.7 (6.6)** |
+| weak: two kit-class SUBWOOFER shooters | −6.7 (12.0) | −19.3 (8.8) | −26.7 (6.6) |
 | mid: two median cyclers | −8.3 (5.5) | −8.3 (18.0) | +7.3 (16.3) |
 | strong: two strong cyclers | −5.0 (3.1) | −3.3 (5.2) | −1.0 (3.8) |
 | mixed: one strong, one kit | +10.7 (22.7) | −8.3 (5.2) | −9.0 (17.1) |
-| same role: two copies of itself | **+20.0 (2.9)** | +1.3 (15.3) | +10.0 (5.1) |
+| same role: two copies of itself (three robots) | +20.0 (2.9) | +1.3 (15.3) | +10.0 (5.1) |
 
-What is settled, and what is not:
+What this does and does not show:
 
-- **subwoofer-dasher depends on who else uses the SUBWOOFER.** Beside two slow kit robots (rookie drivers) that also shoot only from the SUBWOOFER, it loses 26.7 points to the reference (SE 6.6), the clearest result in the study. The reference, which can shoot from anywhere, did its best (+10.7) beside the same partners. Beside two fast copies of itself the dasher gains 10 (SE 5.1). The likely cause is slow partners holding the SUBWOOFER face, not the sharing as such. That reading is inferred, not traced.
-- **Three under-STAGE pivots work well together** (+20.0, SE 2.9). The likely reason is that the STAGE lanes and four shooting poses keep them out of each other's way. Also inferred, not traced.
-- **turret-wing never beats the reference with confidence.** Its range cap removes the long shots that made earlier turret concepts look strong, and its height denies it the STAGE lanes.
-- **Everything else is inside seed noise.** Three seeds give a seed SE of about 11–12 points per candidate, while one TELEOP NOTE is 2 points.
+- **No candidate separates from the reference.** Leave out the three-robot same-role cell and every candidate's mean lift is negative, from −2.3 to −9.8 points, all inside the noise. In the matched endgame runs (mid partners, same seeds), B1 scored 9.3 NOTES as the reference, 9.3 as under-stage-pivot and 8.7 as subwoofer-dasher. So the margin differences come from how the other five robots played around B1, not from B1's own scoring. The study keeps no per-robot credit, so this cannot be split further.
+- **Suggestive, unconfirmed: subwoofer-dasher beside slow SUBWOOFER-only partners** (−26.7, SE 6.6, 95% interval about −55 to +2). In the seed-1 trace every dasher shot left from the SUBWOOFER pose. The reference, which can shoot from anywhere, did its best (+10.7) beside the same partners. A plausible cause is slow partners holding the SUBWOOFER face; that reading is inferred, not traced.
+- **Suggestive, unconfirmed: three under-STAGE pivots together** (+20.0, SE 2.9, interval about +7.5 to +32.5). This is the largest of 15 cells, picked after the fact, and it measures three robots, not one.
+- **turret-wing's results are partly the project's doing.** Its launch band is capped at 8.5 m/s so its accuracy premise stays honest, while the reference keeps the seeded 5–10.5 m/s band uncapped. "turret-wing does no better than the reference" is confounded by that cap.
+- **The rest is noise.** Three seeds give a seed SE of about 11–12 points per candidate. One TELEOP NOTE is 2 points.
 
 ### 2. Break-even points ([`study/sweeps.json`](study/sweeps.json) → [`results/sweeps.json`](results/sweeps.json), [page](results/sweeps.html))
 
-Mid partners, seeds 1–3, 48 native matches. Each axis changes one premise of one candidate, and the runner-up is the best other base candidate in this one context.
+Mid partners, seeds 1–3, 48 native matches. Each axis changes one premise of one candidate, and the runner-up is the best other base candidate in this one context. The native `marginCI95` uses 1.96 × SE over three seeds, which is too narrow: with two degrees of freedom the multiplier is 4.3. The pivot's native "CI −16.2 to −2.5" becomes about −24 to +5.6, which spans zero.
 
 | Candidate | Premise | Base | Margin at each value | Break-even |
 | --- | --- | --- | --- | --- |
-| subwoofer-dasher (leads here, +6.3) | shot success | 0.97 | 0.58: −4.0, 0.78: +1.0, 0.97: +6.3 | **0.58** (95% interval 0.58–0.78; 75% of resamples find no break-even in range) |
-| subwoofer-dasher | top speed | 5.0 m/s | 3.5: +3.3, 4.25: +11.7, 5.0: +6.3 | none down to 3.5 m/s |
-| under-stage-pivot (−9.3, CI −16.2 to −2.5) | shot success | 0.92 | 0.55: −18.7, 0.74: −13.7, 0.92: −9.3 | not competitive here; no overtake in range |
-| under-stage-pivot | top speed | 4.6 m/s | 3.22: −0.7, 3.91: +2.0, 4.6: −9.3 | not competitive; noise (see below) |
-| turret-wing (−9.3) | shot success (stationary) | 0.90 | −9.3 at every value | **flat**: it always fires while moving, so this premise is never used |
-| turret-wing | top speed | 4.3 m/s | 3.01: +11.7, 3.65: +5.0, 4.3: −9.3 | "overtakes at 3.01": noise (see below) |
+| subwoofer-dasher (+6.3 here) | shot success | 0.97 | 0.58: −4.0, 0.78: +1.0, 0.97: +6.3 | **unresolved**: if one exists it lies between 0.58 and 0.78; 75% of bootstrap resamples found none in range |
+| subwoofer-dasher | top speed | 5.0 m/s | 3.5: +3.3, 4.25: +11.7, 5.0: +6.3 | none found down to 3.5 m/s (noise) |
+| under-stage-pivot (−9.3 here) | shot success | 0.92 | 0.55: −18.7, 0.74: −13.7, 0.92: −9.3 | not competitive here; falls with accuracy as expected |
+| under-stage-pivot | top speed | 4.6 m/s | 3.22: −0.7, 3.91: +2.0, 4.6: −9.3 | not resolved (noise) |
+| turret-wing (−9.3 here) | shot success (stationary) | 0.90 | −9.3 at every value | **flat**: it always fires while moving, so this premise is never used |
+| turret-wing | top speed | 4.3 m/s | 3.01: +11.7, 3.65: +5.0, 4.3: −9.3 | native "overtakes at 3.01" is noise |
 
-Climb or keep cycling ([`experiments/endgame/`](../experiments/endgame/), paired seeds 1–3, project ONSTAGE adapter):
+**Reading the speed axes.** Driving slower cannot genuinely help, yet two speed axes scored better at lower speed. With a seed SD of about 13 points and three seeds, single steps are not resolved. The native study flags the ranking as fragile on two flips (turret-wing at 3.01 m/s, subwoofer-dasher at success 0.58); neither is resolved.
+
+**The break-even ask is only partly met.** The study machinery produced break-evens and intervals, but no native break-even is resolved. The noise floor (about 13 points per match) and the match cost (90–140 s each, 37 minutes per 48-match study) allow three seeds per cell. Resolving a 10-point difference would take roughly five times as many seeds.
+
+Climb or keep cycling ([`experiments/endgame/`](../experiments/endgame/README.md), paired seeds 1–3, project ONSTAGE adapter):
 
 | Candidate | Lift from climbing | NOTES given up |
 | --- | ---: | ---: |
@@ -72,16 +77,15 @@ Climb or keep cycling ([`experiments/endgame/`](../experiments/endgame/), paired
 | under-stage-pivot, climb at 10 s left | +3.7 (+3, +1, +7) | 0.67 |
 | under-stage-pivot, climb at 15 s left | +2.3 (+3, +5, −1) | 1.0 |
 
-**The climb breaks even at 1.5 NOTES given up** (3 points for ONSTAGE, 2 points per TELEOP NOTE). Both climbing candidates gave up 0.67–1.0 NOTES, so climbing paid about +2 to +4 points. That gain stays inside the noise, and it would grow with HARMONY, which is not modelled.
+**The climb breaks even at 1.5 NOTES given up** (3 points for ONSTAGE, 2 points per TELEOP NOTE). This is the one settled break-even, and it is arithmetic. Both climbing candidates gave up 0.67–1.0 NOTES, so climbing likely paid about +2 to +4 points. The size is inside the noise, and HARMONY, which is not modelled, would add to it.
 
-**Reading the speed axes.** Driving slower cannot genuinely help, yet two speed axes scored better at lower speed. With a seed SD of about 13 points on three seeds, single steps are not resolved. The study flags the ranking as fragile on exactly those two flips (turret-wing at 3.01 m/s, subwoofer-dasher at success 0.58). Treat the first as noise and the second as the one real break-even.
+## What to measure or rerun first
 
-## Fragility and what to measure first
-
-1. **subwoofer-dasher's shot success.** It leads the mid context only while its SUBWOOFER shot scores above about 0.6–0.8. Measure it on a practice SPEAKER first.
-2. **Partner range for subwoofer-dasher.** Scout how many likely partners also shoot only from the SUBWOOFER. Beside two of them it is the worst choice.
-3. **under-stage-pivot's cycle time.** It leads across all partners on the strength of the STAGE lanes and the same-role result. Confirm the 0.60 m stowed height leaves the 0.11 m margin under the STAGE with bumpers and the arm stowed.
-4. **More seeds before any selection.** Any difference under about 20 points needs more than three seeds.
+1. **More seeds on the two suggestive cells and the dasher's accuracy axis.** Ten seeds on those three questions is about 60 matches, roughly 40 minutes here. That is the cheapest way to turn "suggestive" into an answer.
+2. **subwoofer-dasher's shot success.** In this context it falls behind somewhere below about 0.6–0.8. Measure it on a practice SPEAKER.
+3. **Partner range for subwoofer-dasher.** Scout how many likely partners also shoot only from the SUBWOOFER.
+4. **under-stage-pivot's clearance.** Confirm the 0.60 m stowed height keeps the 0.11 m margin under the STAGE with bumpers and the arm stowed.
+5. **A fair turret comparison.** Cap the reference's range the same way, or replace both caps with a range-dependent accuracy premise.
 
 ## What the tools could not do (2024, this kernel)
 
