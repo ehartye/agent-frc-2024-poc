@@ -51,9 +51,9 @@ Lift over the reference with the same partners and seeds (points; 95% interval w
 | same-role, kept separate (three of the candidate) | +1.75 (−16.7 to +20.2) | −29.75 (−59.9 to +0.4) | −18.25 (−46.7 to +10.2) |
 
 - **No cell is resolved** (`resolved: false` everywhere). The signal-to-noise ratios are 0.75 (pivot), 0.88 (turret) and 0.40 (dasher): the differences between partner sets are smaller than the seed noise within a set.
-- **The pivot is the most versatile:** its lift stays near zero with every partner set, and three pivots play as well as three median robots.
-- **The turret is worst beside its own kind.** Three 0.84 m robots share the lanes around the STAGE, and none climbs: −29.75, the largest effect in the study, with an interval that only just reaches zero.
-- **The dasher crowds itself.** Three robots that can shoot only from the SUBWOOFER face queue there: −18.25 beside its own kind.
+- **The pivot has the best mean lift (−0.4), not the steadiest.** Its lifts run from −7.75 (mixed) to +6.5 (strong): the largest spread of the three (14.25, against 10 and 9.5), but inside the noise (signal-to-noise 0.75). Three pivots are not distinguishable from three median robots (+1.75, −16.7 to +20.2).
+- **The turret is worst beside its own kind:** −29.75, the largest effect in the study, with an interval that only just reaches zero. Part of it is arithmetic: none of the three climbs, which gives up 9 points of ONSTAGE (less the 3 or so NOTES they shoot instead, about 6 points). Hypothesis, not traced in a match: three 0.84 m robots share the lanes around the STAGE.
+- **The dasher is weakest beside its own kind:** −18.25. Hypothesis, not traced in a match: three robots that can shoot only from the SUBWOOFER face queue there.
 - **Calibrated claim:** at 4 seeds the study can resolve differences of about 20 points per cell. Resolving the 1–8 point differences above would take about 30 paired seeds per cell (paired seed SD about 13 points), about 600 matches or 7–8 hours of serial play for the partner study at this match cost.
 
 ## Break-even points
@@ -62,24 +62,24 @@ One premise swept at a time, others held at base, against the runner-up's mean m
 
 | Candidate | Premise (base) | Margins at the swept values | Break-even |
 | --- | --- | --- | --- |
-| under-stage-pivot | top speed (4.6 m/s) | 3.22 → −8, 3.91 → +0.25, 4.6 → −5 | low side 3.22 m/s (interpolated 3.37). Not monotonic: noise |
+| under-stage-pivot | top speed (4.6 m/s) | 3.22 → −8, 3.91 → +0.25, 4.6 → −5 | low side 3.22 m/s (interpolated 3.37), but no break-even in 73% of bootstrap resamples. Not monotonic: noise |
 | under-stage-pivot | shot success (0.92) | 0.552 → −20.5, 0.736 → −6.75, 0.92 → −5 | low side 0.736 (interpolated 0.79); bootstrap 0.55–0.74, no break-even in 44% of resamples |
-| under-stage-pivot | climb time (2 s) | 2 → −5, 4 → −5.5, 8 → −5.5 | none up to 8 s: the climb stays worth it |
+| under-stage-pivot | climb time (2 s) | 2 → −5, 4 → −5.5, 8 → −5.5 | none against the reference up to 8 s. Against not climbing (−6, [endgame runs](../experiments/endgame/README.md)) an 8 s climb is about break-even |
 | turret-wing | top speed (4.3 m/s) | 3.01 → −10.25, 3.65 → −11.5, 4.3 → −17.25 | not competitive at any value; slower was better (unsettled why: moving shots need the robot under 2.85 m/s) |
 | turret-wing | stationary shot success (0.90) | −17.25 at every value | unused: the turret always fires while moving |
 | subwoofer-dasher | top speed (5.0 m/s) | 3.5 → −15.75, 4.25 → −9.75, 5.0 → −13.75 | not competitive at any value |
 | subwoofer-dasher | shot success (0.97) | 0.582 → −23.75, 0.776 → −20.25, 0.97 → −13.75 | not competitive at any value |
 | subwoofer-dasher | climb time (2 s) | 2 → −13.75, 4 → −13.75, 8 → −15 | not competitive at any value |
 
-The study flags the ranking as **not fragile**: no single swept premise puts a different candidate first outside the noise. Three pivot variants would hand the lead to the reference within the noise (top speed 3.22 m/s, shot success 0.552 or 0.736), so **the pivot's lead rests on a shot success of about 0.8 or better and a top speed above about 3.4 m/s**. Measure those first.
+The study flags the ranking as **not fragile**: no single swept premise puts a different candidate first outside the noise. Three pivot variants would hand the lead to the reference within the noise (top speed 3.22 m/s, shot success 0.552 or 0.736), but its lead over the reference is only 1.25 points. The one clear dose-response is shot success: at 0.552 the pivot falls to −20.5. **Measure the pivot's shot success first** (break-even about 0.79; no break-even in 44% of resamples). The top-speed break-even (about 3.4 m/s) is weaker: no break-even in 73% of resamples.
 
-**Endgame break-even** ([experiment](../experiments/endgame/README.md)): a chain climb pays while it costs no more than one TELEOP NOTE. That held in all four paired seeds (+1 margin each). The climb-time sweep above shows the climb stays worth it up to an 8 s climb.
+**Endgame break-even** ([experiment](../experiments/endgame/README.md)): a chain climb pays while it costs no more than one TELEOP NOTE. That held in all four paired seeds (+1 margin each). With an 8 s climb it is about break-even.
 
 ## What to take forward
 
-- **under-stage-pivot** is the candidate to beat. It matches the median reference, is the most versatile, has fewer features than the reference (no turret, no moving shots), and its premises to measure are named above.
+- **under-stage-pivot** is the candidate to beat. It matches the median reference, has the best mean lift across partner sets, has fewer features than the reference (no turret, no moving shots), and its first premise to measure is shot success.
 - **subwoofer-dasher** is the light, simple fallback (47 kg max, 2 features). It costs about 4–8 points beside weak, mid and strong partners (+2 beside the mixed pair) and loses most beside its own kind.
-- **turret-wing** trails, as modelled. Two modelling limits cut against it: stationary accuracy does not fall with range, and moving shots only happen once the robot slows to 2.85 m/s. A turret with a climber that fits under the STAGE is the obvious next candidate.
+- **turret-wing** trails, as modelled, and the reason is mostly its premises. It shoots the most NOTES (13.75 a match) but in seed 1 only 9 of its 14 shots were credited (64%), against 11 of 12 for the pivot: every turret shot is a moving shot at the assumed 0.80, cut further beyond 5.5 m, and its stationary 0.90 never applies. It also gives up the climb. The moving-shot success fraction (`/outputs/0/ranged/firesWhileMoving/successFraction/value`) was not swept; it is the next sweep, and a turret with a climber that fits under the STAGE is the next candidate.
 - **Not yet studied:** an AMP specialist (AMPLIFICATION is now modelled), and more seeds.
 
-Packed replays of the most typical matches are in the ignored `artifacts/replays/` folder; rebuild them with `--pack-replays` on either study.
+Packed replays of the most typical match per candidate are in the ignored `artifacts/replays/` folder; rebuild them with `--pack-replays` on the sweep study, whose four replays reproduce their study scores. Replays packed from the partner study drop the partner set (logged to the wiki), so their titles and scores disagree.
