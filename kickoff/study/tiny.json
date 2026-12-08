@@ -1,0 +1,58 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "kinematic",
+  "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+  "id": "tiny-2024",
+  "seeds": [
+    1
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler with the climbing behavior: the robot a candidate must beat.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "5424d50feebda91a416df2e14892f9418ab428c103561838ef899a23e216d1f8"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Candidate under-stage-pivot (kickoff/concepts/under-stage-pivot.json), behavior project-cycler-climb.",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "2a4464eab2d267dc70f446062f3e1949f94114223b6e5352d5b72b45a2c511ba"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "regional",
+      "scenario": "../scenarios/regional.json",
+      "slot": "B1",
+      "basis": "Regional qualification: B1 is the candidate; BLUE partners and RED are climbing median cyclers; native preloads, SPIKE MARK stock and own-SOURCE feeds."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {
+      "under-stage-pivot": [
+        {
+          "pointer": "/drive/topSpeed/value",
+          "values": [
+            4.0,
+            4.6
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "climb-at-15-s1": {
+    "blue": 143.0,
+    "red": 187.0,
+    "b1Captured": 20,
+    "latchedAtS": {
+      "B1": 149.5,
+      "B2": 143.7,
+      "B3": 142.0,
+      "R1": 141.9,
+      "R2": 147.0,
+      "R3": 143.1
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-15-s2": {
+    "blue": 160.0,
+    "red": 155.0,
+    "b1Captured": 21,
+    "latchedAtS": {
+      "B1": 141.1,
+      "B2": 150.6,
+      "B3": 144.9,
+      "R1": 142.2,
+      "R2": 141.9,
+      "R3": 145.5
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-15-s3": {
+    "blue": 152.0,
+    "red": 162.0,
+    "b1Captured": 25,
+    "latchedAtS": {
+      "B1": 142.0,
+      "B2": 145.8,
+      "B3": 149.7,
+      "R1": 142.2,
+      "R2": 146.7,
+      "R3": 141.9
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-15-s4": {
+    "blue": 169.0,
+    "red": 152.0,
+    "b1Captured": 19,
+    "latchedAtS": {
+      "B1": 141.4,
+      "B2": 147.3,
+      "B3": 141.6,
+      "R1": 141.9,
+      "R2": 144.9,
+      "R3": 142.2
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-25-s1": {
+    "blue": 143.0,
+    "red": 187.0,
+    "b1Captured": 20,
+    "latchedAtS": {
+      "B1": 149.5,
+      "B2": 143.7,
+      "B3": 142.0,
+      "R1": 141.9,
+      "R2": 147.0,
+      "R3": 143.1
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-25-s2": {
+    "blue": 160.0,
+    "red": 155.0,
+    "b1Captured": 21,
+    "latchedAtS": {
+      "B1": 141.1,
+      "B2": 150.6,
+      "B3": 144.9,
+      "R1": 142.2,
+      "R2": 141.9,
+      "R3": 145.5
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-25-s3": {
+    "blue": 152.0,
+    "red": 162.0,
+    "b1Captured": 25,
+    "latchedAtS": {
+      "B1": 142.0,
+      "B2": 145.8,
+      "B3": 149.7,
+      "R1": 142.2,
+      "R2": 146.7,
+      "R3": 141.9
+    },
+    "onstagePaid": 6
+  },
+  "climb-at-25-s4": {
+    "blue": 169.0,
+    "red": 152.0,
+    "b1Captured": 19,
+    "latchedAtS": {
+      "B1": 141.4,
+      "B2": 147.3,
+      "B3": 141.6,
+      "R1": 141.9,
+      "R2": 144.9,
+      "R3": 142.2
+    },
+    "onstagePaid": 6
+  },
+  "no-climb-s1": {
+    "blue": 144.0,
+    "red": 187.0,
+    "b1Captured": 22,
+    "latchedAtS": {
+      "B1": null,
+      "B2": 143.7,
+      "B3": 142.0,
+      "R1": 141.9,
+      "R2": 147.0,
+      "R3": 143.1
+    },
+    "onstagePaid": 5
+  },
+  "no-climb-s2": {
+    "blue": 167.0,
+    "red": 155.0,
+    "b1Captured": 25,
+    "latchedAtS": {
+      "B1": null,
+      "B2": 151.2,
+      "B3": 143.1,
+      "R1": 142.2,
+      "R2": 141.9,
+      "R3": 145.5
+    },
+    "onstagePaid": 5
+  },
+  "no-climb-s3": {
+    "blue": 151.0,
+    "red": 162.0,
+    "b1Captured": 27,
+    "latchedAtS": {
+      "B1": null,
+      "B2": 145.8,
+      "B3": 149.7,
+      "R1": 142.2,
+      "R2": 146.7,
+      "R3": 141.9
+    },
+    "onstagePaid": 5
+  },
+  "no-climb-s4": {
+    "blue": 174.0,
+    "red": 152.0,
+    "b1Captured": 22,
+    "latchedAtS": {
+      "B1": null,
+      "B2": 145.2,
+      "B3": 141.6,
+      "R1": 141.9,
+      "R2": 144.9,
+      "R3": 142.2
+    },
+    "onstagePaid": 5
+  }
+}

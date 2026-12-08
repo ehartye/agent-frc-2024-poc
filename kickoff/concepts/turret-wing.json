@@ -1,0 +1,222 @@
+{
+  "schema": "frc-design-kernel/concept@1",
+  "id": "turret-wing",
+  "name": "Tall turret shooter, fires while moving",
+  "basis": "Turreted, hooded shooter that fires while moving from anywhere in its WING. Too tall for the STAGE, so it routes around it, and it does not climb.",
+  "body": {
+    "frameLength": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "frameWidth": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "bumper": {
+      "value": 0.08,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Bumper depth: backing plus pool noodle plus cover."
+    },
+    "stowedHeight": {
+      "value": 0.84,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Turret and hood stowed above the STAGE clearance on purpose: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
+    },
+    "maxHeight": {
+      "value": 1.15,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit."
+    },
+    "maxReach": {
+      "value": 0.2,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit."
+    },
+    "groundClearance": {
+      "value": 0.04,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Carpet clearance of the frame."
+    }
+  },
+  "mass": {
+    "min": 46.7,
+    "max": 52.4,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+  },
+  "drive": {
+    "type": "swerve",
+    "topSpeed": {
+      "value": 4.3,
+      "unit": "m/s",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    },
+    "accel": {
+      "value": 4.5,
+      "unit": "m/s2",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    },
+    "rotation": {
+      "value": 360,
+      "unit": "deg/s",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    }
+  },
+  "inputs": [
+    {
+      "id": "under-bumper",
+      "face": "front",
+      "pieces": [
+        "note"
+      ],
+      "width": {
+        "value": 0.6,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Full-width under-bumper roller intake ('touch it, own it')."
+      },
+      "extension": {
+        "value": 0.1,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Rollers proud of the bumper."
+      },
+      "headingTolerance": {
+        "value": 35,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "A NOTE is a ring and centres in a wide roller mouth."
+      },
+      "secondsPerPiece": {
+        "value": 0.25,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Touch-to-held time of a full-width roller intake."
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 0.06,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor pickup only (NOTE height 0.051 m)."
+      }
+    }
+  ],
+  "storage": {
+    "capacity": {
+      "note": {
+        "value": 1,
+        "unit": "pieces",
+        "label": "required",
+        "basis": "The in-play possession limit is one NOTE (G408 in the native rules)."
+      }
+    },
+    "transferTime": {
+      "value": 0.2,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Index from the intake to the shooter."
+    }
+  },
+  "outputs": [
+    {
+      "id": "turret-shooter",
+      "face": "front",
+      "kind": "ranged",
+      "pieces": [
+        "note"
+      ],
+      "secondsPerPiece": {
+        "value": 0.3,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Feed into spun-up flywheels."
+      },
+      "requiresStop": false,
+      "successFraction": {
+        "value": 0.9,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Stationary SPEAKER shots with a turret and an adjustable hood."
+      },
+      "ranged": {
+        "releaseHeight": {
+          "value": 0.75,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Exit height of the turret flywheels."
+        },
+        "launchSpeed": {
+          "min": 7.0,
+          "max": 8.5,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Flywheel band capped so the longest solvable SPEAKER shot is about 5.7 m (the WING): the rehearsal's success fraction does not fall with range, so the cap keeps the 0.80/0.90 premises honest."
+        },
+        "elevation": {
+          "min": 35,
+          "max": 65,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Hood travel."
+        },
+        "elevationSlew": {
+          "value": 180,
+          "unit": "deg/s",
+          "label": "assumed",
+          "basis": "Hood rate."
+        },
+        "turret": {
+          "min": -180,
+          "max": 180,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Full turret rotation."
+        },
+        "turretSlew": {
+          "value": 360,
+          "unit": "deg/s",
+          "label": "assumed",
+          "basis": "Turret slew rate."
+        },
+        "aimTolerance": {
+          "value": 2.5,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Azimuth error that still scores."
+        },
+        "firesWhileMoving": {
+          "maxRobotSpeed": {
+            "value": 2.5,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Speed cap for moving shots."
+          },
+          "successFraction": {
+            "value": 0.8,
+            "unit": "1",
+            "label": "assumed",
+            "basis": "Share of moving shots that score."
+          }
+        }
+      }
+    }
+  ],
+  "concurrency": {
+    "intakeWhileScoring": true
+  }
+}

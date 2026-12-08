@@ -1,0 +1,7 @@
+Proposal: Three SPEAKER cyclers that all climb (speaker-cyclers-climb) - verdict: PASS
+Season: 2024 (QUALIFICATION)
+  RED: 76 pts, 1 RP (LOSS) | 26 pcs, 34% clock
+  BLUE: 79 pts, 3 RP (WIN) | 23 pcs, 34% clock
+  [READING] dispute.onstage-item-g as 6.5.2 says: RED=76 pts, BLUE=79 pts
+  [READING] dispute.onstage-item-g as Glossary ONSTAGE says: RED=76 pts, BLUE=79 pts
+  [INCOMPLETE] ach.onstage (touched by dispute.onstage-item-g)

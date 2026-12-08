@@ -1,0 +1,7 @@
+Proposal: Two SPEAKER cyclers and one AMP-and-SPEAKER robot, all climbing (amp-speaker-climb) - verdict: PASS
+Season: 2024 (QUALIFICATION)
+  RED: 90 pts, 1 RP (LOSS) | 23 pcs, 32% clock
+  BLUE: 99 pts, 3 RP (WIN) | 23 pcs, 35% clock
+  [READING] dispute.onstage-item-g as 6.5.2 says: RED=90 pts, BLUE=99 pts
+  [READING] dispute.onstage-item-g as Glossary ONSTAGE says: RED=90 pts, BLUE=99 pts
+  [INCOMPLETE] ach.onstage (touched by dispute.onstage-item-g)

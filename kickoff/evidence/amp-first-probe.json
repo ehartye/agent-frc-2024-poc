@@ -1,0 +1,47 @@
+{
+  "basis": "regional.json with BLUE's AMP target at priority 3 (above the SPEAKER's 2), against the unchanged scenario; same seeds. Agent FRC 0.175.0, kernel bd608d1.",
+  "runs": {
+    "base-s1": {
+      "blue": 179.0,
+      "red": 167.0,
+      "credits": {
+        "ach.onstage": 6,
+        "ach.onstage-not-spotlit": 6,
+        "ach.speaker-note": 122
+      }
+    },
+    "amp-s1": {
+      "blue": 83.0,
+      "red": 168.0,
+      "credits": {
+        "ach.amp-note": 58,
+        "ach.amp-note-banked": 6,
+        "ach.coopertition-press": 4,
+        "ach.onstage": 6,
+        "ach.onstage-not-spotlit": 6,
+        "ach.speaker-note": 60
+      }
+    },
+    "base-s2": {
+      "blue": 155.0,
+      "red": 165.0,
+      "credits": {
+        "ach.onstage": 6,
+        "ach.onstage-not-spotlit": 6,
+        "ach.speaker-note": 112
+      }
+    },
+    "amp-s2": {
+      "blue": 55.0,
+      "red": 177.0,
+      "credits": {
+        "ach.amp-note": 35,
+        "ach.amp-note-banked": 6,
+        "ach.coopertition-press": 4,
+        "ach.onstage": 6,
+        "ach.onstage-not-spotlit": 6,
+        "ach.speaker-note": 66
+      }
+    }
+  }
+}
