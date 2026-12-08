@@ -1,0 +1,114 @@
+[
+  {
+    "rule": "limit.r104-perimeter",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      0
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r104-height",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      1
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.g413-a",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      2
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r105",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      3
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.g413-b",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      3
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r102",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      4
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r103",
+    "reading": "dispute.onstage-item-g as 6.5.2 says",
+    "claims": [
+      5
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r104-perimeter",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      0
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r104-height",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      1
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.g413-a",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      2
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r105",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      3
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.g413-b",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      3
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r102",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      4
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  },
+  {
+    "rule": "limit.r103",
+    "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+    "claims": [
+      5
+    ],
+    "basis": "DESIGN INTENT, not inspection evidence: worst-case value from the concept premise kickoff/concepts/turret-mover.json (perimeter 2 x (26 + 26) in, stowed and in-match height including the 0.17 m climb lift the rehearsal applies, reach, mass budget max). Replace with measured claims at inspection."
+  }
+]

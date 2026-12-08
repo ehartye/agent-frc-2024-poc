@@ -1,0 +1,476 @@
+{
+ "basis": "Hand-derived from kernel dbf91e7 2024 geometry: SUBWOOFER front x 7.352, PODIUM leg face x 5.197, STAGE legs (thing.truss-legs), STAGE underside 0.711 m (thing.stage-core band), STAGE ZONE x 2.398-5.095 |y| < 1.557, centre chain x 2.51 from 0.718 m, SOURCE ZONE at the far end. The under-STAGE lane enters between the PODIUM leg and the AMP-side leg; a robot taller than 0.711 m must use the side lanes.",
+ "nodes": [
+  {
+   "id": "b-sub",
+   "x_m": 6.7,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "b-podium",
+   "x_m": 5.677,
+   "y_m": 0.0,
+   "region": "wing"
+  },
+  {
+   "id": "b-start-n",
+   "x_m": 6.9,
+   "y_m": 1.6,
+   "region": "wing"
+  },
+  {
+   "id": "b-start-s",
+   "x_m": 6.9,
+   "y_m": -3.1,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-n",
+   "x_m": 5.6,
+   "y_m": 2.45,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-c",
+   "x_m": 5.9,
+   "y_m": -0.75,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-s",
+   "x_m": 5.6,
+   "y_m": -3.35,
+   "region": "wing"
+  },
+  {
+   "id": "b-stage-in",
+   "x_m": 5.45,
+   "y_m": -0.95,
+   "region": "wing"
+  },
+  {
+   "id": "b-stage-mid",
+   "x_m": 3.75,
+   "y_m": -0.55,
+   "region": "stage"
+  },
+  {
+   "id": "b-stage-out",
+   "x_m": 1.95,
+   "y_m": 0.0,
+   "region": "field"
+  },
+  {
+   "id": "b-lane-n",
+   "x_m": 3.0,
+   "y_m": 2.55,
+   "region": "field"
+  },
+  {
+   "id": "b-lane-s",
+   "x_m": 3.0,
+   "y_m": -2.75,
+   "region": "field"
+  },
+  {
+   "id": "b-mid-n",
+   "x_m": 1.2,
+   "y_m": 2.55,
+   "region": "field"
+  },
+  {
+   "id": "b-mid-s",
+   "x_m": 1.2,
+   "y_m": -2.75,
+   "region": "field"
+  },
+  {
+   "id": "b-red-source",
+   "x_m": 6.95,
+   "y_m": 3.15,
+   "region": "source"
+  },
+  {
+   "id": "r-sub",
+   "x_m": -6.7,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "r-podium",
+   "x_m": -5.677,
+   "y_m": 0.0,
+   "region": "wing"
+  },
+  {
+   "id": "r-start-n",
+   "x_m": -6.9,
+   "y_m": 1.6,
+   "region": "wing"
+  },
+  {
+   "id": "r-start-s",
+   "x_m": -6.9,
+   "y_m": -3.1,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-n",
+   "x_m": -5.6,
+   "y_m": 2.45,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-c",
+   "x_m": -5.9,
+   "y_m": -0.75,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-s",
+   "x_m": -5.6,
+   "y_m": -3.35,
+   "region": "wing"
+  },
+  {
+   "id": "r-stage-in",
+   "x_m": -5.45,
+   "y_m": -0.95,
+   "region": "wing"
+  },
+  {
+   "id": "r-stage-mid",
+   "x_m": -3.75,
+   "y_m": -0.55,
+   "region": "stage"
+  },
+  {
+   "id": "r-stage-out",
+   "x_m": -1.95,
+   "y_m": 0.0,
+   "region": "field"
+  },
+  {
+   "id": "r-lane-n",
+   "x_m": -3.0,
+   "y_m": 2.55,
+   "region": "field"
+  },
+  {
+   "id": "r-lane-s",
+   "x_m": -3.0,
+   "y_m": -2.75,
+   "region": "field"
+  },
+  {
+   "id": "r-mid-n",
+   "x_m": -1.2,
+   "y_m": 2.55,
+   "region": "field"
+  },
+  {
+   "id": "r-mid-s",
+   "x_m": -1.2,
+   "y_m": -2.75,
+   "region": "field"
+  },
+  {
+   "id": "r-red-source",
+   "x_m": -6.95,
+   "y_m": 3.15,
+   "region": "source"
+  },
+  {
+   "id": "c1",
+   "x_m": 0.0,
+   "y_m": 3.352,
+   "region": "field"
+  },
+  {
+   "id": "c2",
+   "x_m": 0.0,
+   "y_m": 1.676,
+   "region": "field"
+  },
+  {
+   "id": "c3",
+   "x_m": 0.0,
+   "y_m": 0.0,
+   "region": "field"
+  },
+  {
+   "id": "c4",
+   "x_m": 0.0,
+   "y_m": -1.676,
+   "region": "field"
+  },
+  {
+   "id": "c5",
+   "x_m": 0.0,
+   "y_m": -3.352,
+   "region": "field"
+  }
+ ],
+ "edges": [
+  {
+   "from": "b-sub",
+   "to": "b-wing-c"
+  },
+  {
+   "from": "b-sub",
+   "to": "b-start-s"
+  },
+  {
+   "from": "b-sub",
+   "to": "b-podium"
+  },
+  {
+   "from": "b-podium",
+   "to": "b-wing-c"
+  },
+  {
+   "from": "b-start-n",
+   "to": "b-sub"
+  },
+  {
+   "from": "b-start-n",
+   "to": "b-wing-n"
+  },
+  {
+   "from": "b-start-n",
+   "to": "b-podium"
+  },
+  {
+   "from": "b-start-n",
+   "to": "b-red-source"
+  },
+  {
+   "from": "b-start-s",
+   "to": "b-wing-s"
+  },
+  {
+   "from": "b-wing-c",
+   "to": "b-wing-s"
+  },
+  {
+   "from": "b-wing-c",
+   "to": "b-stage-in"
+  },
+  {
+   "from": "b-podium",
+   "to": "b-wing-n"
+  },
+  {
+   "from": "b-wing-n",
+   "to": "b-lane-n"
+  },
+  {
+   "from": "b-wing-s",
+   "to": "b-lane-s"
+  },
+  {
+   "from": "b-lane-n",
+   "to": "b-mid-n"
+  },
+  {
+   "from": "b-lane-s",
+   "to": "b-mid-s"
+  },
+  {
+   "from": "b-wing-n",
+   "to": "b-red-source"
+  },
+  {
+   "from": "b-stage-in",
+   "to": "b-stage-mid",
+   "max_height_m": 0.711,
+   "tag": "under-stage"
+  },
+  {
+   "from": "b-stage-mid",
+   "to": "b-stage-out",
+   "max_height_m": 0.711,
+   "tag": "under-stage"
+  },
+  {
+   "from": "b-mid-n",
+   "to": "c1"
+  },
+  {
+   "from": "b-mid-n",
+   "to": "c2"
+  },
+  {
+   "from": "b-stage-out",
+   "to": "c2"
+  },
+  {
+   "from": "b-stage-out",
+   "to": "c3"
+  },
+  {
+   "from": "b-stage-out",
+   "to": "c4"
+  },
+  {
+   "from": "b-mid-s",
+   "to": "c4"
+  },
+  {
+   "from": "b-mid-s",
+   "to": "c5"
+  },
+  {
+   "from": "r-sub",
+   "to": "r-wing-c"
+  },
+  {
+   "from": "r-sub",
+   "to": "r-start-s"
+  },
+  {
+   "from": "r-sub",
+   "to": "r-podium"
+  },
+  {
+   "from": "r-podium",
+   "to": "r-wing-c"
+  },
+  {
+   "from": "r-start-n",
+   "to": "r-sub"
+  },
+  {
+   "from": "r-start-n",
+   "to": "r-wing-n"
+  },
+  {
+   "from": "r-start-n",
+   "to": "r-podium"
+  },
+  {
+   "from": "r-start-n",
+   "to": "r-red-source"
+  },
+  {
+   "from": "r-start-s",
+   "to": "r-wing-s"
+  },
+  {
+   "from": "r-wing-c",
+   "to": "r-wing-s"
+  },
+  {
+   "from": "r-wing-c",
+   "to": "r-stage-in"
+  },
+  {
+   "from": "r-podium",
+   "to": "r-wing-n"
+  },
+  {
+   "from": "r-wing-n",
+   "to": "r-lane-n"
+  },
+  {
+   "from": "r-wing-s",
+   "to": "r-lane-s"
+  },
+  {
+   "from": "r-lane-n",
+   "to": "r-mid-n"
+  },
+  {
+   "from": "r-lane-s",
+   "to": "r-mid-s"
+  },
+  {
+   "from": "r-wing-n",
+   "to": "r-red-source"
+  },
+  {
+   "from": "r-stage-in",
+   "to": "r-stage-mid",
+   "max_height_m": 0.711,
+   "tag": "under-stage"
+  },
+  {
+   "from": "r-stage-mid",
+   "to": "r-stage-out",
+   "max_height_m": 0.711,
+   "tag": "under-stage"
+  },
+  {
+   "from": "r-mid-n",
+   "to": "c1"
+  },
+  {
+   "from": "r-mid-n",
+   "to": "c2"
+  },
+  {
+   "from": "r-stage-out",
+   "to": "c2"
+  },
+  {
+   "from": "r-stage-out",
+   "to": "c3"
+  },
+  {
+   "from": "r-stage-out",
+   "to": "c4"
+  },
+  {
+   "from": "r-mid-s",
+   "to": "c4"
+  },
+  {
+   "from": "r-mid-s",
+   "to": "c5"
+  },
+  {
+   "from": "c1",
+   "to": "c2"
+  },
+  {
+   "from": "c2",
+   "to": "c3"
+  },
+  {
+   "from": "c3",
+   "to": "c4"
+  },
+  {
+   "from": "c4",
+   "to": "c5"
+  },
+  {
+   "from": "b-mid-n",
+   "to": "r-mid-n"
+  },
+  {
+   "from": "b-mid-s",
+   "to": "r-mid-s"
+  }
+ ],
+ "ceiling_zones": [],
+ "stageZonesForAudit": [
+  {
+   "id": "under-stage-blue",
+   "x_min_m": 2.398,
+   "x_max_m": 5.095,
+   "y_min_m": -1.557,
+   "y_max_m": 1.557,
+   "max_height_m": 0.711
+  },
+  {
+   "id": "under-stage-red",
+   "x_min_m": -5.095,
+   "x_max_m": -2.398,
+   "y_min_m": -1.557,
+   "y_max_m": 1.557,
+   "max_height_m": 0.711
+  }
+ ]
+}

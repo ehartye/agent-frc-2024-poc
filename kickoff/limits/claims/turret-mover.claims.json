@@ -1,0 +1,99 @@
+[
+  {
+    "subject": "thing.frame-perimeter",
+    "measure": "PERIMETER",
+    "value": [
+      "104",
+      "in"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "NOT_APPLICABLE",
+    "excludes": []
+  },
+  {
+    "subject": "thing.robot",
+    "measure": "HEIGHT",
+    "value": [
+      "27",
+      "in"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "NOT_APPLICABLE",
+    "excludes": []
+  },
+  {
+    "subject": "thing.robot",
+    "measure": "HEIGHT",
+    "value": [
+      "33.69",
+      "in"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "NOT_APPLICABLE",
+    "excludes": []
+  },
+  {
+    "subject": "thing.robot",
+    "measure": "EXTENSION",
+    "value": [
+      "0",
+      "in"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "thing.frame-perimeter:OWN",
+    "excludes": []
+  },
+  {
+    "subject": "thing.robot",
+    "measure": "EXTENSION",
+    "value": [
+      "0",
+      "in"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "thing.frame-perimeter:OWN",
+    "excludes": [
+      "thing.bumpers",
+      "thing.start-minor-protrusion"
+    ]
+  },
+  {
+    "subject": "thing.robot",
+    "measure": "MASS",
+    "value": [
+      "118.75",
+      "lb"
+    ],
+    "when": [],
+    "basis": "MEASURED",
+    "per": [
+      "EACH_ITEM"
+    ],
+    "reference": "NOT_APPLICABLE",
+    "excludes": [
+      "thing.bumpers",
+      "thing.battery",
+      "thing.location-tag"
+    ]
+  }
+]

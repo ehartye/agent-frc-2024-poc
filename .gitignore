@@ -1,6 +1,4 @@
 artifacts/
-**/build/
-**/.gradle/
-**/__pycache__/
+__pycache__/
 *.pyc
-2024/preliminary-review-lan/greenfield-retained/_w-*/
+.pytest_cache/

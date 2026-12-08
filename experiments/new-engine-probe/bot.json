@@ -1,0 +1,195 @@
+{
+ "schema": "frc-design-kernel/concept@1",
+ "id": "probe-shooter",
+ "name": "Probe SUBWOOFER shooter",
+ "basis": "Probe only",
+ "body": {
+  "frameLength": {
+   "value": 0.7,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "frameWidth": {
+   "value": 0.7,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "bumper": {
+   "value": 0.08,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "stowedHeight": {
+   "value": 0.55,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "maxHeight": {
+   "value": 0.7,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "maxReach": {
+   "value": 0.25,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "groundClearance": {
+   "value": 0.05,
+   "unit": "m",
+   "label": "assumed",
+   "basis": "probe premise"
+  }
+ },
+ "mass": {
+  "min": 45,
+  "max": 55,
+  "unit": "kg",
+  "label": "assumed",
+  "basis": "probe"
+ },
+ "drive": {
+  "type": "swerve",
+  "topSpeed": {
+   "value": 4.4,
+   "unit": "m/s",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "accel": {
+   "value": 4.5,
+   "unit": "m/s2",
+   "label": "assumed",
+   "basis": "probe premise"
+  },
+  "rotation": {
+   "value": 360,
+   "unit": "deg/s",
+   "label": "assumed",
+   "basis": "probe premise"
+  }
+ },
+ "inputs": [
+  {
+   "id": "in",
+   "face": "front",
+   "pieces": [
+    "note"
+   ],
+   "width": {
+    "value": 0.55,
+    "unit": "m",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "extension": {
+    "value": 0.1,
+    "unit": "m",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "headingTolerance": {
+    "value": 30,
+    "unit": "deg",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "secondsPerPiece": {
+    "value": 0.3,
+    "unit": "s",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "requiresStop": false,
+   "acquireHeight": {
+    "min": 0,
+    "max": 0.1,
+    "unit": "m",
+    "label": "assumed",
+    "basis": "probe"
+   }
+  }
+ ],
+ "storage": {
+  "capacity": {
+   "note": {
+    "value": 1,
+    "unit": "pieces",
+    "label": "assumed",
+    "basis": "probe premise"
+   }
+  },
+  "transferTime": {
+   "value": 0.1,
+   "unit": "s",
+   "label": "assumed",
+   "basis": "probe premise"
+  }
+ },
+ "outputs": [
+  {
+   "id": "out",
+   "face": "front",
+   "kind": "ranged",
+   "pieces": [
+    "note"
+   ],
+   "secondsPerPiece": {
+    "value": 0.3,
+    "unit": "s",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "requiresStop": true,
+   "successFraction": {
+    "value": 0.9,
+    "unit": "1",
+    "label": "assumed",
+    "basis": "probe premise"
+   },
+   "ranged": {
+    "releaseHeight": {
+     "value": 0.55,
+     "unit": "m",
+     "label": "assumed",
+     "basis": "probe premise"
+    },
+    "launchSpeed": {
+     "min": 5,
+     "max": 14,
+     "unit": "m/s",
+     "label": "assumed",
+     "basis": "probe"
+    },
+    "elevation": {
+     "min": 30,
+     "max": 65,
+     "unit": "deg",
+     "label": "assumed",
+     "basis": "probe"
+    },
+    "elevationSlew": {
+     "value": 120,
+     "unit": "deg/s",
+     "label": "assumed",
+     "basis": "probe premise"
+    },
+    "aimTolerance": {
+     "value": 4,
+     "unit": "deg",
+     "label": "assumed",
+     "basis": "probe premise"
+    }
+   }
+  }
+ ],
+ "concurrency": {
+  "intakeWhileScoring": false
+ }
+}

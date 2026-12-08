@@ -1,0 +1,2 @@
+Native size or mass is missing for piece.note.
+exit 2

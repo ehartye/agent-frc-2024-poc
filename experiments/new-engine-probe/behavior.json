@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "label": "probe",
+ "arbiter": {
+  "decision_interval_s": 0.25,
+  "commitment_s": 0.45,
+  "confirm_s": 1.2,
+  "recovery_s": 1.0,
+  "cooldown_s": 1.5
+ },
+ "behaviors": [
+  {
+   "module": "score_target",
+   "priority": 3.0,
+   "params": {
+    "min_batch": 1,
+    "when_closed": "stage"
+   }
+  },
+  {
+   "module": "collect_stock",
+   "priority": 2.0,
+   "params": {}
+  }
+ ],
+ "stock_selector": {
+  "module": "nearest",
+  "areas": {
+   "zone.wing blue 1": {
+    "priority": 2.5,
+    "max_route_m": 12.0
+   }
+  }
+ }
+}

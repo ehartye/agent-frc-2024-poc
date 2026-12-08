@@ -1,0 +1,3179 @@
+{
+ "schema": "agent-frc-2024-poc/concept-partners@1",
+ "provenance": {
+  "agentFrc": "0.165.0",
+  "kernelRevision": "dbf91e7e05d74f64ea184ec51bedd8c72eb46eae",
+  "inputs": {
+   "cast/behaviors/lane-warden.json": "4cfafa093c2142608cb77407f6b8aaf871c1139190ea999fd896670381e7bfcf",
+   "cast/behaviors/speaker-cycler-climb.json": "4c0dbdfa55fb3a551ca7784211216e94b267a7ec3b233f471f1bc48559374a8b",
+   "cast/behaviors/speaker-cycler.json": "392e227a41476af6ac6ce9ab66210126d171b054d521609d3adc288a9cc7ae64",
+   "cast/bots/champ-shooter.json": "9452e0fd462eefbdb52f4a08d3e6544c840d94895c48af2109dab841bcab36d0",
+   "cast/bots/regional-climber.json": "d11f99918f2e921154e6c9c42d5689a81f691d9620786b67028ea88fdee005a2",
+   "cast/bots/regional-shooter.json": "39d93148eafc8d61c3c2a898f5013db4366ce0bc089cc82c0079be523df2b92a",
+   "cast/bots/weak-shooter.json": "343a2385f5b1ce97429bf06f0148788d3397870704fd7ef8029af6c23a1eb7da",
+   "concepts/behaviors/cycler-climb.json": "5186c40455e2cdd792a10b3f0c9999d4944399bc475c60798aea33d7c0ddc2d3",
+   "concepts/behaviors/cycler-no-climb.json": "14f0817fc187c17d27b30e02817626980e4ac6a09ef68981bcca07f993ee0915",
+   "concepts/fixed-sub.json": "aa08ad8036568d9a52a226e521ef1292bb728377d05880a7be22f9b76a382459",
+   "concepts/pivot-climb.json": "77088cd887930ea28d51fb7384ecd7d46a7f63bd1b75239a93fc0517e65217ed",
+   "concepts/turret-mover.json": "a8558de1ec4547ab799f9b1b18ac6cd85e5decfe4a232f7332b4f7143473e72a",
+   "field/corridor-graph.json": "330afc6293f85efab60cdaae5e0498739a756ead521734a0e256ed3ff10d009f",
+   "game/2024/provenance.json": "c284268b37521826098c049c72af42f2988664c2a51bd8693c5fc0c02e4da3af",
+   "partners/climb-overlap.json": "4bc30189c13062c1c64642effc818b7b83b13356ea371f9e23cba9af4b868d8b",
+   "partners/mid.json": "254049476c1998f6eea0d9954a4ddd5370346dde4f595d3f6507c74e0fc0b9f7",
+   "partners/mixed.json": "9307f065e513083e33f6316d7b53b88aef045771b80fb8ae237309b54ce871cd",
+   "partners/strong.json": "0d1b6ce6f4ad21fbe2e7ca4c359c3bd38d6d70a1c079462dde8da75cfc544d32",
+   "partners/weak.json": "d3f3d3ec717703a9b16770b9e0ec6b92e248c7f615e7915b592c6a4afd463de1",
+   "scenario-regional-podium.json": "04fda662a2c2147c515fec259dc4ddbb4eb883d784a3feb0756894e8d182e76c",
+   "scenario-regional-subwoofer.json": "f391570354763ff462dacaab81d345135bccabc7f3791903effcb0e1b2cfd088",
+   "scenario-strong-defended-podium.json": "3d2b34ffe62590773ec188f531059db135120097c65e514398b88235ca3b72c0"
+  },
+  "scorer": "3bd827e257c683a7e5f68df9f7a4a6d4c4bc55a2ded98cfb93f813904d799728"
+ },
+ "basis": "B1 swapped to each candidate; B2-B3 from each native concept-alliance@1 partner set; RED, field, stock and starts fixed; regional SUBWOOFER and PODIUM contexts, seeds 1-2, paired across candidates. Points from scripts/score_crescendo.py.",
+ "summary": {
+  "reference": {
+   "byPartners": {
+    "weak": {
+     "meanMargin": -3.25,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -2.5,
+      "regional-podium": -4.0
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 0
+    },
+    "mid": {
+     "meanMargin": 5.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 11.5,
+      "regional-podium": -0.5
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 0
+    },
+    "strong": {
+     "meanMargin": 14.75,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 9.0,
+      "regional-podium": 20.5
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 0
+    },
+    "mixed": {
+     "meanMargin": -1.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -5.5,
+      "regional-podium": 2.5
+     },
+     "b1Speaker": 7.0,
+     "b1Climbs": 0
+    },
+    "climb-overlap": {
+     "meanMargin": 9.25,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 17.0,
+      "regional-podium": 1.5
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 0
+    }
+   },
+   "meanAcrossPartners": 4.95,
+   "spread": 18.0,
+   "stdevAcrossPartners": 7.48,
+   "worstPartners": "weak"
+  },
+  "fixed-sub": {
+   "byPartners": {
+    "weak": {
+     "meanMargin": -19.75,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -0.5,
+      "regional-podium": -39.0
+     },
+     "b1Speaker": 4.25,
+     "b1Climbs": 0
+    },
+    "mid": {
+     "meanMargin": -9.75,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 12.5,
+      "regional-podium": -32.0
+     },
+     "b1Speaker": 4.75,
+     "b1Climbs": 0
+    },
+    "strong": {
+     "meanMargin": -11.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 12.0,
+      "regional-podium": -35.0
+     },
+     "b1Speaker": 4.0,
+     "b1Climbs": 0
+    },
+    "mixed": {
+     "meanMargin": -11.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 6.0,
+      "regional-podium": -29.0
+     },
+     "b1Speaker": 4.25,
+     "b1Climbs": 0
+    },
+    "climb-overlap": {
+     "meanMargin": -7.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 17.0,
+      "regional-podium": -32.0
+     },
+     "b1Speaker": 5.0,
+     "b1Climbs": 0
+    }
+   },
+   "meanAcrossPartners": -12.0,
+   "spread": 12.25,
+   "stdevAcrossPartners": 4.63,
+   "worstPartners": "weak",
+   "liftOverReferenceByPartners": {
+    "weak": -16.5,
+    "mid": -15.25,
+    "strong": -26.25,
+    "mixed": -10.0,
+    "climb-overlap": -16.75
+   },
+   "liftSpread": 16.25
+  },
+  "pivot-climb": {
+   "byPartners": {
+    "weak": {
+     "meanMargin": 0.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 1.5,
+      "regional-podium": -0.5
+     },
+     "b1Speaker": 7.25,
+     "b1Climbs": 4
+    },
+    "mid": {
+     "meanMargin": 12.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 14.0,
+      "regional-podium": 11.0
+     },
+     "b1Speaker": 7.75,
+     "b1Climbs": 4
+    },
+    "strong": {
+     "meanMargin": 18.0,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 15.0,
+      "regional-podium": 21.0
+     },
+     "b1Speaker": 7.5,
+     "b1Climbs": 4
+    },
+    "mixed": {
+     "meanMargin": 5.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 5.0,
+      "regional-podium": 6.0
+     },
+     "b1Speaker": 8.0,
+     "b1Climbs": 4
+    },
+    "climb-overlap": {
+     "meanMargin": 11.0,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 12.5,
+      "regional-podium": 9.5
+     },
+     "b1Speaker": 7.75,
+     "b1Climbs": 1
+    }
+   },
+   "meanAcrossPartners": 9.5,
+   "spread": 17.5,
+   "stdevAcrossPartners": 6.72,
+   "worstPartners": "weak",
+   "liftOverReferenceByPartners": {
+    "weak": 3.75,
+    "mid": 7.0,
+    "strong": 3.25,
+    "mixed": 7.0,
+    "climb-overlap": 1.75
+   },
+   "liftSpread": 5.25
+  },
+  "turret-mover": {
+   "byPartners": {
+    "weak": {
+     "meanMargin": -10.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -11.0,
+      "regional-podium": -10.0
+     },
+     "b1Speaker": 7.5,
+     "b1Climbs": 4
+    },
+    "mid": {
+     "meanMargin": -5.5,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -5.0,
+      "regional-podium": -6.0
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 4
+    },
+    "strong": {
+     "meanMargin": 23.75,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": 24.0,
+      "regional-podium": 23.5
+     },
+     "b1Speaker": 8.75,
+     "b1Climbs": 4
+    },
+    "mixed": {
+     "meanMargin": 6.0,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -1.0,
+      "regional-podium": 13.0
+     },
+     "b1Speaker": 7.25,
+     "b1Climbs": 4
+    },
+    "climb-overlap": {
+     "meanMargin": -5.25,
+     "n": 4,
+     "byContext": {
+      "regional-subwoofer": -4.0,
+      "regional-podium": -6.5
+     },
+     "b1Speaker": 6.75,
+     "b1Climbs": 2
+    }
+   },
+   "meanAcrossPartners": 1.7,
+   "spread": 34.25,
+   "stdevAcrossPartners": 13.73,
+   "worstPartners": "weak",
+   "liftOverReferenceByPartners": {
+    "weak": -7.25,
+    "mid": -11.0,
+    "strong": 9.0,
+    "mixed": 7.5,
+    "climb-overlap": -14.5
+   },
+   "liftSpread": 23.5
+  }
+ },
+ "errors": [],
+ "runs": [
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 52.0,
+   "red": 58.0,
+   "margin": -6.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 78.6,
+    "travelLoadedS": 67.3,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 49.0,
+   "red": 48.0,
+   "margin": 1.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 66.6,
+    "travelLoadedS": 74.1,
+    "idleOrDisabledS": 8.8,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 13.0,
+    "credits": {
+     "ach.leave": 4,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 57.0,
+   "red": 53.0,
+   "margin": 4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 80.1,
+    "travelLoadedS": 64.6,
+    "idleOrDisabledS": 4.2,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 18,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 46.0,
+   "red": 58.0,
+   "margin": -12.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 73.5,
+    "travelLoadedS": 64.8,
+    "idleOrDisabledS": 11.5,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 14,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 71.0,
+   "red": 54.0,
+   "margin": 17.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 72.0,
+    "travelLoadedS": 64.2,
+    "idleOrDisabledS": 13.0,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 25,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 60.0,
+   "red": 54.0,
+   "margin": 6.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 69.6,
+    "travelLoadedS": 72.6,
+    "idleOrDisabledS": 6.4,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 60.0,
+   "red": 62.0,
+   "margin": -2.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 75.6,
+    "travelLoadedS": 70.6,
+    "idleOrDisabledS": 3.6,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 61.0,
+   "red": 60.0,
+   "margin": 1.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 81.6,
+    "travelLoadedS": 64.9,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 67.0,
+   "red": 63.0,
+   "margin": 4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 74.7,
+    "travelLoadedS": 62.7,
+    "idleOrDisabledS": 12.1,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 23,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 67.0,
+   "red": 53.0,
+   "margin": 14.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 75.3,
+    "travelLoadedS": 68.4,
+    "idleOrDisabledS": 5.5,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 23,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 75.0,
+   "red": 56.0,
+   "margin": 19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 73.5,
+    "travelLoadedS": 68.1,
+    "idleOrDisabledS": 7.6,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 27,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 72.0,
+   "red": 50.0,
+   "margin": 22.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 3,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 78.6,
+    "travelLoadedS": 60.6,
+    "idleOrDisabledS": 10.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 53.0,
+   "red": 55.0,
+   "margin": -2.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 73.5,
+    "travelLoadedS": 71.5,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 47.0,
+   "red": 56.0,
+   "margin": -9.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 76.8,
+    "travelLoadedS": 68.5,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 16,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 58.0,
+   "red": 58.0,
+   "margin": 0.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 68.7,
+    "travelLoadedS": 75.0,
+    "idleOrDisabledS": 5.5,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 59.0,
+   "red": 54.0,
+   "margin": 5.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 68.7,
+    "travelLoadedS": 72.3,
+    "idleOrDisabledS": 8.2,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 74.0,
+   "red": 54.0,
+   "margin": 20.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 71.4,
+    "travelLoadedS": 64.2,
+    "idleOrDisabledS": 13.6,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 25,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 66.0,
+   "red": 52.0,
+   "margin": 14.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 69.6,
+    "travelLoadedS": 72.0,
+    "idleOrDisabledS": 7.0,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 9.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.harmony": 1,
+     "ach.leave": 5,
+     "ach.onstage": 4,
+     "ach.onstage-not-spotlit": 4
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 61.0,
+   "red": 62.0,
+   "margin": -1.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 74.4,
+    "travelLoadedS": 64.8,
+    "idleOrDisabledS": 10.6,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "reference",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 62.0,
+   "red": 58.0,
+   "margin": 4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.8,
+    "travelEmptyS": 81.3,
+    "travelLoadedS": 65.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 54.0,
+   "red": 58.0,
+   "margin": -4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 78.9,
+    "travelLoadedS": 67.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 18,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 49.0,
+   "red": 46.0,
+   "margin": 3.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 73.8,
+    "travelLoadedS": 66.6,
+    "idleOrDisabledS": 9.1,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 13.0,
+    "credits": {
+     "ach.leave": 4,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 22.0,
+   "red": 49.0,
+   "margin": -27.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 5,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 15.0,
+   "red": 66.0,
+   "margin": -51.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 3,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 72.0,
+   "red": 60.0,
+   "margin": 12.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 78.0,
+    "travelLoadedS": 66.7,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 64.0,
+   "red": 51.0,
+   "margin": 13.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 78.6,
+    "travelLoadedS": 65.4,
+    "idleOrDisabledS": 4.9,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 23,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 24.0,
+   "red": 51.0,
+   "margin": -27.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 6,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 23.0,
+   "red": 60.0,
+   "margin": -37.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 7,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 73.0,
+   "red": 67.0,
+   "margin": 6.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 8,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 72.9,
+    "travelLoadedS": 64.2,
+    "idleOrDisabledS": 11.8,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 26,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 71.0,
+   "red": 53.0,
+   "margin": 18.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 77.7,
+    "travelLoadedS": 66.7,
+    "idleOrDisabledS": 4.5,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 25,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 27.0,
+   "red": 55.0,
+   "margin": -28.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 6,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 18.0,
+   "red": 60.0,
+   "margin": -42.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 3,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 58.0,
+   "red": 51.0,
+   "margin": 7.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 2.7,
+    "travelEmptyS": 84.6,
+    "travelLoadedS": 61.3,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 57.0,
+   "red": 52.0,
+   "margin": 5.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 76.5,
+    "travelLoadedS": 63.0,
+    "idleOrDisabledS": 9.7,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 28.0,
+   "red": 45.0,
+   "margin": -17.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 8,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 21.0,
+   "red": 62.0,
+   "margin": -41.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 6,
+   "native": {
+    "BLUE": 13.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 75.0,
+   "red": 58.0,
+   "margin": 17.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 78.0,
+    "travelLoadedS": 60.3,
+    "idleOrDisabledS": 10.0,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 68.0,
+   "red": 51.0,
+   "margin": 17.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 78.6,
+    "travelLoadedS": 66.0,
+    "idleOrDisabledS": 4.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 22,
+   "native": {
+    "BLUE": 9.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.harmony": 1,
+     "ach.leave": 5,
+     "ach.onstage": 4,
+     "ach.onstage-not-spotlit": 4
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 27.0,
+   "red": 53.0,
+   "margin": -26.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 6,
+   "native": {
+    "BLUE": 10.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "fixed-sub",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 24.0,
+   "red": 62.0,
+   "margin": -38.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 0,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 0,
+    "captured": 1,
+    "latchedAtS": null,
+    "deliverS": 146.5,
+    "travelEmptyS": 0.0,
+    "travelLoadedS": 3.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 6,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 57.0,
+   "red": 58.0,
+   "margin": -1.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 145.0,
+    "deliverS": 2.7,
+    "travelEmptyS": 74.7,
+    "travelLoadedS": 59.7,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 18,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 50.0,
+   "red": 46.0,
+   "margin": 4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": 144.4,
+    "deliverS": 2.7,
+    "travelEmptyS": 73.8,
+    "travelLoadedS": 60.9,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 16,
+   "native": {
+    "BLUE": 10.0,
+    "RED": 13.0,
+    "credits": {
+     "ach.leave": 4,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 61.0,
+   "red": 51.0,
+   "margin": 10.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": 145.0,
+    "deliverS": 2.7,
+    "travelEmptyS": 69.6,
+    "travelLoadedS": 64.8,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 47.0,
+   "red": 58.0,
+   "margin": -11.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 8,
+    "captured": 8,
+    "latchedAtS": 144.4,
+    "deliverS": 2.4,
+    "travelEmptyS": 75.9,
+    "travelLoadedS": 58.8,
+    "idleOrDisabledS": 3.6,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 13,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 75.0,
+   "red": 56.0,
+   "margin": 19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 147.1,
+    "deliverS": 3.0,
+    "travelEmptyS": 78.0,
+    "travelLoadedS": 54.9,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 63.0,
+   "red": 54.0,
+   "margin": 9.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": 146.5,
+    "deliverS": 3.0,
+    "travelEmptyS": 75.9,
+    "travelLoadedS": 57.6,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 10.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 68.0,
+   "red": 60.0,
+   "margin": 8.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 8,
+    "captured": 9,
+    "latchedAtS": 148.6,
+    "deliverS": 2.4,
+    "travelEmptyS": 66.6,
+    "travelLoadedS": 67.2,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 22,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 68.0,
+   "red": 54.0,
+   "margin": 14.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 145.6,
+    "deliverS": 2.7,
+    "travelEmptyS": 70.8,
+    "travelLoadedS": 63.6,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 22,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 76.0,
+   "red": 65.0,
+   "margin": 11.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 144.1,
+    "deliverS": 3.0,
+    "travelEmptyS": 72.9,
+    "travelLoadedS": 60.9,
+    "idleOrDisabledS": 3.6,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 26,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 72.0,
+   "red": 53.0,
+   "margin": 19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": 144.4,
+    "deliverS": 3.0,
+    "travelEmptyS": 72.6,
+    "travelLoadedS": 60.0,
+    "idleOrDisabledS": 4.5,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 81.0,
+   "red": 54.0,
+   "margin": 27.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 147.1,
+    "deliverS": 2.7,
+    "travelEmptyS": 63.3,
+    "travelLoadedS": 70.5,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 27,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 75.0,
+   "red": 60.0,
+   "margin": 15.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 148.3,
+    "deliverS": 2.7,
+    "travelEmptyS": 74.1,
+    "travelLoadedS": 60.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 59.0,
+   "red": 53.0,
+   "margin": 6.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 144.4,
+    "deliverS": 2.7,
+    "travelEmptyS": 80.1,
+    "travelLoadedS": 54.0,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 10.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 5,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 58.0,
+   "red": 54.0,
+   "margin": 4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 147.4,
+    "deliverS": 3.0,
+    "travelEmptyS": 73.2,
+    "travelLoadedS": 61.2,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 64.0,
+   "red": 62.0,
+   "margin": 2.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": 146.8,
+    "deliverS": 2.7,
+    "travelEmptyS": 65.7,
+    "travelLoadedS": 68.4,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 66.0,
+   "red": 56.0,
+   "margin": 10.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 10,
+    "latchedAtS": 144.7,
+    "deliverS": 2.7,
+    "travelEmptyS": 65.7,
+    "travelLoadedS": 68.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 73.0,
+   "red": 56.0,
+   "margin": 17.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 78.0,
+    "travelLoadedS": 55.1,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.6
+   },
+   "blueSpeaker": 23,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 64.0,
+   "red": 56.0,
+   "margin": 8.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 10,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 75.9,
+    "travelLoadedS": 57.6,
+    "idleOrDisabledS": 6.1,
+    "endgameS": 9.6
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 9.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.harmony": 1,
+     "ach.leave": 5,
+     "ach.onstage": 4,
+     "ach.onstage-not-spotlit": 4
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 66.0,
+   "red": 60.0,
+   "margin": 6.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": null,
+    "deliverS": 2.5,
+    "travelEmptyS": 66.6,
+    "travelLoadedS": 68.4,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 10.5
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "pivot-climb",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 69.0,
+   "red": 56.0,
+   "margin": 13.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 9,
+    "captured": 9,
+    "latchedAtS": 145.6,
+    "deliverS": 2.7,
+    "travelEmptyS": 70.8,
+    "travelLoadedS": 63.6,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 11.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.harmony": 1,
+     "ach.leave": 6,
+     "ach.onstage": 4,
+     "ach.onstage-not-spotlit": 4
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 46.0,
+   "red": 68.0,
+   "margin": -22.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 148.6,
+    "deliverS": 3.3,
+    "travelEmptyS": 74.1,
+    "travelLoadedS": 59.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 14,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 53.0,
+   "red": 53.0,
+   "margin": 0.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 145.6,
+    "deliverS": 3.3,
+    "travelEmptyS": 79.8,
+    "travelLoadedS": 52.5,
+    "idleOrDisabledS": 4.5,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 16,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 54.0,
+   "red": 63.0,
+   "margin": -9.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 4,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 144.7,
+    "deliverS": 3.0,
+    "travelEmptyS": 81.3,
+    "travelLoadedS": 52.5,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 15,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 46.0,
+   "red": 57.0,
+   "margin": -11.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": 147.4,
+    "deliverS": 3.3,
+    "travelEmptyS": 66.9,
+    "travelLoadedS": 66.9,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 14,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "weak"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 59.0,
+   "red": 69.0,
+   "margin": -10.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 144.1,
+    "deliverS": 3.0,
+    "travelEmptyS": 74.4,
+    "travelLoadedS": 59.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 58.0,
+   "red": 58.0,
+   "margin": 0.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": 144.4,
+    "deliverS": 3.3,
+    "travelEmptyS": 72.6,
+    "travelLoadedS": 60.0,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 65.0,
+   "red": 70.0,
+   "margin": -5.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 144.4,
+    "deliverS": 3.3,
+    "travelEmptyS": 80.7,
+    "travelLoadedS": 53.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 22,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 55.0,
+   "red": 62.0,
+   "margin": -7.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 147.7,
+    "deliverS": 3.0,
+    "travelEmptyS": 80.4,
+    "travelLoadedS": 53.1,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mid"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 89.0,
+   "red": 56.0,
+   "margin": 33.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 146.8,
+    "deliverS": 3.0,
+    "travelEmptyS": 75.3,
+    "travelLoadedS": 57.3,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 28,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 69.0,
+   "red": 54.0,
+   "margin": 15.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": 147.7,
+    "deliverS": 3.3,
+    "travelEmptyS": 71.1,
+    "travelLoadedS": 62.4,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 81.0,
+   "red": 65.0,
+   "margin": 16.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 143.8,
+    "deliverS": 3.3,
+    "travelEmptyS": 78.6,
+    "travelLoadedS": 55.5,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 27,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 78.0,
+   "red": 47.0,
+   "margin": 31.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": 144.7,
+    "deliverS": 3.3,
+    "travelEmptyS": 76.2,
+    "travelLoadedS": 58.2,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 27,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "strong"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 70.0,
+   "red": 58.0,
+   "margin": 12.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": 144.4,
+    "deliverS": 3.3,
+    "travelEmptyS": 75.0,
+    "travelLoadedS": 57.9,
+    "idleOrDisabledS": 3.6,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 23,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 48.0,
+   "red": 62.0,
+   "margin": -14.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 146.8,
+    "deliverS": 3.3,
+    "travelEmptyS": 80.4,
+    "travelLoadedS": 52.8,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 15,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 72.0,
+   "red": 69.0,
+   "margin": 3.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 3,
+    "speakerTeleop": 5,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 145.3,
+    "deliverS": 3.3,
+    "travelEmptyS": 75.9,
+    "travelLoadedS": 58.2,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 72.0,
+   "red": 49.0,
+   "margin": 23.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 144.7,
+    "deliverS": 3.3,
+    "travelEmptyS": 73.2,
+    "travelLoadedS": 59.4,
+    "idleOrDisabledS": 4.2,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 24,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "mixed"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 59.0,
+   "red": 67.0,
+   "margin": -8.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": 144.1,
+    "deliverS": 3.0,
+    "travelEmptyS": 74.4,
+    "travelLoadedS": 59.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 56.0,
+   "red": 56.0,
+   "margin": 0.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 11,
+    "captured": 12,
+    "latchedAtS": null,
+    "deliverS": 3.3,
+    "travelEmptyS": 72.6,
+    "travelLoadedS": 60.1,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.7
+   },
+   "blueSpeaker": 19,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 61.0,
+   "red": 70.0,
+   "margin": -9.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 6,
+    "speakerDelay": 1,
+    "leave": true,
+    "onstage": true,
+    "shots": 11,
+    "captured": 11,
+    "latchedAtS": 144.4,
+    "deliverS": 3.3,
+    "travelEmptyS": 80.7,
+    "travelLoadedS": 53.1,
+    "idleOrDisabledS": 3.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 58.0,
+   "red": 62.0,
+   "margin": -4.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 4,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 10,
+    "captured": 11,
+    "latchedAtS": null,
+    "deliverS": 3.0,
+    "travelEmptyS": 80.4,
+    "travelLoadedS": 53.2,
+    "idleOrDisabledS": 3.9,
+    "endgameS": 11.7
+   },
+   "blueSpeaker": 17,
+   "native": {
+    "BLUE": 11.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.harmony": 1,
+     "ach.leave": 6,
+     "ach.onstage": 4,
+     "ach.onstage-not-spotlit": 4
+    }
+   },
+   "violations": [],
+   "partners": "climb-overlap"
+  }
+ ]
+}

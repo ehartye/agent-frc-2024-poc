@@ -1,0 +1,104 @@
+{
+ "basis": "probe",
+ "nodes": [
+  {
+   "id": "b-sub",
+   "x_m": 6.6,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-c",
+   "x_m": 5.4,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-n",
+   "x_m": 5.4,
+   "y_m": 0.6,
+   "region": "wing"
+  },
+  {
+   "id": "b-wing-s",
+   "x_m": 5.4,
+   "y_m": -2.9,
+   "region": "wing"
+  },
+  {
+   "id": "b-mid",
+   "x_m": 2.0,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "r-sub",
+   "x_m": -6.6,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-c",
+   "x_m": -5.4,
+   "y_m": -1.44,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-n",
+   "x_m": -5.4,
+   "y_m": 0.6,
+   "region": "wing"
+  },
+  {
+   "id": "r-wing-s",
+   "x_m": -5.4,
+   "y_m": -2.9,
+   "region": "wing"
+  },
+  {
+   "id": "r-mid",
+   "x_m": -2.0,
+   "y_m": -1.44,
+   "region": "wing"
+  }
+ ],
+ "edges": [
+  {
+   "from": "b-sub",
+   "to": "b-wing-c"
+  },
+  {
+   "from": "b-wing-c",
+   "to": "b-wing-n"
+  },
+  {
+   "from": "b-wing-c",
+   "to": "b-wing-s"
+  },
+  {
+   "from": "b-wing-c",
+   "to": "b-mid"
+  },
+  {
+   "from": "r-sub",
+   "to": "r-wing-c"
+  },
+  {
+   "from": "r-wing-c",
+   "to": "r-wing-n"
+  },
+  {
+   "from": "r-wing-c",
+   "to": "r-wing-s"
+  },
+  {
+   "from": "r-wing-c",
+   "to": "r-mid"
+  },
+  {
+   "from": "b-mid",
+   "to": "r-mid"
+  }
+ ],
+ "ceiling_zones": []
+}

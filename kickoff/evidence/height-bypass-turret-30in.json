@@ -1,0 +1,238 @@
+{
+ "schema": "agent-frc-2024-poc/concept-matrix@1",
+ "tag": "smoke3",
+ "sets": [],
+ "seeds": 2,
+ "basis": "B1 swapped to each candidate; contexts, starts, stock and peers fixed; paired by context and field seed. Points from scripts/score_crescendo.py (asserted SPEAKER NOTES, LEAVE, latched ONSTAGE).",
+ "summary": {
+  "candidates": {
+   "turret-mover": {
+    "meanMargin": 10.33,
+    "n": 6,
+    "worstMargin": -19.0,
+    "byContext": {
+     "regional-subwoofer": 10.0,
+     "regional-podium": 13.0,
+     "strong-defended-podium": 8.0
+    },
+    "meanB1Speaker": 9.17,
+    "climbs": 4
+   }
+  },
+  "paired": {},
+  "errors": []
+ },
+ "runs": [
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 1,
+   "blue": 84.0,
+   "red": 65.0,
+   "margin": 19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 5,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 15,
+    "captured": 15,
+    "latchedAtS": 145.9,
+    "deliverS": 4.5,
+    "travelEmptyS": 75.6,
+    "travelLoadedS": 55.5,
+    "idleOrDisabledS": 4.2,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 27,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": []
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-subwoofer",
+   "seed": 2,
+   "blue": 61.0,
+   "red": 60.0,
+   "margin": 1.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 1,
+    "speakerTeleop": 5,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 14,
+    "captured": 15,
+    "latchedAtS": null,
+    "deliverS": 4.2,
+    "travelEmptyS": 69.0,
+    "travelLoadedS": 44.1,
+    "idleOrDisabledS": 34.3,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 20,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": []
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 1,
+   "blue": 80.0,
+   "red": 61.0,
+   "margin": 19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 4,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 15,
+    "captured": 15,
+    "latchedAtS": 145.9,
+    "deliverS": 4.5,
+    "travelEmptyS": 75.3,
+    "travelLoadedS": 55.2,
+    "idleOrDisabledS": 5.1,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 25,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": []
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "regional-podium",
+   "seed": 2,
+   "blue": 66.0,
+   "red": 59.0,
+   "margin": 7.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 2,
+    "speakerTeleop": 7,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 14,
+    "captured": 15,
+    "latchedAtS": 145.9,
+    "deliverS": 4.2,
+    "travelEmptyS": 77.4,
+    "travelLoadedS": 51.0,
+    "idleOrDisabledS": 7.2,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 21,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": []
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "strong-defended-podium",
+   "seed": 1,
+   "blue": 97.0,
+   "red": 62.0,
+   "margin": 35.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 5,
+    "speakerTeleop": 8,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": true,
+    "shots": 14,
+    "captured": 15,
+    "latchedAtS": 144.7,
+    "deliverS": 4.2,
+    "travelEmptyS": 78.0,
+    "travelLoadedS": 51.0,
+    "idleOrDisabledS": 6.3,
+    "endgameS": 11.8
+   },
+   "blueSpeaker": 29,
+   "native": {
+    "BLUE": 12.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 5,
+     "ach.onstage-not-spotlit": 5
+    }
+   },
+   "violations": []
+  },
+  {
+   "candidate": "turret-mover",
+   "context": "strong-defended-podium",
+   "seed": 2,
+   "blue": 43.0,
+   "red": 62.0,
+   "margin": -19.0,
+   "readingsAgree": true,
+   "b1": {
+    "speakerAuto": 0,
+    "speakerTeleop": 2,
+    "speakerDelay": 0,
+    "leave": true,
+    "onstage": false,
+    "shots": 7,
+    "captured": 8,
+    "latchedAtS": null,
+    "deliverS": 2.1,
+    "travelEmptyS": 28.2,
+    "travelLoadedS": 18.9,
+    "idleOrDisabledS": 102.7,
+    "endgameS": 0.0
+   },
+   "blueSpeaker": 14,
+   "native": {
+    "BLUE": 15.0,
+    "RED": 15.0,
+    "credits": {
+     "ach.leave": 6,
+     "ach.onstage": 6,
+     "ach.onstage-not-spotlit": 6
+    }
+   },
+   "violations": []
+  }
+ ],
+ "note": "Superseded design evidence: these runs used turret-mover v1 (stowed and max height 30 in, launch speed 5-8.5 m/s), before v3 made it 27 in. The concept file in the repository is the later version; sets is empty because the variant was the concept file itself at the time."
+}

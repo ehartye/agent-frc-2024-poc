@@ -1,0 +1,149 @@
+{
+  "id": "speaker-amp-probe",
+  "season": "2024",
+  "events": [
+    "event.regional-district"
+  ],
+  "level": "QUALIFICATION",
+  "ground": "thing.carpet none 1",
+  "basis": "Probe: can a 2024 NOTE released toward the SPEAKER or AMP be credited natively? Positions from the kernel 2024 field (blue SPEAKER AprilTag 7 at x 8.31, y -1.44; blue AMP AprilTag 6 at x 6.43, y -4.10).",
+  "supplies": [],
+  "targets": [
+    "thing.speaker blue 1",
+    "thing.amp blue 1"
+  ],
+  "body": {
+    "length": 0.8,
+    "width": 0.8,
+    "height": 0.6,
+    "speed": 3,
+    "bumper": 0.08,
+    "bumperBand": [
+      0.08,
+      0.2
+    ],
+    "capacity": 1,
+    "intake": {
+      "widthM": 0.5,
+      "extensionM": 0.1
+    }
+  },
+  "robots": [
+    {
+      "alliance": "BLUE",
+      "slot": 1,
+      "start": [
+        6.9,
+        -1.44
+      ],
+      "heading": 0,
+      "program": [
+        {
+          "label": "Shoot preload into the SPEAKER from the SUBWOOFER",
+          "operation": "attempt",
+          "station": "thing.speaker blue 1",
+          "at": [
+            6.9,
+            -1.44
+          ],
+          "requiredHeading": 0,
+          "notBefore": 1,
+          "launch": {
+            "heightM": 0.6,
+            "velocityMPerS": [
+              6,
+              0,
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alliance": "BLUE",
+      "slot": 2,
+      "start": [
+        7.2,
+        1.5
+      ],
+      "heading": 180,
+      "program": [
+        {
+          "label": "Release preload into the AMP",
+          "operation": "attempt",
+          "station": "thing.amp blue 1",
+          "at": [
+            6.43,
+            -3.4
+          ],
+          "requiredHeading": 270,
+          "notBefore": 1,
+          "launch": {
+            "heightM": 0.6,
+            "velocityMPerS": [
+              0,
+              -1.5,
+              1.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alliance": "BLUE",
+      "slot": 3,
+      "start": [
+        7.2,
+        2.5
+      ],
+      "heading": 180,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 1,
+      "start": [
+        -7.2,
+        0
+      ],
+      "heading": 0,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 2,
+      "start": [
+        -7.2,
+        1.5
+      ],
+      "heading": 0,
+      "program": []
+    },
+    {
+      "alliance": "RED",
+      "slot": 3,
+      "start": [
+        -7.2,
+        2.5
+      ],
+      "heading": 0,
+      "program": []
+    }
+  ],
+  "observations": [],
+  "preloads": [
+    {
+      "robot": "B1",
+      "supply": "supply.notes-preload",
+      "piece": "piece.note",
+      "count": 1
+    },
+    {
+      "robot": "B2",
+      "supply": "supply.notes-preload",
+      "piece": "piece.note",
+      "count": 1
+    }
+  ],
+  "returns": []
+}
