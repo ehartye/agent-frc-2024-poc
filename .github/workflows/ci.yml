@@ -1,0 +1,35 @@
+name: Project CI
+# This workflow belongs to the project. It checks out the project and nothing else, and runs only the project's own
+# files: the path and secret scan and the site check under scripts/ci/. GitHub Pages serves main:/docs itself (legacy),
+# so the template's upload and deploy steps were removed. It runs no design check: a design is checked before it is pushed.
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Scan and site check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Set lfs: true when a published file is stored with Git LFS.
+          # In a large repository the checkout can take longer than every check. The scan reads every tracked file, so
+          # this job needs the whole tree. A job that reads a few folders checks out only those:
+          # sparse-checkout: |
+          #   docs
+          #   scripts/ci
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      # A personal machine path or a credential is public as soon as the branch is pushed.
+      - name: Scan for personal paths and secrets
+        run: node scripts/ci/scan.mjs .
+      # Every listed design has its folder, every named file is there and every relative link leads somewhere.
+      - name: Check the published site
+        run: node scripts/ci/site-check.mjs docs
+      # Add the project's own tests here, as steps that run the project's own commands.
