@@ -1,0 +1,527 @@
+{
+  "id": "regional-2024",
+  "title": "Regional qualification, six median cyclers",
+  "scope": "2024 CRESCENDO qualification match on the native kernel season; project corridor graph and target poses.",
+  "season": "2024",
+  "corridorGraph": "../field/corridor-graph.json",
+  "nativeAreas": [
+    "zone.alliance-area blue 1",
+    "zone.alliance-area red 1",
+    "zone.alliance-half blue 1",
+    "zone.alliance-half red 1",
+    "zone.amp-zone blue 1",
+    "zone.amp-zone red 1",
+    "zone.bumper-zone blue 1",
+    "zone.bumper-zone red 1",
+    "zone.chute-inside blue 1",
+    "zone.chute-inside red 1",
+    "zone.field none 1",
+    "zone.front-of-coach-line blue 1",
+    "zone.front-of-coach-line red 1",
+    "zone.front-of-starting-line blue 1",
+    "zone.front-of-starting-line red 1",
+    "zone.outside-field none 1",
+    "zone.robot-starting-zone blue 1",
+    "zone.robot-starting-zone red 1",
+    "zone.source-area blue 1",
+    "zone.source-area red 1",
+    "zone.source-zone blue 1",
+    "zone.source-zone red 1",
+    "zone.stage-zone blue 1",
+    "zone.stage-zone red 1",
+    "zone.wing blue 1",
+    "zone.wing red 1"
+  ],
+  "matchLevel": "QUALIFICATION",
+  "physicalEvents": [
+    "event.regional-district"
+  ],
+  "stock": [
+    {
+      "id": "note-center-1",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        3.353,
+        0.0254
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "note-center-2",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        1.676,
+        0.0254
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "note-center-3",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        0.0,
+        0.0254
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "note-center-4",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        -1.676,
+        0.0254
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "note-center-5",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        -3.353,
+        0.0254
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "note-wing-blue-1",
+      "kind": "piece.note",
+      "at": [
+        5.375,
+        0.0,
+        0.0254
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "note-wing-blue-2",
+      "kind": "piece.note",
+      "at": [
+        5.375,
+        -1.448,
+        0.0254
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "note-wing-blue-3",
+      "kind": "piece.note",
+      "at": [
+        5.375,
+        -2.896,
+        0.0254
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "note-wing-red-1",
+      "kind": "piece.note",
+      "at": [
+        -5.375,
+        0.0,
+        0.0254
+      ],
+      "area": "zone.wing red 1"
+    },
+    {
+      "id": "note-wing-red-2",
+      "kind": "piece.note",
+      "at": [
+        -5.375,
+        -1.448,
+        0.0254
+      ],
+      "area": "zone.wing red 1"
+    },
+    {
+      "id": "note-wing-red-3",
+      "kind": "piece.note",
+      "at": [
+        -5.375,
+        -2.896,
+        0.0254
+      ],
+      "area": "zone.wing red 1"
+    }
+  ],
+  "staffedSupplies": [
+    {
+      "id": "notes-source-area-blue",
+      "alliance": "BLUE",
+      "kind": "piece.note",
+      "count": 45,
+      "dropXYZ": [
+        -6.8,
+        3.45,
+        0.12
+      ],
+      "area": "zone.source-zone blue 1",
+      "intervalS": 2.5,
+      "maxUncollected": 3
+    },
+    {
+      "id": "notes-source-area-red",
+      "alliance": "RED",
+      "kind": "piece.note",
+      "count": 45,
+      "dropXYZ": [
+        6.8,
+        3.45,
+        0.12
+      ],
+      "area": "zone.source-zone red 1",
+      "intervalS": 2.5,
+      "maxUncollected": 3
+    }
+  ],
+  "preload": "season",
+  "fieldSeed": 1,
+  "robots": [
+    {
+      "id": "B1",
+      "alliance": "BLUE",
+      "slot": 1,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.55,
+        0.6
+      ],
+      "startYawRad": 3.141592653589793
+    },
+    {
+      "id": "B2",
+      "alliance": "BLUE",
+      "slot": 2,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        6.9,
+        -1.44
+      ],
+      "startYawRad": 3.141592653589793
+    },
+    {
+      "id": "B3",
+      "alliance": "BLUE",
+      "slot": 3,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.55,
+        -3.0
+      ],
+      "startYawRad": 3.141592653589793
+    },
+    {
+      "id": "R1",
+      "alliance": "RED",
+      "slot": 1,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.55,
+        0.6
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "R2",
+      "alliance": "RED",
+      "slot": 2,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -6.9,
+        -1.44
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "R3",
+      "alliance": "RED",
+      "slot": 3,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.55,
+        -3.0
+      ],
+      "startYawRad": 0.0
+    }
+  ],
+  "scoringTargets": {
+    "BLUE": [
+      {
+        "id": "speaker-blue",
+        "mode": "ranged",
+        "openingKey": "thing.speaker-opening blue 1",
+        "centerXYZ": [
+          8.042,
+          -1.441,
+          2.041
+        ],
+        "shootPosesXY": [
+          [
+            6.85,
+            -1.44
+          ],
+          [
+            5.6,
+            -0.55
+          ],
+          [
+            5.4,
+            -2.7
+          ],
+          [
+            6.2,
+            0.7
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-blue",
+        "priority": 2.0
+      },
+      {
+        "id": "amp-blue",
+        "mode": "ranged",
+        "openingKey": "thing.amp-pocket blue 1",
+        "centerXYZ": [
+          6.429,
+          -4.093,
+          0.889
+        ],
+        "shootPosesXY": [
+          [
+            6.43,
+            -3.55
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-blue",
+        "priority": 1.0
+      }
+    ],
+    "RED": [
+      {
+        "id": "speaker-red",
+        "mode": "ranged",
+        "openingKey": "thing.speaker-opening red 1",
+        "centerXYZ": [
+          -8.042,
+          -1.441,
+          2.041
+        ],
+        "shootPosesXY": [
+          [
+            -6.85,
+            -1.44
+          ],
+          [
+            -5.6,
+            -0.55
+          ],
+          [
+            -5.4,
+            -2.7
+          ],
+          [
+            -6.2,
+            0.7
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-red",
+        "priority": 2.0
+      },
+      {
+        "id": "amp-red",
+        "mode": "ranged",
+        "openingKey": "thing.amp-pocket red 1",
+        "centerXYZ": [
+          -6.429,
+          -4.093,
+          0.889
+        ],
+        "shootPosesXY": [
+          [
+            -6.43,
+            -3.55
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-red",
+        "priority": 1.0
+      }
+    ]
+  },
+  "endgameTargets": {
+    "BLUE": [
+      {
+        "key": "thing.chain-center blue 1",
+        "approachXY": [
+          2.108,
+          -0.0
+        ],
+        "targetXYZ": [
+          2.658,
+          -0.0,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            2.658,
+            1.289,
+            0.95
+          ],
+          [
+            2.659,
+            -1.29,
+            0.95
+          ]
+        ]
+      },
+      {
+        "key": "thing.chain-left blue 1",
+        "approachXY": [
+          4.05,
+          -1.121
+        ],
+        "targetXYZ": [
+          3.775,
+          -0.645,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            4.892,
+            0.0,
+            0.95
+          ],
+          [
+            2.659,
+            -1.29,
+            0.95
+          ]
+        ]
+      },
+      {
+        "key": "thing.chain-right blue 1",
+        "approachXY": [
+          4.05,
+          1.121
+        ],
+        "targetXYZ": [
+          3.775,
+          0.645,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            4.892,
+            0.0,
+            0.95
+          ],
+          [
+            2.658,
+            1.289,
+            0.95
+          ]
+        ]
+      }
+    ],
+    "RED": [
+      {
+        "key": "thing.chain-center red 1",
+        "approachXY": [
+          -2.108,
+          0.0
+        ],
+        "targetXYZ": [
+          -2.658,
+          0.0,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            -2.659,
+            1.29,
+            0.95
+          ],
+          [
+            -2.658,
+            -1.289,
+            0.95
+          ]
+        ]
+      },
+      {
+        "key": "thing.chain-left red 1",
+        "approachXY": [
+          -4.05,
+          1.121
+        ],
+        "targetXYZ": [
+          -3.775,
+          0.645,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            -4.892,
+            -0.0,
+            0.95
+          ],
+          [
+            -2.659,
+            1.29,
+            0.95
+          ]
+        ]
+      },
+      {
+        "key": "thing.chain-right red 1",
+        "approachXY": [
+          -4.05,
+          -1.121
+        ],
+        "targetXYZ": [
+          -3.775,
+          -0.645,
+          0.95
+        ],
+        "endsXYZ": [
+          [
+            -4.892,
+            -0.0,
+            0.95
+          ],
+          [
+            -2.658,
+            -1.289,
+            0.95
+          ]
+        ]
+      }
+    ]
+  }
+}

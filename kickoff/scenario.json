@@ -1,0 +1,158 @@
+{
+  "id": "starter-2024",
+  "title": "Starter Scenario (2024)",
+  "scope": "starter-seeded-cast",
+  "season": "2024",
+  "corridorGraph": "corridor-graph.json",
+  "nativeAreas": [
+    "zone.alliance-area",
+    "zone.source-area",
+    "zone.stage-zone",
+    "zone.wing",
+    "zone.source-zone",
+    "zone.amp-zone",
+    "zone.robot-starting-zone",
+    "zone.bumper-zone",
+    "zone.field"
+  ],
+  "robots": [
+    {
+      "id": "B1",
+      "alliance": "BLUE",
+      "slot": 1,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        6.83,
+        -1.568
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "B2",
+      "alliance": "BLUE",
+      "slot": 2,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.304,
+        -0.032
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "B3",
+      "alliance": "BLUE",
+      "slot": 3,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.304,
+        1.504
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "R1",
+      "alliance": "RED",
+      "slot": 1,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -6.83,
+        -1.568
+      ],
+      "startYawRad": 3.1416
+    },
+    {
+      "id": "R2",
+      "alliance": "RED",
+      "slot": 2,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.304,
+        -0.032
+      ],
+      "startYawRad": 3.1416
+    },
+    {
+      "id": "R3",
+      "alliance": "RED",
+      "slot": 3,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.304,
+        1.504
+      ],
+      "startYawRad": 3.1416
+    }
+  ],
+  "stock": "season",
+  "staffedSupplies": "season",
+  "preload": "season",
+  "scoringTargets": {
+    "BLUE": [
+      {
+        "openingKey": "thing.amp-pocket blue 1",
+        "centerXYZ": [
+          6.429,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          4.629,
+          -3.553
+        ]
+      },
+      {
+        "openingKey": "thing.speaker-opening blue 1",
+        "centerXYZ": [
+          8.042,
+          -1.441,
+          2.041
+        ],
+        "shootXY": [
+          6.242,
+          -1.441
+        ]
+      }
+    ],
+    "RED": [
+      {
+        "openingKey": "thing.amp-pocket red 1",
+        "centerXYZ": [
+          -6.43,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          -4.63,
+          -3.553
+        ]
+      },
+      {
+        "openingKey": "thing.speaker-opening red 1",
+        "centerXYZ": [
+          -8.042,
+          -1.444,
+          2.041
+        ],
+        "shootXY": [
+          -6.242,
+          -1.444
+        ]
+      }
+    ]
+  },
+  "physicalEvents": [
+    "event.regional-district"
+  ]
+}
