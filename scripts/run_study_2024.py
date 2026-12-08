@@ -13,8 +13,10 @@ Raw match files go to artifacts/runs/ (ignored). The compact results go to kicko
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -38,15 +40,17 @@ CANDIDATES = {
 CONTEXTS = ("regional-subwoofer", "regional-podium", "strong-defended-podium")
 
 
-def run_one(candidate: str, context: str, seed: int, sets: list[str], tag: str) -> dict:
+def run_one(candidate: str, context: str, seed: int, sets: list[str], tag: str, extra: tuple = (), suffix: str = "") -> dict:
     bot, behavior = CANDIDATES[candidate]
-    out = RUNS / tag / f"{candidate}--{context}--s{seed}.json"
+    slug = "--" + "_".join(re.sub(r"[^A-Za-z0-9.]+", "-", s) for s in sets) if sets else ""
+    out = RUNS / tag / f"{candidate}--{context}--s{seed}{slug}{suffix}.json"  # distinct per premise and partner set
     out.parent.mkdir(parents=True, exist_ok=True)
     cmd = ["node", str(Path(os.environ["AGENT_FRC_PLUGIN"]) / "scripts" / "concept-rehearsal.mjs"), "match",
            "--scenario", f"scenario-{context}.json", "--mode", "kinematic", "--seed", str(seed),
            "--swap-bot", f"B1={bot}", "--swap-behavior", f"B1={behavior}", "--json-out", str(out)]
     for s in sets:
         cmd += ["--set", s]
+    cmd += list(extra)
     proc = subprocess.run(cmd, cwd=KICKOFF, capture_output=True, text=True)
     if proc.returncode != 0 or not out.exists():
         return {"candidate": candidate, "context": context, "seed": seed, "error": (proc.stderr or proc.stdout)[-600:]}
@@ -70,6 +74,19 @@ def run_one(candidate: str, context: str, seed: int, sets: list[str], tag: str) 
         "native": scored["native"],
         "violations": sorted({v["rule"] + ":" + v["robot"] for v in result["liveViolations"]}),
     }
+
+
+def provenance() -> dict:
+    """Pin what produced the runs: plugin version, kernel revision and the bytes of every input file."""
+    plugin = Path(os.environ["AGENT_FRC_PLUGIN"])
+    version = json.loads((plugin / "package.json").read_text(encoding="utf-8"))["version"]
+    files = sorted({p for c in CANDIDATES.values() for p in c} | {f"scenario-{c}.json" for c in CONTEXTS} |
+                   {"field/corridor-graph.json", "game/2024/provenance.json"} |
+                   {p.relative_to(KICKOFF).as_posix() for d in ("cast", "partners") for p in (KICKOFF / d).rglob("*.json")})
+    return {"agentFrc": version,
+            "kernelRevision": json.loads((KICKOFF / "game/2024/provenance.json").read_text(encoding="utf-8"))["kernelRevision"],
+            "inputs": {f: hashlib.sha256((KICKOFF / f).read_bytes()).hexdigest() for f in files},
+            "scorer": hashlib.sha256((ROOT / "scripts" / "score_crescendo.py").read_bytes()).hexdigest()}
 
 
 def summarize(rows: list[dict]) -> dict:
@@ -112,6 +129,7 @@ def main() -> None:
     with ThreadPoolExecutor(a.workers) as pool:
         rows = list(pool.map(lambda j: run_one(*j, a.set, a.tag), jobs))
     doc = {"schema": "agent-frc-2024-poc/concept-matrix@1", "tag": a.tag, "sets": a.set, "seeds": a.seeds,
+           "provenance": provenance(),
            "basis": "B1 swapped to each candidate; contexts, starts, stock and peers fixed; paired by context and field "
                     "seed. Points from scripts/score_crescendo.py (asserted SPEAKER NOTES, LEAVE, latched ONSTAGE).",
            "summary": summarize(rows), "runs": rows}

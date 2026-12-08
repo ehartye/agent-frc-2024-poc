@@ -28,7 +28,7 @@ SWEEPS = [
     ("pivot-climb", "Top speed m/s", "drive.topSpeed.value", (3.6, 5.0)),
     ("turret-mover", "Top speed m/s", "drive.topSpeed.value", (3.6, 5.0)),
     ("pivot-climb", "Climb time s", "endgame.climbTime.value", (1.5, 6.0)),
-    ("turret-mover", "Launch speed cap m/s (range)", "outputs.0.ranged.launchSpeed.max", (7.5, 10.0)),
+    ("turret-mover", "Launch speed cap m/s (range)", "outputs.0.ranged.launchSpeed.max", (6.3, 8.5)),
 ]
 VARIANTS = {"pivot-climb": "concepts/behaviors/cycler-no-climb.json", "turret-mover": "concepts/behaviors/cycler-no-climb.json"}
 
@@ -74,7 +74,7 @@ def main() -> None:
                     "stdErr": round(statistics.stdev(d) / len(d) ** 0.5, 2) if len(d) > 1 else None,
                     "meanB1Speaker": round(statistics.fmean(t["b1Speaker"]), 2) if d else None,
                     "errors": t.get("errors", [])})
-    doc = {"schema": "agent-frc-2024-poc/concept-sweeps@1",
+    doc = {"schema": "agent-frc-2024-poc/concept-sweeps@1", "provenance": study.provenance(),
            "basis": "One premise changed per row; the change in B1's alliance margin against the base candidate in "
                     "kickoff/evidence/matrix.json, paired by context and field seed. Sweeps: regional SUBWOOFER and "
                     "PODIUM contexts, seeds 1-2. Climb contrast: all three contexts, seeds 1-4.",

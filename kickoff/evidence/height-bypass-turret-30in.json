@@ -233,5 +233,6 @@
    },
    "violations": []
   }
- ]
+ ],
+ "note": "Superseded design evidence: these runs used turret-mover v1 (stowed and max height 30 in, launch speed 5-8.5 m/s), before v3 made it 27 in. The concept file in the repository is the later version; sets is empty because the variant was the concept file itself at the time."
 }

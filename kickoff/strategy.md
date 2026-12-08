@@ -1,6 +1,6 @@
 # 2024 CRESCENDO strategy brief (provisional)
 
-**Status: provisional. The team has not chosen a role.** This brief sets the role the conceptual design study assumed, so the three candidates can be compared on one task. It is not the output of a Strategy comparison: Agent FRC 0.165.0 retired the Strategy lab, and its rehearsal cannot pay a 2024 SPEAKER NOTE (see [Tool limits](conceptual-design.md#tool-limits)).
+**Status: provisional. The team has not chosen a role.** This brief sets the role the conceptual design study assumed, so the three candidates can be compared on one task. It is not the output of a Strategy comparison. The planar Strategy lab was retired before 0.165.0, its successor `meta:discover` was not tried here, and the 0.165.0 rehearsal cannot pay a 2024 SPEAKER NOTE natively (see [Tool limits](conceptual-design.md#tool-limits)).
 
 ## Game basis
 

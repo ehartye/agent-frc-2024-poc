@@ -162,10 +162,10 @@
     },
     "launchSpeed": {
      "min": 5.0,
-     "max": 8.5,
+     "max": 6.8,
      "unit": "m/s",
      "label": "assumed",
-     "basis": "Capped so the longest ballistic solution is about 6 m, the WING line (1323 shoots from the wing line). The engine pays a moving shot at a flat success fraction at any range; uncapped, this concept fired from 14-16 m. A range premise, not a flywheel limit"
+     "basis": "Range premise, not a flywheel limit: capped so every credited shot is inside the WING. The engine pays a moving shot at a flat success fraction at any range and adds chassis speed to the launch; at 8.5 m/s, 82 of 122 credited NOTES came from beyond the WING line (6-8 m). At 6.8 m/s the longest credited shot was 5.4 m, and the PODIUM shot (2.7 m) still solves standing still"
     },
     "elevation": {
      "min": 25,

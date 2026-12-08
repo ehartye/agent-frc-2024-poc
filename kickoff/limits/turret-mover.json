@@ -1,7 +1,7 @@
 {
  "valid": true,
  "concept": "turret-mover",
- "digest": "f2279c0edaac54ca587a00cc57df1e3922c19a78ea278fdeb2c4ec9122028b08",
+ "digest": "72333a04c5b5da90aad88b470d5a27e700551e511bafd0bcfe58cf2c14bd96dc",
  "labels": {
   "required": 1,
   "assumed": 30,

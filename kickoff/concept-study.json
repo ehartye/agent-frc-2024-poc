@@ -1,0 +1,67 @@
+{
+ "schema": "agent-frc/concept-study@2",
+ "id": "crescendo-2024-native-study",
+ "side": "blue",
+ "mode": "kinematic",
+ "seeds": [
+  1
+ ],
+ "kernelRevision": "dbf91e7e05d74f64ea184ec51bedd8c72eb46eae",
+ "basis": "Native concept:study probe for 2024: the same candidates and two contexts as the project matrix, to record what the native study does with 2024 SPEAKER passages.",
+ "roles": [
+  {
+   "id": "fixed-sub",
+   "basis": "See conceptual-design.md",
+   "concept": {
+    "file": "concepts/fixed-sub.json",
+    "sha256": "aa08ad8036568d9a52a226e521ef1292bb728377d05880a7be22f9b76a382459"
+   },
+   "behavior": {
+    "file": "concepts/behaviors/cycler-no-climb.json",
+    "sha256": "14f0817fc187c17d27b30e02817626980e4ac6a09ef68981bcca07f993ee0915"
+   }
+  },
+  {
+   "id": "pivot-climb",
+   "basis": "See conceptual-design.md",
+   "concept": {
+    "file": "concepts/pivot-climb.json",
+    "sha256": "77088cd887930ea28d51fb7384ecd7d46a7f63bd1b75239a93fc0517e65217ed"
+   },
+   "behavior": {
+    "file": "concepts/behaviors/cycler-climb.json",
+    "sha256": "5186c40455e2cdd792a10b3f0c9999d4944399bc475c60798aea33d7c0ddc2d3"
+   }
+  },
+  {
+   "id": "turret-mover",
+   "basis": "See conceptual-design.md",
+   "concept": {
+    "file": "concepts/turret-mover.json",
+    "sha256": "a8558de1ec4547ab799f9b1b18ac6cd85e5decfe4a232f7332b4f7143473e72a"
+   },
+   "behavior": {
+    "file": "concepts/behaviors/cycler-climb.json",
+    "sha256": "5186c40455e2cdd792a10b3f0c9999d4944399bc475c60798aea33d7c0ddc2d3"
+   }
+  }
+ ],
+ "contexts": [
+  {
+   "id": "regional-subwoofer",
+   "scenario": "scenario-regional-subwoofer.json",
+   "slot": 1,
+   "basis": "Regional cast, SUBWOOFER spot"
+  },
+  {
+   "id": "regional-podium",
+   "scenario": "scenario-regional-podium.json",
+   "slot": 1,
+   "basis": "Regional cast, PODIUM spot"
+  }
+ ],
+ "conceptSweeps": {
+  "defaults": false,
+  "axes": {}
+ }
+}

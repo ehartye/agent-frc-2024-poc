@@ -104,7 +104,7 @@ def concept(cid, name, basis, body_, drive_, inputs, storage_, outputs, endgame=
 SUB_ONLY_SPEED = rng(5.3, 6.3, "m/s", "Fixed geometry tuned for the SUBWOOFER shot: a narrow exit-speed band. Stands for the real limit, accuracy falling with range, which the engine cannot express")
 SUB_ONLY_ELEV = rng(66, 74, "deg", "Fixed launcher angle for a steep SUBWOOFER shot. With the speed band, the engine (which launches from stowed height + 0.05 m at the robot centre) finds a solution from 0.8-1.7 m and none from the PODIUM spot (2.7 m needs about 6.6 m/s)")
 PIVOT_SPEED = rng(5.0, 14.0, "m/s", "Variable-speed flywheel; podium and wing-line shots (6328: 'speaker shots from the podium and subwoofer')")
-TURRET_SPEED = rng(5.0, 8.5, "m/s", "Capped so the longest ballistic solution is about 6 m, the WING line (1323 shoots from the wing line). The engine pays a moving shot at a flat success fraction at any range; uncapped, this concept fired from 14-16 m. A range premise, not a flywheel limit")
+TURRET_SPEED = rng(5.0, 6.8, "m/s", "Range premise, not a flywheel limit: capped so every credited shot is inside the WING. The engine pays a moving shot at a flat success fraction at any range and adds chassis speed to the launch; at 8.5 m/s, 82 of 122 credited NOTES came from beyond the WING line (6-8 m). At 6.8 m/s the longest credited shot was 5.4 m, and the PODIUM shot (2.7 m) still solves standing still")
 PIVOT_ELEV = rng(25, 72, "deg", "Pivoting launcher (604, 6328, 5940 elevator-mounted)")
 
 CANDIDATES = {
@@ -163,6 +163,27 @@ CAST = {
         storage(0.25, "Generic indexer"),
         [shooter(22.0, PIVOT_SPEED, PIVOT_ELEV, 0.7, "Mid-pack accuracy premise", aim_deg=4.0)],
     ),
+    "weak-shooter": concept(
+        "weak-shooter", "Weak shooter (project reference partner)",
+        "Reference partner for the versatility study: slow, inaccurate, no climb, under the STAGE. Not a candidate.",
+        body(26.0, 26.0, UNDER_STAGE),
+        drive(3.4, "Low-geared or poorly tuned swerve"),
+        under_bumper_intake(tolerance=20.0, basis="Narrow intake, needs alignment"),
+        storage(0.4, "Slow indexer"),
+        [shooter(22.0, PIVOT_SPEED, PIVOT_ELEV, 0.5, "Weak accuracy premise", aim_deg=6.0)],
+    ),
+    "regional-climber": concept(
+        "regional-climber", "Regional mid-pack shooter with a climb (project reference partner)",
+        "Reference partner for the versatility study: the regional shooter plus a chain climb, so it competes with a "
+        "climbing candidate for the alliance's one chain. Not a candidate.",
+        body(26.0, 26.0, UNDER_STAGE),
+        drive(4.0, "Mid-pack swerve, slower than the candidates"),
+        under_bumper_intake(basis="Generic under-bumper intake"),
+        storage(0.25, "Generic indexer"),
+        [shooter(22.0, PIVOT_SPEED, PIVOT_ELEV, 0.7, "Mid-pack accuracy premise", aim_deg=4.0)],
+        endgame={"climbTime": q(4.0, "s", "Mid-pack chain climb"),
+                 "reachHeight": q(0.85, "m", "Hook reach above the chain's lowest point, 0.718 m")},
+    ),
     "champ-shooter": concept(
         "champ-shooter", "Championship-class shooter (project reference opponent)",
         "Reference opponent for the strong context: a fast, accurate pivot shooter without a climb, under the STAGE.",
@@ -211,6 +232,23 @@ def main() -> None:
         dump(KICKOFF / "cast" / "bots" / f"{cid}.json", c)
     dump(KICKOFF / "cast" / "behaviors" / "speaker-cycler.json", cycler("SPEAKER cycler, no climb (project reference peer)"))
     dump(KICKOFF / "cast" / "behaviors" / "lane-warden.json", WARDEN)
+    dump(KICKOFF / "cast" / "behaviors" / "speaker-cycler-climb.json", cycler("SPEAKER cycler with centre-chain climb (project reference partner)", climb=True))
+    members = lambda b2, b3: [{"slot": 1, "bot": "../cast/bots/regional-shooter.json", "behavior": "../cast/behaviors/speaker-cycler.json", "driver": "veteran"},
+                              {"slot": 2, **b2}, {"slot": 3, **b3}]
+    weak = {"bot": "../cast/bots/weak-shooter.json", "behavior": "../cast/behaviors/speaker-cycler.json", "driver": "rookie"}
+    mid = {"bot": "../cast/bots/regional-shooter.json", "behavior": "../cast/behaviors/speaker-cycler.json", "driver": "veteran"}
+    strong = {"bot": "../cast/bots/champ-shooter.json", "behavior": "../cast/behaviors/speaker-cycler.json", "driver": "elite"}
+    climber = {"bot": "../cast/bots/regional-climber.json", "behavior": "../cast/behaviors/speaker-cycler-climb.json", "driver": "veteran"}
+    for pid, name, basis, b2, b3 in (
+        ("weak", "Two weak partners", "Slow, inaccurate shooters with rookie drivers", weak, weak),
+        ("mid", "Two mid-pack partners", "The matrix's regional shooters (control)", mid, mid),
+        ("strong", "Two strong partners", "Championship-class shooters with elite drivers", strong, strong),
+        ("mixed", "One strong, one weak partner", "A typical uneven qualification draw", strong, weak),
+        ("climb-overlap", "Two partners who also climb", "Role overlap: mid-pack shooters that also go for the alliance's one chain in the last 12 s", climber, climber),
+    ):
+        dump(KICKOFF / "partners" / f"{pid}.json", {"schema": "agent-frc/concept-alliance@1", "id": pid, "name": name,
+             "authors": ["agent-frc-2024-poc"], "basis": basis + ". Slot 1 is replaced by the candidate (--swap-bot B1).",
+             "members": members(b2, b3)})
     print("wrote", len(CANDIDATES), "candidates and", len(CAST), "cast bots")
 
 
