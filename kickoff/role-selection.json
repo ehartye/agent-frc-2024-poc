@@ -3,7 +3,7 @@
   "role": "speaker-cycler",
   "title": "Independent SPEAKER cycler; climb only when it pays",
   "status": "provisional",
-  "recordedAt": "2026-12-08T23:13:44.019Z",
+  "recordedAt": "2026-12-08T23:22:21.621Z",
   "recordedBy": "Agent (provisional; team decision pending)",
   "season": "2024",
   "rationale": "In the meta matrix on the WING-ferry scenario (4 seeds, 85 matches), the split-lane and independent cyclers led (+21.1 and +18.1 mean margin; split-lane +6 head to head). Ferry feeding (-8.2), corridor denial (-13.8) and pin defense (-17.1) each cost more than they denied. An AMP-first alliance lost by 85 and 122 points in two probe seeds because AMPLIFICATION was never credited. A chain climb cost -2.4 margin against cycling to the end (12 paired seeds, 95% interval -4.0 to -0.8). Recorded by the agent to frame the concept study; the team has not chosen the role.",
@@ -18,7 +18,7 @@
     },
     {
       "file": "evidence/proposal-amp-speaker-climb.txt",
-      "sha256": "0c5bd04c1471776f0f874eddbec839c188184aae1177603a008b6f2249e63cfc"
+      "sha256": "9392b1828f348d86e97a24183507a53d942af2a772575e306e0b04491d9b89a8"
     },
     {
       "file": "evidence/amp-first-probe.json",
