@@ -27,7 +27,7 @@ def rng(lo, hi, unit, basis, label="assumed"):
 
 
 ONE_NOTE = "G409 / R-rule piece count: a ROBOT may control at most 1 NOTE (kernel limits.piece_counts most 1 per robot)"
-MASS = rng(93.75, 118.75, "lb", "75-95% of the 125 lb robot weight limit (R103); project mass budget premise, the same for every candidate")
+MASS = rng(93.75, 118.75, "lb", "75-95% of 125 lb, under the kernel's R103 limit of 125.5 lb (limit.r103, kernel dbf91e7); project mass budget premise, the same for every candidate")
 UNDER_STAGE = "Under the STAGE: the STAGE underside is 0.711 m (28.0 in) above the carpet (thing.stage-core band, kernel dbf91e7)"
 
 

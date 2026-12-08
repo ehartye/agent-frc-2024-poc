@@ -52,7 +52,7 @@
   "max": 118.75,
   "unit": "lb",
   "label": "assumed",
-  "basis": "75-95% of the 125 lb robot weight limit (R103); project mass budget premise, the same for every candidate"
+  "basis": "75-95% of 125 lb, under the kernel's R103 limit of 125.5 lb (limit.r103, kernel dbf91e7); project mass budget premise, the same for every candidate"
  },
  "drive": {
   "type": "swerve",
