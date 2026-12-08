@@ -1,0 +1,29 @@
+name: Project CI
+# This workflow belongs to the project. It checks out the project and nothing else and runs only the project's own
+# files: the personal-path and secret scan and the site check under scripts/ci/. It runs no design check: a design is
+# checked before it is pushed.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Scan and site check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      # A personal machine path or a credential is public as soon as the branch is pushed.
+      - name: Scan for personal paths and secrets
+        run: node scripts/ci/scan.mjs .
+      # Every relative link in the published docs leads somewhere.
+      - name: Check the published site
+        run: node scripts/ci/site-check.mjs docs
