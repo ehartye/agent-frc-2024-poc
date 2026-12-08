@@ -54,11 +54,11 @@ Each screen also lists 178 rules that need measured claims (CANNOT_TELL) and 172
 **Contexts.**
 - **regional-subwoofer:** five mid-pack shooters; the alliance shoots from the SUBWOOFER.
 - **regional-podium:** the same cast, shooting from the PODIUM.
-- **strong-podium:** two championship-class RED shooters and a RED lane warden, shooting from the PODIUM. Its file is still named `strong-defended-podium`. The warden anchored on BLUE lanes all match (`inspect-behavior`), but B1 logged 0 `corridorBlocks` in every match, so this context tests stronger opponents, not defense.
+- **strong-podium:** two championship-class RED shooters and a RED lane warden, shooting from the PODIUM. Its file is still named `strong-defended-podium`. The warden anchored on BLUE lanes all match (`inspect-behavior`) and logged about 22,800 blocks of its own, but no BLUE robot logged a `corridorBlock`. This context tests stronger opponents, not measurable defense.
 
 **Seeds.** Four field seeds per context, paired across candidates.
 
-**Points.** From the project adapter [`../scripts/score_crescendo.py`](../scripts/score_crescendo.py), through the kernel's own scorer: recorded SPEAKER passages, LEAVE from the AUTO poses, and ONSTAGE for a latched climb. As a control, the scorer reproduces the kernel's two 2024 score cases exactly. Both readings agreed in every match. No match had a rule violation, and no B1 stalled. A full rerun reproduced every unchanged candidate's margins exactly.
+**Points.** A NOTE entering the SPEAKER during the 15–18 s delay between AUTO and TELEOP is not paid: the kernel's SPEAKER awards cover only 0–15 s and 18–153 s. That dropped 8 B1 NOTES over 128 matrix and partner runs, and 6 NOTES for all robots in the matrix. Points come from the project adapter [`../scripts/score_crescendo.py`](../scripts/score_crescendo.py), through the kernel's own scorer: recorded SPEAKER passages, LEAVE from the AUTO poses, and ONSTAGE for a latched climb. As a control, the scorer reproduces the kernel's two 2024 score cases exactly. Both readings agreed in every match. No match had a rule violation, and no B1 stalled. A full rerun reproduced every unchanged candidate's margins exactly.
 
 **Files.** Inputs: [`scenario-regional-subwoofer.json`](scenario-regional-subwoofer.json), [`scenario-regional-podium.json`](scenario-regional-podium.json), [`scenario-strong-defended-podium.json`](scenario-strong-defended-podium.json), built by [`../scripts/build_kickoff_2024.py`](../scripts/build_kickoff_2024.py). Results: [`evidence/matrix.json`](evidence/matrix.json) from [`../scripts/run_study_2024.py`](../scripts/run_study_2024.py), with the plugin version, kernel revision and sha256 of every input under `provenance`.
 
@@ -81,7 +81,7 @@ Paired by context and seed (12 pairs):
 
 **Reading it.**
 - **pivot-climb is the only candidate that reliably beats the mid-pack shooter** (11 of 12, by about 7 points). Its climb is worth 3 of them.
-- **turret-mover ties the mid-pack shooter.** It fires while moving at an assumed 0.70, against 0.85 standing still, and in this model firing on the move gains it nothing it can't get by stopping. Its real advantages (alignment time, firing through traffic) are not modelled. Every one of its 82 credited NOTES came from inside the WING, the longest at 5.4 m.
+- **turret-mover cannot be separated from either the reference or pivot-climb** (pivot-climb leads by +8.0 ± 4.6, under two standard errors). Its level also depends on the range cap: the 6.8 m/s cap was chosen after the first results, and the sweep moves it by about 8 points either way. It fires while moving at an assumed 0.70, against 0.85 standing still, and in this model firing on the move gains it nothing it can't get by stopping. Its real advantages (alignment time, firing through traffic) are not modelled. Every one of its 82 credited NOTES came from inside the WING, the longest at 5.4 m.
 - **fixed-sub is as good as anything at the SUBWOOFER** (+16.0 against +16.5 for pivot-climb) **and useless when the alliance shoots from the PODIUM**. It has no ballistic solution there and holds its NOTE for the rest of the match. In this model the shooting spot belongs to the alliance, so the result says "fixed-sub ties the alliance to the SUBWOOFER", not "fixed-sub is weak".
 - Absolute scores are low (BLUE 16–75), because the AMP, AMPLIFICATION, the TRAP and PARK are not modelled. Compare margins only.
 
@@ -106,11 +106,20 @@ The fair measure is each candidate's **lift over the reference shooter given the
 
 Raw margins for context: pivot-climb ranged +0.5 (weak) to +18.0 (strong); turret-mover −10.5 to +23.8; fixed-sub −19.8 to −7.5; the reference −3.3 to +14.8.
 
+**Seed noise.** Each cell is 4 matches, so compare the spread across partner sets with the scatter within a set ([`evidence/partners.json`](evidence/partners.json); paired standard errors per cell are 1–4 points for pivot-climb, 4–7 for turret-mover and 10–17 for fixed-sub).
+
+| | Overall lift (20 pairs) | Between-set spread ÷ seed noise |
+| --- | --- | --- |
+| pivot-climb | **+4.5 ± 1.2** | 0.84: the differences between partner sets are noise |
+| turret-mover | −3.3 ± 3.1 | 1.99: real partner dependence at this sample size |
+| fixed-sub | −16.9 ± 5.2 | 0.46: noise |
+
 **Reading it.**
-- **pivot-climb is the most versatile**: it adds value with every partner set, and its lift varies by only about 5 points. Its weakest case is role overlap. When both partners also go for the one chain, it latched in only 1 of 4 matches against 4 of 4 otherwise.
-- **turret-mover depends on its partners**: it helps beside strong or mixed partners (+9.0, +7.5) and hurts beside weak, mid or climbing partners. Climbing partners took the chain from it in 2 of 4 matches. A 23.5-point swing means its value depends on the draw.
-- **fixed-sub** loses to the reference with every partner set, mostly because half these matches use the PODIUM spot. It does worst beside strong partners, whose PODIUM play it cannot join.
+- **pivot-climb adds value with every partner set** (overall +4.5 ± 1.2). Its variation across partners is within seed noise, so no partner set is shown to suit it better or worse. The one solid partner effect is role overlap: when both partners also go for the one chain, it latched in 1 of 4 matches against 4 of 4 otherwise.
+- **turret-mover depends on its partners**, by about twice the seed noise: it helps beside strong or mixed partners and hurts beside weak, mid or climbing partners. Climbing partners took the chain from it in 2 of 4 matches.
+- **fixed-sub** loses to the reference with every partner set, mostly because half these matches use the PODIUM spot; its variation is noise.
 - The one-chain-per-alliance limit makes role overlap harsher than on a real STAGE, which has three chains. Treat the climb-overlap column as an upper bound on the conflict.
+- Four more seeds per cell (about 10 minutes) would tighten these; not run.
 
 ### What moved the result (single-premise sweeps)
 
@@ -125,6 +134,7 @@ Raw margins for context: pivot-climb ranged +0.5 (weak) to +18.0 (strong); turre
 | fixed-sub | Shot success (0.92) | 0.75: −1.5 ± 1.0 | 0.98: 0 | Few deciding shots |
 | pivot-climb, turret-mover | Top speed (4.4 m/s) | 3.6: −0.8 / +7.8 | 5.0: −3.0 / +5.0 | Not monotonic: traffic noise |
 | pivot-climb | Climb time (3 s) | 1.5 s: 0 | 6 s: 0 | The climb starts with 12 s left either way |
+| pivot-climb | Intake time (0.25 s) and shooter time (0.3 s) per NOTE | 0.1 s / 0.05 s: 0 | 2.0 s / 1.0 s: 0 | **Not modelled**: identical matches ([`evidence/rate-*.json`](evidence/)). With one NOTE per robot the engine never charges either time |
 
 **Climb or keep scoring** (all three contexts, seeds 1–4). Skipping the climb cost pivot-climb **3.0 ± 0.6** points and turret-mover **1.3 ± 0.7**. A 3-point chain climb in the last 12 s is worth more than the cycle it replaces. SPOTLIT and HARMONY bonuses would add to this but are not modelled.
 
@@ -160,6 +170,7 @@ All were found during this study and logged on the Agent FRC wiki backlog. They 
 - **False ONSTAGE.** The kinematic rehearsal credits ONSTAGE to every robot in AUTO and TELEOP. The adapter ignores native ONSTAGE and pays only latched climbs. Backlog: `frc-design-kernel-concept-solver-2024-onstage-leave`.
 - **No field obstacles.** Robots can be pushed onto the SUBWOOFER, PODIUM and STAGE legs. Backlog: `frc-design-kernel-concept-solver-no-field-obstacles`.
 - **Height limits bypassed.** A too-tall robot drives under the STAGE or is stranded there. Backlog: `frc-design-kernel-concept-solver-height-limits-bypassed`.
+- **Rates.** Intake and shooter time per NOTE change nothing: spin-up, aim settle and feed time are invisible in a one-NOTE game. Backlog: `frc-design-kernel-concept-solver-shot-fidelity` (2024 reproduction; the owner wants both rates adjustable per robot and as a global limit).
 - **Shot model.** A hit is a flat draw at any range, with chassis speed added to a moving launch. A stationary robot with no solution waits for the rest of the match. Fire rate is capped by the 0.1 s tick, the launch height is stowed height + 5 cm, and intake time is not used. Backlog: `frc-design-kernel-concept-solver-shot-fidelity`.
 - **One shooting spot and one chain per alliance.** Range differences show up only as whether a robot can shoot from the alliance's spot at all.
 - **Not modelled:** the AMP, AMPLIFICATION, Coopertition, the TRAP, HIGH NOTES, PARK, SPOTLIT, HARMONY and fouls. Preloads are NOTES under each robot at its start; the SOURCE is a stack of 45 at the CHUTE exit.
