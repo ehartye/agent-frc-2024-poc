@@ -22,7 +22,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ROOT / "experiments" / "endgame" / "runs"
+RUNS = ROOT / "artifacts" / "endgame" / "runs"  # 12 MB per match: kept out of Git
 ONSTAGE_POINTS = 3
 TELEOP_END_S = 153.0
 

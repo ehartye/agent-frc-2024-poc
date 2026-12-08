@@ -1,0 +1,191 @@
+{
+  "basis": "Compare climbing with not climbing for each candidate, from paired match traces in experiments/endgame/runs/.",
+  "onstagePoints": 3,
+  "cells": {
+    "dasher-climb15": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": 6.333333333333333,
+      "meanAdjusted": 9.333333333333334,
+      "b1NotesMean": 7.666666666666667,
+      "climbs": 3,
+      "latchedAtS": [
+        144.4,
+        140.9,
+        145.4
+      ]
+    },
+    "dasher-nocl": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": 6.333333333333333,
+      "meanAdjusted": 6.333333333333333,
+      "b1NotesMean": 8.666666666666666,
+      "climbs": 0,
+      "latchedAtS": [
+        null,
+        null,
+        null
+      ]
+    },
+    "pivot-climb10": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": -8.666666666666666,
+      "meanAdjusted": -5.666666666666667,
+      "b1NotesMean": 8.666666666666666,
+      "climbs": 3,
+      "latchedAtS": [
+        147.9,
+        147.9,
+        146.4
+      ]
+    },
+    "pivot-climb15": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": -10.0,
+      "meanAdjusted": -7.0,
+      "b1NotesMean": 8.333333333333334,
+      "climbs": 3,
+      "latchedAtS": [
+        147.9,
+        146.4,
+        141.4
+      ]
+    },
+    "pivot-climb20": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": -10.0,
+      "meanAdjusted": -7.0,
+      "b1NotesMean": 8.333333333333334,
+      "climbs": 3,
+      "latchedAtS": [
+        147.9,
+        146.4,
+        141.4
+      ]
+    },
+    "pivot-nocl": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": -9.333333333333334,
+      "meanAdjusted": -9.333333333333334,
+      "b1NotesMean": 9.333333333333334,
+      "climbs": 0,
+      "latchedAtS": [
+        null,
+        null,
+        null
+      ]
+    },
+    "reference-climb15": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": -5.0,
+      "meanAdjusted": -2.0,
+      "b1NotesMean": 8.333333333333334,
+      "climbs": 3,
+      "latchedAtS": [
+        143.6,
+        142.7,
+        145.9
+      ]
+    },
+    "reference-nocl": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "meanNative": 0.3333333333333333,
+      "meanAdjusted": 0.3333333333333333,
+      "b1NotesMean": 9.333333333333334,
+      "climbs": 0,
+      "latchedAtS": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "pairs": {
+    "dasher-climb15": {
+      "vs": "dasher-nocl",
+      "liftPerSeed": [
+        1.0,
+        3.0,
+        5.0
+      ],
+      "meanLift": 3.0,
+      "sd": 2.0,
+      "noteCost": 1
+    },
+    "pivot-climb10": {
+      "vs": "pivot-nocl",
+      "liftPerSeed": [
+        3.0,
+        1.0,
+        7.0
+      ],
+      "meanLift": 3.6666666666666665,
+      "sd": 3.0550504633038935,
+      "noteCost": 0.6666666666666666
+    },
+    "pivot-climb15": {
+      "vs": "pivot-nocl",
+      "liftPerSeed": [
+        3.0,
+        5.0,
+        -1.0
+      ],
+      "meanLift": 2.3333333333333335,
+      "sd": 3.0550504633038935,
+      "noteCost": 1
+    },
+    "pivot-climb20": {
+      "vs": "pivot-nocl",
+      "liftPerSeed": [
+        3.0,
+        5.0,
+        -1.0
+      ],
+      "meanLift": 2.3333333333333335,
+      "sd": 3.0550504633038935,
+      "noteCost": 1
+    },
+    "reference-climb15": {
+      "vs": "reference-nocl",
+      "liftPerSeed": [
+        1.0,
+        -9.0,
+        1.0
+      ],
+      "meanLift": -2.3333333333333335,
+      "sd": 5.773502691896257,
+      "noteCost": 1
+    }
+  }
+}
