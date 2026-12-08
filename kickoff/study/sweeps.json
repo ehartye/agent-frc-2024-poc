@@ -1,0 +1,208 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "kinematic",
+  "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+  "id": "sweeps-2024",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler with the climbing behavior: the robot a candidate must beat.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "5424d50feebda91a416df2e14892f9418ab428c103561838ef899a23e216d1f8"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Candidate under-stage-pivot (kickoff/concepts/under-stage-pivot.json), behavior project-cycler-climb.",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "2a4464eab2d267dc70f446062f3e1949f94114223b6e5352d5b72b45a2c511ba"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Candidate turret-wing (kickoff/concepts/turret-wing.json), behavior project-cycler.",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "3e85d56c3036fb0e578bde1173890ee855f37463a3fffe6dfe184cdda9021e92"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler.json",
+        "sha256": "53cfbe71e9189bc8966ad2c2d346936c31009082bf4285251f0e5a64ce17cd2f"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Candidate subwoofer-dasher (kickoff/concepts/subwoofer-dasher.json), behavior project-cycler-climb.",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "cb38f93b7d4c5f29744b52d1e9d69927d568104de430b6651d4cc55cd71c64de"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    },
+    {
+      "id": "low-turret",
+      "basis": "Candidate low-turret (kickoff/concepts/low-turret.json), behavior project-cycler-climb.",
+      "concept": {
+        "file": "../concepts/low-turret.json",
+        "sha256": "67acaeb5af707dcc834ec4e563c353771f15dce169132a4c8398c1bcfc67c265"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "regional",
+      "scenario": "../scenarios/regional.json",
+      "slot": "B1",
+      "basis": "Regional qualification: B1 is the candidate; its partners and the opponents are climbing median cyclers; native preloads, SPIKE MARK stock and own-SOURCE feeds."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {
+      "under-stage-pivot": [
+        {
+          "pointer": "/drive/topSpeed/value",
+          "values": [
+            3.22,
+            3.91,
+            4.6
+          ]
+        },
+        {
+          "pointer": "/outputs/0/successFraction/value",
+          "values": [
+            0.552,
+            0.736,
+            0.92
+          ]
+        },
+        {
+          "pointer": "/endgame/climbTime/value",
+          "values": [
+            2.0,
+            4.0,
+            8.0
+          ]
+        }
+      ],
+      "turret-wing": [
+        {
+          "pointer": "/drive/topSpeed/value",
+          "values": [
+            3.01,
+            3.65,
+            4.3
+          ]
+        },
+        {
+          "pointer": "/outputs/0/successFraction/value",
+          "values": [
+            0.54,
+            0.72,
+            0.9
+          ]
+        },
+        {
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "values": [
+            0.6,
+            0.8,
+            0.92
+          ]
+        }
+      ],
+      "subwoofer-dasher": [
+        {
+          "pointer": "/drive/topSpeed/value",
+          "values": [
+            3.5,
+            4.25,
+            5.0
+          ]
+        },
+        {
+          "pointer": "/outputs/0/successFraction/value",
+          "values": [
+            0.582,
+            0.776,
+            0.97
+          ]
+        },
+        {
+          "pointer": "/endgame/climbTime/value",
+          "values": [
+            2.0,
+            4.0,
+            8.0
+          ]
+        }
+      ],
+      "low-turret": [
+        {
+          "pointer": "/drive/topSpeed/value",
+          "values": [
+            3.08,
+            3.74,
+            4.4
+          ]
+        },
+        {
+          "pointer": "/outputs/0/successFraction/value",
+          "values": [
+            0.54,
+            0.72,
+            0.9
+          ]
+        },
+        {
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "values": [
+            0.6,
+            0.8,
+            0.92
+          ]
+        },
+        {
+          "pointer": "/endgame/climbTime/value",
+          "values": [
+            2.0,
+            4.0,
+            8.0
+          ]
+        }
+      ]
+    }
+  }
+}

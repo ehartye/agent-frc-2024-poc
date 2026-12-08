@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "project-strong-red",
+  "name": "RED partners: strong",
+  "basis": "Two seeded strong cyclers that climb, elite drivers. Only RED's partners change; BLUE stays three climbing median cyclers.",
+  "slots": {
+    "R2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "elite"
+    },
+    "R3": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "elite"
+    }
+  }
+}

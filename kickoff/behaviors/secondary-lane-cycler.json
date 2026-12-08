@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "label": "Secondary-Lane Cycler",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 0.45,
+    "confirm_s": 1.2,
+    "recovery_s": 1.0,
+    "cooldown_s": 1.5
+  },
+  "behaviors": [
+    {
+      "module": "endgame_climb",
+      "priority": 4.0,
+      "params": {
+        "start_remaining_s": 16.0,
+        "expected_points": 10.0,
+        "cycle_points": 2.0
+      }
+    },
+    {
+      "module": "score_target",
+      "priority": 3.0,
+      "params": {
+        "min_batch": 1,
+        "when_closed": "defer"
+      }
+    },
+    {
+      "module": "collect_stock",
+      "priority": 2.0,
+      "params": {
+        "fill_target": 1
+      }
+    }
+  ],
+  "stock_selector": {
+    "module": "area-weighted",
+    "areas": {
+      "zone.alliance-area blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-area red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-half blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.alliance-half red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.amp-zone blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.amp-zone red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute-inside blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.chute-inside red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.robot-starting-zone blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.robot-starting-zone red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.source-area blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.source-area red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.source-zone blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.source-zone red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.stage-zone blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.stage-zone red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.wing blue 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.wing red 1": {
+        "priority": 1.0,
+        "max_route_m": 28.0
+      },
+      "zone.field none 1": {
+        "priority": 3.0,
+        "max_route_m": 28.0
+      }
+    }
+  }
+}
