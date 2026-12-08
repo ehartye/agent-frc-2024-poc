@@ -1,0 +1,23 @@
+{
+  "under-stage-pivot": {
+    "min": 46.7,
+    "max": 52.4,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+  },
+  "turret-wing": {
+    "min": 46.7,
+    "max": 52.4,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+  },
+  "subwoofer-dasher": {
+    "min": 40.0,
+    "max": 47.0,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "70-83% of the 56.93 kg robot mass limit (limit.r103): no pivot or turret."
+  }
+}

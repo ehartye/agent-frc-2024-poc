@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "partners-mid",
+  "name": "BLUE partners: mid",
+  "basis": "Two seeded median cyclers, veteran drivers (the scenario's own partners). Only BLUE's partners change; RED stays three median cyclers.",
+  "slots": {
+    "B2": {
+      "bot": "../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../seeded-cast/bots/median-cycler.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "veteran"
+    }
+  }
+}

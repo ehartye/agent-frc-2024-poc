@@ -1,0 +1,5 @@
+Proposal: Faster SPEAKER cyclers (strong-shooters) � verdict: FAIL
+Season: 2024 (QUALIFICATION)
+  RED: 76 pts, 1 RP (LOSS) | 26 pcs, 34% clock
+  BLUE: 101 pts, 3 RP (WIN) | 37 pcs, 48% clock
+  [FAIL] BLUE period-clock-exceeded: Period period.auto requires 46.8 robot-s in 45.0 available robot-s.

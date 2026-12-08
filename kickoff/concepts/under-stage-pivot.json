@@ -1,0 +1,202 @@
+{
+  "schema": "frc-design-kernel/concept@1",
+  "id": "under-stage-pivot",
+  "name": "Under-STAGE pivot shooter with climb",
+  "basis": "Short pivoting-arm shooter that drives under the STAGE, shoots from the SUBWOOFER, PODIUM and WING poses by changing elevation, and climbs a chain.",
+  "body": {
+    "frameLength": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "frameWidth": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "bumper": {
+      "value": 0.08,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Bumper depth: backing plus pool noodle plus cover."
+    },
+    "stowedHeight": {
+      "value": 0.6,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Stowed under the STAGE with 0.11 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
+    },
+    "maxHeight": {
+      "value": 0.95,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit."
+    },
+    "maxReach": {
+      "value": 0.2,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit."
+    },
+    "groundClearance": {
+      "value": 0.04,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Carpet clearance of the frame."
+    }
+  },
+  "drive": {
+    "type": "swerve",
+    "topSpeed": {
+      "value": 4.6,
+      "unit": "m/s",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    },
+    "accel": {
+      "value": 5.0,
+      "unit": "m/s2",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    },
+    "rotation": {
+      "value": 400,
+      "unit": "deg/s",
+      "label": "assumed",
+      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+    }
+  },
+  "inputs": [
+    {
+      "id": "under-bumper",
+      "face": "front",
+      "pieces": [
+        "note"
+      ],
+      "width": {
+        "value": 0.6,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Full-width under-bumper roller intake ('touch it, own it')."
+      },
+      "extension": {
+        "value": 0.1,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Rollers proud of the bumper."
+      },
+      "headingTolerance": {
+        "value": 35,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "A NOTE is a ring and centres in a wide roller mouth."
+      },
+      "secondsPerPiece": {
+        "value": 0.25,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Touch-to-held time of a full-width roller intake."
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 0.06,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor pickup only (NOTE height 0.051 m)."
+      }
+    }
+  ],
+  "storage": {
+    "capacity": {
+      "note": {
+        "value": 1,
+        "unit": "pieces",
+        "label": "required",
+        "basis": "The in-play possession limit is one NOTE (G408 in the native rules)."
+      }
+    },
+    "transferTime": {
+      "value": 0.15,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Index from the intake to the shooter."
+    }
+  },
+  "outputs": [
+    {
+      "id": "pivot-shooter",
+      "face": "front",
+      "kind": "ranged",
+      "pieces": [
+        "note"
+      ],
+      "secondsPerPiece": {
+        "value": 0.3,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Feed into spun-up flywheels."
+      },
+      "requiresStop": true,
+      "successFraction": {
+        "value": 0.92,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Stationary SPEAKER shots inside 4 m with an aimed chassis."
+      },
+      "ranged": {
+        "releaseHeight": {
+          "value": 0.5,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Exit height of the arm-mounted flywheels."
+        },
+        "launchSpeed": {
+          "min": 8.0,
+          "max": 14.0,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Flywheel exit speed band."
+        },
+        "elevation": {
+          "min": 25,
+          "max": 60,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Arm pivot travel."
+        },
+        "elevationSlew": {
+          "value": 180,
+          "unit": "deg/s",
+          "label": "assumed",
+          "basis": "Arm pivot rate."
+        },
+        "aimTolerance": {
+          "value": 2.5,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Chassis heading error that still scores (no turret)."
+        }
+      }
+    }
+  ],
+  "concurrency": {
+    "intakeWhileScoring": false
+  },
+  "endgame": {
+    "climbTime": {
+      "value": 2.0,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Hook and winch onto a chain (the 2024 rehearsal latches after min(2 s, climbTime))."
+    },
+    "reachHeight": {
+      "value": 0.75,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Hook height that reaches a chain (chain low point about 0.72 m)."
+    }
+  }
+}

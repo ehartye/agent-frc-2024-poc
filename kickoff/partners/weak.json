@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "partners-weak",
+  "name": "BLUE partners: weak",
+  "basis": "Two kit-class SUBWOOFER shooters, rookie drivers. Only BLUE's partners change; RED stays three median cyclers.",
+  "slots": {
+    "B2": {
+      "bot": "../cast/bots/kit-shooter.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "rookie"
+    },
+    "B3": {
+      "bot": "../cast/bots/kit-shooter.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

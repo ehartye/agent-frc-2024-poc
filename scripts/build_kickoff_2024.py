@@ -289,7 +289,9 @@ def scenario(extracted: dict, sid: str, title: str, bot: str, behavior: str, dri
         "preload": "season",
         "fieldSeed": 1,
         "robots": robots,
-        "scoringTargets": {"BLUE": [speaker("blue"), amp("blue")], "RED": [speaker("red"), amp("red")]},
+        # AMP is left out: no AMP shot was chosen in the smoke runs, AMPLIFICATION is not modelled, and every
+        # target adds route planning to each decision.
+        "scoringTargets": {"BLUE": [speaker("blue")], "RED": [speaker("red")]},
         "endgameTargets": {"BLUE": chain_targets(extracted, "blue"), "RED": chain_targets(extracted, "red")},
     }
     if extra:
@@ -312,7 +314,7 @@ def main() -> int:
     seeded = "../seeded-cast"
     write_json(KICKOFF / "scenarios" / "regional.json", scenario(
         extracted, "regional-2024", "Regional qualification, six median cyclers",
-        f"{seeded}/bots/median-cycler.json", "../behaviors/cycler-climb.json", "veteran"))
+        f"{seeded}/bots/median-cycler.json", "../behaviors/cycler.json", "veteran"))
     print(f"corridor graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, "
           f"{len(graph['ceiling_zones'])} ceiling zones, obstacles {graph['obstaclesUsed']}")
     return 0

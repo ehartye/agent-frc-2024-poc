@@ -1,0 +1,114 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "kinematic",
+  "kernelRevision": "8bd82dfef428e8c203dbe37a765f139448c4a141",
+  "id": "partners-2024",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler: the reference a candidate must beat.",
+      "concept": {
+        "file": "../cast/bots/reference-median.json",
+        "sha256": "68328f1116f2a2d8048692a98b71ea845674e8022fa2711a06f6d699631f3257"
+      },
+      "behavior": {
+        "file": "../behaviors/cycler.json",
+        "sha256": "21fbf9b25f1b22e322c854eb64d1450f5b49bd536b38661f418b6e18cdb0f67b"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Candidate under-stage-pivot (kickoff/concepts/under-stage-pivot.json).",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "3f962ea93aff14d01ac693db517382d77e663160733ea7cc18d56137504087b0"
+      },
+      "behavior": {
+        "file": "../behaviors/cycler.json",
+        "sha256": "21fbf9b25f1b22e322c854eb64d1450f5b49bd536b38661f418b6e18cdb0f67b"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Candidate turret-wing (kickoff/concepts/turret-wing.json).",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "611aa7be520d805c93281dfc2f556acbc53476f706c7d0b91495d4a19ae0329f"
+      },
+      "behavior": {
+        "file": "../behaviors/cycler.json",
+        "sha256": "21fbf9b25f1b22e322c854eb64d1450f5b49bd536b38661f418b6e18cdb0f67b"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Candidate subwoofer-dasher (kickoff/concepts/subwoofer-dasher.json).",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "8767fc065638785c9b33a11a375f4f86fc23085c494b4c1c14147ffd2d6e7da5"
+      },
+      "behavior": {
+        "file": "../behaviors/cycler.json",
+        "sha256": "21fbf9b25f1b22e322c854eb64d1450f5b49bd536b38661f418b6e18cdb0f67b"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "regional",
+      "scenario": "../scenarios/regional.json",
+      "slot": "B1",
+      "basis": "Regional qualification: B1 is the candidate, BLUE partners and RED are median cyclers, native preloads and stock."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "reference",
+  "partnerSets": [
+    {
+      "id": "weak",
+      "basis": "Two kit-class SUBWOOFER shooters, rookie drivers.",
+      "ecosystem": {
+        "file": "../partners/weak.json",
+        "sha256": "e35455ac832629b39b6399e5e23e87cbca903d97ff2c0f3b3e2cfeac4f639320"
+      }
+    },
+    {
+      "id": "mid",
+      "basis": "Two seeded median cyclers, veteran drivers (the scenario's own partners).",
+      "ecosystem": {
+        "file": "../partners/mid.json",
+        "sha256": "91e7ff7493b7c22156dbf8d2919db09141ff56a7c530d504dcf3da2df4eb38aa"
+      }
+    },
+    {
+      "id": "strong",
+      "basis": "Two seeded strong cyclers, elite drivers.",
+      "ecosystem": {
+        "file": "../partners/strong.json",
+        "sha256": "6891b5d491fa7c1c575a8a4a880c5b802e034f7a8385b0fd4c895fbbf99815f9"
+      }
+    },
+    {
+      "id": "mixed",
+      "basis": "One seeded strong cycler (elite) and one kit-class shooter (rookie).",
+      "ecosystem": {
+        "file": "../partners/mixed.json",
+        "sha256": "ae301ac1840676463213a09bc0f0ec1914306dac1cd75db6e51f694bfa4f3075"
+      }
+    },
+    {
+      "id": "same-role",
+      "basis": "Both BLUE partners are copies of the focal candidate.",
+      "sameAsFocal": true
+    }
+  ]
+}

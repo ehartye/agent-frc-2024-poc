@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "partners-mixed",
+  "name": "BLUE partners: mixed",
+  "basis": "One seeded strong cycler (elite) and one kit-class shooter (rookie). Only BLUE's partners change; RED stays three median cyclers.",
+  "slots": {
+    "B2": {
+      "bot": "../seeded-cast/bots/strong-cycler.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "elite"
+    },
+    "B3": {
+      "bot": "../cast/bots/kit-shooter.json",
+      "behavior": "../behaviors/cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

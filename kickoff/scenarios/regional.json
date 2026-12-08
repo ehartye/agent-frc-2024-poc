@@ -46,7 +46,7 @@
       "alliance": "BLUE",
       "slot": 1,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         7.55,
@@ -59,7 +59,7 @@
       "alliance": "BLUE",
       "slot": 2,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         6.9,
@@ -72,7 +72,7 @@
       "alliance": "BLUE",
       "slot": 3,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         7.55,
@@ -85,7 +85,7 @@
       "alliance": "RED",
       "slot": 1,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         -7.55,
@@ -98,7 +98,7 @@
       "alliance": "RED",
       "slot": 2,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         -6.9,
@@ -111,7 +111,7 @@
       "alliance": "RED",
       "slot": 3,
       "bot": "../seeded-cast/bots/median-cycler.json",
-      "behavior": "../behaviors/cycler-climb.json",
+      "behavior": "../behaviors/cycler.json",
       "driver": "veteran",
       "startXY": [
         -7.55,
@@ -159,32 +159,6 @@
           3.25
         ],
         "priority": 2.0
-      },
-      {
-        "id": "amp-blue",
-        "mode": "ranged",
-        "openingKey": "thing.amp-pocket blue 1",
-        "centerXYZ": [
-          6.429,
-          -4.093,
-          0.889
-        ],
-        "shootPosesXY": [
-          [
-            6.43,
-            -3.55
-          ]
-        ],
-        "pieceKinds": [
-          "piece.note"
-        ],
-        "afterScore": "return",
-        "returnXM": -7.0,
-        "returnYBandM": [
-          2.45,
-          3.25
-        ],
-        "priority": 1.0
       }
     ],
     "RED": [
@@ -225,32 +199,6 @@
           3.25
         ],
         "priority": 2.0
-      },
-      {
-        "id": "amp-red",
-        "mode": "ranged",
-        "openingKey": "thing.amp-pocket red 1",
-        "centerXYZ": [
-          -6.429,
-          -4.093,
-          0.889
-        ],
-        "shootPosesXY": [
-          [
-            -6.43,
-            -3.55
-          ]
-        ],
-        "pieceKinds": [
-          "piece.note"
-        ],
-        "afterScore": "return",
-        "returnXM": 7.0,
-        "returnYBandM": [
-          2.45,
-          3.25
-        ],
-        "priority": 1.0
       }
     ]
   },

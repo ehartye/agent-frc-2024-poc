@@ -1,0 +1,3 @@
+Proposal: Three SPEAKER cyclers that all climb (speaker-cyclers-climb) � verdict: PASS
+Season: 2024 (QUALIFICATION)
+  [INCOMPLETE] ach.onstage (touched by dispute.onstage-item-g)
