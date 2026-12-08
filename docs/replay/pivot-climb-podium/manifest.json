@@ -1,0 +1,13 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024",
+  "runs": [
+    {
+      "id": "crescendo-2024-regional-podium",
+      "title": "CRESCENDO 2024 qualification match, regional-podium (kernel dbf91e7)",
+      "mode": "kinematic",
+      "trace": "crescendo-2024-regional-podium.trace.json",
+      "native": "crescendo-2024-regional-podium.native.json"
+    }
+  ]
+}
