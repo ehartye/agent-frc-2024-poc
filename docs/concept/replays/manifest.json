@@ -1,0 +1,198 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024",
+  "runs": [
+    {
+      "id": "under-stage-pivot-s4",
+      "title": "#1 under-stage-pivot (seed 4, 92-97)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-s4.trace.json",
+      "native": "under-stage-pivot-s4.native.json",
+      "score": {
+        "blue": 92.0,
+        "red": 97.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #1 (under-stage-pivot) median-margin trial on regional (seed 4, margin -5 pts)."
+    },
+    {
+      "id": "reference-s2",
+      "title": "#2 reference (seed 2, 108-108)",
+      "mode": "kinematic",
+      "trace": "reference-s2.trace.json",
+      "native": "reference-s2.native.json",
+      "score": {
+        "blue": 108.0,
+        "red": 108.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #2 (reference) median-margin trial on regional (seed 2, margin +0 pts)."
+    },
+    {
+      "id": "subwoofer-dasher-s4",
+      "title": "#3 subwoofer-dasher (seed 4, 85-97)",
+      "mode": "kinematic",
+      "trace": "subwoofer-dasher-s4.trace.json",
+      "native": "subwoofer-dasher-s4.native.json",
+      "score": {
+        "blue": 85.0,
+        "red": 97.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (subwoofer-dasher) median-margin trial on regional (seed 4, margin -12 pts)."
+    },
+    {
+      "id": "turret-wing-s1",
+      "title": "#4 turret-wing (seed 1, 97-107)",
+      "mode": "kinematic",
+      "trace": "turret-wing-s1.trace.json",
+      "native": "turret-wing-s1.native.json",
+      "score": {
+        "blue": 97.0,
+        "red": 107.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #4 (turret-wing) median-margin trial on regional (seed 1, margin -10 pts)."
+    },
+    {
+      "id": "under-stage-pivot-strong-s2",
+      "title": "under-stage-pivot with strong partners (seed 2, 115-97)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-strong-s2.trace.json",
+      "native": "under-stage-pivot-strong-s2.native.json",
+      "score": {
+        "blue": 115.0,
+        "red": 97.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "strong-cycler",
+          "name": "Strong Championship Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Partner study, strong partners: the pivot's largest lift over the median reference (+6.5 mean over 4 seeds; this seed +18)."
+    },
+    {
+      "id": "turret-wing-trio-s2",
+      "title": "Three turret-wing robots (seed 2, 86-109)",
+      "mode": "kinematic",
+      "trace": "turret-wing-trio-s2.trace.json",
+      "native": "turret-wing-trio-s2.native.json",
+      "score": {
+        "blue": 86.0,
+        "red": 109.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Partner study, same-role: three turrets, the study's largest effect (-29.75 lift; this seed -23)."
+    }
+  ]
+}
