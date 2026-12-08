@@ -20,7 +20,7 @@ The median robot delivers a NOTE every 5.4 s and shoots about 25 a match. It spe
 - **Drive and intake overlap.** No candidate stops to collect.
 - **Drive and shoot overlap only for a robot that fires while moving**, and only below its moving-shot speed cap. That is the median reference and turret-wing.
 - **One NOTE at a time.** A bigger hopper does not help.
-- **The climb replaces two to four NOTES.** It is worth 3 points, so on this kernel it costs about 3 points on average ([endgame experiment](../experiments/endgame/README.md)).
+- **The climb replaces about two NOTES.** It is worth 3 points, so on this kernel it costs about 2.4 points on average (12 paired seeds, resolved; [endgame experiment](../experiments/endgame/README.md)).
 
 ## How each candidate changes the walk
 

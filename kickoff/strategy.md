@@ -26,9 +26,9 @@ On paper the AMP plan is the best. The rehearsal cannot play it (below).
 [regional.json](scenarios/regional.json): six seeded median cyclers ([bot](bots/median-cycler.json)) with the project's [climbing cycler](behaviors/project-cycler-climb.json), native preloads, SPIKE MARK NOTES and each alliance's own SOURCE feed. Measured on seed 1 (179–167, 122 SPEAKER NOTES, 12 s per match):
 
 - **Driving empty is the match.** Each robot drives empty for 43–58% of the match. Loaded driving is only 9–30%, because the median cycler shoots while moving from midfield. Shooting takes 11–16% and the climb about 11%.
-- **The noise floor is very wide.** With the same robots, BLUE's margin ranged from −44 to +22 over seeds 1–4 ([endgame runs](../experiments/endgame/README.md)).
-- **Climbing costs a little.** Climbing changed BLUE's margin by −3.0 on average against cycling to the end (−7 to +1 over four paired seeds; not resolved). A robot that cycles a NOTE in about 6 s gives up 2–4 NOTES for 3 points of ONSTAGE ([endgame](../experiments/endgame/README.md)).
-- **The AMP cannot pay in the rehearsal.** With the AMP first for all of BLUE, BLUE banked NOTES but was never credited an AMPLIFICATION and lost 83–168 and 55–177 ([probe](evidence/amp-first-probe.json)). A behavior cannot pick a target per robot, so "one AMP robot, two SPEAKER robots" cannot be written. Both are logged to the wiki.
+- **The noise floor is very wide.** With the same robots, BLUE's margin ranged from −44 to +33 over seeds 1–12 ([endgame runs](../experiments/endgame/README.md)). The scenario also favours RED by about 15 points (see the [conceptual design record](conceptual-design.md)).
+- **Climbing costs a little.** Climbing changed BLUE's margin by −2.4 on average against cycling to the end (12 paired seeds, 95% interval −4.0 to −0.8). A robot that cycles a NOTE in about 6 s gives up 0–4 NOTES for 3 points of ONSTAGE ([endgame](../experiments/endgame/README.md)).
+- **The AMP cannot pay in the rehearsal.** With the AMP first for all of BLUE, BLUE banked NOTES but was never credited an AMPLIFICATION (a field-system state the rehearsal never asserted) and lost 83–168 and 55–177 ([probe](evidence/amp-first-probe.json)). A behavior cannot pick a target per robot, so "one AMP robot, two SPEAKER robots" cannot be written. Both are logged to the wiki.
 
 ## Which role: the meta matrix
 

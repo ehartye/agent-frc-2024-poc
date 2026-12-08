@@ -74,7 +74,7 @@ def climb(seconds=2.0):
 
 
 def write(doc):
-    """Write one concept as LF JSON. The mass range stays in the concept (the 0.169.0 Claim crash is retested)."""
+    """Write one concept as LF JSON, mass range included."""
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{doc['id']}.json").write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
 

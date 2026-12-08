@@ -1,10 +1,12 @@
 """Write the 2024 concept studies (agent-frc/concept-study@2) with sha256 pins, plus the project partner sets.
 
   kickoff/partners/project-*.json   partner sets that change only BLUE's partners (B2, B3), on the seeded bots, with
-                                    the project behaviors (the seeded behaviors never climb, and ONSTAGE is paid)
+                                    the project behaviors, so partners play the same behavior as every other robot in the
+                                    scenario (the seeded partners/*.json use the seeded behaviors; not retested here)
   kickoff/study/tiny.json           two roles, one seed, one axis: checks the pipeline end to end
   kickoff/study/partners.json       reference + three candidates across five partner sets
   kickoff/study/sweeps.json         reference + three candidates, the scenario's own partners, explicit sweeps
+  kickoff/study/sides-red.json      the four base roles in RED's R1 slot (written by hand), to measure the side offset
 
 Candidates with a climber play project-cycler-climb; turret-wing, which cannot fit under the STAGE to reach a chain,
 plays project-cycler. The reference is the seeded median cycler with the climbing behavior, the same as every
