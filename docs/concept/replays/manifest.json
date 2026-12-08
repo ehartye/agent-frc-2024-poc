@@ -1,0 +1,332 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024",
+  "runs": [
+    {
+      "id": "under-stage-pivot-s8",
+      "title": "under-stage-pivot: typical BLUE-side match (seed 8)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-s8.trace.json",
+      "native": "under-stage-pivot-s8.native.json",
+      "score": {
+        "blue": 165.0,
+        "red": 170.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study, scenario's own partners: the under-stage-pivot median-margin trial (seed 8, margin -5 pts)."
+    },
+    {
+      "id": "subwoofer-dasher-s11",
+      "title": "subwoofer-dasher: typical BLUE-side match (seed 11)",
+      "mode": "kinematic",
+      "trace": "subwoofer-dasher-s11.trace.json",
+      "native": "subwoofer-dasher-s11.native.json",
+      "score": {
+        "blue": 160.0,
+        "red": 175.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study, scenario's own partners: the subwoofer-dasher median-margin trial (seed 11, margin -15 pts)."
+    },
+    {
+      "id": "reference-s10",
+      "title": "median reference: typical BLUE-side match (seed 10)",
+      "mode": "kinematic",
+      "trace": "reference-s10.trace.json",
+      "native": "reference-s10.native.json",
+      "score": {
+        "blue": 162.0,
+        "red": 180.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study, scenario's own partners: the reference median-margin trial (seed 10, margin -18 pts)."
+    },
+    {
+      "id": "turret-wing-s6",
+      "title": "turret-wing: typical BLUE-side match (seed 6)",
+      "mode": "kinematic",
+      "trace": "turret-wing-s6.trace.json",
+      "native": "turret-wing-s6.native.json",
+      "score": {
+        "blue": 165.0,
+        "red": 178.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study, scenario's own partners: the turret-wing median-margin trial (seed 6, margin -13 pts)."
+    },
+    {
+      "id": "turret-red-s4",
+      "title": "turret-wing from RED (seed 4)",
+      "mode": "kinematic",
+      "trace": "turret-red-s4.trace.json",
+      "native": "turret-red-s4.native.json",
+      "score": {
+        "blue": 157.0,
+        "red": 178.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "R1"
+          ]
+        }
+      ],
+      "why": "RED-side study: the turret's median-margin match in R1 (lift +8.2 from RED, the best of any candidate)."
+    },
+    {
+      "id": "turret-mixed-s3",
+      "title": "turret-wing with mixed partners (seed 3)",
+      "mode": "kinematic",
+      "trace": "turret-mixed-s3.trace.json",
+      "native": "turret-mixed-s3.native.json",
+      "score": {
+        "blue": 155.0,
+        "red": 165.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "strong-cycler",
+          "name": "Strong Championship Cycler (Seeded Reference)",
+          "slots": [
+            "B2"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Partner study, mixed partners (one strong, one kit): the turret's best partner set (+7.4 over the reference)."
+    },
+    {
+      "id": "pivot-red-s3",
+      "title": "under-stage-pivot from RED (seed 3)",
+      "mode": "kinematic",
+      "trace": "pivot-red-s3.trace.json",
+      "native": "pivot-red-s3.native.json",
+      "score": {
+        "blue": 154.0,
+        "red": 172.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "R1"
+          ]
+        }
+      ],
+      "why": "RED-side study: the pivot's median-margin match in R1 (lift -7.5 from RED, against +4.6 from BLUE)."
+    },
+    {
+      "id": "pivot-trio-s2",
+      "title": "Three under-stage-pivots (seed 2)",
+      "mode": "kinematic",
+      "trace": "pivot-trio-s2.trace.json",
+      "native": "pivot-trio-s2.native.json",
+      "score": {
+        "blue": 141.0,
+        "red": 175.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Partner study, same-role: three pivots on BLUE lose 20.2 points against three median robots, a resolved effect."
+    },
+    {
+      "id": "dasher-red-s1",
+      "title": "subwoofer-dasher from RED (seed 1)",
+      "mode": "kinematic",
+      "trace": "dasher-red-s1.trace.json",
+      "native": "dasher-red-s1.native.json",
+      "score": {
+        "blue": 154.0,
+        "red": 155.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "R1"
+          ]
+        }
+      ],
+      "why": "RED-side study: the dasher's median-margin match in R1 (lift -14.0 from RED)."
+    },
+    {
+      "id": "dasher-trio-s11",
+      "title": "Three subwoofer-dashers (seed 11)",
+      "mode": "kinematic",
+      "trace": "dasher-trio-s11.trace.json",
+      "native": "dasher-trio-s11.native.json",
+      "score": {
+        "blue": 115.0,
+        "red": 156.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Partner study, same-role: three dashers on BLUE lose 28.6 points against three median robots, the largest resolved effect."
+    }
+  ]
+}
