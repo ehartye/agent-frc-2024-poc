@@ -203,6 +203,7 @@ def mirror(xy):
 # BLUE's ALLIANCE WALL and SPEAKER are at +x; RED's at -x (native field frame). Positions below are written for
 # BLUE and mirrored for RED.
 
+FERRY_XY_BLUE = (5.0, 1.6)   # project premise: a drop in BLUE's own WING, 1.6 m off the SPIKE MARK line
 SPEAKER_CENTER_BLUE = [8.042, -1.441, 2.041]   # centre of thing.speaker-opening blue 1 (authored.json outline)
 SPEAKER_POSES_BLUE = [
     [6.85, -1.44],   # against the SUBWOOFER face
@@ -351,6 +352,15 @@ def main() -> int:
     write_json(KICKOFF / "scenarios" / "regional.json", scenario(
         extracted, "regional-2024", "Regional qualification, six climbing median cyclers",
         f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler-climb.json", "veteran"))
+    # The same match with a ferry drop on each SPEAKER target, so a ferry_stock behavior has somewhere to pass
+    # NOTES to (the alliance's own WING, clear of the SPIKE MARKS and the STAGE). Without ferryXY it never ferries.
+    ferry = scenario(extracted, "regional-ferry-2024", "Regional qualification with WING ferry drops",
+                     f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler-climb.json", "veteran")
+    for al, targets in ferry["scoringTargets"].items():
+        for tgt in targets:
+            if tgt["id"].startswith("speaker-"):
+                tgt["ferryXY"] = list(FERRY_XY_BLUE) if al == "BLUE" else list(mirror(FERRY_XY_BLUE))
+    write_json(KICKOFF / "scenarios" / "regional-ferry.json", ferry)
     print(f"corridor graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, "
           f"{len(graph['ceiling_zones'])} ceiling zones, obstacles {graph['obstaclesUsed']}")
     return 0

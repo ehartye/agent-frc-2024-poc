@@ -1,0 +1,24 @@
+{
+  "schema": "agent-frc/role-selection@1",
+  "role": "speaker-cycler",
+  "title": "Independent SPEAKER cycler that climbs when it pays",
+  "status": "provisional",
+  "recordedAt": "2026-12-08T18:00:26.415Z",
+  "recordedBy": "Agent (provisional; team decision pending)",
+  "season": "2024",
+  "rationale": "In the meta matrix on the WING-ferry scenario (2 seeds), the independent and split-lane cyclers led (+15.1 and +19.8 mean margin; 0.75 points apart head to head, inside the noise). Ferry feeding (-7.4), pin defense (-13.2) and corridor denial (-14.3) each cost more than they denied. The endgame experiment found a chain climb worth +1 margin over cycling to the end. Recorded by the agent to frame the concept study; the team has not chosen the role.",
+  "evidence": [
+    {
+      "file": "meta/meta-matrix.json",
+      "sha256": "8ce6f5c31e0fe74141e63d57cb95c5e76f76c948402cf1c730deb938f6e65ac9"
+    },
+    {
+      "file": "meta/meta-matrix-no-ferry.json",
+      "sha256": "de3105a1817b42fe9d1e0ef298305e01e2b9d8be0e1f3522d26dd2d5da0949b2"
+    },
+    {
+      "file": "../experiments/endgame/results.json",
+      "sha256": "6a94380ea590804a41465e1f5f1a25c7c9dfc00429bda47845cb545a79c6956f"
+    }
+  ]
+}
