@@ -1,0 +1,105 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - generic [ref=f1e4]: Agent FRC
+      - generic [ref=f1e9]: Conceptual design · 3D match, AI & referee
+  - main [ref=f1e10]:
+    - generic [ref=f1e11]:
+      - generic [ref=f1e12]:
+        - paragraph [ref=f1e13]: CRESCENDO 2024 — conceptual design (kinematic tier)
+        - heading "3D match replay" [level=1] [ref=f1e14]
+      - generic [ref=f1e15]:
+        - text: Recorded run
+        - combobox "Recorded run" [ref=f1e16]:
+          - option "Regional qualification, six median cyclers" [selected]
+    - status
+    - paragraph [ref=f1e17]: "subwoofer-dasher in B1 beside two slow kit-class SUBWOOFER-only partners (rookie drivers), seed 3 (−24): the failure case. Watch the SUBWOOFER face. Suggestive, unconfirmed (−26.7 over the reference, SE 6.6, 3 seeds)."
+    - generic [ref=f1e18]:
+      - region "3D match playback" [ref=f1e19]:
+        - generic [ref=f1e20]:
+          - generic "3D field. Drag to orbit, scroll to zoom, Shift plus drag to pan." [ref=f1e21]
+          - generic [ref=f1e22]:
+            - generic [ref=f1e23] [cursor=pointer]:
+              - checkbox "AI paths" [checked] [ref=f1e24]
+              - text: AI paths
+            - generic [ref=f1e25] [cursor=pointer]:
+              - checkbox "Rule limits" [checked] [ref=f1e26]
+              - text: Rule limits
+          - generic "Camera" [ref=f1e27]:
+            - button "3D" [pressed] [ref=f1e28] [cursor=pointer]
+            - button "Overhead" [ref=f1e29] [cursor=pointer]
+            - button "Reset" [ref=f1e30] [cursor=pointer]
+            - button "Maximize" [ref=f1e31] [cursor=pointer]
+          - paragraph: "Drag: orbit · Scroll: zoom · Shift+drag: pan"
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]:
+            - button "Play" [ref=f1e34] [cursor=pointer]
+            - button "Previous recorded frame" [ref=f1e35] [cursor=pointer]: "-1"
+            - button "Next recorded frame" [ref=f1e36] [cursor=pointer]: "+1"
+            - status [ref=f1e37]: 00.000 s
+            - generic [ref=f1e38]:
+              - generic [ref=f1e39]: Playback speed
+              - combobox "Playback speed" [ref=f1e40]:
+                - option "0.5x"
+                - option "1x" [selected]
+                - option "2x"
+                - option "4x"
+          - generic [ref=f1e41]: Elapsed match time
+          - slider "Elapsed match time" [ref=f1e42]: "0"
+      - complementary "Match & AI telemetry" [ref=f1e43]:
+        - generic [ref=f1e44]:
+          - heading "Match & AI telemetry" [level=2] [ref=f1e45]
+          - paragraph
+        - generic "Running match score from the native referee" [ref=f1e46]:
+          - generic [ref=f1e47]:
+            - generic [ref=f1e48]: Blue (Native)
+            - status [ref=f1e49]: "0"
+          - generic [ref=f1e50]:
+            - generic [ref=f1e51]: Red (Native)
+            - status [ref=f1e52]: "0"
+        - generic [ref=f1e53]:
+          - generic [ref=f1e54]:
+            - text: Inspect robot
+            - combobox "Inspect robot" [ref=f1e55]
+          - generic [ref=f1e56]:
+            - generic [ref=f1e57]: WINDOW OPEN
+            - generic [ref=f1e58]: RULES PASS
+            - generic [ref=f1e59]: "DRIVER: ELITE"
+          - generic [ref=f1e60]:
+            - generic [ref=f1e61]:
+              - term [ref=f1e62]: Mode
+              - definition [ref=f1e63]: "-"
+            - generic [ref=f1e64]:
+              - term [ref=f1e65]: Module
+              - definition [ref=f1e66]: "-"
+            - generic [ref=f1e67]:
+              - term [ref=f1e68]: AI Goal
+              - definition [ref=f1e69]: "-"
+            - generic [ref=f1e70]:
+              - term [ref=f1e71]: Held
+              - definition [ref=f1e72]: "-"
+            - generic [ref=f1e73]:
+              - term [ref=f1e74]: Limits
+              - definition [ref=f1e75]: "-"
+            - generic [ref=f1e76]:
+              - term [ref=f1e77]: Insight
+              - definition [ref=f1e78]: "-"
+        - region "Native referee receipt" [ref=f1e79]:
+          - generic [ref=f1e80]:
+            - heading "Native referee receipt" [level=3] [ref=f1e81]
+            - generic [ref=f1e82]: COMPLETE
+          - generic [ref=f1e83]:
+            - heading "Paid match credits" [level=4] [ref=f1e84]
+            - list "Paid match credits" [ref=f1e85]
+          - generic [ref=f1e86]:
+            - heading "Rule violations" [level=4] [ref=f1e87]
+            - list "Rule violations" [ref=f1e88]
+          - generic [ref=f1e89]:
+            - heading "Open & undecided checks" [level=4] [ref=f1e90]
+            - list "Open and undecided observations" [ref=f1e91]
+        - list "Observed scoring passages" [ref=f1e92]
+    - generic [ref=f1e93]:
+      - paragraph [ref=f1e94]: Loading frames
+      - navigation "Run evidence" [ref=f1e95]:
+        - generic [ref=f1e96]: Recorded states
+        - generic [ref=f1e97]: Native referee receipt

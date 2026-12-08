@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>2024 CRESCENDO — conceptual design showcase</title>
+<style>
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --card:#fff; --blue:#1f5fbf; --red:#c23b3b; --warn:#8a5a00; --warnbg:#fff4dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 36px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .status { background: var(--warnbg); border: 1px solid #f0d394; color: #4a3500; padding: 12px 14px; border-radius: 8px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .tag { display:inline-block; font-size: .78rem; padding: 2px 8px; border-radius: 999px; background:#eef2f7; color: var(--muted); margin-right: 4px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0 0; font-size: .92rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .93rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef2f7; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .replay { display: flex; flex-direction: column; gap: 8px; }
+  .score { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .score .b { color: var(--blue); } .score .r { color: var(--red); }
+  .caveat { font-size: .88rem; color: var(--warn); background: var(--warnbg); border-radius: 6px; padding: 6px 8px; }
+  a.button { display: inline-block; align-self: flex-start; background: var(--blue); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
+  a.button:focus-visible, a:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+  ul.limits li { margin-bottom: 6px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 560px) { th:nth-child(4), td:nth-child(4) { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>2024 CRESCENDO — conceptual design showcase</h1>
+  <p class="sub">Three candidate robots for a SPEAKER-cycler role, rehearsed on the native 2024 field and referee. Agent FRC 0.169.0, frc-design-kernel <code>8bd82df</code>, kinematic tier. Branch <code>conceptual-design-0169</code>; not merged.</p>
+
+  <p class="status"><strong>Status: conceptual design, no candidate selected.</strong> No candidate separates from the median reference robot: each scores about as many of its own NOTES (8.7–9.3 a match), and the margin differences are inside seed noise (about 13 points a match). The replays below are the best and worst showings, chosen after the fact, so read them as illustrations, not proof. The one settled break-even is arithmetic: a climb pays while it costs fewer than 1.5 TELEOP NOTES.</p>
+
+  <h2>The candidates</h2>
+  <div class="grid">
+    <section class="card">
+      <h3>under-stage-pivot</h3>
+      <span class="tag">0.60 m stowed</span><span class="tag">climbs</span>
+      <p>A short pivot-arm shooter that drives under the STAGE (0.711 m) and shoots from the SUBWOOFER, PODIUM or WING by changing elevation.</p>
+      <dl><dt>Gives up</dt><dd>a turret and shooting on the move</dd>
+      <dt>Lift vs reference</dt><dd>−2.3 (single-robot partner sets)</dd>
+      <dt>Suggestive</dt><dd>+20 when all three BLUE robots are pivots</dd></dl>
+    </section>
+    <section class="card">
+      <h3>turret-wing</h3>
+      <span class="tag">0.84 m stowed</span><span class="tag">no climb</span>
+      <p>A tall turret shooter that fires while moving, with its range capped near the WING. Too tall for the STAGE, so it routes around it.</p>
+      <dl><dt>Gives up</dt><dd>the lanes under the STAGE and the climb</dd>
+      <dt>Lift vs reference</dt><dd>−9.8 (single-robot partner sets)</dd>
+      <dt>Caveat</dt><dd>its range cap is a project premise the reference does not share</dd></dl>
+    </section>
+    <section class="card">
+      <h3>subwoofer-dasher</h3>
+      <span class="tag">0.52 m stowed</span><span class="tag">climbs</span>
+      <p>A light, fast robot with a fixed shooter that scores only from against the SUBWOOFER. Drives under the STAGE.</p>
+      <dl><dt>Gives up</dt><dd>range</dd>
+      <dt>Lift vs reference</dt><dd>−7.3 (single-robot partner sets)</dd>
+      <dt>Suggestive</dt><dd>−26.7 beside two slow SUBWOOFER-only partners</dd></dl>
+    </section>
+  </div>
+
+  <h2>Match replays</h2>
+  <p>Each replay is the plugin's 3D replay viewer packed from one kinematic match. BLUE is the candidate's alliance and RED is three median cyclers in every match. The viewer shows the native referee's paid score; where the project adds ONSTAGE, it shows both.</p>
+  <div class="grid">
+    <section class="card replay">
+      <h3>Three pivots on one alliance</h3>
+      <p class="score"><span class="b">BLUE 84</span> – <span class="r">RED 56</span> <span class="tag">seed 2</span></p>
+      <p>Three under-stage-pivots against three median cyclers: the study's largest lift over the reference (+20, SE 2.9).</p>
+      <p class="caveat">The largest of 15 cells, picked after the fact, and a three-robot effect. Suggestive, unconfirmed.</p>
+      <a class="button" href="replays/pivot-trio/index.html">Watch replay</a>
+    </section>
+    <section class="card replay">
+      <h3>Pivot under the STAGE, then a climb</h3>
+      <p class="score"><span class="b">BLUE 81 (84 with ONSTAGE)</span> – <span class="r">RED 80</span> <span class="tag">seed 3</span></p>
+      <p>under-stage-pivot with median partners, using the lanes under the STAGE, climbing with 10 s left (latched at 146.4 s).</p>
+      <p class="caveat">The native 2024 referee never pays ONSTAGE at this kernel; the +3 comes from a project adapter.</p>
+      <a class="button" href="replays/pivot-climb/index.html">Watch replay</a>
+    </section>
+    <section class="card replay">
+      <h3>Dasher at its best</h3>
+      <p class="score"><span class="b">BLUE 81</span> – <span class="r">RED 60</span> <span class="tag">seed 1</span></p>
+      <p>subwoofer-dasher with median partners: every shot from against the SUBWOOFER, fast trips under the STAGE.</p>
+      <p class="caveat">The same pairing on seed 2 lost 50–61. Its mean in this context (+6.3) is inside the noise.</p>
+      <a class="button" href="replays/dasher-mid/index.html">Watch replay</a>
+    </section>
+    <section class="card replay">
+      <h3>Dasher beside slow SUBWOOFER partners</h3>
+      <p class="score"><span class="b">BLUE 60</span> – <span class="r">RED 84</span> <span class="tag">seed 3</span></p>
+      <p>The failure case: two kit-class partners with rookie drivers also shoot only from the SUBWOOFER. Watch the SUBWOOFER face.</p>
+      <p class="caveat">−26.7 over the reference across 3 seeds (SE 6.6; 95% interval about −55 to +2). The crowding reading is inferred, not traced.</p>
+      <a class="button" href="replays/dasher-weak/index.html">Watch replay</a>
+    </section>
+    <section class="card replay">
+      <h3>Turret routing around the STAGE</h3>
+      <p class="score"><span class="b">BLUE 93</span> – <span class="r">RED 77</span> <span class="tag">seed 3</span></p>
+      <p>turret-wing beside two strong cyclers: too tall for the STAGE, firing while moving from the WING.</p>
+      <p class="caveat">Moving shots pass the SPEAKER only about half the time in this model, and accuracy does not fall with range.</p>
+      <a class="button" href="replays/turret-strong/index.html">Watch replay</a>
+    </section>
+  </div>
+
+  <h2>Break-even points</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Answer</th><th>Status</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Climb or keep cycling?</td><td>The climb pays while it costs fewer than <strong>1.5 TELEOP NOTES</strong>. Both climbers gave up 0.67–1.0 NOTES, worth about +2 to +4 points.</td><td>Settled (arithmetic); size inside noise</td><td>Paired seeds 1–3, project ONSTAGE adapter</td></tr>
+      <tr><td>How accurate must the dasher be?</td><td>If a break-even exists, between 0.58 and 0.78 shot success. 75% of resamples found none.</td><td>Unresolved</td><td>Sweep study, mid partners, 3 seeds</td></tr>
+      <tr><td>How fast must each drive?</td><td>Not resolved: two speed axes scored better at lower speed, which is noise.</td><td>Unresolved</td><td>Sweep study, mid partners, 3 seeds</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What the model leaves out</h2>
+  <ul class="limits">
+    <li><strong>ONSTAGE is never paid natively</strong> in 2024 at this kernel; climbs are scored by a project adapter.</li>
+    <li><strong>Scored NOTES return straight to the alliance's SOURCE.</strong> The native human-player feed crashes the referee, so there is no feed interval.</li>
+    <li><strong>No AMP and no AMPLIFICATION.</strong> No AMP shot was chosen, and amplification is not modelled.</li>
+    <li><strong>Three seeds per cell.</strong> At 90–140 s per match, that is all a 40-minute study fits; differences under about 20 points are not resolved.</li>
+    <li><strong>The role is provisional,</strong> set by the agent from box scores and rehearsal diagnostics, not chosen by the team.</li>
+  </ul>
+
+  <footer>
+    Sources in the repository: <code>kickoff/conceptual-design.md</code> (the record), <code>kickoff/results/partners.json</code> and <code>kickoff/results/sweeps.json</code> (native studies), <code>experiments/endgame/</code> (climb comparison), <code>kickoff/concepts/</code> (candidates). Replays were packed with <code>concept-rehearsal.mjs match --pack-viewer</code> on <code>kickoff/scenarios/regional.json</code>; each reproduced its study score exactly.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+- main [ref=f3e2]:
+  - heading "2024 CRESCENDO — conceptual design showcase" [level=1] [ref=f3e3]
+  - paragraph [ref=f3e4]:
+    - text: Three candidate robots for a SPEAKER-cycler role, rehearsed on the native 2024 field and referee. Agent FRC 0.169.0, frc-design-kernel
+    - code [ref=f3e5]: 8bd82df
+    - text: ", kinematic tier. Branch"
+    - code [ref=f3e6]: conceptual-design-0169
+    - text: ; not merged.
+  - paragraph [ref=f3e7]:
+    - strong [ref=f3e8]: "Status: conceptual design, no candidate selected."
+    - text: "No candidate separates from the median reference robot: each scores about as many of its own NOTES (8.7–9.3 a match), and the margin differences are inside seed noise (about 13 points a match). The replays below are the best and worst showings, chosen after the fact, so read them as illustrations, not proof. The one settled break-even is arithmetic: a climb pays while it costs fewer than 1.5 TELEOP NOTES."
+  - heading "The candidates" [level=2] [ref=f3e9]
+  - generic [ref=f3e10]:
+    - generic [ref=f3e11]:
+      - heading "under-stage-pivot" [level=3] [ref=f3e12]
+      - generic [ref=f3e13]: 0.60 m stowed
+      - generic [ref=f3e14]: climbs
+      - paragraph [ref=f3e15]: A short pivot-arm shooter that drives under the STAGE (0.711 m) and shoots from the SUBWOOFER, PODIUM or WING by changing elevation.
+      - generic [ref=f3e16]:
+        - term [ref=f3e17]: Gives up
+        - definition [ref=f3e18]: a turret and shooting on the move
+        - term [ref=f3e19]: Lift vs reference
+        - definition [ref=f3e20]: −2.3 (single-robot partner sets)
+        - term [ref=f3e21]: Suggestive
+        - definition [ref=f3e22]: +20 when all three BLUE robots are pivots
+    - generic [ref=f3e23]:
+      - heading "turret-wing" [level=3] [ref=f3e24]
+      - generic [ref=f3e25]: 0.84 m stowed
+      - generic [ref=f3e26]: no climb
+      - paragraph [ref=f3e27]: A tall turret shooter that fires while moving, with its range capped near the WING. Too tall for the STAGE, so it routes around it.
+      - generic [ref=f3e28]:
+        - term [ref=f3e29]: Gives up
+        - definition [ref=f3e30]: the lanes under the STAGE and the climb
+        - term [ref=f3e31]: Lift vs reference
+        - definition [ref=f3e32]: −9.8 (single-robot partner sets)
+        - term [ref=f3e33]: Caveat
+        - definition [ref=f3e34]: its range cap is a project premise the reference does not share
+    - generic [ref=f3e35]:
+      - heading "subwoofer-dasher" [level=3] [ref=f3e36]
+      - generic [ref=f3e37]: 0.52 m stowed
+      - generic [ref=f3e38]: climbs
+      - paragraph [ref=f3e39]: A light, fast robot with a fixed shooter that scores only from against the SUBWOOFER. Drives under the STAGE.
+      - generic [ref=f3e40]:
+        - term [ref=f3e41]: Gives up
+        - definition [ref=f3e42]: range
+        - term [ref=f3e43]: Lift vs reference
+        - definition [ref=f3e44]: −7.3 (single-robot partner sets)
+        - term [ref=f3e45]: Suggestive
+        - definition [ref=f3e46]: −26.7 beside two slow SUBWOOFER-only partners
+  - heading "Match replays" [level=2] [ref=f3e47]
+  - paragraph [ref=f3e48]: Each replay is the plugin's 3D replay viewer packed from one kinematic match. BLUE is the candidate's alliance and RED is three median cyclers in every match. The viewer shows the native referee's paid score; where the project adds ONSTAGE, it shows both.
+  - generic [ref=f3e49]:
+    - generic [ref=f3e50]:
+      - heading "Three pivots on one alliance" [level=3] [ref=f3e51]
+      - paragraph [ref=f3e52]:
+        - text: BLUE 84 – RED 56
+        - generic [ref=f3e53]: seed 2
+      - paragraph [ref=f3e54]: "Three under-stage-pivots against three median cyclers: the study's largest lift over the reference (+20, SE 2.9)."
+      - paragraph [ref=f3e55]: The largest of 15 cells, picked after the fact, and a three-robot effect. Suggestive, unconfirmed.
+      - link "Watch replay" [ref=f3e56] [cursor=pointer]:
+        - /url: replays/pivot-trio/index.html
+    - generic [ref=f3e57]:
+      - heading "Pivot under the STAGE, then a climb" [level=3] [ref=f3e58]
+      - paragraph [ref=f3e59]:
+        - text: BLUE 81 (84 with ONSTAGE) – RED 80
+        - generic [ref=f3e60]: seed 3
+      - paragraph [ref=f3e61]: under-stage-pivot with median partners, using the lanes under the STAGE, climbing with 10 s left (latched at 146.4 s).
+      - paragraph [ref=f3e62]: The native 2024 referee never pays ONSTAGE at this kernel; the +3 comes from a project adapter.
+      - link "Watch replay" [ref=f3e63] [cursor=pointer]:
+        - /url: replays/pivot-climb/index.html
+    - generic [ref=f3e64]:
+      - heading "Dasher at its best" [level=3] [ref=f3e65]
+      - paragraph [ref=f3e66]:
+        - text: BLUE 81 – RED 60
+        - generic [ref=f3e67]: seed 1
+      - paragraph [ref=f3e68]: "subwoofer-dasher with median partners: every shot from against the SUBWOOFER, fast trips under the STAGE."
+      - paragraph [ref=f3e69]: The same pairing on seed 2 lost 50–61. Its mean in this context (+6.3) is inside the noise.
+      - link "Watch replay" [ref=f3e70] [cursor=pointer]:
+        - /url: replays/dasher-mid/index.html
+    - generic [ref=f3e71]:
+      - heading "Dasher beside slow SUBWOOFER partners" [level=3] [ref=f3e72]
+      - paragraph [ref=f3e73]:
+        - text: BLUE 60 – RED 84
+        - generic [ref=f3e74]: seed 3
+      - paragraph [ref=f3e75]: "The failure case: two kit-class partners with rookie drivers also shoot only from the SUBWOOFER. Watch the SUBWOOFER face."
+      - paragraph [ref=f3e76]: −26.7 over the reference across 3 seeds (SE 6.6; 95% interval about −55 to +2). The crowding reading is inferred, not traced.
+      - link "Watch replay" [ref=f3e77] [cursor=pointer]:
+        - /url: replays/dasher-weak/index.html
+    - generic [ref=f3e78]:
+      - heading "Turret routing around the STAGE" [level=3] [ref=f3e79]
+      - paragraph [ref=f3e80]:
+        - text: BLUE 93 – RED 77
+        - generic [ref=f3e81]: seed 3
+      - paragraph [ref=f3e82]: "turret-wing beside two strong cyclers: too tall for the STAGE, firing while moving from the WING."
+      - paragraph [ref=f3e83]: Moving shots pass the SPEAKER only about half the time in this model, and accuracy does not fall with range.
+      - link "Watch replay" [ref=f3e84] [cursor=pointer]:
+        - /url: replays/turret-strong/index.html
+  - heading "Break-even points" [level=2] [ref=f3e85]
+  - table [ref=f3e86]:
+    - rowgroup [ref=f3e87]:
+      - row [ref=f3e88]:
+        - columnheader "Question" [ref=f3e89]
+        - columnheader "Answer" [ref=f3e90]
+        - columnheader "Status" [ref=f3e91]
+    - rowgroup [ref=f3e92]:
+      - row [ref=f3e93]:
+        - cell "Climb or keep cycling?" [ref=f3e94]
+        - cell [ref=f3e95]:
+          - text: The climb pays while it costs fewer than
+          - strong [ref=f3e96]: 1.5 TELEOP NOTES
+          - text: . Both climbers gave up 0.67–1.0 NOTES, worth about +2 to +4 points.
+        - cell "Settled (arithmetic); size inside noise" [ref=f3e97]
+      - row [ref=f3e98]:
+        - cell "How accurate must the dasher be?" [ref=f3e99]
+        - cell "If a break-even exists, between 0.58 and 0.78 shot success. 75% of resamples found none." [ref=f3e100]
+        - cell "Unresolved" [ref=f3e101]
+      - row [ref=f3e102]:
+        - cell "How fast must each drive?" [ref=f3e103]
+        - 'cell "Not resolved: two speed axes scored better at lower speed, which is noise." [ref=f3e104]'
+        - cell "Unresolved" [ref=f3e105]
+  - heading "What the model leaves out" [level=2] [ref=f3e106]
+  - list [ref=f3e107]:
+    - listitem [ref=f3e108]:
+      - strong [ref=f3e109]: ONSTAGE is never paid natively
+      - text: in 2024 at this kernel; climbs are scored by a project adapter.
+    - listitem [ref=f3e110]:
+      - strong [ref=f3e111]: Scored NOTES return straight to the alliance's SOURCE.
+      - text: The native human-player feed crashes the referee, so there is no feed interval.
+    - listitem [ref=f3e112]:
+      - strong [ref=f3e113]: No AMP and no AMPLIFICATION.
+      - text: No AMP shot was chosen, and amplification is not modelled.
+    - listitem [ref=f3e114]:
+      - strong [ref=f3e115]: Three seeds per cell.
+      - text: At 90–140 s per match, that is all a 40-minute study fits; differences under about 20 points are not resolved.
+    - listitem [ref=f3e116]:
+      - strong [ref=f3e117]: The role is provisional,
+      - text: set by the agent from box scores and rehearsal diagnostics, not chosen by the team.
+  - generic [ref=f3e118]:
+    - text: "Sources in the repository:"
+    - code [ref=f3e119]: kickoff/conceptual-design.md
+    - text: (the record),
+    - code [ref=f3e120]: kickoff/results/partners.json
+    - text: and
+    - code [ref=f3e121]: kickoff/results/sweeps.json
+    - text: (native studies),
+    - code [ref=f3e122]: experiments/endgame/
+    - text: (climb comparison),
+    - code [ref=f3e123]: kickoff/concepts/
+    - text: (candidates). Replays were packed with
+    - code [ref=f3e124]: concept-rehearsal.mjs match --pack-viewer
+    - text: "on"
+    - code [ref=f3e125]: kickoff/scenarios/regional.json
+    - text: ; each reproduced its study score exactly.

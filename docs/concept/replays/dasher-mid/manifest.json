@@ -1,0 +1,14 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024 \u2014 conceptual design (kinematic tier)",
+  "runs": [
+    {
+      "id": "regional-2024",
+      "title": "Regional qualification, six median cyclers",
+      "mode": "kinematic",
+      "trace": "regional-2024.trace.json",
+      "native": "regional-2024.native.json"
+    }
+  ],
+  "caption": "subwoofer-dasher in B1 with median partners, seed 1: its best match (+21). It shoots only from against the SUBWOOFER and drives under the STAGE."
+}

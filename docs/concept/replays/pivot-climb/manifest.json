@@ -1,0 +1,20 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024 \u2014 conceptual design (kinematic tier)",
+  "runs": [
+    {
+      "id": "regional-2024",
+      "title": "Regional qualification, six median cyclers",
+      "mode": "kinematic",
+      "trace": "regional-2024.trace.json",
+      "native": "regional-2024.native.json"
+    }
+  ],
+  "caption": "under-stage-pivot in B1 with median partners, climbing with 10 s left, seed 3. Watch it use the lanes under the STAGE. The native receipt pays no ONSTAGE at this kernel; the project score adds B1's 3 points.",
+  "projectScore": {
+    "label": "Project score (native + ONSTAGE)",
+    "basis": "Native paid score 81\u201380 plus 3 for B1's ONSTAGE (latched at 146.4 s). The native 2024 referee never pays ONSTAGE at kernel 8bd82df; partners' and opponents' climbs are not counted because they do not climb.",
+    "blue": 84,
+    "red": 80
+  }
+}

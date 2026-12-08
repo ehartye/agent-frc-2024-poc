@@ -1,0 +1,14 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024 \u2014 conceptual design (kinematic tier)",
+  "runs": [
+    {
+      "id": "regional-2024",
+      "title": "Regional qualification, six median cyclers",
+      "mode": "kinematic",
+      "trace": "regional-2024.trace.json",
+      "native": "regional-2024.native.json"
+    }
+  ],
+  "caption": "subwoofer-dasher in B1 beside two slow kit-class SUBWOOFER-only partners (rookie drivers), seed 3 (\u221224): the failure case. Watch the SUBWOOFER face. Suggestive, unconfirmed (\u221226.7 over the reference, SE 6.6, 3 seeds)."
+}
