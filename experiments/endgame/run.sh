@@ -7,7 +7,7 @@ run() { # plan behavior
   for seed in 1 2 3 4; do
     node "$P/scripts/concept-rehearsal.mjs" match --scenario kickoff/scenarios/regional.json --mode kinematic --seed "$seed" \
       --swap-bot B1=kickoff/concepts/under-stage-pivot.json --swap-behavior "B1=$2" \
-      --json-out "experiments/endgame/runs/$1-s$seed.json" > /dev/null 2>&1 || echo "failed $1 seed $seed"
+      --json-out "artifacts/endgame-runs/$1-s$seed.json" > /dev/null 2>&1 || echo "failed $1 seed $seed"
   done
 }
 run no-climb kickoff/behaviors/project-cycler.json &
