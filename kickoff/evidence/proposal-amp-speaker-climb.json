@@ -1,0 +1,73 @@
+{
+  "schema": "agent-frc/proposal-check-result@1",
+  "proposalId": "amp-speaker-climb",
+  "title": "Two SPEAKER cyclers and one AMP-and-SPEAKER robot, all climbing",
+  "season": "2024",
+  "level": "QUALIFICATION",
+  "verdict": "TIGHT",
+  "officialScore": {},
+  "incompleteRules": [
+    "ach.onstage (touched by dispute.onstage-item-g)"
+  ],
+  "untoldTotals": [],
+  "conservation": {
+    "verdict": "TIGHT",
+    "robotsPerAlliance": 3,
+    "activeClockS": 150.0,
+    "defaultTripS": 5.62,
+    "defaultPiecesPerTrip": 1.0,
+    "defaultMinCycleS": 5.62,
+    "alliances": {
+      "BLUE": {
+        "proposedPieces": 23,
+        "finiteSupplyBound": 110,
+        "recycledStock": true,
+        "inventoryTurnovers": 0.21,
+        "requiredRobotS": 156.74,
+        "availableRobotS": 450.0,
+        "clockUtilization": 0.348
+      },
+      "RED": {
+        "proposedPieces": 23,
+        "finiteSupplyBound": 110,
+        "recycledStock": true,
+        "inventoryTurnovers": 0.21,
+        "requiredRobotS": 141.74,
+        "availableRobotS": 450.0,
+        "clockUtilization": 0.315
+      }
+    },
+    "findings": [
+      {
+        "severity": "WARN",
+        "code": "uncredited-count",
+        "alliance": "BLUE",
+        "detail": "Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period)."
+      },
+      {
+        "severity": "WARN",
+        "code": "uncredited-count",
+        "alliance": "BLUE",
+        "detail": "Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period)."
+      },
+      {
+        "severity": "WARN",
+        "code": "uncredited-count",
+        "alliance": "BLUE",
+        "detail": "Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period)."
+      },
+      {
+        "severity": "WARN",
+        "code": "uncredited-count",
+        "alliance": "BLUE",
+        "detail": "Logged 2 x ach.amplified in period.teleop earns 0 points (no award pays this achievement in this period)."
+      },
+      {
+        "severity": "WARN",
+        "code": "uncredited-count",
+        "alliance": "RED",
+        "detail": "Logged 2 x ach.amplified in period.teleop earns 0 points (no award pays this achievement in this period)."
+      }
+    ]
+  }
+}

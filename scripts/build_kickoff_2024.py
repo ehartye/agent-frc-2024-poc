@@ -349,8 +349,8 @@ def main() -> int:
     write_json(KICKOFF / "field" / "corridor-graph.json", graph)
     seeded = ".."
     write_json(KICKOFF / "scenarios" / "regional.json", scenario(
-        extracted, "regional-2024", "Regional qualification, six median cyclers",
-        f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler.json", "veteran"))
+        extracted, "regional-2024", "Regional qualification, six climbing median cyclers",
+        f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler-climb.json", "veteran"))
     print(f"corridor graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, "
           f"{len(graph['ceiling_zones'])} ceiling zones, obstacles {graph['obstaclesUsed']}")
     return 0

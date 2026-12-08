@@ -1,6 +1,6 @@
 {
   "id": "regional-2024",
-  "title": "Regional qualification, six median cyclers",
+  "title": "Regional qualification, six climbing median cyclers",
   "scope": "2024 CRESCENDO qualification match on the native kernel season; project corridor graph and target poses.",
   "season": "2024",
   "corridorGraph": "../field/corridor-graph.json",
@@ -186,7 +186,7 @@
       "alliance": "BLUE",
       "slot": 1,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         7.55,
@@ -199,7 +199,7 @@
       "alliance": "BLUE",
       "slot": 2,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         6.9,
@@ -212,7 +212,7 @@
       "alliance": "BLUE",
       "slot": 3,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         7.55,
@@ -225,7 +225,7 @@
       "alliance": "RED",
       "slot": 1,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         -7.55,
@@ -238,7 +238,7 @@
       "alliance": "RED",
       "slot": 2,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         -6.9,
@@ -251,7 +251,7 @@
       "alliance": "RED",
       "slot": 3,
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/project-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
         -7.55,

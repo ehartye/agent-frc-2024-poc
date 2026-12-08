@@ -1,0 +1,6 @@
+Proposal: Three SPEAKER cyclers that all climb (speaker-cyclers-climb) - verdict: TIGHT
+Season: 2024 (QUALIFICATION)
+  [INCOMPLETE] ach.onstage (touched by dispute.onstage-item-g)
+  [WARN] BLUE uncredited-count: Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period).
+  [WARN] BLUE uncredited-count: Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period).
+  [WARN] BLUE uncredited-count: Logged 1 x ach.onstage in period.teleop earns 0 points (no award pays this achievement in this period).
