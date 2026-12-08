@@ -1,0 +1,4 @@
+/artifacts/*
+!/artifacts/.gitkeep
+/.wiki-master.json
+/.playwright-mcp/
