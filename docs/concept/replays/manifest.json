@@ -1,0 +1,528 @@
+{
+  "schema": "agent-frc/concept-replay-manifest@1",
+  "seasonLabel": "CRESCENDO 2024",
+  "runs": [
+    {
+      "id": "under-stage-pivot-s8",
+      "title": "under-stage-pivot: from BLUE, the scenario's own partners (seed 8)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-s8.trace.json",
+      "native": "under-stage-pivot-s8.native.json",
+      "score": {
+        "blue": 165.0,
+        "red": 170.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study: the under-stage-pivot median-margin trial (seed 8, margin -5 pts)."
+    },
+    {
+      "id": "subwoofer-dasher-s11",
+      "title": "subwoofer-dasher: from BLUE, the scenario's own partners (seed 11)",
+      "mode": "kinematic",
+      "trace": "subwoofer-dasher-s11.trace.json",
+      "native": "subwoofer-dasher-s11.native.json",
+      "score": {
+        "blue": 160.0,
+        "red": 175.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study: the subwoofer-dasher median-margin trial (seed 11, margin -15 pts)."
+    },
+    {
+      "id": "reference-s10",
+      "title": "median reference: from BLUE, the scenario's own partners (seed 10)",
+      "mode": "kinematic",
+      "trace": "reference-s10.trace.json",
+      "native": "reference-s10.native.json",
+      "score": {
+        "blue": 162.0,
+        "red": 180.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study: the reference median-margin trial (seed 10, margin -18 pts)."
+    },
+    {
+      "id": "turret-wing-s6",
+      "title": "turret-wing: from BLUE, the scenario's own partners (seed 6)",
+      "mode": "kinematic",
+      "trace": "turret-wing-s6.trace.json",
+      "native": "turret-wing-s6.native.json",
+      "score": {
+        "blue": 165.0,
+        "red": 178.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study: the turret-wing median-margin trial (seed 6, margin -13 pts)."
+    },
+    {
+      "id": "low-turret-s1",
+      "title": "low-turret: from BLUE, the scenario's own partners (seed 1)",
+      "mode": "kinematic",
+      "trace": "low-turret-s1.trace.json",
+      "native": "low-turret-s1.native.json",
+      "score": {
+        "blue": 169.0,
+        "red": 176.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Sweep study: the low-turret median-margin trial (seed 1, margin -7 pts)."
+    },
+    {
+      "id": "turret-wing-weak-s10",
+      "title": "turret-wing: from BLUE, weak partners (seed 10)",
+      "mode": "kinematic",
+      "trace": "turret-wing-weak-s10.trace.json",
+      "native": "turret-wing-weak-s10.native.json",
+      "score": {
+        "blue": 155.0,
+        "red": 180.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "BLUE partner study: the turret-wing median-margin trial (seed 10, margin -25 pts)."
+    },
+    {
+      "id": "reference-weak-s8",
+      "title": "median reference: from BLUE, weak partners (seed 8)",
+      "mode": "kinematic",
+      "trace": "reference-weak-s8.trace.json",
+      "native": "reference-weak-s8.native.json",
+      "score": {
+        "blue": 143.0,
+        "red": 177.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        }
+      ],
+      "why": "BLUE partner study: the reference median-margin trial (seed 8, margin -34 pts)."
+    },
+    {
+      "id": "low-turret-weak-s2",
+      "title": "low-turret: from BLUE, weak partners (seed 2)",
+      "mode": "kinematic",
+      "trace": "low-turret-weak-s2.trace.json",
+      "native": "low-turret-weak-s2.native.json",
+      "score": {
+        "blue": 140.0,
+        "red": 176.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "BLUE partner study: the low-turret median-margin trial (seed 2, margin -36 pts)."
+    },
+    {
+      "id": "under-stage-pivot-weak-s1",
+      "title": "under-stage-pivot: from BLUE, weak partners (seed 1)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-weak-s1.trace.json",
+      "native": "under-stage-pivot-weak-s1.native.json",
+      "score": {
+        "blue": 120.0,
+        "red": 164.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "BLUE partner study: the under-stage-pivot median-margin trial (seed 1, margin -44 pts)."
+    },
+    {
+      "id": "subwoofer-dasher-weak-s7",
+      "title": "subwoofer-dasher: from BLUE, weak partners (seed 7)",
+      "mode": "kinematic",
+      "trace": "subwoofer-dasher-weak-s7.trace.json",
+      "native": "subwoofer-dasher-weak-s7.native.json",
+      "score": {
+        "blue": 124.0,
+        "red": 179.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "BLUE partner study: the subwoofer-dasher median-margin trial (seed 7, margin -55 pts)."
+    },
+    {
+      "id": "reference-weak-s5-red",
+      "title": "median reference: from RED, weak partners (seed 5)",
+      "mode": "kinematic",
+      "trace": "reference-weak-s5-red.trace.json",
+      "native": "reference-weak-s5-red.native.json",
+      "score": {
+        "blue": 168.0,
+        "red": 159.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "RED partner study: the reference median-margin trial (seed 5, margin -9 pts)."
+    },
+    {
+      "id": "low-turret-weak-s9-red",
+      "title": "low-turret: from RED, weak partners (seed 9)",
+      "mode": "kinematic",
+      "trace": "low-turret-weak-s9-red.trace.json",
+      "native": "low-turret-weak-s9-red.native.json",
+      "score": {
+        "blue": 167.0,
+        "red": 150.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "RED partner study: the low-turret median-margin trial (seed 9, margin -17 pts)."
+    },
+    {
+      "id": "turret-wing-weak-s6-red",
+      "title": "turret-wing: from RED, weak partners (seed 6)",
+      "mode": "kinematic",
+      "trace": "turret-wing-weak-s6-red.trace.json",
+      "native": "turret-wing-weak-s6-red.native.json",
+      "score": {
+        "blue": 169.0,
+        "red": 161.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "RED partner study: the turret-wing median-margin trial (seed 6, margin -8 pts)."
+    },
+    {
+      "id": "under-stage-pivot-weak-s2-red",
+      "title": "under-stage-pivot: from RED, weak partners (seed 2)",
+      "mode": "kinematic",
+      "trace": "under-stage-pivot-weak-s2-red.trace.json",
+      "native": "under-stage-pivot-weak-s2-red.native.json",
+      "score": {
+        "blue": 162.0,
+        "red": 146.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "RED partner study: the under-stage-pivot median-margin trial (seed 2, margin -16 pts)."
+    },
+    {
+      "id": "subwoofer-dasher-weak-s6-red",
+      "title": "subwoofer-dasher: from RED, weak partners (seed 6)",
+      "mode": "kinematic",
+      "trace": "subwoofer-dasher-weak-s6-red.trace.json",
+      "native": "subwoofer-dasher-weak-s6-red.native.json",
+      "score": {
+        "blue": 179.0,
+        "red": 142.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3"
+          ]
+        },
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "R1"
+          ]
+        },
+        {
+          "id": "kit-workhorse",
+          "name": "Kit Workhorse (Seeded Baseline)",
+          "slots": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "RED partner study: the subwoofer-dasher median-margin trial (seed 6, margin -37 pts)."
+    }
+  ]
+}
