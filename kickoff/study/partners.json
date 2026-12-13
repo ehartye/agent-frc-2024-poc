@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "kinematic",
-  "kernelRevision": "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e",
+  "kernelRevision": "1030ec7472a10d831f74088b04e57dda3b6bc029",
   "id": "partners-2024",
   "seeds": [
     1,
@@ -24,11 +24,11 @@
       "basis": "Seeded median cycler with the climbing behavior: the robot a candidate must beat.",
       "concept": {
         "file": "../bots/median-cycler.json",
-        "sha256": "5424d50feebda91a416df2e14892f9418ab428c103561838ef899a23e216d1f8"
+        "sha256": "1a60295733720216dd459180c35ac4c92fe3aa7f4619510ebb13f48459f5801a"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
       }
     },
     {
@@ -40,7 +40,7 @@
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
       }
     },
     {
@@ -64,7 +64,7 @@
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
       }
     },
     {
@@ -76,7 +76,7 @@
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "68ffeb28dd91402918fd52d2884194ef557fa880a529ed6a713b091a9fc34016"
+        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
       }
     }
   ],

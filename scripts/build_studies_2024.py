@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 K = ROOT / "kickoff"
 STUDY = K / "study"
-KERNEL = "bd608d1046a208a0a5c50d6d10b6d6a8c8f57f1e"
+KERNEL = "5ffee6b0918d0e9f3211d9ea83cb24af33883eb3"
 CANDIDATES = {"under-stage-pivot": "project-cycler-climb", "turret-wing": "project-cycler",
               "subwoofer-dasher": "project-cycler-climb", "low-turret": "project-cycler-climb"}
 

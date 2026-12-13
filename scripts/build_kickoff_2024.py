@@ -192,8 +192,8 @@ NATIVE_AREAS: list[str] = []
 
 
 def RECYCLE(sign: int) -> dict:
-    """A scored NOTE goes back to the scoring alliance's human player, who feeds it in again through its SOURCE."""
-    return {"afterScore": "supply:notes-source-area-" + ("blue" if sign > 0 else "red")}
+    """Scored SPEAKER/AMP NOTES leave play per §6.8; omit afterScore so the kernel intuits 'leave' natively."""
+    return {}
 
 
 def mirror(xy):

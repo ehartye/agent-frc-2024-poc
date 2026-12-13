@@ -22,6 +22,8 @@
     steel: [0.42, 0.54, 0.60],
     wall: [0.48, 0.62, 0.68],
     chute: [0.58, 0.57, 0.43],
+    chuteBlue: [0.30, 0.54, 0.80],
+    chuteRed: [0.70, 0.31, 0.32],
     rampBlue: [0.20, 0.40, 0.67],
     rampRed: [0.62, 0.22, 0.24],
     rampNeutral: [0.56, 0.55, 0.44],
@@ -56,6 +58,12 @@
     shotArc: [1.0, 0.56, 0.16],
     ruleOk: [0.25, 0.88, 0.64],
     ruleBad: [0.98, 0.22, 0.22],
+    mannequinBlue: [0.22, 0.56, 0.94],
+    mannequinRed: [0.86, 0.25, 0.24],
+    mannequinCrewBlue: [0.28, 0.42, 0.58],
+    mannequinCrewRed: [0.56, 0.30, 0.32],
+    mannequinSkin: [0.78, 0.82, 0.86],
+    mannequinBase: [0.20, 0.26, 0.32],
   };
 
   const PHASE_LABEL = {
@@ -79,13 +87,124 @@
   let playStartS = 0;
   let rafId = 0;
   let selectedEvent = null;
+  let selectedComponent = null;
   let stockIndexMap = new Map();
   let drag = null;
   let isMaximized = false;
   let arenaBounds = { minX: -8.3, maxX: 8.3, minY: -4.1, maxY: 4.1, cx: 0, cy: 0, hx: 8.6, hy: 4.4 };
   let glState = null;
   let sceneGL = null;
+  const fieldGlbCache = new Map();
+  let activeFieldGlb = null;
   let robotLabels = {};
+  let activeLoadController = null;
+  let activeLoadSeq = 0;
+
+  function expectedDecodedBytes(headers) {
+    if (!headers || typeof headers.get !== 'function') return 0;
+    const rawLen = Number(headers.get('x-raw-content-length') || 0);
+    if (Number.isFinite(rawLen) && rawLen > 0) return rawLen;
+    if (headers.get('content-encoding')) return 0;
+    const cl = Number(headers.get('content-length') || 0);
+    return Number.isFinite(cl) && cl > 0 ? cl : 0;
+  }
+
+  function formatTransferProgress(loadedBytes, totalBytes) {
+    const loaded = Math.max(0, Number(loadedBytes) || 0);
+    const total = Math.max(0, Number(totalBytes) || 0);
+    const toMb = b => (b / (1024 * 1024)).toFixed(1);
+    if (total > 0) {
+      const ratio = Math.min(1, loaded / total);
+      return {
+        pct: Math.min(88, Math.max(2, Math.round(ratio * 88))),
+        indeterminate: false,
+        detail: `${toMb(loaded)} / ${toMb(total)} MB streamed`,
+      };
+    }
+    return {
+      pct: null,
+      indeterminate: true,
+      detail: loaded > 0 ? `${toMb(loaded)} MB streamed` : 'Requesting recorded trace & field geometry…',
+    };
+  }
+
+  function setTransportBusy(busy) {
+    for (const id of ['play', 'back', 'next', 'timeline']) {
+      const el = $(id);
+      if (el) el.disabled = Boolean(busy);
+    }
+  }
+
+  function updateLoadOverlay({ eyebrow, stage, pct = null, indeterminate = false, detail = '' } = {}) {
+    const overlay = $('load-overlay');
+    if (overlay) {
+      overlay.hidden = false;
+      overlay.setAttribute('aria-busy', 'true');
+    }
+    if (eyebrow !== undefined && $('load-eyebrow')) $('load-eyebrow').textContent = eyebrow;
+    if (stage !== undefined && $('load-stage')) $('load-stage').textContent = stage;
+    if ($('load-pct')) $('load-pct').textContent = pct != null && !indeterminate ? `${pct}%` : '';
+    const track = $('load-track');
+    if (track) track.dataset.indeterminate = indeterminate ? 'true' : 'false';
+    const fill = $('load-fill');
+    if (fill) fill.style.width = pct != null && !indeterminate ? `${Math.max(0, Math.min(100, pct))}%` : '';
+    if (detail !== undefined && $('load-detail')) $('load-detail').textContent = detail;
+    if ($('frame-time') && stage) $('frame-time').textContent = detail ? `${stage} · ${detail}` : stage;
+  }
+
+  function hideLoadOverlay() {
+    const overlay = $('load-overlay');
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.setAttribute('aria-busy', 'false');
+    }
+    setTransportBusy(false);
+  }
+
+  function nextPaint() {
+    return new Promise(resolve => {
+      if (!HAS_DOM || typeof requestAnimationFrame !== 'function') return resolve();
+      requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
+  }
+
+  async function fetchBytesWithProgress(url, { signal, onProgress } = {}) {
+    const resp = await fetch(url, { signal });
+    if (!resp.ok) return { ok: false, status: resp.status, bytes: null };
+    const total = expectedDecodedBytes(resp.headers);
+    if (onProgress) onProgress(0, total);
+    if (!resp.body || typeof resp.body.getReader !== 'function') {
+      const buf = new Uint8Array(await resp.arrayBuffer());
+      if (onProgress) onProgress(buf.byteLength, total || buf.byteLength);
+      return { ok: true, status: resp.status, bytes: buf };
+    }
+    const reader = resp.body.getReader();
+    const chunks = [];
+    let loaded = 0;
+    let lastEmit = 0;
+    const nowFn = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value && value.byteLength) {
+        chunks.push(value);
+        loaded += value.byteLength;
+        const now = nowFn();
+        if (onProgress && now - lastEmit >= 45) {
+          lastEmit = now;
+          onProgress(loaded, total);
+        }
+      }
+    }
+    if (onProgress) onProgress(loaded, total || loaded);
+    const out = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) {
+      out.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return { ok: true, status: resp.status, bytes: out };
+  }
 
   // ---- Pure geometry, interpolation & timeline helpers (also exported for Node tests) ----
 
@@ -283,11 +402,292 @@
     }
     if (tAl === 'BLUE') return 'targetBlue';
     if (tAl === 'RED') return 'targetRed';
-    if (n.includes('chute') || n.includes('outpost') || n.includes('station') || n.includes('depot')) return 'chute';
-    if (n.includes('wall') || n.includes('perimeter') || n.includes('guard') || n.includes('barrier')) return 'wall';
+    if (n.includes('chute') || n.includes('outpost') || n.includes('station') || n.includes('depot')) {
+      return isBlue ? 'chuteBlue' : (isRed ? 'chuteRed' : 'chute');
+    }
+    if (n.includes('wall') || n.includes('perimeter') || n.includes('guard') || n.includes('barrier')) {
+      if ((isBlue || isRed) && !n.includes('perimeter') && !n.includes('guard') && !n.includes('barrier')) {
+        return isBlue ? 'structBlue' : 'structRed';
+      }
+      return 'wall';
+    }
     if (isBlue) return 'structBlue';
     if (isRed) return 'structRed';
     return 'steel';
+  }
+
+  function canonicalAllianceToken(raw) {
+    const tok = String(raw ?? '').trim().toLowerCase();
+    if (!tok || tok === 'not_applicable' || tok === 'na' || tok === 'null' || tok === 'undefined') return 'none';
+    return tok;
+  }
+
+  function normalizeWorldItemKey(m) {
+    const rawName = String(m?.name || '').trim();
+    const parts = rawName ? rawName.split(/\s+/) : [];
+    if (parts.length === 3) {
+      return `${parts[0].toLowerCase()} ${canonicalAllianceToken(parts[1])} ${parts[2]}`;
+    }
+    return `${String(m?.thing || rawName || '').toLowerCase()} ${canonicalAllianceToken(m?.alliance)} 1`;
+  }
+
+  function normalizeWorldThingSide(m) {
+    const rawName = String(m?.name || '').trim();
+    const parts = rawName ? rawName.split(/\s+/) : [];
+    if (parts.length === 3) {
+      return `${parts[0].toLowerCase()} ${canonicalAllianceToken(parts[1])}`;
+    }
+    return `${String(m?.thing || rawName || '').toLowerCase()} ${canonicalAllianceToken(m?.alliance)}`;
+  }
+
+  function parseFieldGlb(arrayBuffer, viewerMeshes = []) {
+    const buf = ArrayBuffer.isView(arrayBuffer) ? arrayBuffer.buffer : arrayBuffer;
+    const baseOff = ArrayBuffer.isView(arrayBuffer) ? arrayBuffer.byteOffset : 0;
+    const totalBytes = ArrayBuffer.isView(arrayBuffer) ? arrayBuffer.byteLength : (buf?.byteLength || 0);
+    if (!(buf instanceof ArrayBuffer) || totalBytes < 20) {
+      throw Error('Invalid glTF 2.0 binary header: buffer too small');
+    }
+    const dv = new DataView(buf, baseOff, totalBytes);
+    const magic = dv.getUint32(0, true);
+    const version = dv.getUint32(4, true);
+    const declaredLen = dv.getUint32(8, true);
+    if (magic !== 0x46546C67) throw Error(`Invalid glTF 2.0 magic: 0x${magic.toString(16)}`);
+    if (version !== 2) throw Error(`Unsupported glTF version: ${version}`);
+    const endOff = Math.min(totalBytes, declaredLen || totalBytes);
+
+    let gltf = null;
+    let binByteOffset = -1;
+    let binByteLength = 0;
+    let cursor = 12;
+    while (cursor + 8 <= endOff) {
+      const chunkLen = dv.getUint32(cursor, true);
+      const chunkType = dv.getUint32(cursor + 4, true);
+      const dataOff = cursor + 8;
+      if (dataOff + chunkLen > endOff) throw Error('Truncated glTF 2.0 chunk');
+      if (chunkType === 0x4E4F534A && !gltf) {
+        const jsonBytes = new Uint8Array(buf, baseOff + dataOff, chunkLen);
+        gltf = JSON.parse(new TextDecoder('utf-8').decode(jsonBytes));
+      } else if (chunkType === 0x004E4942 && binByteOffset < 0) {
+        binByteOffset = baseOff + dataOff;
+        binByteLength = chunkLen;
+      }
+      cursor = dataOff + chunkLen;
+    }
+    if (!gltf || typeof gltf !== 'object') throw Error('Missing glTF 2.0 JSON chunk');
+    if (binByteOffset < 0) throw Error('Missing glTF 2.0 BIN chunk');
+
+    const metaByKey = new Map();
+    for (const m of viewerMeshes || []) {
+      if (m?.body !== 'world') continue;
+      metaByKey.set(normalizeWorldItemKey(m), m);
+    }
+
+    const coveredKeys = new Set();
+    const coveredThingSides = new Set();
+    const accessors = Array.isArray(gltf.accessors) ? gltf.accessors : [];
+    const bufferViews = Array.isArray(gltf.bufferViews) ? gltf.bufferViews : [];
+    const meshes = Array.isArray(gltf.meshes) ? gltf.meshes : [];
+    const nodes = Array.isArray(gltf.nodes) ? gltf.nodes : [];
+
+    const NODE_RE = /^(.+)_(blue|red|none)_(\d+)(?:_(.+))?$/i;
+    const FLAT_NAME_RE = /(?:^|[.-])(?:tape|mark|starting-line|center-line)(?:$|[.-])/i;
+
+    const primJobs = [];
+    const groupTotals = new Map();
+
+    // Pass 1: classify nodes, record coveredKeys, skip carpet/flat markings, sum vertex & index counts
+    for (const node of nodes) {
+      if (node?.mesh == null) continue;
+      const mesh = meshes[node.mesh];
+      if (!mesh || !Array.isArray(mesh.primitives)) continue;
+      const rawName = String(node.name || mesh.name || '');
+      const m = NODE_RE.exec(rawName);
+      let ofName = rawName;
+      let al = 'none';
+      let itemKey = null;
+      if (m) {
+        ofName = m[1];
+        al = canonicalAllianceToken(m[2]);
+        const copy = m[3];
+        itemKey = `${ofName.toLowerCase()} ${al} ${copy}`;
+        coveredKeys.add(itemKey);
+        coveredThingSides.add(`${ofName.toLowerCase()} ${al}`);
+      }
+      const ofLower = ofName.toLowerCase();
+      if (ofLower.includes('carpet') || ofLower.endsWith('.floor') || FLAT_NAME_RE.test(ofName)) continue;
+
+      const meta = itemKey ? metaByKey.get(itemKey) : null;
+      const groupKey = classifyWorldGroup(meta || { thing: ofName, alliance: al.toUpperCase() });
+
+      for (const prim of mesh.primitives) {
+        if (prim?.mode != null && prim.mode !== 4) continue;
+        const posIdx = prim?.attributes?.POSITION;
+        const idxIdx = prim?.indices;
+        if (posIdx == null || idxIdx == null) continue;
+        const posAcc = accessors[posIdx];
+        const idxAcc = accessors[idxIdx];
+        if (!posAcc || !idxAcc) continue;
+        if (posAcc.componentType !== 5126 || posAcc.type !== 'VEC3') continue;
+        if ((idxAcc.componentType !== 5125 && idxAcc.componentType !== 5123) || idxAcc.type !== 'SCALAR') continue;
+
+        if (Array.isArray(posAcc.min) && posAcc.min.length >= 3 && Array.isArray(posAcc.max) && posAcc.max.length >= 3) {
+          const minZ = Number(posAcc.min[2]);
+          const maxZ = Number(posAcc.max[2]);
+          if (Number.isFinite(minZ) && Number.isFinite(maxZ) && maxZ <= 0.025 && (maxZ - minZ) <= 0.02) {
+            continue;
+          }
+        }
+
+        const posView = bufferViews[posAcc.bufferView];
+        const idxView = bufferViews[idxAcc.bufferView];
+        if (!posView || !idxView) continue;
+
+        const vertCount = Number(posAcc.count) || 0;
+        const idxCount = Number(idxAcc.count) || 0;
+        if (vertCount <= 0 || idxCount <= 0) continue;
+
+        const posOff = binByteOffset + (posView.byteOffset || 0) + (posAcc.byteOffset || 0);
+        const posStride = posView.byteStride || 12;
+        const idxElemBytes = idxAcc.componentType === 5125 ? 4 : 2;
+        const idxOff = binByteOffset + (idxView.byteOffset || 0) + (idxAcc.byteOffset || 0);
+        if (posOff + (vertCount - 1) * posStride + 12 > binByteOffset + binByteLength) continue;
+        if (idxOff + idxCount * idxElemBytes > binByteOffset + binByteLength) continue;
+
+        primJobs.push({
+          groupKey,
+          partKey: itemKey || rawName || 'field_part',
+          itemKey,
+          rawName,
+          ofName,
+          al,
+          meta,
+          posMin: Array.isArray(posAcc.min) && posAcc.min.length >= 3 ? posAcc.min.map(Number) : null,
+          posMax: Array.isArray(posAcc.max) && posAcc.max.length >= 3 ? posAcc.max.map(Number) : null,
+          posOff,
+          posStride,
+          vertCount,
+          idxOff,
+          idxCount,
+          idxType: idxAcc.componentType,
+        });
+
+        const tot = groupTotals.get(groupKey) || { vertCount: 0, idxCount: 0 };
+        tot.vertCount += vertCount;
+        tot.idxCount += idxCount;
+        groupTotals.set(groupKey, tot);
+      }
+    }
+
+    // Allocate typed arrays per tint group
+    const groups = {};
+    const cursors = new Map();
+    for (const [groupKey, tot] of groupTotals.entries()) {
+      groups[groupKey] = {
+        positions: new Float32Array(tot.vertCount * 3),
+        indices: new Uint32Array(tot.idxCount),
+        count: tot.idxCount,
+      };
+      cursors.set(groupKey, { baseVertex: 0, idxCursor: 0 });
+    }
+
+    // Pass 2: copy positions and offset indices directly into pre-allocated typed arrays
+    const partsByKey = new Map();
+    for (const job of primJobs) {
+      const grp = groups[job.groupKey];
+      const cur = cursors.get(job.groupKey);
+      const dstPos = grp.positions;
+      const baseVert = cur.baseVertex;
+      const idxStart = cur.idxCursor;
+
+      if (job.posStride === 12 && (job.posOff % 4) === 0) {
+        dstPos.set(new Float32Array(buf, job.posOff, job.vertCount * 3), baseVert * 3);
+      } else {
+        const pView = new DataView(buf);
+        let dst = baseVert * 3;
+        for (let v = 0; v < job.vertCount; v++) {
+          const p = job.posOff + v * job.posStride;
+          dstPos[dst++] = pView.getFloat32(p, true);
+          dstPos[dst++] = pView.getFloat32(p + 4, true);
+          dstPos[dst++] = pView.getFloat32(p + 8, true);
+        }
+      }
+
+      const dstIdx = grp.indices;
+      let outI = cur.idxCursor;
+      if (job.idxType === 5125 && (job.idxOff % 4) === 0) {
+        const srcIdx = new Uint32Array(buf, job.idxOff, job.idxCount);
+        for (let i = 0; i < job.idxCount; i++) dstIdx[outI++] = srcIdx[i] + baseVert;
+      } else if (job.idxType === 5123 && (job.idxOff % 2) === 0) {
+        const srcIdx = new Uint16Array(buf, job.idxOff, job.idxCount);
+        for (let i = 0; i < job.idxCount; i++) dstIdx[outI++] = srcIdx[i] + baseVert;
+      } else {
+        const iView = new DataView(buf);
+        const step = job.idxType === 5125 ? 4 : 2;
+        for (let i = 0; i < job.idxCount; i++) {
+          const val = step === 4 ? iView.getUint32(job.idxOff + i * 4, true) : iView.getUint16(job.idxOff + i * 2, true);
+          dstIdx[outI++] = val + baseVert;
+        }
+      }
+
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      if (job.posMin && job.posMax && job.posMin.every(Number.isFinite) && job.posMax.every(Number.isFinite)) {
+        [minX, minY, minZ] = job.posMin;
+        [maxX, maxY, maxZ] = job.posMax;
+      } else {
+        const startF = baseVert * 3;
+        const endF = startF + job.vertCount * 3;
+        for (let f = startF; f < endF; f += 3) {
+          const vx = dstPos[f], vy = dstPos[f + 1], vz = dstPos[f + 2];
+          if (vx < minX) minX = vx;
+          if (vy < minY) minY = vy;
+          if (vz < minZ) minZ = vz;
+          if (vx > maxX) maxX = vx;
+          if (vy > maxY) maxY = vy;
+          if (vz > maxZ) maxZ = vz;
+        }
+      }
+      let part = partsByKey.get(job.partKey);
+      if (!part) {
+        part = {
+          itemKey: job.partKey,
+          name: job.meta?.name || job.itemKey || job.rawName || job.ofName,
+          thing: job.meta?.thing || job.ofName || null,
+          glbNodes: job.rawName ? [job.rawName] : [],
+          kind: job.meta?.traversable ? 'ramp' : 'fixture',
+          alliance: job.meta?.alliance || (job.al && job.al !== 'none' ? job.al.toUpperCase() : null),
+          targetAlliance: job.meta?.targetAlliance || null,
+          band: Array.isArray(job.meta?.band) ? job.meta.band : null,
+          draws: [],
+          bbox: [minX, minY, minZ, maxX, maxY, maxZ],
+        };
+        partsByKey.set(job.partKey, part);
+      } else {
+        if (job.rawName && !part.glbNodes.includes(job.rawName)) part.glbNodes.push(job.rawName);
+        if (minX < part.bbox[0]) part.bbox[0] = minX;
+        if (minY < part.bbox[1]) part.bbox[1] = minY;
+        if (minZ < part.bbox[2]) part.bbox[2] = minZ;
+        if (maxX > part.bbox[3]) part.bbox[3] = maxX;
+        if (maxY > part.bbox[4]) part.bbox[4] = maxY;
+        if (maxZ > part.bbox[5]) part.bbox[5] = maxZ;
+      }
+      part.draws.push({ groupKey: job.groupKey, idxOffsetBytes: idxStart * 4, idxCount: job.idxCount });
+
+      cur.baseVertex += job.vertCount;
+      cur.idxCursor = outI;
+    }
+
+    const parts = Array.from(partsByKey.values()).map(p => ({
+      ...p,
+      glbNode: p.glbNodes[0] || null,
+      center: [
+        (p.bbox[0] + p.bbox[3]) * 0.5,
+        (p.bbox[1] + p.bbox[4]) * 0.5,
+        (p.bbox[2] + p.bbox[5]) * 0.5,
+      ],
+    }));
+
+    return { groups, coveredKeys, coveredThingSides, parts };
   }
 
   function lookupScoreTimeline(scoreTimeline, t, fallbackSummary) {
@@ -321,6 +721,65 @@
       if (intersect) inside = !inside;
     }
     return inside;
+  }
+
+  function screenPointToWorldRay(ndcX, ndcY, cam = camera, bounds = arenaBounds, w = 1, h = 1) {
+    const s = Math.sin(cam.azimuth), c = Math.cos(cam.azimuth);
+    const l = Math.sin(cam.elevation), a = Math.cos(cam.elevation);
+    const u = [-s, c, 0];
+    const v = [-l * c, -l * s, a];
+    const d = [-a * c, -a * s, -l];
+    const aspect = Math.max(1, Number(w) || 1) / Math.max(1, Number(h) || 1);
+    const baseScale = 0.92 * (Number(cam.zoom) || 1) / Math.max(bounds.hx, bounds.hy * aspect);
+    const sx = baseScale, sy = baseScale * aspect;
+    const px = (Number(cam.panX) || 0) + (Number(bounds.cx) || 0);
+    const py = (Number(cam.panY) || 0) + (Number(bounds.cy) || 0);
+    const uCoord = (Number(ndcX) || 0) / sx + (u[0] * px + u[1] * py);
+    const vCoord = ((Number(ndcY) || 0) + 0.04) / sy + (v[0] * px + v[1] * py);
+    const bx = uCoord * u[0] + vCoord * v[0];
+    const by = uCoord * u[1] + vCoord * v[1];
+    const bz = uCoord * u[2] + vCoord * v[2];
+    return {
+      origin: [bx - 50 * d[0], by - 50 * d[1], bz - 50 * d[2]],
+      dir: [d[0], d[1], d[2]],
+    };
+  }
+
+  function pickFloorZoneAtXY(x, y, zones) {
+    if (!Array.isArray(zones) || !zones.length) return null;
+    let best = null;
+    let bestArea = Infinity;
+    for (const z of zones) {
+      if (!Array.isArray(z?.plan) || z.plan.length < 3) continue;
+      if (!pointInPoly2D(x, y, z.plan)) continue;
+      const area = Math.abs(polygonArea2D(z.plan));
+      if (area < bestArea) {
+        bestArea = area;
+        best = z;
+      }
+    }
+    return best;
+  }
+
+  function rayHitsAabb(ray, bbox) {
+    if (!ray?.origin || !ray?.dir || !Array.isArray(bbox) || bbox.length < 6) return null;
+    let tmin = -Infinity, tmax = Infinity;
+    for (let i = 0; i < 3; i++) {
+      const o = ray.origin[i], d = ray.dir[i];
+      const lo = bbox[i], hi = bbox[i + 3];
+      if (Math.abs(d) < 1e-9) {
+        if (o < lo || o > hi) return null;
+      } else {
+        let t1 = (lo - o) / d;
+        let t2 = (hi - o) / d;
+        if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+        if (t1 > tmin) tmin = t1;
+        if (t2 < tmax) tmax = t2;
+        if (tmin > tmax) return null;
+      }
+    }
+    if (tmax < 0) return null;
+    return { t: tmin >= 0 ? tmin : tmax };
   }
 
   function circleLines(cx, cy, r, z, n = 48, predicate = null) {
@@ -393,24 +852,30 @@
     const a = Math.max(0, Math.min(1, Number(alpha) || 0));
     if (!c1 || a <= 0) return [c0[0], c0[1], c0[2]];
     if (!c0 || a >= 1) return [c1[0], c1[1], c1[2]];
+    if (c0[2] < -0.5 || c1[2] < -0.5) return [c0[0], c0[1], c0[2]];
     const dx = c1[0] - c0[0], dy = c1[1] - c0[1], dz = c1[2] - c0[2];
     if (Math.hypot(dx, dy, dz) > maxJumpM) return [c0[0], c0[1], c0[2]];
     return [c0[0] + dx * a, c0[1] + dy * a, c0[2] + dz * a];
   }
 
-  function computeDeliveryArc(startXYZ, targetXY, targetZ = 1.35, steps = 14) {
+  function computeDeliveryArc(startXYZ, targetXY, targetZ = 1.35, steps = 14, openingThrough = null) {
     if (!Array.isArray(startXYZ) || !Array.isArray(targetXY)) return [];
     const x0 = Number(startXYZ[0]) || 0, y0 = Number(startXYZ[1]) || 0, z0 = Number(startXYZ[2]) || 0.5;
     const tx = Number(targetXY[0]) || 0, ty = Number(targetXY[1]) || 0, tz = Number(targetZ) || 1.35;
     const distXY = Math.hypot(tx - x0, ty - y0);
-    const apexZ = Math.max(z0, tz) + Math.max(0.35, Math.min(1.6, distXY * 0.28));
+    const isFront = Array.isArray(openingThrough) && openingThrough.length >= 3 && Number(openingThrough[2]) >= -0.5;
+    const apexZ = isFront
+      ? Math.max(z0, tz) + Math.min(0.06, distXY * 0.02)
+      : Math.max(z0, tz) + Math.max(0.35, Math.min(1.6, distXY * 0.28));
     const n = Math.max(4, Math.round(steps));
     const pts = [];
     for (let i = 0; i <= n; i++) {
       const s = i / n;
       const x = x0 + (tx - x0) * s;
       const y = y0 + (ty - y0) * s;
-      const z = (1 - s) * z0 + s * tz + 4 * s * (1 - s) * (apexZ - 0.5 * (z0 + tz));
+      const z = isFront
+        ? (1 - s) * z0 + s * tz + 4 * s * (1 - s) * Math.min(0.10, distXY * 0.025)
+        : (1 - s) * z0 + s * tz + 4 * s * (1 - s) * (apexZ - 0.5 * (z0 + tz));
       pts.push([x, y, z]);
     }
     return pts;
@@ -467,6 +932,46 @@
       void main() { outColor = vec4(shade, 1.0); }`));
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+
+    const fieldProg = gl.createProgram();
+    gl.attachShader(fieldProg, compileShader(gl.VERTEX_SHADER, `#version 300 es
+      layout(location=0) in vec3 aPos;
+      uniform mat4 uView;
+      out vec3 vWorldPos;
+      void main() {
+        vWorldPos = aPos;
+        gl_Position = uView * vec4(aPos, 1.0);
+      }`));
+    gl.attachShader(fieldProg, compileShader(gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float;
+      in vec3 vWorldPos;
+      uniform vec3 uColor;
+      out vec4 outColor;
+      void main() {
+        vec3 g = cross(dFdx(vWorldPos), dFdy(vWorldPos));
+        vec3 n = length(g) > 1e-12 ? normalize(g) : vec3(0.0, 0.0, 1.0);
+        float light = 0.66 + 0.34 * max(0.0, dot(n, normalize(vec3(0.55, -0.58, 1.0))));
+        outColor = vec4(uColor * light, 1.0);
+      }`));
+    gl.linkProgram(fieldProg);
+    if (!gl.getProgramParameter(fieldProg, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(fieldProg));
+
+    const pickProg = gl.createProgram();
+    gl.attachShader(pickProg, compileShader(gl.VERTEX_SHADER, `#version 300 es
+      layout(location=0) in vec3 aPos;
+      uniform mat4 uView;
+      uniform mat4 uWorld;
+      void main() {
+        gl_Position = uView * uWorld * vec4(aPos, 1.0);
+      }`));
+    gl.attachShader(pickProg, compileShader(gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float;
+      uniform vec4 uPickColor;
+      out vec4 outColor;
+      void main() { outColor = uPickColor; }`));
+    gl.linkProgram(pickProg);
+    if (!gl.getProgramParameter(pickProg, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(pickProg));
+
     gl.useProgram(prog);
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -475,6 +980,88 @@
       world: gl.getUniformLocation(prog, 'world'),
       view: gl.getUniformLocation(prog, 'view'),
       tint: gl.getUniformLocation(prog, 'tint'),
+      fieldProg,
+      fieldView: gl.getUniformLocation(fieldProg, 'uView'),
+      fieldColor: gl.getUniformLocation(fieldProg, 'uColor'),
+      pickProg,
+      pickView: gl.getUniformLocation(pickProg, 'uView'),
+      pickWorld: gl.getUniformLocation(pickProg, 'uWorld'),
+      pickColor: gl.getUniformLocation(pickProg, 'uPickColor'),
+      pickFbo: null,
+      pickTex: null,
+      pickDepth: null,
+      pickW: 0,
+      pickH: 0,
+    };
+  }
+
+  function ensurePickFbo(w, h) {
+    if (!gl || !glState) return false;
+    if (glState.pickFbo && glState.pickW === w && glState.pickH === h) return true;
+    if (glState.pickFbo) gl.deleteFramebuffer(glState.pickFbo);
+    if (glState.pickTex) gl.deleteTexture(glState.pickTex);
+    if (glState.pickDepth) gl.deleteRenderbuffer(glState.pickDepth);
+    const fbo = gl.createFramebuffer();
+    const tex = gl.createTexture();
+    const depth = gl.createRenderbuffer();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, w, h);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+    glState.pickFbo = fbo;
+    glState.pickTex = tex;
+    glState.pickDepth = depth;
+    glState.pickW = w;
+    glState.pickH = h;
+    return true;
+  }
+
+  function encodePickId(id) {
+    return [(id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255, 1.0];
+  }
+
+  function decodePickPixel(px) {
+    return px[0] | (px[1] << 8) | (px[2] << 16);
+  }
+
+  function uploadFieldGlb(parsed) {
+    const gpuGroups = [];
+    const groupByKey = {};
+    if (gl && parsed?.groups) {
+      for (const [key, g] of Object.entries(parsed.groups)) {
+        if (!g.count) continue;
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, g.positions, gl.STATIC_DRAW);
+        const ibo = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.indices, gl.STATIC_DRAW);
+        const entry = {
+          key,
+          tint: COLOR[key] || COLOR.steel,
+          vbo,
+          ibo,
+          count: g.count,
+        };
+        gpuGroups.push(entry);
+        groupByKey[key] = entry;
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+    }
+    return {
+      gpuGroups,
+      groupByKey,
+      coveredKeys: parsed.coveredKeys,
+      coveredThingSides: parsed.coveredThingSides,
+      parts: parsed.parts || [],
     };
   }
 
@@ -704,28 +1291,138 @@
     }
 
     // Group world fixture meshes by tint category; extrude traversable ramps as symmetric 3D ridges
+    // Skip items already covered by a hydrated 3D field .glb so hybrid authored-only fixtures remain visible.
     const worldBuckets = {};
+    const worldItems = [];
     const addTo = (k, fn) => {
       if (!worldBuckets[k]) worldBuckets[k] = [];
-      fn(worldBuckets[k]);
+      const arr = worldBuckets[k];
+      const startVert = arr.length / 6;
+      fn(arr);
+      return { startVert, vertCount: arr.length / 6 - startVert };
     };
+    const computeMeshBbox = m => {
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      if (Array.isArray(m.plan) && m.plan.length >= 3 && Array.isArray(m.band)) {
+        for (const p of m.plan) {
+          const x = Number(p[0]), y = Number(p[1]);
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+        minZ = Number(m.band[0]) || 0;
+        maxZ = Math.max(minZ + 0.015, Number(m.band[1]) || 0.05);
+      } else if (m.pos && m.size) {
+        minX = m.pos[0] - m.size[0]; maxX = m.pos[0] + m.size[0];
+        minY = m.pos[1] - m.size[1]; maxY = m.pos[1] + m.size[1];
+        minZ = m.pos[2] - m.size[2]; maxZ = m.pos[2] + m.size[2];
+      }
+      return Number.isFinite(minX) ? [minX, minY, minZ, maxX, maxY, maxZ] : null;
+    };
+    const coveredKeys = activeFieldGlb?.coveredKeys || null;
+    const coveredThingSides = activeFieldGlb?.coveredThingSides || null;
     for (const m of trace.viewerMeshes || []) {
       if (m.body !== 'world') continue;
+      if (coveredKeys && coveredKeys.has(normalizeWorldItemKey(m))) continue;
+      if (coveredThingSides && !String(m?.name || '').includes(' ') && coveredThingSides.has(normalizeWorldThingSide(m))) continue;
       const key = classifyWorldGroup(m);
+      let span = null;
       if (Boolean(m.traversable) && Array.isArray(m.plan) && Array.isArray(m.band)) {
-        addTo(key, arr => buildRampPrismMesh(arr, m.plan, m.band, m.slopeDeg));
+        span = addTo(key, arr => buildRampPrismMesh(arr, m.plan, m.band, m.slopeDeg));
       } else if (Array.isArray(m.plan) && Array.isArray(m.band)) {
-        addTo(key, arr => pushExtrudedPolygon(arr, m.plan, m.band));
+        span = addTo(key, arr => pushExtrudedPolygon(arr, m.plan, m.band));
       } else if (m.pos && m.size) {
-        addTo(key, arr => pushExtrudedBox(arr, m.pos[0], m.pos[1], m.pos[2], m.size[0], m.size[1], m.size[2]));
+        span = addTo(key, arr => pushExtrudedBox(arr, m.pos[0], m.pos[1], m.pos[2], m.size[0], m.size[1], m.size[2]));
+      }
+      if (span && span.vertCount > 0) {
+        const bbox = computeMeshBbox(m);
+        worldItems.push({
+          source: 'world2d',
+          groupKey: key,
+          vertStart: span.startVert,
+          vertCount: span.vertCount,
+          itemKey: normalizeWorldItemKey(m),
+          name: m.name || m.thing || 'fixture',
+          thing: m.thing || null,
+          kind: m.traversable ? 'ramp' : 'fixture',
+          alliance: m.alliance || null,
+          targetAlliance: m.targetAlliance || null,
+          band: Array.isArray(m.band) ? m.band : null,
+          bbox,
+          center: bbox ? [(bbox[0] + bbox[3]) * 0.5, (bbox[1] + bbox[4]) * 0.5, (bbox[2] + bbox[5]) * 0.5] : (m.pos || [0, 0, 0]),
+        });
       }
     }
-    const worldGroups = Object.entries(worldBuckets).map(([key, verts]) => ({
-      key,
-      tint: COLOR[key] || COLOR.steel,
-      buf: track(makeBuf(verts)),
-      count: verts.length / 6,
-    }));
+    const worldGroupByKey = {};
+    const worldGroups = Object.entries(worldBuckets).map(([key, verts]) => {
+      const grp = {
+        key,
+        tint: COLOR[key] || COLOR.steel,
+        buf: track(makeBuf(verts)),
+        count: verts.length / 6,
+      };
+      worldGroupByKey[key] = grp;
+      return grp;
+    });
+
+    // Pickable triangles for scoring openings (outline polygon or 0.48 m disc around center)
+    const openingsPickVerts = [];
+    const openingItems = [];
+    for (const op of trace.fieldMarkings?.openings || []) {
+      const vertStart = openingsPickVerts.length / 6;
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      const extPt = p => {
+        if (p[0] < minX) minX = p[0];
+        if (p[1] < minY) minY = p[1];
+        if (p[2] < minZ) minZ = p[2];
+        if (p[0] > maxX) maxX = p[0];
+        if (p[1] > maxY) maxY = p[1];
+        if (p[2] > maxZ) maxZ = p[2];
+      };
+      if (Array.isArray(op.outline) && op.outline.length >= 3) {
+        const pts = op.outline.map(p => [Number(p[0]) || 0, Number(p[1]) || 0, (Number(p[2]) || 0) + 0.008]);
+        for (const p of pts) extPt(p);
+        for (let i = 1; i < pts.length - 1; i++) {
+          pushTri(openingsPickVerts, pts[0], pts[i], pts[i + 1]);
+          pushTri(openingsPickVerts, pts[0], pts[i + 1], pts[i]);
+        }
+      } else if (Array.isArray(op.center) && op.center.length >= 3) {
+        const cx = Number(op.center[0]) || 0, cy = Number(op.center[1]) || 0, cz = (Number(op.center[2]) || 0) + 0.01;
+        const r = 0.48, segs = 16;
+        extPt([cx - r, cy - r, cz]); extPt([cx + r, cy + r, cz]);
+        for (let i = 0; i < segs; i++) {
+          const a0 = 2 * Math.PI * i / segs, a1 = 2 * Math.PI * (i + 1) / segs;
+          const p1 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0), cz];
+          const p2 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1), cz];
+          pushTri(openingsPickVerts, [cx, cy, cz], p1, p2);
+          pushTri(openingsPickVerts, [cx, cy, cz], p2, p1);
+        }
+      }
+      const vertCount = openingsPickVerts.length / 6 - vertStart;
+      if (vertCount > 0) {
+        const bbox = Number.isFinite(minX) ? [minX, minY, minZ, maxX, maxY, maxZ] : null;
+        const opName = op.name || 'opening';
+        openingItems.push({
+          source: 'opening',
+          vertStart,
+          vertCount,
+          name: opName,
+          thing: opName.split(/\s+/)[0] || 'opening',
+          kind: 'opening',
+          alliance: op.alliance || null,
+          targetAlliance: op.targetAlliance || null,
+          outline: op.outline || null,
+          center: Array.isArray(op.center) && op.center.length >= 3
+            ? op.center.map(Number)
+            : (bbox ? [(bbox[0] + bbox[3]) * 0.5, (bbox[1] + bbox[4]) * 0.5, (bbox[2] + bbox[5]) * 0.5] : [0, 0, 0]),
+          bbox,
+        });
+      }
+    }
+    const openingsPickBuf = openingsPickVerts.length ? track(makeBuf(openingsPickVerts)) : null;
 
     // Articulated 3D Concept Bot sub-meshes per robot (multi-face intake, turret pivot, 2-axis hook)
     const firstPoses = trace.frames?.[0]?.robotPoses || {};
@@ -739,11 +1436,13 @@
       const maxH = Math.max(stowedH, Number(spec.maxHeightM) || stowedH);
       const alliance = String(spec.alliance || (rid.startsWith('R') ? 'RED' : 'BLUE')).toUpperCase();
 
+      const localTopCap = Math.max(0.23, stowedH - 0.055);
       const bumperV = [], chassisV = [], hopperV = [];
       pushExtrudedBox(bumperV, 0, 0, 0.095, hx + bmp, hy + bmp, 0.065);
       pushExtrudedBox(chassisV, 0, 0, 0.12, hx, hy, 0.09);
-      const hopH = Math.max(0.10, (stowedH - 0.22) * 0.5);
-      pushExtrudedBox(hopperV, -0.02, 0, 0.21 + hopH, hx * 0.82, hy * 0.80, hopH);
+      const hopTop = Math.max(0.23, Math.min(localTopCap - 0.015, stowedH - 0.065));
+      const hopH = Math.max(0.04, (hopTop - 0.19) * 0.5);
+      pushExtrudedBox(hopperV, -0.02, 0, 0.19 + hopH, hx * 0.82, hy * 0.80, hopH);
 
       const parts = [
         { role: 'bumper', tint: alliance === 'RED' ? COLOR.red : COLOR.blue, buf: track(makeBuf(bumperV)), count: bumperV.length / 6 },
@@ -777,32 +1476,44 @@
         });
       });
 
-      // Turret or fixed ranged launcher
+      // Turret or fixed ranged launcher (stowed strictly within localTopCap)
       if (spec.hasRanged !== false) {
         const turretV = [];
         const hasPivot = Array.isArray(spec.turretPivotM) && spec.turretPivotM.length >= 3;
+        const turretHz = 0.065;
         if (hasPivot) {
-          pushExtrudedBox(turretV, 0.04, 0, 0, hx * 0.42, hy * 0.34, 0.075);
+          pushExtrudedBox(turretV, 0.04, 0, 0, hx * 0.42, hy * 0.34, turretHz);
         } else {
-          pushExtrudedBox(turretV, 0.02, 0, stowedH * 0.92, hx * 0.42, hy * 0.36, 0.075);
+          const tz = Math.max(0.22, Math.min(localTopCap - turretHz, stowedH * 0.78));
+          pushExtrudedBox(turretV, 0.02, 0, tz, hx * 0.42, hy * 0.36, turretHz);
         }
         parts.push({
           role: 'turret',
-          pivot: hasPivot ? spec.turretPivotM : null,
+          pivot: hasPivot ? [spec.turretPivotM[0], spec.turretPivotM[1], Math.max(0.20, Math.min(Number(spec.turretPivotM[2]) || 0.35, localTopCap - turretHz))] : null,
           tint: COLOR.shooter,
           buf: track(makeBuf(turretV)),
           count: turretV.length / 6,
         });
       }
 
-      // 2-axis endgame hook
+      // 2-axis endgame hook (stowed strictly within localTopCap)
       if (spec.hasEndgame || spec.hook) {
         const hookV = [];
-        const hookSpec = spec.hook && Array.isArray(spec.hook.homeM) ? spec.hook : null;
+        const hookHz = 0.075;
+        const rawHook = spec.hook && Array.isArray(spec.hook.homeM) ? spec.hook : null;
+        const hookSpec = rawHook ? {
+          ...rawHook,
+          homeM: [
+            Number(rawHook.homeM[0]) || 0,
+            Number(rawHook.homeM[1]) || 0,
+            Math.max(0.20, Math.min(Number(rawHook.homeM[2]) || 0.35, localTopCap - hookHz)),
+          ],
+        } : null;
         if (hookSpec) {
-          pushExtrudedBox(hookV, 0, 0, 0, 0.045, hy * 0.38, 0.09);
+          pushExtrudedBox(hookV, 0, 0, 0, 0.045, hy * 0.38, hookHz);
         } else {
-          pushExtrudedBox(hookV, -hx * 0.55, 0, stowedH * 0.88, 0.04, hy * 0.45, 0.09);
+          const hz = Math.max(0.22, Math.min(localTopCap - hookHz, stowedH * 0.76));
+          pushExtrudedBox(hookV, -hx * 0.55, 0, hz, 0.04, hy * 0.45, hookHz);
         }
         parts.push({
           role: 'hook',
@@ -825,25 +1536,119 @@
       };
     }
 
-    // Typed 3D game-piece mesh library
-    const radius = Number(trace.pieceRadiusM) || 0.075;
-    const pieceShape = String(trace.pieceShape || 'sphere').toLowerCase();
-    let pieceMesh;
-    let pieceTint = COLOR.pieceDefault;
-    if (pieceShape === 'ring' || pieceShape === 'torus') {
-      pieceMesh = buildRingMesh(Math.max(radius, 0.15), Math.max(0.025, radius * 0.18));
-      pieceTint = COLOR.pieceRing;
-    } else if (pieceShape === 'cylinder' || pieceShape === 'tube') {
-      pieceMesh = buildCylinderMesh(Math.max(0.05, radius * 0.72), Math.max(0.24, radius * 3.2));
-      pieceTint = COLOR.pieceTube;
-    } else if (pieceShape === 'box' || pieceShape === 'cube') {
-      pieceMesh = buildBoxPieceMesh(radius, radius, radius);
-      pieceTint = COLOR.pieceAlt;
-    } else {
-      pieceMesh = buildSphereMesh(radius);
-      pieceTint = COLOR.pieceDefault;
+    // Typed per-kind 3D game-piece mesh library (supports multi-piece seasons via trace.pieceShapes + trace.stockKinds)
+    const buildPieceKindEntry = (shapeRaw, rRaw, hRaw, multiKind) => {
+      const sh = String(shapeRaw || 'sphere').toLowerCase();
+      const r = Math.max(0.03, Number(rRaw) || 0.075);
+      const h = Math.max(0.04, Number(hRaw) || (sh === 'ring' ? 0.05 : 2 * r));
+      let meshObj;
+      let tint = COLOR.pieceDefault;
+      if (sh === 'ring' || sh === 'torus') {
+        meshObj = buildRingMesh(Math.max(r, 0.15), Math.max(0.022, h * 0.48));
+        tint = COLOR.pieceRing;
+      } else if (sh === 'cylinder' || sh === 'tube' || sh === 'cone') {
+        meshObj = buildCylinderMesh(Math.max(0.04, r), Math.max(0.18, h));
+        tint = COLOR.pieceTube;
+      } else if (sh === 'box' || sh === 'cube') {
+        meshObj = buildBoxPieceMesh(r, r, h * 0.5);
+        tint = COLOR.pieceAlt;
+      } else {
+        meshObj = buildSphereMesh(r);
+        tint = (multiKind && r >= 0.14) ? [0.16, 0.80, 0.68] : COLOR.pieceDefault;
+      }
+      track(meshObj.buf);
+      return { mesh: meshObj, tint, shape: sh };
+    };
+    const rawShapes = (trace.pieceShapes && typeof trace.pieceShapes === 'object') ? trace.pieceShapes : {};
+    const shapeKeys = Object.keys(rawShapes);
+    const multiKind = shapeKeys.length > 1;
+    const pieceMeshesByKind = {};
+    for (const k of shapeKeys) {
+      const info = rawShapes[k] || {};
+      pieceMeshesByKind[k] = buildPieceKindEntry(info.shape, info.radiusM, info.heightM, multiKind);
     }
-    track(pieceMesh.buf);
+    const rawShapeFallback = buildPieceKindEntry(trace.pieceShape || 'sphere', trace.pieceRadiusM || 0.075, null, false);
+    const preferTypedDefault = shapeKeys.length > 0 && (
+      !trace.pieceShape
+      || (String(trace.pieceShape).toLowerCase() === 'sphere' && shapeKeys.every(k => String(rawShapes[k]?.shape || '').toLowerCase() !== 'sphere'))
+    );
+    const defaultPieceEntry = preferTypedDefault ? pieceMeshesByKind[shapeKeys[0]] : rawShapeFallback;
+    pieceMeshesByKind.__default__ = defaultPieceEntry;
+    const pieceMesh = defaultPieceEntry.mesh;
+    const pieceTint = defaultPieceEntry.tint;
+
+    // Rule-counted Drive Team & Human Player mannequins (1.72 m ergonomic silhouette, animated via frame.humanPoses)
+    const manLegsV = [], manTorsoHpV = [], manTorsoCarryV = [], manTorsoCrewV = [], manHeadV = [];
+    pushExtrudedBox(manLegsV, 0, -0.09, 0.43, 0.065, 0.065, 0.43);
+    pushExtrudedBox(manLegsV, 0, 0.09, 0.43, 0.065, 0.065, 0.43);
+    pushExtrudedBox(manTorsoHpV, 0, 0, 1.15, 0.10, 0.20, 0.29);
+    pushExtrudedBox(manTorsoHpV, 0.16, -0.23, 1.18, 0.15, 0.045, 0.045);
+    pushExtrudedBox(manTorsoHpV, 0.16, 0.23, 1.18, 0.15, 0.045, 0.045);
+    pushExtrudedBox(manTorsoCarryV, 0, 0, 1.15, 0.10, 0.20, 0.29);
+    pushExtrudedBox(manTorsoCarryV, 0.22, -0.22, 1.28, 0.18, 0.048, 0.048);
+    pushExtrudedBox(manTorsoCarryV, 0.22, 0.22, 1.28, 0.18, 0.048, 0.048);
+    pushExtrudedBox(manTorsoCrewV, 0, 0, 1.15, 0.10, 0.20, 0.29);
+    pushExtrudedBox(manTorsoCrewV, 0.07, -0.23, 1.06, 0.07, 0.045, 0.18);
+    pushExtrudedBox(manTorsoCrewV, 0.07, 0.23, 1.06, 0.07, 0.045, 0.18);
+    pushExtrudedBox(manHeadV, 0, 0, 1.57, 0.095, 0.095, 0.105);
+    const mannequinMeshes = {
+      legs: { buf: track(makeBuf(manLegsV)), count: manLegsV.length / 6 },
+      torsoHp: { buf: track(makeBuf(manTorsoHpV)), count: manTorsoHpV.length / 6 },
+      torsoCarry: { buf: track(makeBuf(manTorsoCarryV)), count: manTorsoCarryV.length / 6 },
+      torsoCrew: { buf: track(makeBuf(manTorsoCrewV)), count: manTorsoCrewV.length / 6 },
+      head: { buf: track(makeBuf(manHeadV)), count: manHeadV.length / 6 },
+    };
+    const mannequins = [];
+    for (const hm of trace.humanMannequins || []) {
+      if (!Array.isArray(hm?.pos) || hm.pos.length < 2) continue;
+      const yaw = Number(hm.yawRad) || 0;
+      const c = Math.cos(yaw * 0.5), s = Math.sin(yaw * 0.5);
+      const al = String(hm.alliance || 'BLUE').toUpperCase();
+      const isHp = String(hm.role || '') === 'human_player';
+      const carryEntry = (hm.pieceKind && pieceMeshesByKind[hm.pieceKind]) || defaultPieceEntry;
+      mannequins.push({
+        id: hm.id || null,
+        alliance: al,
+        role: hm.role || null,
+        station: hm.station || null,
+        pieceKind: hm.pieceKind || null,
+        heightM: Number(hm.heightM) || 1.72,
+        basePos: [Number(hm.pos[0]) || 0, Number(hm.pos[1]) || 0, Number(hm.pos[2]) || 0],
+        baseYaw: yaw,
+        model: quatToMat(Number(hm.pos[0]) || 0, Number(hm.pos[1]) || 0, Number(hm.pos[2]) || 0, c, 0, 0, s),
+        isHp,
+        torsoTint: isHp
+          ? (al === 'RED' ? COLOR.mannequinRed : COLOR.mannequinBlue)
+          : (al === 'RED' ? COLOR.mannequinCrewRed : COLOR.mannequinCrewBlue),
+        pieceCarryMesh: carryEntry.mesh,
+        pieceCarryTint: carryEntry.tint,
+      });
+    }
+
+    const pickTable = [null];
+    for (const part of activeFieldGlb?.parts || []) {
+      pickTable.push({ source: 'glb', ...part });
+    }
+    for (const item of worldItems) {
+      pickTable.push(item);
+    }
+    for (const item of openingItems) {
+      pickTable.push(item);
+    }
+    mannequins.forEach((hm, idx) => {
+      pickTable.push({
+        source: 'mannequin',
+        mannequinIdx: idx,
+        id: hm.id,
+        name: hm.id || `mannequin ${idx + 1}`,
+        thing: hm.role || 'mannequin',
+        kind: 'mannequin',
+        alliance: hm.alliance,
+        role: hm.role,
+        station: hm.station,
+        center: [hm.basePos[0], hm.basePos[1], hm.basePos[2] + hm.heightM],
+      });
+    });
 
     return {
       buffersToFree,
@@ -852,9 +1657,15 @@
       blue: { buf: track(makeBuf(blueLines)), count: blueLines.length / 6 },
       red: { buf: track(makeBuf(redLines)), count: redLines.length / 6 },
       worldGroups,
+      worldGroupByKey,
+      openingsPickBuf,
+      pickTable,
       robotMeshes,
+      mannequinMeshes,
+      mannequins,
       pieceMesh,
       pieceTint,
+      pieceMeshesByKind,
       instancesBuf: track(gl.createBuffer()),
       overlayBuf: track(gl.createBuffer()),
       trailBuf: track(gl.createBuffer()),
@@ -893,25 +1704,93 @@
     return { i0, i1, alpha };
   }
 
+  function interpolateHumanPose(baseMan, f0, f1, alpha) {
+    const bp = Array.isArray(baseMan?.pos) ? baseMan.pos : [0, 0, 0];
+    const baseZ = Number(bp[2]) || 0;
+    const byaw = Number(baseMan?.yawRad) || 0;
+    const id = baseMan?.id;
+    const p0 = id ? f0?.humanPoses?.[id] : null;
+    const p1 = id ? f1?.humanPoses?.[id] : null;
+    if (!Array.isArray(p0) && !Array.isArray(p1)) {
+      return [Number(bp[0]) || 0, Number(bp[1]) || 0, baseZ, byaw, 0];
+    }
+    const norm = (p) => {
+      if (p.length >= 5) {
+        return [Number(p[0]) || 0, Number(p[1]) || 0, Number(p[2]) || 0, Number(p[3]) || 0, Number(p[4]) || 0];
+      }
+      if (p.length === 4) {
+        return [Number(p[0]) || 0, Number(p[1]) || 0, baseZ, Number(p[2]) || 0, Number(p[3]) || 0];
+      }
+      return [Number(p[0]) || 0, Number(p[1]) || 0, baseZ, byaw, 0];
+    };
+    const a = norm(Array.isArray(p0) ? p0 : p1);
+    const b = Array.isArray(p1) ? norm(p1) : a;
+    const t = Math.max(0, Math.min(1, Number(alpha) || 0));
+    const x = a[0] + (b[0] - a[0]) * t;
+    const y = a[1] + (b[1] - a[1]) * t;
+    const z = a[2] + (b[2] - a[2]) * t;
+    const y0 = a[3];
+    const y1 = b[3];
+    const dy = Math.atan2(Math.sin(y1 - y0), Math.cos(y1 - y0));
+    const yaw = y0 + dy * t;
+    const carrying = (t < 0.5 ? a : b)[4];
+    return [x, y, z, yaw, carrying];
+  }
+
   function buildInterpolatedFrame(t) {
     const { i0, i1, alpha } = findFrameBracket(t);
     const f0 = trace.frames[i0];
     const f1 = trace.frames[i1];
     const aiFrame = trace.aiFrames?.[Math.min(i0, (trace.aiFrames?.length || 1) - 1)] || null;
+    const buildHumans = (a) => {
+      if (!trace.humanMannequins?.length) return undefined;
+      const out = {};
+      for (const hm of trace.humanMannequins) {
+        if (hm?.id) out[hm.id] = interpolateHumanPose(hm, f0, f1, a);
+      }
+      return out;
+    };
     if (i0 === i1 || alpha <= 1e-5) {
-      return { frame: { ...f0, t }, aiFrame, i0 };
+      const humanPoses = buildHumans(0);
+      return { frame: humanPoses ? { ...f0, t, humanPoses } : { ...f0, t }, aiFrame, i0 };
     }
     const robotPoses = {};
     for (const [rid, p0] of Object.entries(f0.robotPoses || {})) {
       robotPoses[rid] = interpolatePose(p0, f1.robotPoses?.[rid], alpha);
     }
+    const frameDt = Math.max(0.04, (Number(f1?.t) || 0) - (Number(f0?.t) || 0));
+    const maxJumpM = Math.max(1.8, 18.0 * frameDt);
     const c0s = f0.centersM || [];
     const c1s = f1.centersM || [];
     const centersM = new Array(c0s.length);
     for (let i = 0; i < c0s.length; i++) {
-      centersM[i] = interpolatePiece(c0s[i], c1s[i], alpha);
+      centersM[i] = interpolatePiece(c0s[i], c1s[i], alpha, maxJumpM);
     }
-    return { frame: { t, robotPoses, centersM }, aiFrame, i0 };
+    let pieceQuats = null;
+    if (f0.pieceQuats || f1.pieceQuats) {
+      pieceQuats = {};
+      const q0Map = f0.pieceQuats || {};
+      const q1Map = f1.pieceQuats || {};
+      for (const key of Object.keys(q0Map)) {
+        const qa = q0Map[key], qb = q1Map[key];
+        if (qa && qb) {
+          const dot = qa[0] * qb[0] + qa[1] * qb[1] + qa[2] * qb[2] + qa[3] * qb[3];
+          const sg = dot < 0 ? -1 : 1;
+          const qw = qa[0] + (sg * qb[0] - qa[0]) * alpha;
+          const qx = qa[1] + (sg * qb[1] - qa[1]) * alpha;
+          const qy = qa[2] + (sg * qb[2] - qa[2]) * alpha;
+          const qz = qa[3] + (sg * qb[3] - qa[3]) * alpha;
+          const n = Math.hypot(qw, qx, qy, qz) || 1;
+          pieceQuats[key] = [qw / n, qx / n, qy / n, qz / n];
+        } else if (qa) {
+          pieceQuats[key] = qa;
+        }
+      }
+    }
+    const humanPoses = buildHumans(alpha);
+    const outFrame = pieceQuats ? { t, robotPoses, centersM, pieceQuats } : { t, robotPoses, centersM };
+    if (humanPoses) outFrame.humanPoses = humanPoses;
+    return { frame: outFrame, aiFrame, i0 };
   }
 
   function sideOpen(side, aiFrame, t) {
@@ -982,6 +1861,7 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0.078, 0.153, 0.275, 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(glState.prog);
     gl.uniformMatrix4fv(glState.view, false, view);
     resetInstancing();
 
@@ -1004,7 +1884,31 @@
       gl.drawArrays(gl.LINES, 0, layer.count);
     }
 
-    // Native 3D field structures with live target dimming
+    // Hydrated indexed 3D field CAD groups with GPU dFdx/dFdy flat normals and live target dimming
+    if (activeFieldGlb?.gpuGroups?.length) {
+      gl.useProgram(glState.fieldProg);
+      gl.uniformMatrix4fv(glState.fieldView, false, view);
+      gl.disableVertexAttribArray(1);
+      gl.disableVertexAttribArray(2);
+      gl.enableVertexAttribArray(0);
+      for (const grp of activeFieldGlb.gpuGroups) {
+        if (!grp.count) continue;
+        let tint = grp.tint;
+        if (grp.key === 'targetBlue' && !blueOpen) tint = COLOR.targetBlueDim;
+        if (grp.key === 'targetRed' && !redOpen) tint = COLOR.targetRedDim;
+        gl.uniform3fv(glState.fieldColor, tint);
+        gl.bindBuffer(gl.ARRAY_BUFFER, grp.vbo);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grp.ibo);
+        gl.drawElements(gl.TRIANGLES, grp.count, gl.UNSIGNED_INT, 0);
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+      gl.useProgram(glState.prog);
+      gl.uniformMatrix4fv(glState.view, false, view);
+      resetInstancing();
+    }
+
+    // Native 3D field structures with live target dimming (or hybrid 2.5D items not in field .glb)
     for (const grp of sceneGL.worldGroups) {
       if (!grp.count) continue;
       let tint = grp.tint;
@@ -1013,6 +1917,51 @@
       bindSurface(grp.buf);
       setMat(IDENTITY, tint);
       gl.drawArrays(gl.TRIANGLES, 0, grp.count);
+    }
+
+    // Rule-counted Drive Team & Human Player mannequins (animated per frame via frame.humanPoses)
+    if (sceneGL.mannequins?.length && sceneGL.mannequinMeshes) {
+      resetInstancing();
+      const mm = sceneGL.mannequinMeshes;
+      for (const hm of sceneGL.mannequins) {
+        const hp = hm.id ? frame.humanPoses?.[hm.id] : null;
+        let model = hm.model;
+        let carrying = false;
+        let px = hm.basePos[0], py = hm.basePos[1], pz = hm.basePos[2], pyaw = hm.baseYaw;
+        if (Array.isArray(hp) && hp.length >= 4) {
+          px = Number(hp[0]) || 0;
+          py = Number(hp[1]) || 0;
+          if (hp.length >= 5) {
+            pz = Number(hp[2]) || 0;
+            pyaw = Number(hp[3]) || 0;
+            carrying = (Number(hp[4]) || 0) >= 0.5;
+          } else {
+            pyaw = Number(hp[2]) || 0;
+            carrying = (Number(hp[3]) || 0) >= 0.5;
+          }
+          model = quatToMat(px, py, pz, Math.cos(pyaw * 0.5), 0, 0, Math.sin(pyaw * 0.5));
+        }
+        bindSurface(mm.legs.buf);
+        setMat(model, COLOR.mannequinBase);
+        gl.drawArrays(gl.TRIANGLES, 0, mm.legs.count);
+        const tb = carrying ? mm.torsoCarry : (hm.isHp ? mm.torsoHp : mm.torsoCrew);
+        bindSurface(tb.buf);
+        setMat(model, hm.torsoTint);
+        gl.drawArrays(gl.TRIANGLES, 0, tb.count);
+        bindSurface(mm.head.buf);
+        setMat(model, COLOR.mannequinSkin);
+        gl.drawArrays(gl.TRIANGLES, 0, mm.head.count);
+        const carryMesh = hm.pieceCarryMesh || sceneGL.pieceMesh;
+        if (carrying && carryMesh) {
+          const hx = px + 0.34 * Math.cos(pyaw);
+          const hy = py + 0.34 * Math.sin(pyaw);
+          const hz = pz + 1.24;
+          const pm = quatToMat(hx, hy, hz, Math.cos(pyaw * 0.5), 0, 0, Math.sin(pyaw * 0.5));
+          bindSurface(carryMesh.buf);
+          setMat(pm, hm.pieceCarryTint || sceneGL.pieceTint);
+          gl.drawArrays(gl.TRIANGLES, 0, carryMesh.count);
+        }
+      }
     }
 
     // Elevated 3D opening rims + target circles dimming with sideOpen(side)
@@ -1033,6 +1982,115 @@
         verts.push(...circleLines(op.center[0], op.center[1], 0.48, op.center[2] + 0.01, 36));
       }
       if (verts.length) drawLinesGL(verts, IDENTITY, tint, gl.LINES);
+    }
+
+    // Selected field component 3D highlight & projected pin label
+    const pinEl = $('component-pin');
+    if (selectedComponent) {
+      let pinPos = selectedComponent.center || null;
+      if (selectedComponent.source === 'glb' && activeFieldGlb?.groupByKey) {
+        gl.enable(gl.POLYGON_OFFSET_FILL);
+        gl.polygonOffset(-1.5, -1.5);
+        gl.useProgram(glState.fieldProg);
+        gl.uniformMatrix4fv(glState.fieldView, false, view);
+        gl.uniform3fv(glState.fieldColor, COLOR.selected);
+        gl.disableVertexAttribArray(1);
+        gl.disableVertexAttribArray(2);
+        gl.enableVertexAttribArray(0);
+        for (const d of selectedComponent.draws || []) {
+          const grp = activeFieldGlb.groupByKey[d.groupKey];
+          if (!grp) continue;
+          gl.bindBuffer(gl.ARRAY_BUFFER, grp.vbo);
+          gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grp.ibo);
+          gl.drawElements(gl.TRIANGLES, d.idxCount, gl.UNSIGNED_INT, d.idxOffsetBytes);
+        }
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+        gl.disable(gl.POLYGON_OFFSET_FILL);
+        gl.useProgram(glState.prog);
+        gl.uniformMatrix4fv(glState.view, false, view);
+        resetInstancing();
+        if (selectedComponent.bbox) {
+          const [x0, y0, z0, x1, y1, z1] = selectedComponent.bbox;
+          const cx = (x0 + x1) * 0.5, cy = (y0 + y1) * 0.5;
+          const wire = wireBoxVerts((x1 - x0) * 0.5 + 0.015, (y1 - y0) * 0.5 + 0.015, z0, z1 + 0.015);
+          drawLinesGL(wire, quatToMat(cx, cy, 0, 1, 0, 0, 0), COLOR.selected, gl.LINES);
+          pinPos = [cx, cy, z1 + 0.14];
+        }
+      } else if (selectedComponent.source === 'world2d') {
+        const grp = sceneGL.worldGroupByKey?.[selectedComponent.groupKey];
+        if (grp) {
+          gl.enable(gl.POLYGON_OFFSET_FILL);
+          gl.polygonOffset(-1.5, -1.5);
+          bindSurface(grp.buf);
+          resetInstancing();
+          setMat(IDENTITY, COLOR.selected);
+          gl.drawArrays(gl.TRIANGLES, selectedComponent.vertStart, selectedComponent.vertCount);
+          gl.disable(gl.POLYGON_OFFSET_FILL);
+        }
+        if (selectedComponent.bbox) {
+          const [x0, y0, z0, x1, y1, z1] = selectedComponent.bbox;
+          const cx = (x0 + x1) * 0.5, cy = (y0 + y1) * 0.5;
+          const wire = wireBoxVerts((x1 - x0) * 0.5 + 0.015, (y1 - y0) * 0.5 + 0.015, z0, z1 + 0.015);
+          drawLinesGL(wire, quatToMat(cx, cy, 0, 1, 0, 0, 0), COLOR.selected, gl.LINES);
+          pinPos = [cx, cy, z1 + 0.14];
+        }
+      } else if (selectedComponent.source === 'opening') {
+        const verts = [];
+        if (Array.isArray(selectedComponent.outline) && selectedComponent.outline.length >= 3) {
+          for (let i = 0; i < selectedComponent.outline.length; i++) {
+            const a = selectedComponent.outline[i], b = selectedComponent.outline[(i + 1) % selectedComponent.outline.length];
+            verts.push(a[0], a[1], a[2] + 0.018, 0, 0, 1, b[0], b[1], b[2] + 0.018, 0, 0, 1);
+          }
+        }
+        if (Array.isArray(selectedComponent.center) && selectedComponent.center.length >= 3) {
+          verts.push(...circleLines(selectedComponent.center[0], selectedComponent.center[1], 0.52, selectedComponent.center[2] + 0.02, 48));
+          pinPos = [selectedComponent.center[0], selectedComponent.center[1], selectedComponent.center[2] + 0.18];
+        }
+        if (verts.length) drawLinesGL(verts, IDENTITY, COLOR.selected, gl.LINES);
+      } else if (selectedComponent.source === 'mannequin') {
+        const hm = sceneGL.mannequins?.[selectedComponent.mannequinIdx];
+        const mm = sceneGL.mannequinMeshes;
+        if (hm && mm) {
+          const hp = hm.id ? frame.humanPoses?.[hm.id] : null;
+          let px = hm.basePos[0], py = hm.basePos[1], pz = hm.basePos[2], pyaw = hm.baseYaw;
+          let carrying = false;
+          if (Array.isArray(hp) && hp.length >= 4) {
+            px = Number(hp[0]) || 0; py = Number(hp[1]) || 0;
+            if (hp.length >= 5) { pz = Number(hp[2]) || 0; pyaw = Number(hp[3]) || 0; carrying = (Number(hp[4]) || 0) >= 0.5; }
+            else { pyaw = Number(hp[2]) || 0; carrying = (Number(hp[3]) || 0) >= 0.5; }
+          }
+          const model = quatToMat(px, py, pz, Math.cos(pyaw * 0.5), 0, 0, Math.sin(pyaw * 0.5));
+          gl.enable(gl.POLYGON_OFFSET_FILL);
+          gl.polygonOffset(-1.5, -1.5);
+          resetInstancing();
+          const tb = carrying ? mm.torsoCarry : (hm.isHp ? mm.torsoHp : mm.torsoCrew);
+          for (const part of [mm.legs, tb, mm.head]) {
+            bindSurface(part.buf);
+            setMat(model, COLOR.selected);
+            gl.drawArrays(gl.TRIANGLES, 0, part.count);
+          }
+          gl.disable(gl.POLYGON_OFFSET_FILL);
+          pinPos = [px, py, pz + (hm.heightM || 1.72) + 0.16];
+        }
+      } else if (selectedComponent.source === 'zone' && Array.isArray(selectedComponent.plan)) {
+        drawLinesGL([
+          ...polyLines(selectedComponent.plan, 0.016, true),
+          ...polyLines(selectedComponent.plan, 0.036, true),
+        ], IDENTITY, COLOR.selected, gl.LINES);
+      }
+      if (pinEl && Array.isArray(pinPos) && pinPos.length >= 3) {
+        const sx = 50 + 50 * (view[0] * pinPos[0] + view[4] * pinPos[1] + view[8] * pinPos[2] + view[12]);
+        const sy = 50 - 50 * (view[1] * pinPos[0] + view[5] * pinPos[1] + view[9] * pinPos[2] + view[13]);
+        pinEl.hidden = false;
+        pinEl.style.left = `${Math.max(6, Math.min(94, sx))}%`;
+        pinEl.style.top = `${Math.max(8, Math.min(92, sy))}%`;
+        pinEl.textContent = selectedComponent.name;
+      } else if (pinEl) {
+        pinEl.hidden = true;
+      }
+    } else if (pinEl) {
+      pinEl.hidden = true;
     }
 
     // Ballistic scoring zone overlay for inspected robot
@@ -1099,10 +2157,13 @@
         gl.drawArrays(gl.TRIANGLES, 0, part.count);
       }
 
-      // Rule limit wireframe strictly driven by native liveViolations
+      // Rule limit wireframe strictly driven by native liveViolations (sized to actual robot height when compliant)
       const hasViol = violNow.some(v => v.robot === rid || v.actor === rid || (!v.robot && !v.actor && rids.length === 1));
       if (showRules) {
-        const boxH = phaseMaxH ?? rm.maxH;
+        const curLift = Math.max(0, Number(st.liftExtM || (st.latched ? 0.20 : 0)));
+        const actualLocalH = Math.max(0.23, rm.stowedH - 0.05) + curLift;
+        const capH = phaseMaxH ?? rm.maxH;
+        const boxH = hasViol ? capH : Math.min(capH, actualLocalH);
         const boxV = wireBoxVerts(rm.hx, rm.hy, 0, boxH);
         drawLinesGL(boxV, model, hasViol ? COLOR.ruleBad : COLOR.ruleOk, gl.LINES);
       }
@@ -1129,7 +2190,7 @@
           const relZ = Number(spec.outputs?.[0]?.releaseHeightM) || rm.stowedH;
           const op = (trace.fieldMarkings?.openings || []).find(o => String(o.targetAlliance || o.alliance || '').toUpperCase() === rm.alliance);
           const targetZ = Number(op?.center?.[2]) || 1.35;
-          const arcPts = computeDeliveryArc([px, py, pz + relZ], st.targetXY, targetZ);
+          const arcPts = computeDeliveryArc([px, py, pz + relZ], st.targetXY, targetZ, 14, op?.through || null);
           const arcV = [];
           for (const pt of arcPts) arcV.push(pt[0], pt[1], pt[2], 0, 0, 1);
           drawLinesGL(arcV, IDENTITY, COLOR.shotArc, gl.LINE_STRIP);
@@ -1150,36 +2211,68 @@
       }
     }
 
-    // Instanced 3D game pieces
+    // Instanced 3D game pieces (grouped per kind; quaternion-oriented for tumbling non-spheres)
     const centers = frame.centersM || [];
     if (centers.length) {
-      const flat = new Float32Array(centers.length * 3);
+      const stockKinds = Array.isArray(trace.stockKinds) ? trace.stockKinds : [];
+      const pQuats = frame.pieceQuats || null;
+      const byKind = new Map();
+      const oriented = [];
       for (let i = 0; i < centers.length; i++) {
-        flat[i * 3] = centers[i][0];
-        flat[i * 3 + 1] = centers[i][1];
-        flat[i * 3 + 2] = centers[i][2];
+        const pt = centers[i];
+        if (!pt || pt[2] < -0.5) continue;
+        const k = (stockKinds[i] && sceneGL.pieceMeshesByKind?.[stockKinds[i]]) ? stockKinds[i] : '__default__';
+        const q = pQuats ? pQuats[String(i)] : null;
+        if (q && q.length >= 4) {
+          oriented.push([k, pt, q]);
+        } else {
+          let arr = byKind.get(k);
+          if (!arr) { arr = []; byKind.set(k, arr); }
+          arr.push(pt[0], pt[1], pt[2]);
+        }
       }
-      bindSurface(sceneGL.pieceMesh.buf);
-      gl.bindBuffer(gl.ARRAY_BUFFER, sceneGL.instancesBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, flat, gl.DYNAMIC_DRAW);
-      gl.enableVertexAttribArray(2);
-      gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 12, 0);
-      gl.vertexAttribDivisor(2, 1);
-      setMat(IDENTITY, sceneGL.pieceTint);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, sceneGL.pieceMesh.count, centers.length);
-      resetInstancing();
+      for (const [k, coords] of byKind.entries()) {
+        const visibleCount = coords.length / 3;
+        if (!visibleCount) continue;
+        const entry = sceneGL.pieceMeshesByKind?.[k] || { mesh: sceneGL.pieceMesh, tint: sceneGL.pieceTint };
+        bindSurface(entry.mesh.buf);
+        gl.bindBuffer(gl.ARRAY_BUFFER, sceneGL.instancesBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(coords), gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(2);
+        gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 12, 0);
+        gl.vertexAttribDivisor(2, 1);
+        setMat(IDENTITY, entry.tint);
+        gl.drawArraysInstanced(gl.TRIANGLES, 0, entry.mesh.count, visibleCount);
+        resetInstancing();
+      }
+      if (oriented.length) {
+        resetInstancing();
+        for (const [k, pt, q] of oriented) {
+          const entry = sceneGL.pieceMeshesByKind?.[k] || { mesh: sceneGL.pieceMesh, tint: sceneGL.pieceTint };
+          bindSurface(entry.mesh.buf);
+          setMat(quatToMat(pt[0], pt[1], pt[2], q[0], q[1], q[2], q[3]), entry.tint);
+          gl.drawArrays(gl.TRIANGLES, 0, entry.mesh.count);
+        }
+      }
 
       // Highlight selected event piece at 1.28x in highlight yellow + 3D LINE_STRIP trail
       if (selectedEvent) {
         const idx = selectedEvent.stockIndex ?? (selectedEvent.piece ? stockIndexMap.get(selectedEvent.piece) : null);
         if (idx != null && idx >= 0 && idx < centers.length) {
           const p = centers[idx];
-          const hlModel = quatToMat(p[0], p[1], p[2], 1, 0, 0, 0);
-          for (const k of [0, 1, 2, 4, 5, 6, 8, 9, 10]) hlModel[k] *= 1.28;
-          bindSurface(sceneGL.pieceMesh.buf);
-          setMat(hlModel, COLOR.selected);
-          gl.drawArrays(gl.TRIANGLES, 0, sceneGL.pieceMesh.count);
-          drawSelectedTrail(idx, p, t);
+          if (p && p[2] >= -0.5) {
+            const k = (stockKinds[idx] && sceneGL.pieceMeshesByKind?.[stockKinds[idx]]) ? stockKinds[idx] : '__default__';
+            const entry = sceneGL.pieceMeshesByKind?.[k] || { mesh: sceneGL.pieceMesh, tint: sceneGL.pieceTint };
+            const q = pQuats ? pQuats[String(idx)] : null;
+            const hlModel = q && q.length >= 4
+              ? quatToMat(p[0], p[1], p[2], q[0], q[1], q[2], q[3])
+              : quatToMat(p[0], p[1], p[2], 1, 0, 0, 0);
+            for (const j of [0, 1, 2, 4, 5, 6, 8, 9, 10]) hlModel[j] *= 1.28;
+            bindSurface(entry.mesh.buf);
+            setMat(hlModel, COLOR.selected);
+            gl.drawArrays(gl.TRIANGLES, 0, entry.mesh.count);
+            drawSelectedTrail(idx, p, t);
+          }
         }
       }
     }
@@ -1207,8 +2300,25 @@
       ctx2d.fillStyle = rid.startsWith('R') ? '#c73636' : '#1d5fd1';
       ctx2d.fillRect(px(pose[0]) - 10, py(pose[1]) - 10, 20, 20);
     }
+    for (const hm of trace.humanMannequins || []) {
+      if (!Array.isArray(hm?.pos)) continue;
+      const hp = hm.id ? frame.humanPoses?.[hm.id] : null;
+      const mx = Array.isArray(hp) ? hp[0] : hm.pos[0];
+      const my = Array.isArray(hp) ? hp[1] : hm.pos[1];
+      const carrying = Array.isArray(hp) && (Number(hp.length >= 5 ? hp[4] : (hp.length === 4 ? hp[3] : 0)) || 0) >= 0.5;
+      ctx2d.fillStyle = String(hm.alliance || '').toUpperCase() === 'RED' ? '#d94848' : '#3b82f6';
+      ctx2d.beginPath();
+      ctx2d.arc(px(mx), py(my), hm.role === 'human_player' ? 4 : 3, 0, Math.PI * 2);
+      ctx2d.fill();
+      if (carrying) {
+        ctx2d.strokeStyle = '#facc15';
+        ctx2d.lineWidth = 1.5;
+        ctx2d.stroke();
+      }
+    }
     ctx2d.fillStyle = '#facc15';
     for (const pt of frame.centersM || []) {
+      if (!pt || pt[2] < -0.5) continue;
       ctx2d.beginPath();
       ctx2d.arc(px(pt[0]), py(pt[1]), 3, 0, Math.PI * 2);
       ctx2d.fill();
@@ -1345,6 +2455,206 @@
       });
       phasesEl.append(btn);
     }
+  }
+
+  function formatComponentMeta(comp) {
+    if (!comp) return '';
+    const bits = [];
+    if (comp.kind) bits.push(comp.kind);
+    if (comp.thing && comp.thing !== comp.name) bits.push(`thing: ${comp.thing}`);
+    if (comp.alliance && String(comp.alliance).toLowerCase() !== 'none') bits.push(String(comp.alliance).toUpperCase());
+    if (comp.targetAlliance) bits.push(`target: ${String(comp.targetAlliance).toUpperCase()}`);
+    if (comp.station) bits.push(`station: ${comp.station}`);
+    if (Array.isArray(comp.band) && comp.band.length >= 2) {
+      bits.push(`Z ${Number(comp.band[0]).toFixed(2)}–${Number(comp.band[1]).toFixed(2)} m`);
+    } else if (Array.isArray(comp.bbox) && comp.bbox.length >= 6) {
+      bits.push(`Z ${comp.bbox[2].toFixed(2)}–${comp.bbox[5].toFixed(2)} m`);
+    }
+    if (comp.glbNode && comp.glbNode !== comp.name) bits.push(`mesh: ${comp.glbNode}`);
+    return bits.join(' · ');
+  }
+
+  function selectFieldComponent(comp) {
+    selectedComponent = comp || null;
+    const box = $('field-selection');
+    const idEl = $('field-sel-id');
+    const metaEl = $('field-sel-meta');
+    const pinEl = $('component-pin');
+    const headingEl = $('focus-heading');
+    const detailEl = $('detail');
+    if (!selectedComponent) {
+      if (box) box.hidden = true;
+      if (pinEl) pinEl.hidden = true;
+      if (!selectedEvent) {
+        if (headingEl) headingEl.textContent = 'Inspect an event';
+        if (detailEl) detailEl.textContent = 'Select a shot, placement, or violation to follow the recorded piece.';
+      }
+      draw();
+      return;
+    }
+    const metaText = formatComponentMeta(selectedComponent);
+    if (box) box.hidden = false;
+    if (idEl) idEl.textContent = selectedComponent.name;
+    if (metaEl) metaEl.textContent = metaText || selectedComponent.source;
+    if (headingEl) headingEl.textContent = `Field component · ${selectedComponent.kind || 'field'}`;
+    if (detailEl) detailEl.textContent = metaText ? `${selectedComponent.name} — ${metaText}` : selectedComponent.name;
+    draw();
+  }
+
+  function pickFieldComponentAt(clientX, clientY) {
+    if (!canvas || !trace) return;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, rect.width), h = Math.max(1, rect.height);
+    const cx = clientX - rect.left, cy = clientY - rect.top;
+    if (cx < 0 || cy < 0 || cx > w || cy > h) return;
+    const ndcX = (cx / w) * 2 - 1;
+    const ndcY = 1 - (cy / h) * 2;
+
+    if (gl && glState && sceneGL && sceneGL.pickTable?.length > 1) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const fbW = Math.max(1, Math.round(w * dpr));
+      const fbH = Math.max(1, Math.round(h * dpr));
+      if (canvas.width !== fbW || canvas.height !== fbH) {
+        canvas.width = fbW;
+        canvas.height = fbH;
+      }
+      if (ensurePickFbo(fbW, fbH)) {
+        const px = Math.max(0, Math.min(fbW - 1, Math.floor(cx * dpr)));
+        const py = Math.max(0, Math.min(fbH - 1, fbH - 1 - Math.floor(cy * dpr)));
+        const view = viewMatrix(w, h);
+        const { frame } = buildInterpolatedFrame(clockS);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, glState.pickFbo);
+        gl.viewport(0, 0, fbW, fbH);
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(px, py, 1, 1);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(glState.pickProg);
+        gl.uniformMatrix4fv(glState.pickView, false, view);
+        gl.uniformMatrix4fv(glState.pickWorld, false, IDENTITY);
+        gl.disableVertexAttribArray(1);
+        gl.disableVertexAttribArray(2);
+        gl.enableVertexAttribArray(0);
+
+        const mm = sceneGL.mannequinMeshes;
+        for (let id = 1; id < sceneGL.pickTable.length; id++) {
+          const item = sceneGL.pickTable[id];
+          if (!item) continue;
+          gl.uniform4fv(glState.pickColor, encodePickId(id));
+          if (item.source === 'glb' && activeFieldGlb?.groupByKey) {
+            for (const d of item.draws || []) {
+              const grp = activeFieldGlb.groupByKey[d.groupKey];
+              if (!grp) continue;
+              gl.bindBuffer(gl.ARRAY_BUFFER, grp.vbo);
+              gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 12, 0);
+              gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grp.ibo);
+              gl.drawElements(gl.TRIANGLES, d.idxCount, gl.UNSIGNED_INT, d.idxOffsetBytes);
+            }
+          } else if (item.source === 'world2d') {
+            const grp = sceneGL.worldGroupByKey?.[item.groupKey];
+            if (!grp) continue;
+            gl.bindBuffer(gl.ARRAY_BUFFER, grp.buf);
+            gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+            gl.drawArrays(gl.TRIANGLES, item.vertStart, item.vertCount);
+          } else if (item.source === 'opening' && sceneGL.openingsPickBuf) {
+            gl.bindBuffer(gl.ARRAY_BUFFER, sceneGL.openingsPickBuf);
+            gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+            gl.drawArrays(gl.TRIANGLES, item.vertStart, item.vertCount);
+          } else if (item.source === 'mannequin' && mm) {
+            const hm = sceneGL.mannequins?.[item.mannequinIdx];
+            if (!hm) continue;
+            const hp = hm.id ? frame.humanPoses?.[hm.id] : null;
+            let mx = hm.basePos[0], my = hm.basePos[1], mz = hm.basePos[2], myaw = hm.baseYaw;
+            let carrying = false;
+            if (Array.isArray(hp) && hp.length >= 4) {
+              mx = Number(hp[0]) || 0; my = Number(hp[1]) || 0;
+              if (hp.length >= 5) { mz = Number(hp[2]) || 0; myaw = Number(hp[3]) || 0; carrying = (Number(hp[4]) || 0) >= 0.5; }
+              else { myaw = Number(hp[2]) || 0; carrying = (Number(hp[3]) || 0) >= 0.5; }
+            }
+            const model = quatToMat(mx, my, mz, Math.cos(myaw * 0.5), 0, 0, Math.sin(myaw * 0.5));
+            gl.uniformMatrix4fv(glState.pickWorld, false, model);
+            const tb = carrying ? mm.torsoCarry : (hm.isHp ? mm.torsoHp : mm.torsoCrew);
+            for (const part of [mm.legs, tb, mm.head]) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, part.buf);
+              gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+              gl.drawArrays(gl.TRIANGLES, 0, part.count);
+            }
+            gl.uniformMatrix4fv(glState.pickWorld, false, IDENTITY);
+          }
+        }
+
+        const pixel = new Uint8Array(4);
+        gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+        gl.disable(gl.SCISSOR_TEST);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+        const pickedId = decodePickPixel(pixel);
+        if (pickedId > 0 && sceneGL.pickTable[pickedId]) {
+          selectFieldComponent(sceneGL.pickTable[pickedId]);
+          return;
+        }
+      }
+    }
+
+    // Ray fallback: floor zone picking (or AABB picking when WebGL2 is unavailable)
+    const ray = screenPointToWorldRay(ndcX, ndcY, camera, arenaBounds, w, h);
+    if (!gl) {
+      let bestHit = null, bestT = Infinity;
+      for (const m of trace.viewerMeshes || []) {
+        if (m.body !== 'world') continue;
+        let bbox = null;
+        if (Array.isArray(m.plan) && m.plan.length >= 3 && Array.isArray(m.band)) {
+          const xs = m.plan.map(p => Number(p[0])), ys = m.plan.map(p => Number(p[1]));
+          bbox = [Math.min(...xs), Math.min(...ys), Number(m.band[0]) || 0, Math.max(...xs), Math.max(...ys), Number(m.band[1]) || 0.05];
+        } else if (m.pos && m.size) {
+          bbox = [m.pos[0] - m.size[0], m.pos[1] - m.size[1], m.pos[2] - m.size[2], m.pos[0] + m.size[0], m.pos[1] + m.size[1], m.pos[2] + m.size[2]];
+        }
+        const hit = bbox ? rayHitsAabb(ray, bbox) : null;
+        if (hit && hit.t < bestT) {
+          bestT = hit.t;
+          bestHit = {
+            source: 'world2d',
+            name: m.name || m.thing || 'fixture',
+            thing: m.thing || null,
+            kind: m.traversable ? 'ramp' : 'fixture',
+            alliance: m.alliance || null,
+            targetAlliance: m.targetAlliance || null,
+            band: m.band || null,
+            bbox,
+            center: [(bbox[0] + bbox[3]) * 0.5, (bbox[1] + bbox[4]) * 0.5, (bbox[2] + bbox[5]) * 0.5],
+          };
+        }
+      }
+      if (bestHit) {
+        selectFieldComponent(bestHit);
+        return;
+      }
+    }
+
+    if (Math.abs(ray.dir[2]) > 1e-6) {
+      const sFloor = -ray.origin[2] / ray.dir[2];
+      if (sFloor >= 0) {
+        const wx = ray.origin[0] + sFloor * ray.dir[0];
+        const wy = ray.origin[1] + sFloor * ray.dir[1];
+        const zone = pickFloorZoneAtXY(wx, wy, trace.fieldMarkings?.zones);
+        if (zone) {
+          const zName = zone.name || 'zone';
+          selectFieldComponent({
+            source: 'zone',
+            name: zName,
+            thing: zName.split(/\s+/)[0] || 'zone',
+            kind: 'zone',
+            alliance: zone.alliance || null,
+            plan: zone.plan,
+            center: [wx, wy, 0.04],
+          });
+          return;
+        }
+      }
+    }
+    selectFieldComponent(null);
   }
 
   function selectEvent(ev, btnEl) {
@@ -1587,119 +2897,220 @@
     const run = manifest.runs[idx];
     if (!run) return;
     pause();
+    if (activeLoadController) {
+      try { activeLoadController.abort(); } catch {}
+    }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    activeLoadController = controller;
+    const seq = ++activeLoadSeq;
+    const signal = controller?.signal;
+
     currentRunIdx = idx;
     if ($('run')) $('run').value = String(idx);
     if ($('max-run')) $('max-run').value = String(idx);
+    if ($('load-error')) $('load-error').hidden = true;
+    setTransportBusy(true);
 
-    const [traceResp, nativeResp] = await Promise.all([
-      fetch(assetUrl(run.trace)),
-      run.native ? fetch(assetUrl(run.native)).catch(() => null) : Promise.resolve(null),
-    ]);
-    if (!traceResp.ok) throw Error(`HTTP ${traceResp.status} loading ${run.trace}`);
-    trace = await traceResp.json();
-    nativeData = nativeResp && nativeResp.ok ? await nativeResp.json() : null;
-    computeArenaBounds();
-    sceneGL = buildSceneGL();
-    selectedEvent = null;
-    stockIndexMap = new Map((trace.orderedStock || []).map((id, i) => [id, i]));
-    const lastFrameT = Number(trace.frames?.[trace.frames.length - 1]?.t || 0);
-    durationS = Math.max(Number(trace.durationS || 0), lastFrameT);
-    clockS = 0;
+    const modeEyebrow = run.mode === 'physics3d' ? '3D physics simulation' : 'Kinematic simulation';
+    const runLabel = run.title || run.id || 'Loading simulation…';
+    updateLoadOverlay({
+      eyebrow: modeEyebrow,
+      stage: runLabel,
+      pct: null,
+      indeterminate: true,
+      detail: 'Requesting recorded trace & field geometry…',
+    });
 
-    if ($('scope')) $('scope').textContent = `${run.title || trace.title} · ${trace.scope || 'rehearsal'} · mode: ${trace.summary?.mode || run.mode}`;
-    if ($('timeline')) {
-      $('timeline').min = '0';
-      $('timeline').max = String(Math.max(1, Math.round(durationS * 1000)));
-      $('timeline').value = '0';
-    }
-    if ($('raw')) $('raw').href = assetUrl(run.trace);
-    if (run.native && $('native')) $('native').href = assetUrl(run.native);
+    try {
+      const cadSha = run.fieldCadSha256 || manifest?.fieldCadSha256 || null;
+      const validCadSha = /^[0-9a-f]{64}$/.test(cadSha || '') ? cadSha : null;
+      const needGlbFetch = Boolean(gl && validCadSha && !fieldGlbCache.has(validCadSha));
 
-    const whyEl = $('run-why');
-    if (whyEl) {
-      if (run.why) { whyEl.hidden = false; whyEl.textContent = `Why this match matters: ${run.why}`; }
-      else { whyEl.hidden = true; }
-    }
-    const capText = run.caption || manifest.caption;
-    const capEl = $('viewer-caption');
-    if (capEl) {
-      if (capText) { capEl.hidden = false; capEl.textContent = String(capText); }
-      else { capEl.hidden = true; }
-    }
-    const proj = run.projectScore || manifest.projectScore;
-    const projBox = $('project-scoreboard');
-    if (projBox) {
-      if (proj && typeof proj === 'object') {
-        projBox.hidden = false;
-        if ($('project-score-label')) $('project-score-label').textContent = proj.label || 'Project score';
-        if ($('project-score-basis')) $('project-score-basis').textContent = proj.basis || '';
-        if ($('project-blue')) $('project-blue').textContent = String(proj.blue ?? 0);
-        if ($('project-red')) $('project-red').textContent = String(proj.red ?? 0);
-      } else {
-        projBox.hidden = true;
-      }
-    }
+      const loaded = [0, 0, 0];
+      const totals = [0, 0, 0];
+      const reportStream = slot => (bytesLoaded, bytesTotal) => {
+        if (seq !== activeLoadSeq) return;
+        loaded[slot] = bytesLoaded;
+        if (bytesTotal > 0) totals[slot] = bytesTotal;
+        const sumLoaded = loaded[0] + loaded[1] + loaded[2];
+        const sumTotal = totals[0] > 0 ? totals[0] + totals[1] + totals[2] : 0;
+        const prog = formatTransferProgress(sumLoaded, sumTotal);
+        updateLoadOverlay({ eyebrow: modeEyebrow, stage: runLabel, ...prog });
+      };
 
-    // Robot labels & selector
-    const botSel = $('inspect-bot');
-    const maxBotSel = $('max-bot');
-    const labelsWrap = $('robot-labels');
-    const rids = Object.keys(trace.frames?.[0]?.robotPoses || {});
-    labelsWrap.replaceChildren();
-    robotLabels = {};
-    const optHtml = rids.map(id => {
-      const spec = trace.robotSpecs?.[id];
-      const roleSuffix = spec?.roleLabel ? ` (${spec.roleLabel})` : '';
-      const lbl = spec?.name && spec.name !== id ? `${id} · ${spec.name}${roleSuffix}` : id;
-      return `<option value="${id}">${lbl}</option>`;
-    }).join('');
-    botSel.innerHTML = optHtml;
-    if (maxBotSel) maxBotSel.innerHTML = optHtml;
-    for (const id of rids) {
-      const el = document.createElement('span');
-      el.className = 'robot-label ' + (id.startsWith('R') ? 'red' : 'blue');
-      el.textContent = id;
-      labelsWrap.append(el);
-      robotLabels[id] = el;
-    }
-    if (preferredBot && rids.includes(preferredBot)) {
-      botSel.value = preferredBot;
-      if (maxBotSel) maxBotSel.value = preferredBot;
-    }
-    updateZoneToggleState(botSel.value);
+      const [traceRes, nativeRes, glbRes] = await Promise.all([
+        fetchBytesWithProgress(assetUrl(run.trace), { signal, onProgress: reportStream(0) }),
+        run.native ? fetchBytesWithProgress(assetUrl(run.native), { signal, onProgress: reportStream(1) }).catch(err => {
+          if (err?.name === 'AbortError') throw err;
+          return null;
+        }) : Promise.resolve(null),
+        needGlbFetch ? fetchBytesWithProgress('/__field-cache/' + validCadSha + '/viewer-field.glb', { signal, onProgress: reportStream(2) }).catch(err => {
+          if (err?.name === 'AbortError') throw err;
+          return null;
+        }) : Promise.resolve(null),
+      ]);
+      if (seq !== activeLoadSeq || signal?.aborted) return;
+      if (!traceRes.ok) throw Error(`HTTP ${traceRes.status} loading ${run.trace}`);
 
-    // Candidate chips for this run
-    const candWrap = $('run-candidates');
-    if (candWrap) {
-      const cands = Array.isArray(run.candidates) ? run.candidates : (Array.isArray(trace.candidates) ? trace.candidates : []);
-      if (cands.length) {
-        candWrap.hidden = false;
-        candWrap.innerHTML = cands.map(c => {
-          const slots = Array.isArray(c.slots) ? c.slots : [];
-          const primarySlot = slots[0] || '';
-          const active = primarySlot && botSel.value === primarySlot;
-          return `<button type="button" class="cand-chip${active ? ' active' : ''}" data-slot="${primarySlot}">${c.name || c.id} (${slots.join(', ')})</button>`;
-        }).join('');
-        for (const btn of candWrap.querySelectorAll('button[data-slot]')) {
-          btn.addEventListener('click', () => {
-            if (btn.dataset.slot && rids.includes(btn.dataset.slot)) {
-              botSel.value = btn.dataset.slot;
-              updateZoneToggleState(botSel.value);
-              syncUrlQuery(run.id, botSel.value);
-              draw();
-            }
-          });
+      updateLoadOverlay({
+        eyebrow: modeEyebrow,
+        stage: 'Unpacking recorded frames & referee ledger…',
+        pct: 92,
+        indeterminate: false,
+        detail: runLabel,
+      });
+      await nextPaint();
+      if (seq !== activeLoadSeq || signal?.aborted) return;
+
+      const decoder = new TextDecoder();
+      trace = JSON.parse(decoder.decode(traceRes.bytes));
+      nativeData = nativeRes && nativeRes.ok && nativeRes.bytes ? JSON.parse(decoder.decode(nativeRes.bytes)) : null;
+
+      updateLoadOverlay({
+        eyebrow: modeEyebrow,
+        stage: 'Building 3D arena & robot meshes…',
+        pct: 97,
+        indeterminate: false,
+        detail: `${trace.frames?.length || 0} frames ready`,
+      });
+      await nextPaint();
+      if (seq !== activeLoadSeq || signal?.aborted) return;
+
+      if (gl && validCadSha) {
+        if (fieldGlbCache.has(validCadSha)) {
+          activeFieldGlb = fieldGlbCache.get(validCadSha);
+        } else if (glbRes && glbRes.ok && glbRes.bytes) {
+          try {
+            const ab = glbRes.bytes.buffer.slice(glbRes.bytes.byteOffset, glbRes.bytes.byteOffset + glbRes.bytes.byteLength);
+            const parsed = parseFieldGlb(ab, trace.viewerMeshes);
+            activeFieldGlb = uploadFieldGlb(parsed);
+            fieldGlbCache.set(validCadSha, activeFieldGlb);
+          } catch {
+            activeFieldGlb = null;
+            fieldGlbCache.set(validCadSha, null);
+          }
+        } else {
+          activeFieldGlb = null;
+          fieldGlbCache.set(validCadSha, null);
         }
       } else {
-        candWrap.hidden = true;
+        activeFieldGlb = null;
+      }
+      computeArenaBounds();
+      sceneGL = buildSceneGL();
+      selectedEvent = null;
+      selectedComponent = null;
+      if ($('field-selection')) $('field-selection').hidden = true;
+      if ($('component-pin')) $('component-pin').hidden = true;
+      stockIndexMap = new Map((trace.orderedStock || []).map((id, i) => [id, i]));
+      const lastFrameT = Number(trace.frames?.[trace.frames.length - 1]?.t || 0);
+      durationS = Math.max(Number(trace.durationS || 0), lastFrameT);
+      clockS = 0;
+
+      if ($('scope')) $('scope').textContent = `${run.title || trace.title} · ${trace.scope || 'rehearsal'} · mode: ${trace.summary?.mode || run.mode}`;
+      if ($('timeline')) {
+        $('timeline').min = '0';
+        $('timeline').max = String(Math.max(1, Math.round(durationS * 1000)));
+        $('timeline').value = '0';
+      }
+      if ($('raw')) $('raw').href = assetUrl(run.trace);
+      if (run.native && $('native')) $('native').href = assetUrl(run.native);
+
+      const whyEl = $('run-why');
+      if (whyEl) {
+        if (run.why) { whyEl.hidden = false; whyEl.textContent = `Why this match matters: ${run.why}`; }
+        else { whyEl.hidden = true; }
+      }
+      const capText = run.caption || manifest.caption;
+      const capEl = $('viewer-caption');
+      if (capEl) {
+        if (capText) { capEl.hidden = false; capEl.textContent = String(capText); }
+        else { capEl.hidden = true; }
+      }
+      const proj = run.projectScore || manifest.projectScore;
+      const projBox = $('project-scoreboard');
+      if (projBox) {
+        if (proj && typeof proj === 'object') {
+          projBox.hidden = false;
+          if ($('project-score-label')) $('project-score-label').textContent = proj.label || 'Project score';
+          if ($('project-score-basis')) $('project-score-basis').textContent = proj.basis || '';
+          if ($('project-blue')) $('project-blue').textContent = String(proj.blue ?? 0);
+          if ($('project-red')) $('project-red').textContent = String(proj.red ?? 0);
+        } else {
+          projBox.hidden = true;
+        }
+      }
+
+      // Robot labels & selector
+      const botSel = $('inspect-bot');
+      const maxBotSel = $('max-bot');
+      const labelsWrap = $('robot-labels');
+      const rids = Object.keys(trace.frames?.[0]?.robotPoses || {});
+      labelsWrap.replaceChildren();
+      robotLabels = {};
+      const optHtml = rids.map(id => {
+        const spec = trace.robotSpecs?.[id];
+        const roleSuffix = spec?.roleLabel ? ` (${spec.roleLabel})` : '';
+        const lbl = spec?.name && spec.name !== id ? `${id} · ${spec.name}${roleSuffix}` : id;
+        return `<option value="${id}">${lbl}</option>`;
+      }).join('');
+      botSel.innerHTML = optHtml;
+      if (maxBotSel) maxBotSel.innerHTML = optHtml;
+      for (const id of rids) {
+        const el = document.createElement('span');
+        el.className = 'robot-label ' + (id.startsWith('R') ? 'red' : 'blue');
+        el.textContent = id;
+        labelsWrap.append(el);
+        robotLabels[id] = el;
+      }
+      if (preferredBot && rids.includes(preferredBot)) {
+        botSel.value = preferredBot;
+        if (maxBotSel) maxBotSel.value = preferredBot;
+      }
+      updateZoneToggleState(botSel.value);
+
+      // Candidate chips for this run
+      const candWrap = $('run-candidates');
+      if (candWrap) {
+        const cands = Array.isArray(run.candidates) ? run.candidates : (Array.isArray(trace.candidates) ? trace.candidates : []);
+        if (cands.length) {
+          candWrap.hidden = false;
+          candWrap.innerHTML = cands.map(c => {
+            const slots = Array.isArray(c.slots) ? c.slots : [];
+            const primarySlot = slots[0] || '';
+            const active = primarySlot && botSel.value === primarySlot;
+            return `<button type="button" class="cand-chip${active ? ' active' : ''}" data-slot="${primarySlot}">${c.name || c.id} (${slots.join(', ')})</button>`;
+          }).join('');
+          for (const btn of candWrap.querySelectorAll('button[data-slot]')) {
+            btn.addEventListener('click', () => {
+              if (btn.dataset.slot && rids.includes(btn.dataset.slot)) {
+                botSel.value = btn.dataset.slot;
+                updateZoneToggleState(botSel.value);
+                syncUrlQuery(run.id, botSel.value);
+                draw();
+              }
+            });
+          }
+        } else {
+          candWrap.hidden = true;
+        }
+      }
+
+      renderPhasesBar();
+      renderEventsList();
+      renderRefereePanel();
+      syncUrlQuery(run.id, botSel.value);
+      draw();
+      if (seq === activeLoadSeq) hideLoadOverlay();
+    } catch (err) {
+      if (err?.name === 'AbortError' || seq !== activeLoadSeq) return;
+      hideLoadOverlay();
+      const el = $('load-error');
+      if (el) {
+        el.hidden = false;
+        el.textContent = `Could not load simulation: ${err.message}`;
       }
     }
-
-    renderPhasesBar();
-    renderEventsList();
-    renderRefereePanel();
-    syncUrlQuery(run.id, botSel.value);
-    draw();
   }
 
   function setCameraMode(overhead, reset = false) {
@@ -1726,6 +3137,15 @@
 
   async function init() {
     try {
+      updateLoadOverlay({
+        eyebrow: 'Simulation stream',
+        stage: 'Loading match manifest…',
+        pct: null,
+        indeterminate: true,
+        detail: 'Connecting to replay archive…',
+      });
+      if ($('load-error')) $('load-error').hidden = true;
+      setTransportBusy(true);
       if (gl) glState = initWebGL();
       const resp = await fetch(assetUrl('manifest.json'));
       if (!resp.ok) throw Error(`HTTP ${resp.status} loading manifest.json`);
@@ -1779,21 +3199,51 @@
       $('top')?.addEventListener('click', () => setCameraMode(true, false));
       $('reset-cam')?.addEventListener('click', () => setCameraMode(camera.overhead, true));
       $('maximize')?.addEventListener('click', () => setMaximized(!isMaximized));
+      $('field-sel-clear')?.addEventListener('click', () => selectFieldComponent(null));
+      $('field-sel-copy')?.addEventListener('click', async () => {
+        if (!selectedComponent?.name) return;
+        const btn = $('field-sel-copy');
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(selectedComponent.name);
+          }
+          if (btn) {
+            btn.textContent = 'Copied';
+            setTimeout(() => { if (btn) btn.textContent = 'Copy ID'; }, 1200);
+          }
+        } catch {
+          if (btn) btn.textContent = 'Copy ID';
+        }
+      });
       window.addEventListener('keydown', e => {
         if (e.target && e.target.matches && e.target.matches('input,select,textarea')) return;
         if (e.key === 'f' || e.key === 'F') setMaximized(!isMaximized);
-        else if (e.key === 'Escape' && isMaximized) setMaximized(false);
+        else if (e.key === 'Escape') {
+          if (selectedComponent) selectFieldComponent(null);
+          else if (isMaximized) setMaximized(false);
+        }
       });
 
       canvas.addEventListener('contextmenu', e => e.preventDefault());
       canvas.addEventListener('pointerdown', e => {
-        drag = { x: e.clientX, y: e.clientY, pan: e.shiftKey || e.button === 1 || e.button === 2 };
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          startX: e.clientX,
+          startY: e.clientY,
+          button: e.button,
+          moved: false,
+          pan: e.shiftKey || e.button === 1 || e.button === 2,
+        };
         canvas.setPointerCapture(e.pointerId);
       });
       canvas.addEventListener('pointermove', e => {
         if (!drag) return;
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
         drag.x = e.clientX; drag.y = e.clientY;
+        if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 5) {
+          drag.moved = true;
+        }
         if (drag.pan) {
           const w = Math.max(1, canvas.clientWidth), h = Math.max(1, canvas.clientHeight);
           const aspect = w / h;
@@ -1809,7 +3259,12 @@
         }
         draw();
       });
-      for (const ev of ['pointerup', 'pointercancel']) canvas.addEventListener(ev, () => { drag = null; });
+      canvas.addEventListener('pointerup', e => {
+        const wasClick = drag && !drag.moved && drag.button === 0 && !e.shiftKey;
+        drag = null;
+        if (wasClick) pickFieldComponentAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('pointercancel', () => { drag = null; });
       canvas.addEventListener('wheel', e => {
         e.preventDefault();
         camera.zoom = Math.max(0.45, Math.min(6.5, camera.zoom * Math.exp(-e.deltaY * 0.0015)));
@@ -1838,6 +3293,7 @@
       }
       await loadRun(startIdx, reqBot);
     } catch (err) {
+      hideLoadOverlay();
       const el = $('load-error');
       if (el) {
         el.hidden = false;
@@ -1849,13 +3305,21 @@
   globalThis.__conceptReplayHelpers = {
     buildRampPrismMesh,
     classifyWorldGroup,
+    parseFieldGlb,
     lookupScoreTimeline,
     scoringZoneLines,
     interpolatePose,
     interpolatePiece,
+    interpolateHumanPose,
     computeDeliveryArc,
     resolvePhaseLimit,
     polyLines,
+    polygonArea2D,
+    screenPointToWorldRay,
+    pickFloorZoneAtXY,
+    rayHitsAabb,
+    expectedDecodedBytes,
+    formatTransferProgress,
   };
 
   if (HAS_DOM) init();

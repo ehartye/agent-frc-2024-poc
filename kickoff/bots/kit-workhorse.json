@@ -161,15 +161,15 @@
           "basis": "Seeded release height within stowed envelope"
         },
         "launchSpeed": {
-          "min": 5.0,
-          "max": 10.5,
+          "min": 4.5,
+          "max": 12.5,
           "unit": "m/s",
           "label": "assumed",
           "basis": "Seeded mid-range launch envelope"
         },
         "elevation": {
-          "min": 45.0,
-          "max": 72.0,
+          "min": 28.0,
+          "max": 65.0,
           "unit": "deg",
           "label": "assumed",
           "basis": "Seeded launch elevation band"

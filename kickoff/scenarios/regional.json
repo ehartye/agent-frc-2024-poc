@@ -152,7 +152,6 @@
         "pieceKinds": [
           "piece.note"
         ],
-        "afterScore": "supply:notes-source-area-blue",
         "priority": 2.0
       },
       {
@@ -173,7 +172,6 @@
         "pieceKinds": [
           "piece.note"
         ],
-        "afterScore": "supply:notes-source-area-blue",
         "priority": 1.0
       }
     ],
@@ -208,7 +206,6 @@
         "pieceKinds": [
           "piece.note"
         ],
-        "afterScore": "supply:notes-source-area-red",
         "priority": 2.0
       },
       {
@@ -229,7 +226,6 @@
         "pieceKinds": [
           "piece.note"
         ],
-        "afterScore": "supply:notes-source-area-red",
         "priority": 1.0
       }
     ]

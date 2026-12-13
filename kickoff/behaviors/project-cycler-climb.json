@@ -13,7 +13,7 @@
       "module": "endgame_climb",
       "priority": 4.0,
       "params": {
-        "start_remaining_s": 15.0,
+        "start_remaining_s": 18.0,
         "expected_points": 4.0,
         "cycle_points": 2.0
       }
@@ -47,7 +47,7 @@
       },
       "zone.source-zone": {
         "priority": 2.0,
-        "max_route_m": 30.0
+        "max_route_m": 38.0
       }
     }
   }
