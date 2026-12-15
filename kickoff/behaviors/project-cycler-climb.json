@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "label": "2024 SPEAKER cycler that climbs (project)",
+  "label": "2024 SPEAKER/AMP cycler that climbs (project)",
   "arbiter": {
-    "decision_interval_s": 0.25,
+    "decision_interval_s": 0.1,
     "commitment_s": 0.45,
-    "confirm_s": 1.2,
+    "confirm_s": 4.0,
     "recovery_s": 1.0,
     "cooldown_s": 1.5
   },
@@ -13,8 +13,8 @@
       "module": "endgame_climb",
       "priority": 4.0,
       "params": {
-        "start_remaining_s": 18.0,
-        "expected_points": 4.0,
+        "start_remaining_s": 16.0,
+        "expected_points": 3.0,
         "cycle_points": 2.0
       }
     },
@@ -32,6 +32,18 @@
       "params": {
         "fill_target": 1
       }
+    },
+    {
+      "module": "defend_zone",
+      "priority": 1.2,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "pin_margin_frac": 0.78
+      }
     }
   ],
   "stock_selector": {
@@ -39,11 +51,23 @@
     "areas": {
       "zone.wing": {
         "priority": 3.0,
-        "max_route_m": 30.0
+        "max_route_m": 32.0
       },
       "zone.field": {
+        "priority": 2.5,
+        "max_route_m": 32.0
+      },
+      "zone.stage-zone": {
+        "priority": 2.2,
+        "max_route_m": 32.0
+      },
+      "zone.amp-zone": {
+        "priority": 2.2,
+        "max_route_m": 32.0
+      },
+      "zone.alliance-half": {
         "priority": 2.0,
-        "max_route_m": 30.0
+        "max_route_m": 32.0
       },
       "zone.source-zone": {
         "priority": 2.0,

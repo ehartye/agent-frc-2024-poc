@@ -1,11 +1,23 @@
 # 2024 CRESCENDO robot project (proof of concept)
 
-Conceptual design for a 2024 CRESCENDO robot, run with Agent FRC 0.176.0 on frc-design-kernel `bd608d1`. Everything here is modelled; no robot has been built.
+Conceptual design reboot for a 2024 CRESCENDO robot on season `2024` (kernel revision `2418630d644f0159671d6830879f1d8c727abe6e`, `event.regional-district`, `QUALIFICATION` matches). Everything here is modelled in 3D MuJoCo and kinematic simulation; no physical robot has been built yet, and team concept selection (`concept:select`) is still pending.
 
-- **Role (provisional, not the team's choice yet):** an independent SPEAKER cycler that climbs only when the climb costs no more than one NOTE. See the [strategy brief](kickoff/strategy.md).
-- **Candidates going forward:** [turret-wing](kickoff/concepts/turret-wing.json), [low-turret](kickoff/concepts/low-turret.json) and [under-stage-pivot](kickoff/concepts/under-stage-pivot.json); [subwoofer-dasher](kickoff/concepts/subwoofer-dasher.json) was studied and dropped. The [concept of operations](kickoff/conops.md) walks each through a cycle.
-- **Result:** played from both sides of the field with four partner sets, no candidate is shown better than a median robot. The two turrets are level with it and the most versatile across partners (turret-wing +2.8, about 2.4 of that from not climbing; low-turret +0.1; neither resolved). The pivot and the dasher are resolved worse (−8.1 and −10.6). Both turrets hinge on one unmeasured premise, moving-shot accuracy. The [conceptual design record](kickoff/conceptual-design.md) gives the intervals, partner versatility and break-even points. The team has not selected a concept.
+## Summary
 
-The [candidate showcase](docs/concept/index.html) links fifteen packed match replays, three per candidate and three for the median reference: the typical match from BLUE with the scenario's own partners, and the typical weak-partner match from each side. It also links the three study pages. Its cards rank by raw margin over every study context, same-role included, so their order differs from the record's lift-based ranking.
+- **Role:** Independent full-field `NOTE` cycler prioritizing `AUTO` Speaker, `SOURCE`-fed Teleop `SPEAKER` / `AMP` Coopertition & Amplification cycles, and Endgame `STAGE` chain climb ([`kickoff/strategy.md`](kickoff/strategy.md), [`kickoff/conops.md`](kickoff/conops.md)).
+- **Candidates (`concept:check` `5/5` valid):** [`under-stage-pivot`](kickoff/concepts/under-stage-pivot.json), [`low-turret`](kickoff/concepts/low-turret.json), [`turret-wing`](kickoff/concepts/turret-wing.json), [`subwoofer-dasher`](kickoff/concepts/subwoofer-dasher.json), and [`stage-trap-climber`](kickoff/concepts/stage-trap-climber.json), compared against the seeded reference [`median-cycler`](kickoff/bots/median-cycler.json).
+- **Solo 3D Foundation (`physics3d --strict-qc`):** `15/15` matches passed QC (`0` rule violations) and `5/5` `soloExpectation` checks passed ([`kickoff/solo-evaluation.md`](kickoff/solo-evaluation.md), [`kickoff/results/solo-scoring.json`](kickoff/results/solo-scoring.json)).
+- **Per-Opportunity 3D Studies (`physics3d --strict-qc`):**
+  - [`speaker-vs-amp-coop`](kickoff/results/speaker-vs-amp-coop.json) (`45` 3D matches): `turret-wing` (`+21.11` overall) and `low-turret` (`+16.56`, `2.445` RP, `+0.67` in `amp-coop-alliance`) lead live Amplification + Coopertition switching.
+  - [`stage-climb-ensemble`](kickoff/results/stage-climb-ensemble.json) (`30` 3D matches): `low-turret` (`+33.83`, `2.833` RP, separated) and `under-stage-pivot` (`+30.00`, `2.833` RP) lead; omitting the climb drops `turret-wing` to `1.667` RP (`−4.33` in `stage-ensemble`).
+  - [`human-source-routes`](kickoff/results/human-source-routes.json) (`24` 3D matches): `8/8` packed 3D replays pass `matchQc.humanPlayers` (`0` violations).
+- **Gated Comparative Studies (`--require-solo-foundation --strict-qc`):**
+  - **3D `ranking`** (`20` `physics3d` matches on [`regional.json`](kickoff/scenarios/regional.json)): `turret-wing` (`−1.50`, `1.75` RP), `under-stage-pivot` (`−2.50`, `2.25` RP), `low-turret` (`−4.00`, `2.25` RP), `reference` (`−8.25`, `1.25` RP), `subwoofer-dasher` (`−19.75`, `0.25` RP).
+  - **`partners`** (`50` matches across `weak`, `mid`, `strong`, `mixed`, `same-role`): `reference` (`+11.90`, `2.80` RP) and `under-stage-pivot` (`+11.70`, `3.00` RP, `+23.0` `same-role`) lead versatility.
+  - **`sweeps`** (`62` matches): `under-stage-pivot` leads at `+22.0` (`3.5` RP) with break-even bounds `>= 4.46 m/s` top speed and `>= 0.848` stationary accuracy; `low-turret` scales steeply with moving-shot accuracy (`0.60 -> +3.0` to `0.92 -> +18.0`).
+- **Recommendation ([`kickoff/conceptual-design.md`](kickoff/conceptual-design.md)):** Shortlist `under-stage-pivot`, `low-turret`, and `turret-wing` for team decision; drop `subwoofer-dasher`.
 
-Start from the [project workflow](docs/workflow.md).
+## Showcase & Workflow
+
+- **Interactive Showcase:** [`docs/concept/index.html`](docs/concept/index.html) publishes `41` packed 3D MuJoCo match replays (`docs/concept/replays/manifest.json`) and all `7` interactive study pages (`docs/concept/studies/`).
+- **Workflow Index:** [`docs/workflow.md`](docs/workflow.md).

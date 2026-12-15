@@ -1,48 +1,316 @@
 {
   "schema": "agent-frc/concept-replay-manifest@1",
-  "seasonLabel": "CRESCENDO 2024",
+  "seasonLabel": "ranking-2024",
   "runs": [
     {
-      "id": "reference-weak-s7",
-      "title": "#1 reference [partners: weak] (seed 7)",
+      "id": "solo-reference-s2",
+      "title": "#1 reference [solo] (seed 2, 52-0)",
       "mode": "physics3d",
-      "trace": "reference-weak-s7.trace.json",
-      "native": "reference-weak-s7.native.json",
+      "trace": "solo-reference-s2.trace.json",
+      "native": "solo-reference-s2.native.json",
       "score": {
-        "blue": 66.0,
-        "red": 94.0
+        "blue": 52.0,
+        "red": 0.0
       },
       "candidates": [
         {
           "id": "median-cycler",
           "name": "Median Regional Cycler (Seeded Reference)",
           "slots": [
-            "B1",
-            "R1",
-            "R2",
-            "R3"
-          ]
-        },
-        {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
-          "slots": [
-            "B2",
-            "B3"
+            "B1"
           ]
         }
       ],
-      "why": "Rank #1 (reference) passing strict-QC 3D physics trial on regional@partner:weak (seed 7)."
+      "why": "Rank #1 (reference) median-margin trial on solo (seed 2, margin +52 pts).",
+      "roleId": "reference",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.35,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-reference-s2",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "reference",
+        "botId": "B1",
+        "expectedTotalPts": 53.4,
+        "expectedRangePts": [
+          37.4,
+          69.4
+        ],
+        "actualTotalPts": 52.0,
+        "deltaPts": -1.4,
+        "autoPts": 25.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (30/30)",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (30/30))."
+      }
     },
     {
-      "id": "under-stage-pivot-weak-s6",
-      "title": "#2 under-stage-pivot [partners: weak] (seed 6, 50-63)",
+      "id": "solo-low-turret-s3",
+      "title": "#2 low-turret [solo] (seed 3, 50-0)",
       "mode": "physics3d",
-      "trace": "under-stage-pivot-weak-s6.trace.json",
-      "native": "under-stage-pivot-weak-s6.native.json",
+      "trace": "solo-low-turret-s3.trace.json",
+      "native": "solo-low-turret-s3.native.json",
       "score": {
-        "blue": 76.0,
-        "red": 76.0
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (low-turret) median-margin trial on solo (seed 3, margin +50 pts).",
+      "roleId": "low-turret",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 9.68,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-low-turret-s3",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "low-turret",
+        "botId": "B1",
+        "expectedTotalPts": 51.7,
+        "expectedRangePts": [
+          36.2,
+          67.2
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.7,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "solo-turret-wing-s2",
+      "title": "#3 turret-wing [solo] (seed 2, 49-0)",
+      "mode": "physics3d",
+      "trace": "solo-turret-wing-s2.trace.json",
+      "native": "solo-turret-wing-s2.native.json",
+      "score": {
+        "blue": 49.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #3 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).",
+      "roleId": "turret-wing",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 4.03,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": []
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-turret-wing-s2",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "turret-wing",
+        "botId": "B1",
+        "expectedTotalPts": 35.6,
+        "expectedRangePts": [
+          21.6,
+          49.6
+        ],
+        "actualTotalPts": 49.0,
+        "deltaPts": 13.4,
+        "autoPts": 25.0,
+        "teleopPts": 24.0,
+        "climbPts": 0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 3,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct)."
+      }
+    },
+    {
+      "id": "solo-under-stage-pivot-s3",
+      "title": "#4 under-stage-pivot [solo] (seed 3, 47-0)",
+      "mode": "physics3d",
+      "trace": "solo-under-stage-pivot-s3.trace.json",
+      "native": "solo-under-stage-pivot-s3.native.json",
+      "score": {
+        "blue": 47.0,
+        "red": 0.0
       },
       "candidates": [
         {
@@ -51,36 +319,307 @@
           "slots": [
             "B1"
           ]
-        },
+        }
+      ],
+      "why": "Rank #4 (under-stage-pivot) median-margin trial on solo (seed 3, margin +47 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.72,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-under-stage-pivot-s3",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "under-stage-pivot",
+        "botId": "B1",
+        "expectedTotalPts": 51.8,
+        "expectedRangePts": [
+          36.3,
+          67.3
+        ],
+        "actualTotalPts": 47.0,
+        "deltaPts": -4.8,
+        "autoPts": 20.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (28/28)",
+        "sharpReversals": 3,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 47.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (28/28))."
+      }
+    },
+    {
+      "id": "solo-subwoofer-dasher-s2",
+      "title": "#5 subwoofer-dasher [solo] (seed 2, 48-0)",
+      "mode": "physics3d",
+      "trace": "solo-subwoofer-dasher-s2.trace.json",
+      "native": "solo-subwoofer-dasher-s2.native.json",
+      "score": {
+        "blue": 48.0,
+        "red": 0.0
+      },
+      "candidates": [
         {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
           "slots": [
-            "B2",
-            "B3"
-          ]
-        },
-        {
-          "id": "median-cycler",
-          "name": "Median Regional Cycler (Seeded Reference)",
-          "slots": [
-            "R1",
-            "R2",
-            "R3"
+            "B1"
           ]
         }
       ],
-      "why": "Rank #2 (under-stage-pivot) median-margin trial on regional@partner:weak (seed 6, margin -13 pts)."
+      "why": "Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +48 pts).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 4.11,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-subwoofer-dasher-s2",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "subwoofer-dasher",
+        "botId": "B1",
+        "expectedTotalPts": 56.3,
+        "expectedRangePts": [
+          39.4,
+          73.2
+        ],
+        "actualTotalPts": 48.0,
+        "deltaPts": -8.3,
+        "autoPts": 25.0,
+        "teleopPts": 23.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 14,
+        "shots": 15,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 6,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 48.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (31/31))."
+      }
     },
     {
-      "id": "low-turret-weak-s1",
-      "title": "#3 low-turret [partners: weak] (seed 1, 46-67)",
+      "id": "opp-stage-low-turret-stage-solo-s3",
+      "title": "#1 low-turret [stage-solo] (seed 3, 50-0)",
       "mode": "physics3d",
-      "trace": "low-turret-weak-s1.trace.json",
-      "native": "low-turret-weak-s1.native.json",
+      "trace": "opp-stage-low-turret-stage-solo-s3.trace.json",
+      "native": "opp-stage-low-turret-stage-solo-s3.native.json",
       "score": {
-        "blue": 64.0,
-        "red": 85.0
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (low-turret) median-margin trial on stage-solo (seed 3, margin +50 pts).",
+      "roleId": "low-turret",
+      "contextId": "stage-solo",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.33,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-stage-low-turret-stage-solo-s3",
+        "studyId": "stage-climb-ensemble-2024",
+        "contextId": "stage-solo",
+        "candidateId": "low-turret",
+        "botId": "B1",
+        "expectedTotalPts": 51.7,
+        "expectedRangePts": [
+          36.2,
+          67.2
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.7,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (30/30)",
+        "sharpReversals": 5,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (30/30))."
+      }
+    },
+    {
+      "id": "opp-stage-low-turret-stage-ensemble-s1",
+      "title": "#1 low-turret [stage-ensemble] (seed 1, 79-65)",
+      "mode": "physics3d",
+      "trace": "opp-stage-low-turret-stage-ensemble-s1.trace.json",
+      "native": "opp-stage-low-turret-stage-ensemble-s1.native.json",
+      "score": {
+        "blue": 79.0,
+        "red": 65.0
       },
       "candidates": [
         {
@@ -91,10 +630,16 @@
           ]
         },
         {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
           "slots": [
-            "B2",
+            "B2"
+          ]
+        },
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
             "B3"
           ]
         },
@@ -108,17 +653,675 @@
           ]
         }
       ],
-      "why": "Rank #3 (low-turret) median-margin trial on regional@partner:weak (seed 1, margin -21 pts)."
+      "why": "Rank #1 (low-turret) median-margin trial on stage-ensemble (seed 1, margin +14 pts).",
+      "roleId": "low-turret",
+      "contextId": "stage-ensemble",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 16.33,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 1.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     },
     {
-      "id": "turret-wing-weak-s9",
-      "title": "#4 turret-wing [partners: weak] (seed 9, 53-79)",
+      "id": "opp-stage-under-stage-pivot-stage-solo-s3",
+      "title": "#2 under-stage-pivot [stage-solo] (seed 3, 50-0)",
       "mode": "physics3d",
-      "trace": "turret-wing-weak-s9.trace.json",
-      "native": "turret-wing-weak-s9.native.json",
+      "trace": "opp-stage-under-stage-pivot-stage-solo-s3.trace.json",
+      "native": "opp-stage-under-stage-pivot-stage-solo-s3.native.json",
       "score": {
-        "blue": 67.0,
-        "red": 70.0
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (under-stage-pivot) neighboring-seed trial on stage-solo (seed 3, margin +50 pts; fallback after QC failure on median seed 2).",
+      "roleId": "under-stage-pivot",
+      "contextId": "stage-solo",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.37,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-stage-under-stage-pivot-stage-solo-s3",
+        "studyId": "stage-climb-ensemble-2024",
+        "contextId": "stage-solo",
+        "candidateId": "under-stage-pivot",
+        "botId": "B1",
+        "expectedTotalPts": 51.8,
+        "expectedRangePts": [
+          36.3,
+          67.3
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.8,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-stage-subwoofer-dasher-stage-solo-s3",
+      "title": "#3 subwoofer-dasher [stage-solo] (seed 3, 46-0)",
+      "mode": "physics3d",
+      "trace": "opp-stage-subwoofer-dasher-stage-solo-s3.trace.json",
+      "native": "opp-stage-subwoofer-dasher-stage-solo-s3.native.json",
+      "score": {
+        "blue": 46.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #3 (subwoofer-dasher) median-margin trial on stage-solo (seed 3, margin +46 pts).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "stage-solo",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.78,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-stage-subwoofer-dasher-stage-solo-s3",
+        "studyId": "stage-climb-ensemble-2024",
+        "contextId": "stage-solo",
+        "candidateId": "subwoofer-dasher",
+        "botId": "B1",
+        "expectedTotalPts": 56.3,
+        "expectedRangePts": [
+          39.4,
+          73.2
+        ],
+        "actualTotalPts": 46.0,
+        "deltaPts": -10.3,
+        "autoPts": 25.0,
+        "teleopPts": 21.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 14,
+        "shots": 14,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (30/30)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 46.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (30/30))."
+      }
+    },
+    {
+      "id": "opp-stage-stage-trap-climber-stage-solo-s2",
+      "title": "#4 stage-trap-climber [stage-solo] (seed 2, 50-0)",
+      "mode": "physics3d",
+      "trace": "opp-stage-stage-trap-climber-stage-solo-s2.trace.json",
+      "native": "opp-stage-stage-trap-climber-stage-solo-s2.native.json",
+      "score": {
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #4 (stage-trap-climber) median-margin trial on stage-solo (seed 2, margin +50 pts).",
+      "roleId": "stage-trap-climber",
+      "contextId": "stage-solo",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.61,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-stage-stage-trap-climber-stage-solo-s2",
+        "studyId": "stage-climb-ensemble-2024",
+        "contextId": "stage-solo",
+        "candidateId": "stage-trap-climber",
+        "botId": "B1",
+        "expectedTotalPts": 51.0,
+        "expectedRangePts": [
+          35.7,
+          66.3
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.0,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 15,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 7,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.0 [35.7, 66.3] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-stage-stage-trap-climber-stage-ensemble-s2",
+      "title": "#4 stage-trap-climber [stage-ensemble] (seed 2, 69-66)",
+      "mode": "physics3d",
+      "trace": "opp-stage-stage-trap-climber-stage-ensemble-s2.trace.json",
+      "native": "opp-stage-stage-trap-climber-stage-ensemble-s2.native.json",
+      "score": {
+        "blue": 69.0,
+        "red": 66.0
+      },
+      "candidates": [
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
+            "B1",
+            "B3"
+          ]
+        },
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B2"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #4 (stage-trap-climber) neighboring-seed trial on stage-ensemble (seed 2, margin +3 pts; fallback after QC failure on median seed 3).",
+      "roleId": "stage-trap-climber",
+      "contextId": "stage-ensemble",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 26.8,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 4.0,
+        "red": 1.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody",
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-stage-turret-wing-stage-solo-s2",
+      "title": "#5 turret-wing [stage-solo] (seed 2, 51-0)",
+      "mode": "physics3d",
+      "trace": "opp-stage-turret-wing-stage-solo-s2.trace.json",
+      "native": "opp-stage-turret-wing-stage-solo-s2.native.json",
+      "score": {
+        "blue": 51.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #5 (turret-wing) median-margin trial on stage-solo (seed 2, margin +51 pts).",
+      "roleId": "turret-wing",
+      "contextId": "stage-solo",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 1.92,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": []
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-stage-turret-wing-stage-solo-s2",
+        "studyId": "stage-climb-ensemble-2024",
+        "contextId": "stage-solo",
+        "candidateId": "turret-wing",
+        "botId": "B1",
+        "expectedTotalPts": 35.6,
+        "expectedRangePts": [
+          21.6,
+          49.6
+        ],
+        "actualTotalPts": 51.0,
+        "deltaPts": 15.4,
+        "autoPts": 25.0,
+        "teleopPts": 26.0,
+        "climbPts": 0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 17,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": false,
+        "allChecksPassed": false,
+        "failureCodes": [
+          "expected_vs_actual_unexplained"
+        ],
+        "explanation": "FAIL (expected_vs_actual_unexplained): actual 51.0 pts vs expected 35.6 [21.6, 49.6] (direct)."
+      }
+    },
+    {
+      "id": "opp-stage-turret-wing-stage-ensemble-s2",
+      "title": "#5 turret-wing [stage-ensemble] (seed 2, 59-67)",
+      "mode": "physics3d",
+      "trace": "opp-stage-turret-wing-stage-ensemble-s2.trace.json",
+      "native": "opp-stage-turret-wing-stage-ensemble-s2.native.json",
+      "score": {
+        "blue": 59.0,
+        "red": 67.0
       },
       "candidates": [
         {
@@ -129,10 +1332,16 @@
           ]
         },
         {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
           "slots": [
-            "B2",
+            "B2"
+          ]
+        },
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
             "B3"
           ]
         },
@@ -146,14 +1355,2371 @@
           ]
         }
       ],
-      "why": "Rank #4 (turret-wing) median-margin trial on regional@partner:weak (seed 9, margin -26 pts)."
+      "why": "Rank #5 (turret-wing) median-margin trial on stage-ensemble (seed 2, margin -8 pts).",
+      "roleId": "turret-wing",
+      "contextId": "stage-ensemble",
+      "studyId": "stage-climb-ensemble-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 6.67,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 146.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     },
     {
-      "id": "subwoofer-dasher-weak-s7",
-      "title": "#5 subwoofer-dasher [partners: weak] (seed 7)",
+      "id": "opp-human-reference-source-chute-s2",
+      "title": "#1 reference [source-chute] (seed 2, 52-0)",
       "mode": "physics3d",
-      "trace": "subwoofer-dasher-weak-s7.trace.json",
-      "native": "subwoofer-dasher-weak-s7.native.json",
+      "trace": "opp-human-reference-source-chute-s2.trace.json",
+      "native": "opp-human-reference-source-chute-s2.native.json",
+      "score": {
+        "blue": 52.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (reference) median-margin trial on source-chute (seed 2, margin +52 pts).",
+      "roleId": "reference",
+      "contextId": "source-chute",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 6.59,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-reference-source-chute-s2",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-chute",
+        "candidateId": "reference",
+        "botId": "B1",
+        "expectedTotalPts": 53.4,
+        "expectedRangePts": [
+          37.4,
+          69.4
+        ],
+        "actualTotalPts": 52.0,
+        "deltaPts": -1.4,
+        "autoPts": 25.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (25/25)",
+        "sharpReversals": 1,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (25/25))."
+      }
+    },
+    {
+      "id": "opp-human-reference-source-overwall-s2",
+      "title": "#1 reference [source-overwall] (seed 2, 54-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-reference-source-overwall-s2.trace.json",
+      "native": "opp-human-reference-source-overwall-s2.native.json",
+      "score": {
+        "blue": 54.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (reference) median-margin trial on source-overwall (seed 2, margin +54 pts).",
+      "roleId": "reference",
+      "contextId": "source-overwall",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 6.21,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-reference-source-overwall-s2",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-overwall",
+        "candidateId": "reference",
+        "botId": "B1",
+        "expectedTotalPts": 53.4,
+        "expectedRangePts": [
+          37.4,
+          69.4
+        ],
+        "actualTotalPts": 54.0,
+        "deltaPts": 0.6,
+        "autoPts": 25.0,
+        "teleopPts": 29.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 17,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (36/36)",
+        "sharpReversals": 1,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.98,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 54.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (36/36))."
+      }
+    },
+    {
+      "id": "opp-human-turret-wing-source-chute-s2",
+      "title": "#2 turret-wing [source-chute] (seed 2, 49-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-turret-wing-source-chute-s2.trace.json",
+      "native": "opp-human-turret-wing-source-chute-s2.native.json",
+      "score": {
+        "blue": 49.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (turret-wing) median-margin trial on source-chute (seed 2, margin +49 pts).",
+      "roleId": "turret-wing",
+      "contextId": "source-chute",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 2.32,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": []
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-turret-wing-source-chute-s2",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-chute",
+        "candidateId": "turret-wing",
+        "botId": "B1",
+        "expectedTotalPts": 35.6,
+        "expectedRangePts": [
+          21.6,
+          49.6
+        ],
+        "actualTotalPts": 49.0,
+        "deltaPts": 13.4,
+        "autoPts": 25.0,
+        "teleopPts": 24.0,
+        "climbPts": 0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 1,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct)."
+      }
+    },
+    {
+      "id": "opp-human-turret-wing-source-overwall-s2",
+      "title": "#2 turret-wing [source-overwall] (seed 2, 53-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-turret-wing-source-overwall-s2.trace.json",
+      "native": "opp-human-turret-wing-source-overwall-s2.native.json",
+      "score": {
+        "blue": 53.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (turret-wing) median-margin trial on source-overwall (seed 2, margin +53 pts).",
+      "roleId": "turret-wing",
+      "contextId": "source-overwall",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 2.32,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": []
+      },
+      "climbs": {
+        "B1": []
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-turret-wing-source-overwall-s2",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-overwall",
+        "candidateId": "turret-wing",
+        "botId": "B1",
+        "expectedTotalPts": 35.6,
+        "expectedRangePts": [
+          21.6,
+          49.6
+        ],
+        "actualTotalPts": 53.0,
+        "deltaPts": 17.4,
+        "autoPts": 25.0,
+        "teleopPts": 28.0,
+        "climbPts": 0,
+        "humanPts": 0,
+        "captured": 17,
+        "shots": 18,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.98,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": false,
+        "allChecksPassed": false,
+        "failureCodes": [
+          "expected_vs_actual_unexplained"
+        ],
+        "explanation": "FAIL (expected_vs_actual_unexplained): actual 53.0 pts vs expected 35.6 [21.6, 49.6] (direct)."
+      }
+    },
+    {
+      "id": "opp-human-low-turret-source-chute-s1",
+      "title": "#3 low-turret [source-chute] (seed 1, 50-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-low-turret-source-chute-s1.trace.json",
+      "native": "opp-human-low-turret-source-chute-s1.native.json",
+      "score": {
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #3 (low-turret) median-margin trial on source-chute (seed 1, margin +50 pts).",
+      "roleId": "low-turret",
+      "contextId": "source-chute",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 11.05,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-low-turret-source-chute-s1",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-chute",
+        "candidateId": "low-turret",
+        "botId": "B1",
+        "expectedTotalPts": 51.7,
+        "expectedRangePts": [
+          36.2,
+          67.2
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.7,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (30/30)",
+        "sharpReversals": 1,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (30/30))."
+      }
+    },
+    {
+      "id": "opp-human-low-turret-source-overwall-s2",
+      "title": "#3 low-turret [source-overwall] (seed 2, 52-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-low-turret-source-overwall-s2.trace.json",
+      "native": "opp-human-low-turret-source-overwall-s2.native.json",
+      "score": {
+        "blue": 52.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #3 (low-turret) median-margin trial on source-overwall (seed 2, margin +52 pts).",
+      "roleId": "low-turret",
+      "contextId": "source-overwall",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 11.51,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-low-turret-source-overwall-s2",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-overwall",
+        "candidateId": "low-turret",
+        "botId": "B1",
+        "expectedTotalPts": 51.7,
+        "expectedRangePts": [
+          36.2,
+          67.2
+        ],
+        "actualTotalPts": 52.0,
+        "deltaPts": 0.3,
+        "autoPts": 25.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 17,
+        "shots": 17,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 5,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.98,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 52.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-human-under-stage-pivot-source-chute-s3",
+      "title": "#4 under-stage-pivot [source-chute] (seed 3, 47-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-under-stage-pivot-source-chute-s3.trace.json",
+      "native": "opp-human-under-stage-pivot-source-chute-s3.native.json",
+      "score": {
+        "blue": 47.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #4 (under-stage-pivot) median-margin trial on source-chute (seed 3, margin +47 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "source-chute",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 6.01,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 146.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-under-stage-pivot-source-chute-s3",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-chute",
+        "candidateId": "under-stage-pivot",
+        "botId": "B1",
+        "expectedTotalPts": 51.8,
+        "expectedRangePts": [
+          36.3,
+          67.3
+        ],
+        "actualTotalPts": 47.0,
+        "deltaPts": -4.8,
+        "autoPts": 20.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 47.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-human-under-stage-pivot-source-overwall-s3",
+      "title": "#4 under-stage-pivot [source-overwall] (seed 3, 49-0)",
+      "mode": "physics3d",
+      "trace": "opp-human-under-stage-pivot-source-overwall-s3.trace.json",
+      "native": "opp-human-under-stage-pivot-source-overwall-s3.native.json",
+      "score": {
+        "blue": 49.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #4 (under-stage-pivot) median-margin trial on source-overwall (seed 3, margin +49 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "source-overwall",
+      "studyId": "human-source-routes-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.19,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-human-under-stage-pivot-source-overwall-s3",
+        "studyId": "human-source-routes-2024",
+        "contextId": "source-overwall",
+        "candidateId": "under-stage-pivot",
+        "botId": "B1",
+        "expectedTotalPts": 51.8,
+        "expectedRangePts": [
+          36.3,
+          67.3
+        ],
+        "actualTotalPts": 49.0,
+        "deltaPts": -2.8,
+        "autoPts": 20.0,
+        "teleopPts": 29.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 17,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (32/32)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 1,
+        "minInwardFacingDot": 0.98,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 49.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (32/32))."
+      }
+    },
+    {
+      "id": "opp-amp-turret-wing-speaker-only-solo-s2",
+      "title": "#1 turret-wing [speaker-only-solo] (seed 2, 49-0)",
+      "mode": "physics3d",
+      "trace": "opp-amp-turret-wing-speaker-only-solo-s2.trace.json",
+      "native": "opp-amp-turret-wing-speaker-only-solo-s2.native.json",
+      "score": {
+        "blue": 49.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (turret-wing) median-margin trial on speaker-only-solo (seed 2, margin +49 pts).",
+      "roleId": "turret-wing",
+      "contextId": "speaker-only-solo",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 4.03,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": []
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-amp-turret-wing-speaker-only-solo-s2",
+        "studyId": "speaker-vs-amp-coop-2024",
+        "contextId": "speaker-only-solo",
+        "candidateId": "turret-wing",
+        "botId": "B1",
+        "expectedTotalPts": 35.6,
+        "expectedRangePts": [
+          21.6,
+          49.6
+        ],
+        "actualTotalPts": 49.0,
+        "deltaPts": 13.4,
+        "autoPts": 25.0,
+        "teleopPts": 24.0,
+        "climbPts": 0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "direct",
+        "laneSummary": "direct",
+        "sharpReversals": 3,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct)."
+      }
+    },
+    {
+      "id": "opp-amp-turret-wing-speaker-only-alliance-s1",
+      "title": "#1 turret-wing [speaker-only-alliance] (seed 1, 89-61)",
+      "mode": "physics3d",
+      "trace": "opp-amp-turret-wing-speaker-only-alliance-s1.trace.json",
+      "native": "opp-amp-turret-wing-speaker-only-alliance-s1.native.json",
+      "score": {
+        "blue": 89.0,
+        "red": 61.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #1 (turret-wing) neighboring-seed trial on speaker-only-alliance (seed 1, margin +28 pts; fallback after QC failure on median seed 3).",
+      "roleId": "turret-wing",
+      "contextId": "speaker-only-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 10.97,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 146.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 151.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-turret-wing-amp-coop-alliance-s1",
+      "title": "#1 turret-wing [amp-coop-alliance] (seed 1, 63-71)",
+      "mode": "physics3d",
+      "trace": "opp-amp-turret-wing-amp-coop-alliance-s1.trace.json",
+      "native": "opp-amp-turret-wing-amp-coop-alliance-s1.native.json",
+      "score": {
+        "blue": 63.0,
+        "red": 71.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #1 (turret-wing) neighboring-seed trial on amp-coop-alliance (seed 1, margin -8 pts; fallback after QC failure on median seed 3).",
+      "roleId": "turret-wing",
+      "contextId": "amp-coop-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 26.71,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-low-turret-speaker-only-solo-s3",
+      "title": "#2 low-turret [speaker-only-solo] (seed 3, 50-0)",
+      "mode": "physics3d",
+      "trace": "opp-amp-low-turret-speaker-only-solo-s3.trace.json",
+      "native": "opp-amp-low-turret-speaker-only-solo-s3.native.json",
+      "score": {
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #2 (low-turret) median-margin trial on speaker-only-solo (seed 3, margin +50 pts).",
+      "roleId": "low-turret",
+      "contextId": "speaker-only-solo",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 9.68,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-amp-low-turret-speaker-only-solo-s3",
+        "studyId": "speaker-vs-amp-coop-2024",
+        "contextId": "speaker-only-solo",
+        "candidateId": "low-turret",
+        "botId": "B1",
+        "expectedTotalPts": 51.7,
+        "expectedRangePts": [
+          36.2,
+          67.2
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.7,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 16,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 4,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-amp-low-turret-speaker-only-alliance-s2",
+      "title": "#2 low-turret [speaker-only-alliance] (seed 2, 53-89)",
+      "mode": "physics3d",
+      "trace": "opp-amp-low-turret-speaker-only-alliance-s2.trace.json",
+      "native": "opp-amp-low-turret-speaker-only-alliance-s2.native.json",
+      "score": {
+        "blue": 53.0,
+        "red": 89.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #2 (low-turret) neighboring-seed trial on speaker-only-alliance (seed 2, margin -36 pts; fallback after QC failure on median seed 1).",
+      "roleId": "low-turret",
+      "contextId": "speaker-only-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 6.28,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 0.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 148.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-low-turret-amp-coop-alliance-s2",
+      "title": "#2 low-turret [amp-coop-alliance] (seed 2, 52-77)",
+      "mode": "physics3d",
+      "trace": "opp-amp-low-turret-amp-coop-alliance-s2.trace.json",
+      "native": "opp-amp-low-turret-amp-coop-alliance-s2.native.json",
+      "score": {
+        "blue": 52.0,
+        "red": 77.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #2 (low-turret) neighboring-seed trial on amp-coop-alliance (seed 2, margin -25 pts; fallback after QC failure on median seed 1).",
+      "roleId": "low-turret",
+      "contextId": "amp-coop-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 6.66,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 150.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-reference-speaker-only-solo-s2",
+      "title": "#3 reference [speaker-only-solo] (seed 2, 52-0)",
+      "mode": "physics3d",
+      "trace": "opp-amp-reference-speaker-only-solo-s2.trace.json",
+      "native": "opp-amp-reference-speaker-only-solo-s2.native.json",
+      "score": {
+        "blue": 52.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #3 (reference) median-margin trial on speaker-only-solo (seed 2, margin +52 pts).",
+      "roleId": "reference",
+      "contextId": "speaker-only-solo",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.35,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-amp-reference-speaker-only-solo-s2",
+        "studyId": "speaker-vs-amp-coop-2024",
+        "contextId": "speaker-only-solo",
+        "candidateId": "reference",
+        "botId": "B1",
+        "expectedTotalPts": 53.4,
+        "expectedRangePts": [
+          37.4,
+          69.4
+        ],
+        "actualTotalPts": 52.0,
+        "deltaPts": -1.4,
+        "autoPts": 25.0,
+        "teleopPts": 27.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (30/30)",
+        "sharpReversals": 0,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (30/30))."
+      }
+    },
+    {
+      "id": "opp-amp-reference-speaker-only-alliance-s1",
+      "title": "#3 reference [speaker-only-alliance] (seed 1, 66-87)",
+      "mode": "physics3d",
+      "trace": "opp-amp-reference-speaker-only-alliance-s1.trace.json",
+      "native": "opp-amp-reference-speaker-only-alliance-s1.native.json",
+      "score": {
+        "blue": 66.0,
+        "red": 87.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (reference) neighboring-seed trial on speaker-only-alliance (seed 1, margin -21 pts; fallback after QC failure on median seed 2).",
+      "roleId": "reference",
+      "contextId": "speaker-only-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 8.53,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 0.0,
+        "red": 4.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 147.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-reference-amp-coop-alliance-s1",
+      "title": "#3 reference [amp-coop-alliance] (seed 1, 57-77)",
+      "mode": "physics3d",
+      "trace": "opp-amp-reference-amp-coop-alliance-s1.trace.json",
+      "native": "opp-amp-reference-amp-coop-alliance-s1.native.json",
+      "score": {
+        "blue": 57.0,
+        "red": 77.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (reference) neighboring-seed trial on amp-coop-alliance (seed 1, margin -20 pts; fallback after QC failure on median seed 3).",
+      "roleId": "reference",
+      "contextId": "amp-coop-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 19.44,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-subwoofer-dasher-speaker-only-solo-s2",
+      "title": "#4 subwoofer-dasher [speaker-only-solo] (seed 2, 48-0)",
+      "mode": "physics3d",
+      "trace": "opp-amp-subwoofer-dasher-speaker-only-solo-s2.trace.json",
+      "native": "opp-amp-subwoofer-dasher-speaker-only-solo-s2.native.json",
+      "score": {
+        "blue": 48.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #4 (subwoofer-dasher) median-margin trial on speaker-only-solo (seed 2, margin +48 pts).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "speaker-only-solo",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 4.11,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-amp-subwoofer-dasher-speaker-only-solo-s2",
+        "studyId": "speaker-vs-amp-coop-2024",
+        "contextId": "speaker-only-solo",
+        "candidateId": "subwoofer-dasher",
+        "botId": "B1",
+        "expectedTotalPts": 56.3,
+        "expectedRangePts": [
+          39.4,
+          73.2
+        ],
+        "actualTotalPts": 48.0,
+        "deltaPts": -8.3,
+        "autoPts": 25.0,
+        "teleopPts": 23.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 14,
+        "shots": 15,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 6,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 48.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-amp-subwoofer-dasher-speaker-only-alliance-s2",
+      "title": "#4 subwoofer-dasher [speaker-only-alliance] (seed 2, 73-75)",
+      "mode": "physics3d",
+      "trace": "opp-amp-subwoofer-dasher-speaker-only-alliance-s2.trace.json",
+      "native": "opp-amp-subwoofer-dasher-speaker-only-alliance-s2.native.json",
+      "score": {
+        "blue": 73.0,
+        "red": 75.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #4 (subwoofer-dasher) neighboring-seed trial on speaker-only-alliance (seed 2, margin -2 pts; fallback after QC failure on median seed 1).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "speaker-only-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 11.79,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 147.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-subwoofer-dasher-amp-coop-alliance-s3",
+      "title": "#4 subwoofer-dasher [amp-coop-alliance] (seed 3, 59-86)",
+      "mode": "physics3d",
+      "trace": "opp-amp-subwoofer-dasher-amp-coop-alliance-s3.trace.json",
+      "native": "opp-amp-subwoofer-dasher-amp-coop-alliance-s3.native.json",
       "score": {
         "blue": 59.0,
         "red": 86.0
@@ -167,24 +3733,1290 @@
           ]
         },
         {
-          "id": "kit-workhorse",
-          "name": "Kit Workhorse (Seeded Baseline)",
-          "slots": [
-            "B2",
-            "B3"
-          ]
-        },
-        {
           "id": "median-cycler",
           "name": "Median Regional Cycler (Seeded Reference)",
           "slots": [
+            "B2",
+            "B3",
             "R1",
             "R2",
             "R3"
           ]
         }
       ],
-      "why": "Rank #5 (subwoofer-dasher) passing strict-QC 3D physics trial on regional@partner:weak (seed 7)."
+      "why": "Rank #4 (subwoofer-dasher) neighboring-seed trial on amp-coop-alliance (seed 3, margin -27 pts; fallback after QC failure on median seed 1).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "amp-coop-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 8.12,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 0.0,
+        "red": 4.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-under-stage-pivot-speaker-only-solo-s1",
+      "title": "#5 under-stage-pivot [speaker-only-solo] (seed 1, 50-0)",
+      "mode": "physics3d",
+      "trace": "opp-amp-under-stage-pivot-speaker-only-solo-s1.trace.json",
+      "native": "opp-amp-under-stage-pivot-speaker-only-solo-s1.native.json",
+      "score": {
+        "blue": 50.0,
+        "red": 0.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #5 (under-stage-pivot) median-margin trial on speaker-only-solo (seed 1, margin +50 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "speaker-only-solo",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "peakPitchDeg": 5.35,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "opp-amp-under-stage-pivot-speaker-only-solo-s1",
+        "studyId": "speaker-vs-amp-coop-2024",
+        "contextId": "speaker-only-solo",
+        "candidateId": "under-stage-pivot",
+        "botId": "B1",
+        "expectedTotalPts": 51.8,
+        "expectedRangePts": [
+          36.3,
+          67.3
+        ],
+        "actualTotalPts": 50.0,
+        "deltaPts": -1.8,
+        "autoPts": 25.0,
+        "teleopPts": 25.0,
+        "climbPts": 3.0,
+        "humanPts": 0,
+        "captured": 15,
+        "shots": 16,
+        "placed": 0,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (31/31)",
+        "sharpReversals": 1,
+        "uncommandedReversals": 0,
+        "minInwardFacingDot": 0.963,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 50.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31))."
+      }
+    },
+    {
+      "id": "opp-amp-under-stage-pivot-speaker-only-alliance-s2",
+      "title": "#5 under-stage-pivot [speaker-only-alliance] (seed 2, 74-71)",
+      "mode": "physics3d",
+      "trace": "opp-amp-under-stage-pivot-speaker-only-alliance-s2.trace.json",
+      "native": "opp-amp-under-stage-pivot-speaker-only-alliance-s2.native.json",
+      "score": {
+        "blue": 74.0,
+        "red": 71.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #5 (under-stage-pivot) neighboring-seed trial on speaker-only-alliance (seed 2, margin +3 pts; fallback after QC failure on median seed 1).",
+      "roleId": "under-stage-pivot",
+      "contextId": "speaker-only-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 5.75,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2.0,
+        "red": 1.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": [
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "opp-amp-under-stage-pivot-amp-coop-alliance-s1",
+      "title": "#5 under-stage-pivot [amp-coop-alliance] (seed 1, 69-69)",
+      "mode": "physics3d",
+      "trace": "opp-amp-under-stage-pivot-amp-coop-alliance-s1.trace.json",
+      "native": "opp-amp-under-stage-pivot-amp-coop-alliance-s1.native.json",
+      "score": {
+        "blue": 69.0,
+        "red": 69.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #5 (under-stage-pivot) median-margin trial on amp-coop-alliance (seed 1, margin +0 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "amp-coop-alliance",
+      "studyId": "speaker-vs-amp-coop-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 8.88,
+      "missedShots": {
+        "B1": {
+          "total": 2,
+          "accuracyRollMiss": 2,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody",
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "rank-turret-wing-regional-s1",
+      "title": "#1 turret-wing [regional] (seed 1, 63-71)",
+      "mode": "physics3d",
+      "trace": "rank-turret-wing-regional-s1.trace.json",
+      "native": "rank-turret-wing-regional-s1.native.json",
+      "score": {
+        "blue": 63.0,
+        "red": 71.0
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #1 (turret-wing) neighboring-seed trial on regional (seed 1, margin -8 pts; fallback after QC failure on median seed 4).",
+      "roleId": "turret-wing",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 26.71,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 141.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "rank-under-stage-pivot-regional-s2",
+      "title": "#2 under-stage-pivot [regional] (seed 2, 71-65)",
+      "mode": "physics3d",
+      "trace": "rank-under-stage-pivot-regional-s2.trace.json",
+      "native": "rank-under-stage-pivot-regional-s2.native.json",
+      "score": {
+        "blue": 71.0,
+        "red": 65.0
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #2 (under-stage-pivot) median-margin trial on regional (seed 2, margin +6 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 7.58,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3.0,
+        "red": 0.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "rank-low-turret-regional-s2",
+      "title": "#3 low-turret [regional] (seed 2, 52-77)",
+      "mode": "physics3d",
+      "trace": "rank-low-turret-regional-s2.trace.json",
+      "native": "rank-low-turret-regional-s2.native.json",
+      "score": {
+        "blue": 52.0,
+        "red": 77.0
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (low-turret) neighboring-seed trial on regional (seed 2, margin -25 pts; fallback after QC failure on median seed 1).",
+      "roleId": "low-turret",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 6.66,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 150.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "rank-reference-regional-s1",
+      "title": "#4 reference [regional] (seed 1, 57-77)",
+      "mode": "physics3d",
+      "trace": "rank-reference-regional-s1.trace.json",
+      "native": "rank-reference-regional-s1.native.json",
+      "score": {
+        "blue": 57.0,
+        "red": 77.0
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #4 (reference) neighboring-seed trial on regional (seed 1, margin -20 pts; fallback after QC failure on median seed 4).",
+      "roleId": "reference",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 19.44,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.ensemble"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.0,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "rank-subwoofer-dasher-regional-s3",
+      "title": "#5 subwoofer-dasher [regional] (seed 3, 59-86)",
+      "mode": "physics3d",
+      "trace": "rank-subwoofer-dasher-regional-s3.trace.json",
+      "native": "rank-subwoofer-dasher-regional-s3.native.json",
+      "score": {
+        "blue": 59.0,
+        "red": 86.0
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #5 (subwoofer-dasher) neighboring-seed trial on regional (seed 3, margin -27 pts; fallback after QC failure on median seed 1).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "peakPitchDeg": 8.12,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 0.0,
+        "red": 4.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 143.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     }
   ],
   "fieldCadSha256": "42c91b3efb9521d059c13cf25e2d7dda6315bdd6b7eb1202847bfe84ffb43c1a"

@@ -57,22 +57,22 @@
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.3,
+      "value": 4.38,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "accel": {
-      "value": 4.5,
+      "value": 4.1,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "rotation": {
       "value": 360,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     }
   },
   "inputs": [
@@ -89,10 +89,10 @@
         "basis": "Full-width under-bumper roller intake ('touch it, own it')."
       },
       "extension": {
-        "value": 0.1,
+        "value": 0.16,
         "unit": "m",
         "label": "assumed",
-        "basis": "Rollers proud of the bumper."
+        "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
       },
       "headingTolerance": {
         "value": 35,
@@ -101,7 +101,7 @@
         "basis": "A NOTE is a ring and centres in a wide roller mouth."
       },
       "secondsPerPiece": {
-        "value": 0.25,
+        "value": 0.35,
         "unit": "s",
         "label": "assumed",
         "basis": "Touch-to-held time of a full-width roller intake."
@@ -109,10 +109,10 @@
       "requiresStop": false,
       "acquireHeight": {
         "min": 0.0,
-        "max": 0.06,
+        "max": 0.42,
         "unit": "m",
         "label": "assumed",
-        "basis": "Floor pickup only (NOTE height 0.051 m)."
+        "basis": "Floor and SOURCE chute mouth pickup height band."
       }
     }
   ],
@@ -126,7 +126,7 @@
       }
     },
     "transferTime": {
-      "value": 0.2,
+      "value": 0.25,
       "unit": "s",
       "label": "assumed",
       "basis": "Index from the intake to the shooter."
@@ -141,17 +141,17 @@
         "note"
       ],
       "secondsPerPiece": {
-        "value": 0.3,
+        "value": 0.62,
         "unit": "s",
         "label": "assumed",
-        "basis": "Feed into spun-up flywheels."
+        "basis": "Turret indexing, hood trim, and flywheel recovery between shots."
       },
       "requiresStop": false,
       "successFraction": {
-        "value": 0.9,
+        "value": 0.95,
         "unit": "1",
         "label": "assumed",
-        "basis": "Stationary SPEAKER shots with a turret and an adjustable hood."
+        "basis": "Stationary SPEAKER shots with a high-release turret and adjustable hood."
       },
       "ranged": {
         "releaseHeight": {
@@ -161,11 +161,11 @@
           "basis": "Exit height of the turret flywheels."
         },
         "launchSpeed": {
-          "min": 7.0,
-          "max": 8.5,
+          "min": 2.0,
+          "max": 7.2,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Flywheel band capped so the longest solvable SPEAKER shot is about 5.7 m (the WING): the rehearsal's success fraction does not fall with range, so the cap keeps the 0.80/0.90 premises honest."
+          "basis": "Flywheel band throttled down for close AMP lobs and capped at 7.2 m/s so solvable SPEAKER shots stay inside about 3.9 m (the WING interior), keeping moving shots honest relative to the around-STAGE travel time."
         },
         "elevation": {
           "min": 35,
@@ -175,7 +175,7 @@
           "basis": "Hood travel."
         },
         "elevationSlew": {
-          "value": 180,
+          "value": 120,
           "unit": "deg/s",
           "label": "assumed",
           "basis": "Hood rate."
@@ -188,10 +188,10 @@
           "basis": "Full turret rotation."
         },
         "turretSlew": {
-          "value": 360,
+          "value": 150,
           "unit": "deg/s",
           "label": "assumed",
-          "basis": "Turret slew rate."
+          "basis": "Turret slew rate for tall mast inertia."
         },
         "aimTolerance": {
           "value": 2.5,
@@ -201,13 +201,13 @@
         },
         "firesWhileMoving": {
           "maxRobotSpeed": {
-            "value": 2.5,
+            "value": 1.1,
             "unit": "m/s",
             "label": "assumed",
-            "basis": "Speed cap for moving shots."
+            "basis": "Speed cap for stable moving shots with a tall turret."
           },
           "successFraction": {
-            "value": 0.8,
+            "value": 0.88,
             "unit": "1",
             "label": "assumed",
             "basis": "Share of moving shots that score."

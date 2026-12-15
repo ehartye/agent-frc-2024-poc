@@ -1,0 +1,572 @@
+{
+  "id": "crescendo-2024-source-chute",
+  "title": "CRESCENDO 2024 route isolation: SOURCE CHUTE human feed",
+  "scope": "Isolates BLUE human-assisted SOURCE CHUTE Note delivery (route.note-through-source) with WING/Center stock.",
+  "season": "2024",
+  "corridorGraph": "../field/corridor-graph.json",
+  "nativeAreas": [
+    "zone.alliance-area blue 1",
+    "zone.alliance-area red 1",
+    "zone.alliance-half blue 1",
+    "zone.alliance-half red 1",
+    "zone.amp-zone blue 1",
+    "zone.amp-zone red 1",
+    "zone.bumper-zone blue 1",
+    "zone.bumper-zone red 1",
+    "zone.chute-inside blue 1",
+    "zone.chute-inside red 1",
+    "zone.field none 1",
+    "zone.front-of-coach-line blue 1",
+    "zone.front-of-coach-line red 1",
+    "zone.front-of-starting-line blue 1",
+    "zone.front-of-starting-line red 1",
+    "zone.outside-field none 1",
+    "zone.robot-starting-zone blue 1",
+    "zone.robot-starting-zone red 1",
+    "zone.source-area blue 1",
+    "zone.source-area red 1",
+    "zone.source-zone blue 1",
+    "zone.source-zone red 1",
+    "zone.stage-zone blue 1",
+    "zone.stage-zone red 1",
+    "zone.wing blue 1",
+    "zone.wing red 1"
+  ],
+  "matchLevel": "QUALIFICATION",
+  "physicalEvents": [
+    "event.regional-district"
+  ],
+  "fieldSeed": 1,
+  "clearanceMarginM": 0.02,
+  "useFieldObstacles": true,
+  "robots": [
+    {
+      "id": "B1",
+      "alliance": "BLUE",
+      "slot": 1,
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "veteran",
+      "startXY": [
+        7.55,
+        0.6
+      ],
+      "startYawRad": 3.141592653589793
+    }
+  ],
+  "stock": [
+    {
+      "id": "st-notes-wing-1",
+      "kind": "piece.note",
+      "at": [
+        5.3747,
+        0.0,
+        0.08
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "st-notes-wing-2",
+      "kind": "piece.note",
+      "at": [
+        5.3747,
+        -1.4478,
+        0.08
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "st-notes-wing-3",
+      "kind": "piece.note",
+      "at": [
+        5.3747,
+        -2.8956,
+        0.08
+      ],
+      "area": "zone.wing blue 1"
+    },
+    {
+      "id": "st-notes-center-1",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        3.3528,
+        0.08
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "st-notes-center-2",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        1.6764,
+        0.08
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "st-notes-center-3",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        0.0,
+        0.08
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "st-notes-center-4",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        -1.6764,
+        0.08
+      ],
+      "area": "zone.field none 1"
+    },
+    {
+      "id": "st-notes-center-5",
+      "kind": "piece.note",
+      "at": [
+        0.0,
+        -3.3528,
+        0.08
+      ],
+      "area": "zone.field none 1"
+    }
+  ],
+  "staffedSupplies": [
+    {
+      "id": "notes-source-area-blue",
+      "alliance": "BLUE",
+      "kind": "piece.note",
+      "count": 30,
+      "dropXYZ": [
+        -7.143,
+        3.162,
+        0.12
+      ],
+      "area": "zone.source-zone blue 1",
+      "intervalS": 2.0,
+      "maxUncollected": 6,
+      "chuteDirXYZ": [
+        0.1,
+        -0.173,
+        -0.365
+      ],
+      "blockedInAuto": true,
+      "stationHumans": 1,
+      "routeKind": "chute",
+      "rackXYZ": [
+        -7.953,
+        4.553,
+        0.06
+      ],
+      "chuteTopXYZ": [
+        -7.513,
+        3.803,
+        1.417
+      ],
+      "chuteWidthM": 0.84,
+      "chuteSlots": 1,
+      "slotDropsXY": [
+        [
+          -7.133,
+          3.145
+        ]
+      ]
+    }
+  ],
+  "preload": "season",
+  "scoringTargets": {
+    "BLUE": [
+      {
+        "id": "speaker-blue",
+        "mode": "ranged",
+        "openingKey": "thing.speaker-opening blue 1",
+        "centerXYZ": [
+          8.042,
+          -1.441,
+          2.041
+        ],
+        "shootXY": [
+          6.55,
+          -1.44
+        ],
+        "shootPosesXY": [
+          [
+            6.55,
+            -1.44
+          ],
+          [
+            5.869,
+            -2.023
+          ],
+          [
+            6.093,
+            -0.316
+          ],
+          [
+            5.66,
+            -2.816
+          ],
+          [
+            5.292,
+            -1.441
+          ],
+          [
+            7.167,
+            0.075
+          ]
+        ],
+        "ferryXY": [
+          5.0,
+          1.6
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-blue",
+        "priority": 2.0
+      },
+      {
+        "id": "amp-blue",
+        "mode": "ranged",
+        "openingKey": "thing.amp-pocket blue 1",
+        "centerXYZ": [
+          6.429,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          6.429,
+          -2.65
+        ],
+        "shootPosesXY": [
+          [
+            6.429,
+            -2.65
+          ],
+          [
+            6.429,
+            -3.05
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-blue",
+        "priority": 0.4
+      }
+    ],
+    "RED": [
+      {
+        "id": "speaker-red",
+        "mode": "ranged",
+        "openingKey": "thing.speaker-opening red 1",
+        "centerXYZ": [
+          -8.042,
+          -1.444,
+          2.041
+        ],
+        "shootXY": [
+          -6.55,
+          -1.44
+        ],
+        "shootPosesXY": [
+          [
+            -6.55,
+            -1.44
+          ],
+          [
+            -5.869,
+            -2.026
+          ],
+          [
+            -6.093,
+            -0.319
+          ],
+          [
+            -5.66,
+            -2.819
+          ],
+          [
+            -5.292,
+            -1.444
+          ],
+          [
+            -6.805,
+            -2.681
+          ]
+        ],
+        "ferryXY": [
+          -5.0,
+          1.6
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-red",
+        "priority": 2.0
+      },
+      {
+        "id": "amp-red",
+        "mode": "ranged",
+        "openingKey": "thing.amp-pocket red 1",
+        "centerXYZ": [
+          -6.43,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          -6.429,
+          -2.65
+        ],
+        "shootPosesXY": [
+          [
+            -6.429,
+            -2.65
+          ],
+          [
+            -6.429,
+            -3.05
+          ]
+        ],
+        "pieceKinds": [
+          "piece.note"
+        ],
+        "afterScore": "supply:notes-source-area-red",
+        "priority": 0.4
+      }
+    ]
+  },
+  "endgameTargets": {
+    "BLUE": [
+      {
+        "key": "thing.chain-center blue 1",
+        "approachXY": [
+          2.108,
+          -0.0
+        ],
+        "targetXYZ": [
+          2.658,
+          -0.0,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            2.658,
+            1.289,
+            0.76
+          ],
+          [
+            2.659,
+            -1.29,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      },
+      {
+        "key": "thing.chain-left blue 1",
+        "approachXY": [
+          4.05,
+          -1.121
+        ],
+        "targetXYZ": [
+          3.775,
+          -0.645,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            4.892,
+            0.0,
+            0.76
+          ],
+          [
+            2.659,
+            -1.29,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      },
+      {
+        "key": "thing.chain-right blue 1",
+        "approachXY": [
+          4.05,
+          1.121
+        ],
+        "targetXYZ": [
+          3.775,
+          0.645,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            4.892,
+            0.0,
+            0.76
+          ],
+          [
+            2.658,
+            1.289,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      }
+    ],
+    "RED": [
+      {
+        "key": "thing.chain-center red 1",
+        "approachXY": [
+          -2.108,
+          0.0
+        ],
+        "targetXYZ": [
+          -2.658,
+          0.0,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            -2.659,
+            1.29,
+            0.76
+          ],
+          [
+            -2.658,
+            -1.289,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      },
+      {
+        "key": "thing.chain-left red 1",
+        "approachXY": [
+          -4.05,
+          1.121
+        ],
+        "targetXYZ": [
+          -3.775,
+          0.645,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            -4.892,
+            -0.0,
+            0.76
+          ],
+          [
+            -2.659,
+            1.29,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      },
+      {
+        "key": "thing.chain-right red 1",
+        "approachXY": [
+          -4.05,
+          -1.121
+        ],
+        "targetXYZ": [
+          -3.775,
+          -0.645,
+          0.76
+        ],
+        "endsXYZ": [
+          [
+            -4.892,
+            -0.0,
+            0.76
+          ],
+          [
+            -2.658,
+            -1.289,
+            0.76
+          ]
+        ],
+        "awardIds": [
+          "award.onstage"
+        ],
+        "periods": [
+          "TELEOP"
+        ],
+        "pointsByPeriod": {
+          "TELEOP": 3.0
+        },
+        "minReachHeightM": 0.72,
+        "requiredBumperBottomM": 0.08,
+        "liftBodyBottomM": 0.14,
+        "levelRank": 1
+      }
+    ]
+  }
+}

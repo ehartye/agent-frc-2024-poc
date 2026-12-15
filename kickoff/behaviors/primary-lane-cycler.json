@@ -4,7 +4,7 @@
   "arbiter": {
     "decision_interval_s": 0.25,
     "commitment_s": 0.45,
-    "confirm_s": 1.2,
+    "confirm_s": 4.0,
     "recovery_s": 1.0,
     "cooldown_s": 1.5
   },
@@ -32,19 +32,23 @@
       "params": {
         "fill_target": 1
       }
+    },
+    {
+      "module": "defend_zone",
+      "priority": 1.2,
+      "when": {
+        "phases": [
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {
+        "pin_margin_frac": 0.78
+      }
     }
   ],
   "stock_selector": {
     "module": "area-weighted",
     "areas": {
-      "zone.alliance-area blue 1": {
-        "priority": 3.0,
-        "max_route_m": 28.0
-      },
-      "zone.alliance-area red 1": {
-        "priority": 1.0,
-        "max_route_m": 28.0
-      },
       "zone.alliance-half blue 1": {
         "priority": 1.0,
         "max_route_m": 28.0

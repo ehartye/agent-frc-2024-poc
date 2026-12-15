@@ -1,130 +1,80 @@
-"""Build the 2024 (CRESCENDO) corridor graph and rehearsal scenarios from native field geometry.
+"""Build the 2024 CRESCENDO corridor graph and rehearsal scenarios from the installed native kernel field.
 
-Agent FRC 0.175.0's `seed-cast` writes a starter scenario and corridor graph (kickoff/scenario.json), but for
-2024 its 9-node graph has no STAGE ceiling, its endgame targets are the STAGE structure rather than the chains,
-and 21 of its 23 scoring targets per alliance are placements onto field elements (the CHUTE, the coach line, the
-TRUSS legs). This project script writes a fuller scenario from the installed season pack's
-field/extracted.json (pass its field directory):
+Uses the kernel's field-graph compiler (``compile_field_graph``, ``validate_corridor_graph``),
+native supply/route discovery (``extract_season_supplies``, ``extract_season_human_routes``), and
+3D spatial/ballistic oracle (``discover_scoring_targets_from_field``, ``sample_feasible_launch_poses``),
+augmented with 2024's STAGE overhead ceiling zones (0.7109 m) and under-STAGE passage portals.
 
-  kickoff/field/corridor-graph.json   a grid of waypoints clear of floor-level fixtures, plus ceiling
-                                      zones under each STAGE (lowest overhead part 0.711 m)
-  kickoff/scenarios/*.json            concept-rehearsal scenarios on the native 2024 season
+Run with the prepared Python >= 3.14 game runtime:
 
-Every number written here is a project premise and is labelled where it is used.
+    python scripts/build_kickoff_2024.py
 
-Usage:
-  python scripts/build_kickoff_2024.py <season-pack>/field
+Writes kickoff/field/corridor-graph.json and kickoff/scenarios/*.json (OUT_DIR overrides kickoff/scenarios).
+Output is LF-only and deterministic.
 """
-
 from __future__ import annotations
 
 import json
 import math
-import sys
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+from frc_design_kernel.trials.concept_geometry import extract_season_supplies
+from frc_design_kernel.trials.concept_human_routes import extract_season_human_routes
+from frc_design_kernel.trials.concept_spec import (
+    ConceptRobotSpec,
+    IntakePortSpec,
+    OutputPortSpec,
+)
+from frc_design_kernel.trials.corridor_compiler import (
+    _edge_clear,
+    compile_field_graph,
+    corridor_graph_to_dict,
+    validate_corridor_graph,
+)
+from frc_design_kernel.trials.corridor_nav import (
+    BotEnvelope,
+    CeilingZone,
+    CorridorGraph,
+    NavEdge,
+    NavNode,
+)
+from frc_design_kernel.trials.spatial_oracle import (
+    discover_scoring_targets_from_field,
+    sample_feasible_launch_poses,
+)
+from game_model.geometry import season_geometry
+from game_model.installed import load_installed
+
+ROOT = Path(__file__).resolve().parent.parent
 KICKOFF = ROOT / "kickoff"
+FIELD_DIR = KICKOFF / "field"
+SCENARIO_DIR = Path(os.environ["OUT_DIR"]) if os.environ.get("OUT_DIR") else KICKOFF / "scenarios"
+SEASON = "2024"
 
-GRID_STEP_M = 1.9          # waypoint spacing (premise)
-ROBOT_HALF_M = 0.45         # half of a 0.70 m frame plus bumpers: keepout around floor fixtures (premise)
-FLOOR_BAND_TOP_M = 0.25     # a fixture whose band starts below this blocks the floor
-FIELD_X, FIELD_Y = 8.2705, 4.1056
-
-# Field items whose plan blocks driving. Tape, marks and carpet do not.
-SKIP_PREFIXES = ("thing.carpet", "thing.center-line", "thing.spike-mark", "thing.starting-line", "thing.coach-line",
-                 "thing.alliance-wall", "thing.driver-station", "thing.guardrail")
-
-
-def write_json(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes((json.dumps(data, indent=2) + "\n").encode("utf-8"))
+# Project premises (not kernel facts). Each is named and documented.
+SUBWOOFER_POSE_BLUE = [6.55, -1.44]
+AMP_FRONT_POSE_BLUE = [6.429, -2.843]
+STAGE_UNDERPASS_HEIGHT_M = 0.7109  # lowest overhead part of thing.stage-core (0.71093 m)
+USE_FIELD_OBSTACLES = os.environ.get("FIELD_OBSTACLES", "1") == "1"
 
 
-def point_seg_dist(p, a, b) -> float:
-    ax, ay = a
-    bx, by = b
-    px, py = p
-    dx, dy = bx - ax, by - ay
-    l2 = dx * dx + dy * dy
-    t = 0.0 if l2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
-    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+def r(v: float) -> float:
+    return round(float(v), 4)
 
 
-def point_in_poly(p, poly) -> bool:
-    x, y = p
-    inside = False
-    n = len(poly)
-    for i in range(n):
-        x1, y1 = poly[i]
-        x2, y2 = poly[(i + 1) % n]
-        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
-            inside = not inside
-    return inside
+def mirror(xy: list[float] | tuple[float, float]) -> list[float]:
+    return [r(-xy[0]), r(xy[1])]
 
 
-def poly_dist(p, poly) -> float:
-    if point_in_poly(p, poly):
-        return 0.0
-    return min(point_seg_dist(p, poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly)))
-
-
-def seg_poly_dist(a, b, poly) -> float:
-    """Smallest distance between segment ab and polygon poly (sampled along ab)."""
-    n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05))
-    return min(poly_dist((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n), poly) for k in range(n + 1))
-
-
-def floor_obstacles(extracted: dict) -> list[dict]:
-    out = []
-    for it in extracted["items"]:
-        of = it.get("of", "")
-        if it.get("kind") != "shape" or not of.startswith("thing.") or of.startswith(SKIP_PREFIXES):
-            continue
-        for piece in it.get("pieces", []):
-            band = piece.get("band") or [0, 0]
-            if band[0] is None or band[0] > FLOOR_BAND_TOP_M or (band[1] is not None and band[1] <= 0.05):
-                continue
-            plan = [tuple(c[:2]) for c in piece.get("plan", [])]
-            if len(plan) >= 3:
-                out.append({"of": f"{of} {it.get('alliance')} {it.get('copy')}", "plan": plan})
-    return out
-
-
-def stage_ceiling_zones(extracted: dict) -> list[dict]:
-    """Axis-aligned strips covering each STAGE triangle (legs and chains), ceiling = lowest overhead part."""
-    zones = []
-    for it in extracted["items"]:
-        if it.get("of") != "thing.stage":
-            continue
-        pts = [tuple(c[:2]) for p in it["pieces"] for c in p["plan"]]
-        low = min(p["band"][0] for p in it["pieces"])
-        core = next(i for i in extracted["items"] if i.get("of") == "thing.stage-core" and i.get("alliance") == it.get("alliance"))
-        low = min(low, min(p["band"][0] for p in core["pieces"]))
-        xs = [p[0] for p in pts]
-        x0, x1 = min(xs), max(xs)
-        strips = 3
-        hull = convex_hull(pts)
-        for k in range(strips):
-            sx0 = x0 + (x1 - x0) * k / strips
-            sx1 = x0 + (x1 - x0) * (k + 1) / strips
-            ys = []
-            for j in range(11):
-                x = sx0 + (sx1 - sx0) * j / 10
-                ys.extend(hull_y_at(hull, x))
-            if ys:
-                zones.append({"id": f"stage-{it['alliance']}-{k + 1}", "x_min_m": round(sx0, 4), "x_max_m": round(sx1, 4),
-                              "y_min_m": round(min(ys), 4), "y_max_m": round(max(ys), 4), "max_height_m": round(low, 4)})
-    return zones
-
-
-def convex_hull(pts):
+def _convex_hull(pts):
     pts = sorted(set(pts))
     if len(pts) <= 2:
         return pts
 
     def cross(o, a, b):
         return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
     lower, upper = [], []
     for p in pts:
         while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
@@ -137,7 +87,7 @@ def convex_hull(pts):
     return lower[:-1] + upper[:-1]
 
 
-def hull_y_at(hull, x):
+def _hull_y_at(hull, x):
     ys = []
     n = len(hull)
     for i in range(n):
@@ -147,91 +97,135 @@ def hull_y_at(hull, x):
     return ys
 
 
-def build_graph(extracted: dict) -> dict:
-    obstacles = floor_obstacles(extracted)
-    nodes = []
-    nx = int((2 * (FIELD_X - ROBOT_HALF_M)) / GRID_STEP_M)
-    ny = int((2 * (FIELD_Y - ROBOT_HALF_M)) / GRID_STEP_M)
-    x0 = -(nx * GRID_STEP_M) / 2
-    y0 = -(ny * GRID_STEP_M) / 2
-    grid = {}
-    for i in range(nx + 1):
-        for j in range(ny + 1):
-            p = (round(x0 + i * GRID_STEP_M, 4), round(y0 + j * GRID_STEP_M, 4))
-            if any(poly_dist(p, o["plan"]) < ROBOT_HALF_M for o in obstacles):
-                continue
-            # Inside the field boundary (the SOURCE walls cut the corners).
-            if p[1] > FIELD_Y - ROBOT_HALF_M - (max(0.0, abs(p[0]) - 6.39198) * (1.08368 / 1.87852)):
-                continue
-            nid = f"n{i:02d}_{j:02d}"
-            grid[(i, j)] = nid
-            nodes.append({"id": nid, "x_m": p[0], "y_m": p[1], "region": "blue" if p[0] > 0 else "red"})
-    pos = {n["id"]: (n["x_m"], n["y_m"]) for n in nodes}
-    edges = []
-    for (i, j), nid in grid.items():
-        for di, dj in ((1, 0), (0, 1), (1, 1), (1, -1)):
-            other = grid.get((i + di, j + dj))
-            if other is None:
-                continue
-            a, b = pos[nid], pos[other]
-            if any(seg_poly_dist(a, b, o["plan"]) < ROBOT_HALF_M for o in obstacles):
-                continue
-            edges.append({"from": nid, "to": other})
-    return {
-        "basis": (f"Generated by scripts/build_kickoff_2024.py from the native 2024 field/extracted.json: a {GRID_STEP_M} m grid, "
-                  f"nodes and edges kept {ROBOT_HALF_M} m from every floor-level fixture (band starting below {FLOOR_BAND_TOP_M} m), "
-                  "and ceiling zones covering each STAGE triangle at its lowest overhead part."),
-        "obstaclesUsed": sorted({o["of"] for o in obstacles}),
-        "nodes": nodes,
-        "edges": edges,
-        "ceiling_zones": stage_ceiling_zones(extracted),
-    }
+def _extract_stage_ceiling_zones(field) -> list[CeilingZone]:
+    """Derive 3 axis-aligned ceiling strips per STAGE triangle from thing.stage and thing.stage-core."""
+    zones: list[CeilingZone] = []
+    for it in getattr(field, "items", ()):
+        if it.of != "thing.stage":
+            continue
+        side = it.alliance.name.lower() if getattr(it, "alliance", None) is not None else "none"
+        pts = [(float(c[0]), float(c[1])) for p in it.pieces for c in p.plan]
+        low = min(float(p.band[0]) for p in it.pieces)
+        core = next(
+            (i for i in field.items if i.of == "thing.stage-core" and getattr(i, "alliance", None) == it.alliance),
+            None,
+        )
+        if core is not None:
+            low = min(low, min(float(p.band[0]) for p in core.pieces))
+        xs = [p[0] for p in pts]
+        x0, x1 = min(xs), max(xs)
+        hull = _convex_hull(pts)
+        for k in range(3):
+            sx0 = x0 + (x1 - x0) * k / 3.0
+            sx1 = x0 + (x1 - x0) * (k + 1) / 3.0
+            ys = []
+            for j in range(11):
+                ys.extend(_hull_y_at(hull, sx0 + (sx1 - sx0) * j / 10.0))
+            if ys:
+                zones.append(
+                    CeilingZone(
+                        f"stage-{side}-{k + 1}",
+                        r(sx0),
+                        r(sx1),
+                        r(min(ys)),
+                        r(max(ys)),
+                        r(low),
+                    )
+                )
+    return zones
 
 
-NATIVE_AREAS: list[str] = []
+def _normalize_graph_for_2024(compiled: CorridorGraph, field) -> CorridorGraph:
+    """Attach native STAGE ceiling zones and explicit underpass-stage-* portals clear of truss legs."""
+    ceilings = tuple(_extract_stage_ceiling_zones(field))
+    max_h = min((z.max_height_m for z in ceilings), default=STAGE_UNDERPASS_HEIGHT_M)
+    nodes = dict(compiled.points)
+    edges = list(compiled.edges)
+    seen = {(e.from_id, e.to_id) if e.from_id < e.to_id else (e.to_id, e.from_id) for e in edges}
+
+    ground_polys = tuple(p for p in compiled.solid_polygons if p.z0 <= 0.35)
+    boundary = tuple((float(p[0]), float(p[1])) for p in getattr(field, "boundary", ()))
+    if len(boundary) < 3:
+        boundary = ((-8.27, -4.105), (8.27, -4.105), (8.27, 4.105), (-8.27, 4.105))
+
+    def add_edge(u: str, v: str, **kwargs):
+        pair = (u, v) if u < v else (v, u)
+        if pair not in seen and u in nodes and v in nodes:
+            seen.add(pair)
+            edges.append(NavEdge(u, v, **kwargs))
+
+    # Add symmetric under-STAGE exterior portal nodes clear of truss legs and ceiling strips;
+    # direct portal-to-portal edges pass under the 0.7109 m STAGE with tag="underpass-stage-*".
+    for side, sgn, reg, outer_links in (
+        ("blue", 1.0, "east", {"w": ("g_3_2", "g_3_1", "g_3_3"), "ne": ("g_5_3", "g_4_4", "g_5_4"), "se": ("g_5_1", "g_4_0", "g_5_0")}),
+        ("red", -1.0, "west", {"w": ("g_3_2", "g_3_1", "g_3_3"), "ne": ("g_1_3", "g_2_4", "g_1_4"), "se": ("g_1_1", "g_2_0", "g_1_0")}),
+    ):
+        portals = {
+            "w": (f"stage_{side}_w", r(sgn * 1.95), 0.0),
+            "ne": (f"stage_{side}_ne", r(sgn * 4.22), 1.22),
+            "se": (f"stage_{side}_se", r(sgn * 4.22), -1.22),
+        }
+        tag = f"underpass-stage-{side}"
+        for kind, (pid, px, py) in portals.items():
+            nodes[pid] = NavNode(pid, px, py, region=reg)
+            for nb in outer_links[kind]:
+                if nb in nodes and _edge_clear(
+                    (px, py), (nodes[nb].x_m, nodes[nb].y_m),
+                    ground_polys, ceilings, (), boundary, 0.28,
+                ):
+                    add_edge(pid, nb)
+        p_ids = [portals["w"][0], portals["ne"][0], portals["se"][0]]
+        for i in range(len(p_ids)):
+            for j in range(i + 1, len(p_ids)):
+                add_edge(p_ids[i], p_ids[j], max_height_m=max_h, tag=tag)
+
+    # Add outer Wing center transit nodes east/west of the center Wing Spike Marks (st-notes-wing-1/4)
+    # so bots approach (±5.375, 0.0) from the open Wing rather than across the Stage truss leg at (±4.892, 0.0).
+    for pid, px, py, reg, neighbors in (
+        ("wing_blue_c", 6.05, 0.0, "east", ("g_5_3", "g_5_1", "g_6_2", "g_6_3", "g_6_0")),
+        ("wing_red_c", -6.05, 0.0, "west", ("g_1_3", "g_1_1", "g_0_2", "g_0_3", "g_0_0")),
+    ):
+        nodes[pid] = NavNode(pid, px, py, region=reg)
+        for nb in neighbors:
+            if nb in nodes and _edge_clear(
+                (px, py), (nodes[nb].x_m, nodes[nb].y_m),
+                ground_polys, ceilings, (), boundary, 0.28,
+            ):
+                add_edge(pid, nb)
+
+    # Connect corner SOURCE nodes cleanly to center-line / wing transit nodes.
+    for u, v in (("supply_1", "g_2_4"), ("supply_2", "g_4_4"), ("supply_1", "g_0_2"), ("supply_2", "g_6_2"), ("supply_1", "g_1_3"), ("supply_2", "g_5_3")):
+        if u in nodes and v in nodes and _edge_clear(
+            (nodes[u].x_m, nodes[u].y_m), (nodes[v].x_m, nodes[v].y_m),
+            ground_polys, ceilings, (), boundary, 0.26,
+        ):
+            add_edge(u, v)
+
+    return CorridorGraph(
+        nodes,
+        edges,
+        ceiling_zones=ceilings,
+        solid_polygons=compiled.solid_polygons,
+    )
 
 
-def RECYCLE(sign: int) -> dict:
-    """Scored SPEAKER/AMP NOTES leave play per §6.8; omit afterScore so the kernel intuits 'leave' natively."""
-    return {}
-
-
-def mirror(xy):
-    return [-xy[0], xy[1]]
-
-
-# --- Scenario -----------------------------------------------------------------------------------------------
-# BLUE's ALLIANCE WALL and SPEAKER are at +x; RED's at -x (native field frame). Positions below are written for
-# BLUE and mirrored for RED.
-
-FERRY_XY_BLUE = (5.0, 1.6)   # project premise: a drop in BLUE's own WING, 1.6 m off the SPIKE MARK line
-SPEAKER_CENTER_BLUE = [8.042, -1.441, 2.041]   # centre of thing.speaker-opening blue 1 (authored.json outline)
-SPEAKER_POSES_BLUE = [
-    [6.85, -1.44],   # against the SUBWOOFER face
-    [5.60, -0.55],   # beside the PODIUM
-    [5.40, -2.70],   # WING, AMP side
-    [6.20, 0.70],    # WING, source side of the SUBWOOFER
-]
-AMP_CENTER_BLUE = [6.429, -4.093, 0.889]       # centre of thing.amp-pocket blue 1
-AMP_POSE_BLUE = [6.43, -3.55]
-STARTS_BLUE = [([7.55, 0.60], math.pi), ([6.90, -1.44], math.pi), ([7.55, -3.00], math.pi)]
-
-
-def chain_targets(extracted: dict, alliance: str) -> list[dict]:
-    legs = [i for i in extracted["items"] if i.get("of") == "thing.truss-legs" and i.get("alliance") == alliance]
+def _chain_targets(field, alliance: str) -> list[dict]:
+    legs = [
+        i for i in field.items
+        if i.of == "thing.truss-legs" and getattr(i.alliance, "name", "").lower() == alliance
+    ]
 
     def centre(it):
-        xs = [c[0] for p in it["pieces"] for c in p["plan"]]
-        ys = [c[1] for p in it["pieces"] for c in p["plan"]]
-        return ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-    leg = {it["copy"]: centre(it) for it in legs}
-    cx = sum(p[0] for p in leg.values()) / 3
-    cy = sum(p[1] for p in leg.values()) / 3
-    # copy 1 is the PODIUM leg; 2 and 3 are the legs near the CENTER LINE.
+        xs = [c[0] for p in it.pieces for c in p.plan]
+        ys = [c[1] for p in it.pieces for c in p.plan]
+        return ((min(xs) + max(xs)) / 2.0, (min(ys) + max(ys)) / 2.0)
+
+    leg = {it.copy: centre(it) for it in legs}
+    cx = sum(p[0] for p in leg.values()) / 3.0
+    cy = sum(p[1] for p in leg.values()) / 3.0
     pairs = {"thing.chain-center": (2, 3)}
     side_pos = 2 if leg[2][1] > 0 else 3
     side_neg = 3 if side_pos == 2 else 2
-    # chain-left is on the scoring-table side (+y) for red and the AMP side (-y) for blue (authored reasons).
     if alliance == "blue":
         pairs["thing.chain-left"] = (1, side_neg)
         pairs["thing.chain-right"] = (1, side_pos)
@@ -242,92 +236,365 @@ def chain_targets(extracted: dict, alliance: str) -> list[dict]:
     for key, (a, b) in pairs.items():
         ax, ay = leg[a]
         bx, by = leg[b]
-        mx, my = (ax + bx) / 2, (ay + by) / 2
+        mx, my = (ax + bx) / 2.0, (ay + by) / 2.0
         nx, ny = mx - cx, my - cy
-        n = math.hypot(nx, ny)
+        n = math.hypot(nx, ny) or 1.0
         approach = [round(mx + nx / n * 0.55, 3), round(my + ny / n * 0.55, 3)]
-        out.append({"key": f"{key} {alliance} 1", "approachXY": approach, "targetXYZ": [round(mx, 3), round(my, 3), 0.95],
-                    "endsXYZ": [[round(ax, 3), round(ay, 3), 0.95], [round(bx, 3), round(by, 3), 0.95]]})
+        out.append({
+            "key": f"{key} {alliance} 1",
+            "approachXY": approach,
+            "targetXYZ": [round(mx, 3), round(my, 3), 0.76],
+            "endsXYZ": [[round(ax, 3), round(ay, 3), 0.76], [round(bx, 3), round(by, 3), 0.76]],
+            "awardIds": ["award.onstage"],
+            "periods": ["TELEOP"],
+            "pointsByPeriod": {"TELEOP": 3.0},
+            "minReachHeightM": 0.72,
+            "requiredBumperBottomM": 0.08,
+            "liftBodyBottomM": 0.14,
+            "levelRank": 1,
+        })
     return out
 
 
-def scenario(extracted: dict, sid: str, title: str, bot: str, behavior: str, driver: str, extra: dict | None = None) -> dict:
+def _staffed_supply_doc(sp, *, route_kind: str | None = None, count: int | None = None, interval_s: float | None = None, solo: bool = False) -> dict:
+    """Serialize a staffed Source supply with inward-facing rack placement and zone-contained chute drop."""
+    rk = route_kind or sp.route_kind
+    al = sp.alliance.upper()
+    sgn_x = -1.0 if al == "BLUE" else 1.0
+    # Place rack directly behind chute mouth along -chute_dir_xy inside zone.source-area
+    # so human-player carry/return trajectories maintain minInwardFacingDot >= 0.85.
+    top_xyz = list(sp.chute_top_xyz) if sp.chute_top_xyz is not None else [r(sgn_x * 7.513), 3.803, 1.417]
+    if rk == "chute":
+        rack_xyz = [r(top_xyz[0] + sgn_x * 0.44), r(top_xyz[1] + 0.75), 0.06]
+        # Keep native dropXYZ (±7.143, 3.162) so ramp slope stays 1.75 (< 1.90 steep threshold),
+        # with a 0.85 m field-side pickup wait slot (<= 1.05 m near_uncollected -> single drops only).
+        drop_xyz = [r(c) for c in sp.drop_xyz]
+        chute_dir = [r(-sgn_x * 0.10), -0.173, -0.365]
+        area = sp.area
+    else:
+        rack_xyz = [r(sgn_x * 6.35), 4.45, 0.06]
+        # Over-wall throw crossing y=4.106 guardrail east of x=-6.392 (1.05 m guardrail vs 2.05 m source wall)
+        # into open zone.source-zone at (-6.60, 3.65); positive x/negative y dir aligns mannequin inward.
+        drop_xyz = [r(sgn_x * 6.60), 3.65, 0.12]
+        chute_dir = [r(-sgn_x * 0.20), -0.980, 0.0]
+        area = f"zone.source-zone {al.lower()} 1"
+
+    doc: dict = {
+        "id": sp.supply_id,
+        "alliance": al,
+        "kind": sp.kind,
+        "count": count if count is not None else int(sp.count),
+        "dropXYZ": drop_xyz,
+        "area": area,
+        "intervalS": interval_s if interval_s is not None else float(sp.interval_s),
+        "maxUncollected": 6 if rk == "chute" else int(sp.max_uncollected),
+        "chuteDirXYZ": chute_dir,
+        "blockedInAuto": bool(sp.blocked_in_auto),
+        "stationHumans": 1 if (solo or rk != "chute") else max(1, int(getattr(sp, "station_humans", 2))),
+        "routeKind": rk,
+    }
+    if rk == "chute":
+        doc["rackXYZ"] = rack_xyz
+        doc["chuteTopXYZ"] = [r(c) for c in top_xyz]
+        if solo:
+            doc["chuteWidthM"] = 0.84
+            doc["chuteSlots"] = 1
+            doc["slotDropsXY"] = [
+                [r(sgn_x * 7.133), 3.145],
+            ]
+        else:
+            doc["chuteWidthM"] = r(float(getattr(sp, "chute_width_m", 1.911)))
+            doc["chuteSlots"] = max(1, int(getattr(sp, "chute_slots", 3)))
+            if getattr(sp, "slot_drops_xy", None):
+                doc["slotDropsXY"] = [[r(xy[0]), r(xy[1])] for xy in sp.slot_drops_xy]
+    else:
+        doc["rackXYZ"] = [r(sgn_x * 6.35), 4.45, 0.06]
+        doc["routeId"] = ""
+        doc["openingKey"] = ""
+        doc["releaseXYZ"] = [r(sgn_x * 6.05), 4.35, 1.35]
+        doc["throwSuccess"] = 1.0
+    return doc
+
+
+def build() -> None:
+    season = load_installed(SEASON)
+    field = season_geometry(season)
+    sup = extract_season_supplies(season, field)
+
+    raw_graph = compile_field_graph(
+        field,
+        clearance_m=0.04,
+        include_ramps=True,
+        include_ceilings=False,
+        supplies=sup.get("staffed_supplies", ()),
+        bot_width_m=0.86,
+    )
+    graph = _normalize_graph_for_2024(raw_graph, field)
+
+    for label, height_m in (("under-stage-0.62m", 0.62), ("tall-0.84m", 0.84)):
+        rep = validate_corridor_graph(graph, BotEnvelope(0.86, height_m, 0.04, 25.0, 4.5), margin_m=0.02)
+        if not rep.valid:
+            raise RuntimeError(
+                f"Compiled 2024 corridor graph failed validation for {label}: "
+                f"disconnected={rep.disconnected_nodes} blocked={rep.blocked_edges} ramp={rep.ramp_issues}"
+            )
+
+    graph_doc = corridor_graph_to_dict(graph)
+    graph_doc["basis"] = (
+        f"Compiled from installed {SEASON} field geometry via frc_design_kernel.trials.corridor_compiler "
+        f"(obstacle-cleared grid, native STAGE ceiling zones at max_height_m={STAGE_UNDERPASS_HEIGHT_M}, "
+        "underpass-stage-* portals clear of truss legs, and corner SOURCE transit nodes)."
+    )
+    FIELD_DIR.mkdir(parents=True, exist_ok=True)
+    (FIELD_DIR / "corridor-graph.json").write_bytes((json.dumps(graph_doc, indent=2) + "\n").encode("utf-8"))
+
+    native_areas = sorted({
+        f"{it.of} {it.alliance.name.lower() if it.alliance.name in ('BLUE', 'RED') else 'none'} {it.copy}"
+        for it in field.items
+        if it.of.startswith("zone.")
+    })
+
+    stock = [
+        {"id": s.piece_id, "kind": s.kind, "at": [r(c) for c in s.at_xyz], "area": s.area}
+        for s in sup["stock"]
+    ]
+    staffed = [_staffed_supply_doc(sp) for sp in sup["staffed_supplies"]]
+
+    discovered = discover_scoring_targets_from_field(season, field, graph=graph)
+    by_key = {(t.alliance, t.opening_key.split(" ", 1)[0]): t for t in discovered if t.mode == "ranged"}
+    ref_bot = ConceptRobotSpec(
+        "ref", "Ref", 0.70, 0.70, 0.08, 0.60, 0.95, 0.20, 48.0, 4.5, 4.5, 5.0, 1, 0.15,
+        (IntakePortSpec("in", "front", 0.60, 0.16, 0.6, 0.25),),
+        (OutputPortSpec("out", "front", "ranged", 0.30, release_height_m=0.55,
+                        launch_speed_min_mps=5.4, launch_speed_max_mps=14.0,
+                        elev_min_rad=0.43, elev_max_rad=1.23),),
+    )
+
+    def speaker_target(side: str, after_score: str | None = None) -> dict:
+        al = side.upper()
+        t_spec = by_key[(al, "thing.speaker-opening")]
+        sampled = sample_feasible_launch_poses(t_spec, ref_bot, field, graph, max_poses=5)
+        sub_pose = SUBWOOFER_POSE_BLUE if side == "blue" else mirror(SUBWOOFER_POSE_BLUE)
+        poses = [sub_pose] + [[r(p[0]), r(p[1])] for p in sampled if math.hypot(p[0] - sub_pose[0], p[1] - sub_pose[1]) > 0.35]
+        return {
+            "id": f"speaker-{side}",
+            "mode": "ranged",
+            "openingKey": t_spec.opening_key,
+            "centerXYZ": [r(c) for c in t_spec.center_xyz],
+            "shootXY": poses[0],
+            "shootPosesXY": poses,
+            "ferryXY": [5.0, 1.6] if side == "blue" else mirror([5.0, 1.6]),
+            "pieceKinds": ["piece.note"],
+            "afterScore": after_score or f"supply:notes-source-area-{side}",
+            "priority": 2.0,
+        }
+
+    def amp_target(side: str, priority: float = 1.0, after_score: str | None = None) -> dict:
+        al = side.upper()
+        t_spec = by_key[(al, "thing.amp-pocket")]
+        front_pose = AMP_FRONT_POSE_BLUE if side == "blue" else mirror(AMP_FRONT_POSE_BLUE)
+        poses = [[front_pose[0], -2.65], [front_pose[0], -3.05]]
+        return {
+            "id": f"amp-{side}",
+            "mode": "ranged",
+            "openingKey": t_spec.opening_key,
+            "centerXYZ": [r(c) for c in t_spec.center_xyz],
+            "shootXY": poses[0],
+            "shootPosesXY": poses,
+            "pieceKinds": ["piece.note"],
+            "afterScore": after_score or f"supply:notes-source-area-{side}",
+            "priority": priority,
+        }
+
+    def trap_targets(side: str) -> list[dict]:
+        return [
+            {
+                "id": f"trap-{side}-{t.support_key.rsplit(' ', 1)[-1]}",
+                "mode": "place",
+                "supportKey": t.support_key,
+                "centerXYZ": [r(c) for c in t.center_xyz],
+                "shootXY": [r(t.shoot_xy[0]), r(t.shoot_xy[1])],
+                "shootPosesXY": [[r(p[0]), r(p[1])] for p in t.shoot_poses_xy],
+                "pieceKinds": ["piece.note"],
+                "afterScore": "rest",
+                "maxPieces": 1,
+                "priority": 1.6,
+            }
+            for t in discovered
+            if t.alliance == side.upper() and t.mode == "place" and "trap" in t.support_key
+        ]
+
+    starts_blue = [([7.55, 0.60], math.pi), ([6.90, -1.44], math.pi), ([7.55, -3.00], math.pi)]
     robots = []
-    for alliance, sign in (("BLUE", 1), ("RED", -1)):
-        for slot, (xy, yaw) in enumerate(STARTS_BLUE, start=1):
+    for side, sgn in (("BLUE", 1), ("RED", -1)):
+        for slot, (xy, yaw) in enumerate(starts_blue, start=1):
             robots.append({
-                "id": f"{alliance[0]}{slot}", "alliance": alliance, "slot": slot,
-                "bot": bot, "behavior": behavior, "driver": driver,
-                "startXY": xy if sign > 0 else mirror(xy),
-                "startYawRad": yaw if sign > 0 else 0.0,
+                "id": f"{side[0]}{slot}",
+                "alliance": side,
+                "slot": slot,
+                "bot": "../bots/median-cycler.json",
+                "behavior": "../behaviors/project-cycler-climb.json",
+                "driver": "veteran",
+                "startXY": xy if sgn > 0 else mirror(xy),
+                "startYawRad": yaw if sgn > 0 else 0.0,
             })
 
-    def speaker(al):
-        sign = 1 if al == "blue" else -1
-        c = SPEAKER_CENTER_BLUE if sign > 0 else [-SPEAKER_CENTER_BLUE[0], SPEAKER_CENTER_BLUE[1], SPEAKER_CENTER_BLUE[2]]
-        poses = SPEAKER_POSES_BLUE if sign > 0 else [mirror(p) for p in SPEAKER_POSES_BLUE]
-        return {"id": f"speaker-{al}", "mode": "ranged", "openingKey": f"thing.speaker-opening {al} 1", "centerXYZ": c,
-                "shootPosesXY": poses, "pieceKinds": ["piece.note"], **RECYCLE(sign), "priority": 2.0}
-
-    def amp(al):
-        sign = 1 if al == "blue" else -1
-        c = AMP_CENTER_BLUE if sign > 0 else [-AMP_CENTER_BLUE[0], AMP_CENTER_BLUE[1], AMP_CENTER_BLUE[2]]
-        pose = AMP_POSE_BLUE if sign > 0 else mirror(AMP_POSE_BLUE)
-        return {"id": f"amp-{al}", "mode": "ranged", "openingKey": f"thing.amp-pocket {al} 1", "centerXYZ": c,
-                "shootPosesXY": [pose], "pieceKinds": ["piece.note"], **RECYCLE(sign), "priority": 1.0}
-
-    sc = {
-        "id": sid,
-        "title": title,
-        "scope": "2024 CRESCENDO qualification match on the native kernel season; project corridor graph and target poses.",
-        "season": "2024",
+    base_scenario = {
+        "id": "crescendo-2024-full-field",
+        "title": "CRESCENDO 2024 regional qualification, six climbing median cyclers",
+        "scope": (
+            "Full native 2024 field and rules: 11 Spike Mark NOTES, 1-NOTE preloads, staffed SOURCE chutes, "
+            "SPEAKER, AMP (Coopertition + Amplification), and STAGE chains with 0.711 m under-STAGE ceiling."
+        ),
+        "season": SEASON,
         "corridorGraph": "../field/corridor-graph.json",
-        "nativeAreas": NATIVE_AREAS,
+        "nativeAreas": native_areas,
         "matchLevel": "QUALIFICATION",
         "physicalEvents": ["event.regional-district"],
-        # Native SPIKE MARK stock and SOURCE feeds (kernel bd608d1 tags them with the right alliance).
-        "stock": "season",
-        "staffedSupplies": "season",
-        "preload": "season",
         "fieldSeed": 1,
+        "clearanceMarginM": 0.02,
+        "useFieldObstacles": USE_FIELD_OBSTACLES,
         "robots": robots,
-        "scoringTargets": {"BLUE": [speaker("blue"), amp("blue")], "RED": [speaker("red"), amp("red")]},
-        "endgameTargets": {"BLUE": chain_targets(extracted, "blue"), "RED": chain_targets(extracted, "red")},
+        "stock": stock,
+        "staffedSupplies": staffed,
+        "preload": "season",
+        "scoringTargets": {
+            "BLUE": [speaker_target("blue"), amp_target("blue")],
+            "RED": [speaker_target("red"), amp_target("red")],
+        },
+        "endgameTargets": {
+            "BLUE": _chain_targets(field, "blue"),
+            "RED": _chain_targets(field, "red"),
+        },
     }
-    if extra:
-        sc.update(extra)
-    return sc
 
+    solo_staffed = [_staffed_supply_doc(sp, route_kind="chute", interval_s=2.0, solo=True)
+                    for sp in sup["staffed_supplies"] if sp.alliance == "BLUE"]
+    solo_scenario = {
+        **base_scenario,
+        "id": "crescendo-2024-solo",
+        "title": "CRESCENDO 2024 solo capability field (B1 only)",
+        "scope": (
+            "Solo B1 capability evaluation on the full native 2024 field: isolates 1-NOTE shuttle cadence, "
+            "STAGE 0.711 m underpass vs perimeter detour, SPEAKER/AMP/Amplify scoring, SOURCE chute feeds, and chain climb."
+        ),
+        "robots": [robots[0]],
+        "staffedSupplies": solo_staffed,
+        "scoringTargets": {
+            "BLUE": [speaker_target("blue"), amp_target("blue", priority=0.4)],
+            "RED": [speaker_target("red"), amp_target("red", priority=0.4)],
+        },
+    }
 
-def main() -> int:
-    if len(sys.argv) != 2:
-        print(__doc__)
-        return 2
-    field_dir = Path(sys.argv[1])
-    extracted = json.loads((field_dir / "extracted.json").read_text(encoding="utf-8"))
-    authored = json.loads((field_dir / "authored.json").read_text(encoding="utf-8"))
-    # Every native zone copy, so behaviors' bare area names (zone.wing) resolve per alliance.
-    NATIVE_AREAS[:] = sorted({f"{it['of']} {it['alliance']} {it['copy']}" for it in authored["items"]
-                              if it.get("of", "").startswith("zone.") and it.get("kind") == "shape"})
-    graph = build_graph(extracted)
-    write_json(KICKOFF / "field" / "corridor-graph.json", graph)
-    seeded = ".."
-    write_json(KICKOFF / "scenarios" / "regional.json", scenario(
-        extracted, "regional-2024", "Regional qualification, six climbing median cyclers",
-        f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler-climb.json", "veteran"))
-    # The same match with a ferry drop on each SPEAKER target, so a ferry_stock behavior has somewhere to pass
-    # NOTES to (the alliance's own WING, clear of the SPIKE MARKS and the STAGE). Without ferryXY it never ferries.
-    ferry = scenario(extracted, "regional-ferry-2024", "Regional qualification with WING ferry drops",
-                     f"{seeded}/bots/median-cycler.json", "../behaviors/project-cycler-climb.json", "veteran")
-    for al, targets in ferry["scoringTargets"].items():
-        for tgt in targets:
-            if tgt["id"].startswith("speaker-"):
-                tgt["ferryXY"] = list(FERRY_XY_BLUE) if al == "BLUE" else list(mirror(FERRY_XY_BLUE))
-    write_json(KICKOFF / "scenarios" / "regional-ferry.json", ferry)
-    print(f"corridor graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges, "
-          f"{len(graph['ceiling_zones'])} ceiling zones, obstacles {graph['obstaclesUsed']}")
-    return 0
+    regional_ferry = {
+        **base_scenario,
+        "id": "crescendo-2024-regional-ferry",
+        "title": "CRESCENDO 2024 regional qualification with WING ferry drop",
+    }
+
+    # Opportunity 1: Speaker vs Amp vs Coopertition & Amplify timing
+    speaker_only_solo = {
+        **solo_scenario,
+        "id": "crescendo-2024-speaker-only-solo",
+        "title": "CRESCENDO 2024 opportunity: pure SPEAKER cycling (no AMP)",
+        "scoringTargets": {"BLUE": [speaker_target("blue")], "RED": [speaker_target("red")]},
+    }
+    speaker_only_alliance = {
+        **base_scenario,
+        "id": "crescendo-2024-speaker-only-alliance",
+        "title": "CRESCENDO 2024 opportunity: 3v3 pure SPEAKER cycling (no AMP)",
+        "scoringTargets": {"BLUE": [speaker_target("blue")], "RED": [speaker_target("red")]},
+    }
+    amp_coop_alliance = {
+        **base_scenario,
+        "id": "crescendo-2024-amp-coop-alliance",
+        "title": "CRESCENDO 2024 opportunity: AMP + Coopertition + Amplify 3v3",
+    }
+
+    # Opportunity 2: Stage underpass, Chain climbs + Trap, Ensemble RP (>= 10 STAGE pts & >= 2 ONSTAGE)
+    stage_solo = {
+        **solo_scenario,
+        "id": "crescendo-2024-stage-solo",
+        "title": "CRESCENDO 2024 opportunity: solo STAGE underpass, Chain climb & Trap",
+        "robots": [{**robots[0], "driver": "elite"}],
+        "scoringTargets": {
+            "BLUE": [speaker_target("blue"), amp_target("blue", priority=0.4), *trap_targets("blue")],
+            "RED": [speaker_target("red"), amp_target("red", priority=0.4), *trap_targets("red")],
+        },
+    }
+    stage_ensemble = {
+        **base_scenario,
+        "id": "crescendo-2024-stage-ensemble",
+        "title": "CRESCENDO 2024 opportunity: alliance STAGE climb + Trap toward ENSEMBLE RP",
+        "robots": [
+            {**robots[0], "driver": "elite"},
+            {**robots[1], "bot": "../concepts/under-stage-pivot.json", "behavior": "../behaviors/project-cycler-climb.json", "driver": "elite"},
+            {**robots[2], "bot": "../concepts/stage-trap-climber.json", "behavior": "../behaviors/trap-and-climb.json", "driver": "elite"},
+            robots[3],
+            {**robots[4], "behavior": "../behaviors/project-cycler.json"},
+            {**robots[5], "behavior": "../behaviors/project-cycler.json"},
+        ],
+        "scoringTargets": {
+            "BLUE": [speaker_target("blue"), amp_target("blue"), *trap_targets("blue")],
+            "RED": [speaker_target("red"), amp_target("red"), *trap_targets("red")],
+        },
+    }
+
+    # Opportunity 3: Human Source delivery routes (chute vs over-wall human delivery, BLUE-only human QC)
+    _, all_routes = extract_season_human_routes(season, field, route_modes="all")
+    raw_over_wall = next(
+        s for s in extract_season_human_routes(season, field, route_modes="all")[0]
+        if s.alliance == "BLUE" and s.route_kind == "over_wall"
+    )
+    blue_wing_stock = [s for s in stock if s["area"] in ("zone.wing blue 1", "zone.field none 1")]
+    source_chute_solo = {
+        **solo_scenario,
+        "id": "crescendo-2024-source-chute",
+        "title": "CRESCENDO 2024 route isolation: SOURCE CHUTE human feed",
+        "scope": "Isolates BLUE human-assisted SOURCE CHUTE Note delivery (route.note-through-source) with WING/Center stock.",
+        "robots": [robots[0]],
+        "stock": blue_wing_stock,
+        "staffedSupplies": [_staffed_supply_doc(sp, route_kind="chute", count=30, interval_s=2.0, solo=True)
+                            for sp in sup["staffed_supplies"] if sp.alliance == "BLUE"],
+    }
+    source_overwall_solo = {
+        **solo_scenario,
+        "id": "crescendo-2024-source-overwall",
+        "title": "CRESCENDO 2024 route isolation: SOURCE over-wall human delivery",
+        "scope": "Isolates BLUE over-wall human Note entry at the SOURCE chute opening (route.note-through-source).",
+        "robots": [robots[0]],
+        "stock": blue_wing_stock,
+        "staffedSupplies": [_staffed_supply_doc(raw_over_wall, route_kind="over_wall", count=30, interval_s=1.8)],
+        "scoringTargets": {
+            "BLUE": [speaker_target("blue", after_score="leave"), amp_target("blue", priority=0.4, after_score="leave")],
+            "RED": [speaker_target("red", after_score="leave"), amp_target("red", priority=0.4, after_score="leave")],
+        },
+    }
+
+    SCENARIO_DIR.mkdir(parents=True, exist_ok=True)
+    outputs = {
+        "regional.json": base_scenario,
+        "regional-ferry.json": regional_ferry,
+        "solo-scenario.json": solo_scenario,
+        "scenario-speaker-only-solo.json": speaker_only_solo,
+        "scenario-speaker-only-alliance.json": speaker_only_alliance,
+        "scenario-amp-coop-alliance.json": amp_coop_alliance,
+        "scenario-stage-solo.json": stage_solo,
+        "scenario-stage-ensemble.json": stage_ensemble,
+        "scenario-source-chute.json": source_chute_solo,
+        "scenario-source-overwall.json": source_overwall_solo,
+    }
+    for name, doc in outputs.items():
+        (SCENARIO_DIR / name).write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
+
+    print(json.dumps({
+        "nodes": len(graph_doc["nodes"]),
+        "edges": len(graph_doc["edges"]),
+        "ceilingZones": len(graph_doc["ceiling_zones"]),
+        "stock": len(stock),
+        "scenarios": sorted(outputs.keys()),
+    }))
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    build()

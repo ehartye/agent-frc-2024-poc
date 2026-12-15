@@ -1,0 +1,1763 @@
+{
+  "nativeOutcome": {
+    "format": "game_model referee",
+    "model_version": 33,
+    "level": "QUALIFICATION",
+    "events": [
+      "event.regional-district"
+    ],
+    "disputed": [
+      "dispute.onstage-item-g"
+    ],
+    "readings": [
+      {
+        "reading": "dispute.onstage-item-g as 6.5.2 says",
+        "log": {
+          "level": "QUALIFICATION",
+          "events": [
+            "event.regional-district"
+          ],
+          "alliances": [
+            {
+              "alliance": "RED",
+              "happened": [],
+              "penalties": []
+            },
+            {
+              "alliance": "BLUE",
+              "happened": [
+                {
+                  "achievement": "ach.leave",
+                  "period": "period.auto",
+                  "robot": 1,
+                  "count": 1
+                },
+                {
+                  "achievement": "ach.speaker-note",
+                  "period": "period.auto",
+                  "robot": null,
+                  "count": 5
+                },
+                {
+                  "achievement": "ach.speaker-note",
+                  "period": "period.teleop",
+                  "robot": null,
+                  "count": 11
+                }
+              ],
+              "penalties": []
+            }
+          ]
+        },
+        "score": {
+          "season": "2024",
+          "level": "QUALIFICATION",
+          "complete": true,
+          "incomplete": [],
+          "untold": [],
+          "alliances": {
+            "RED": {
+              "match_points": {
+                "q": "Points",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "match points",
+                "shown": "match points"
+              },
+              "ranking_points": {
+                "q": "RankingPoints",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "ranking points",
+                "shown": "ranking points"
+              },
+              "team_ranking_points": {
+                "1": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "2": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "3": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                }
+              },
+              "other_credit": {
+                "q": "OtherCredit",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "credits",
+                "shown": "credits"
+              },
+              "result": "LOSS",
+              "lines": [],
+              "reached": [],
+              "notes": []
+            },
+            "BLUE": {
+              "match_points": {
+                "q": "Points",
+                "si": 49.0,
+                "num": 49,
+                "den": 1,
+                "base": "match points",
+                "shown": "match points"
+              },
+              "ranking_points": {
+                "q": "RankingPoints",
+                "si": 2.0,
+                "num": 2,
+                "den": 1,
+                "base": "ranking points",
+                "shown": "ranking points"
+              },
+              "team_ranking_points": {
+                "1": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "2": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "3": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                }
+              },
+              "other_credit": {
+                "q": "OtherCredit",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "credits",
+                "shown": "credits"
+              },
+              "result": "WIN",
+              "lines": [
+                {
+                  "row": "award.speaker-note-auto",
+                  "term": "SPEAKER NOTE (not AMPLIFIED)",
+                  "label": "SPEAKER NOTE (not AMPLIFIED, AUTO)",
+                  "amount": {
+                    "q": "Points",
+                    "si": 25.0,
+                    "num": 25,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.speaker-note-teleop",
+                  "term": "SPEAKER NOTE (not AMPLIFIED)",
+                  "label": "SPEAKER NOTE (not AMPLIFIED, TELEOP)",
+                  "amount": {
+                    "q": "Points",
+                    "si": 22.0,
+                    "num": 22,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.leave",
+                  "term": "LEAVE",
+                  "label": "LEAVE",
+                  "amount": {
+                    "q": "Points",
+                    "si": 2.0,
+                    "num": 2,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.win",
+                  "term": "Win",
+                  "label": "Win",
+                  "amount": {
+                    "q": "RankingPoints",
+                    "si": 2.0,
+                    "num": 2,
+                    "den": 1,
+                    "base": "ranking points",
+                    "shown": "ranking points"
+                  }
+                }
+              ],
+              "reached": [
+                "ach.win"
+              ],
+              "notes": []
+            }
+          }
+        },
+        "credits": [
+          {
+            "achievement": "ach.leave",
+            "alliance": "BLUE",
+            "robot": "B1",
+            "period": "period.auto",
+            "count": 1,
+            "asserted": false,
+            "officials_call": false
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "alliance": "BLUE",
+            "robot": null,
+            "period": "period.auto",
+            "count": 5,
+            "asserted": true,
+            "officials_call": false
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "alliance": "BLUE",
+            "robot": null,
+            "period": "period.teleop",
+            "count": 11,
+            "asserted": true,
+            "officials_call": false
+          }
+        ],
+        "timeline": [
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 3.3
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 7.1
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 12.4
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 36.5
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 58.4
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 72.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 133.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 142.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 153.0
+          }
+        ],
+        "violations": [],
+        "undecided": [
+          {
+            "test": "ach.note-in-trap",
+            "holder": "BLUE",
+            "fact": "conditions.1",
+            "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "ach.note-in-trap",
+            "holder": "RED",
+            "fact": "conditions.1",
+            "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "ach.robot-awarded-ensemble-because-of-g424",
+            "holder": "B1",
+            "fact": "conditions.1",
+            "missing": "ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "limit.drive-team-size",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.drive-team as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g302-non-powered",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the POWER of thing.g302-non-powered",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-b",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.bumper-segment-detached",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-c",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.frame-corner-exposed",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-d",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.team-number-or-color-indeterminate",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-e-bottom",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-e-top",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g412-bottom",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g412-top",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g413-b",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the EXTENSION of thing.robot",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.r704-bandwidth",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the DATA_RATE of thing.robot",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.r704-ports",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-1",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.coach as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-2",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.technician as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-3",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.6.3.1-starting-line",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.6.3.1-technician-area",
+            "holder": "thing.technician",
+            "fact": "actor",
+            "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g103-b",
+            "holder": "thing.team-member",
+            "fact": "actor",
+            "missing": "facts about thing.team-member (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "req.g104",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g211",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g212-robot",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "req.g302-v",
+            "holder": "thing.g302-b-g",
+            "fact": "actor",
+            "missing": "facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g303-e",
+            "holder": "thing.team-provided-item",
+            "fact": "actor",
+            "missing": "facts about thing.team-provided-item (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g303-f-suspended",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "whether B1 hangs from what it touches (a support from above)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g401",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 12.4,
+            "ticks": 6
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "a geometry item for zone zone.amp-inside",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g411-a-amp",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a-amp",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g411-a-chute",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a-chute",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g415-e",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "whether B1 hangs from what it touches (a support from above)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g421",
+            "holder": "B1",
+            "fact": "conditions.1",
+            "missing": "ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-a-alliance-area",
+            "holder": "thing.driver",
+            "fact": "actor",
+            "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-a-source-area",
+            "holder": "thing.driver",
+            "fact": "actor",
+            "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-c-alliance-area",
+            "holder": "thing.human-player",
+            "fact": "actor",
+            "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-c-source-area",
+            "holder": "thing.human-player",
+            "fact": "actor",
+            "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-d-coach-line",
+            "holder": "thing.coach",
+            "fact": "actor",
+            "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-d-outside",
+            "holder": "thing.coach",
+            "fact": "actor",
+            "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-e",
+            "holder": "thing.technician",
+            "fact": "actor",
+            "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g427",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          }
+        ],
+        "events": [
+          {
+            "at": 1.228,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "preload-b1-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 3.244,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 4.332,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 7.016,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 12.316,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-5",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 22.604,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-4",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 28.72,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 36.416,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 44.068,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 58.344,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 71.916,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 85.804,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 99.916,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 113.292,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 128.116,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 141.936,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          }
+        ]
+      },
+      {
+        "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+        "log": {
+          "level": "QUALIFICATION",
+          "events": [
+            "event.regional-district"
+          ],
+          "alliances": [
+            {
+              "alliance": "RED",
+              "happened": [],
+              "penalties": []
+            },
+            {
+              "alliance": "BLUE",
+              "happened": [
+                {
+                  "achievement": "ach.leave",
+                  "period": "period.auto",
+                  "robot": 1,
+                  "count": 1
+                },
+                {
+                  "achievement": "ach.speaker-note",
+                  "period": "period.auto",
+                  "robot": null,
+                  "count": 5
+                },
+                {
+                  "achievement": "ach.speaker-note",
+                  "period": "period.teleop",
+                  "robot": null,
+                  "count": 11
+                }
+              ],
+              "penalties": []
+            }
+          ]
+        },
+        "score": {
+          "season": "2024",
+          "level": "QUALIFICATION",
+          "complete": true,
+          "incomplete": [],
+          "untold": [],
+          "alliances": {
+            "RED": {
+              "match_points": {
+                "q": "Points",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "match points",
+                "shown": "match points"
+              },
+              "ranking_points": {
+                "q": "RankingPoints",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "ranking points",
+                "shown": "ranking points"
+              },
+              "team_ranking_points": {
+                "1": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "2": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "3": {
+                  "q": "RankingPoints",
+                  "si": 0.0,
+                  "num": 0,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                }
+              },
+              "other_credit": {
+                "q": "OtherCredit",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "credits",
+                "shown": "credits"
+              },
+              "result": "LOSS",
+              "lines": [],
+              "reached": [],
+              "notes": []
+            },
+            "BLUE": {
+              "match_points": {
+                "q": "Points",
+                "si": 49.0,
+                "num": 49,
+                "den": 1,
+                "base": "match points",
+                "shown": "match points"
+              },
+              "ranking_points": {
+                "q": "RankingPoints",
+                "si": 2.0,
+                "num": 2,
+                "den": 1,
+                "base": "ranking points",
+                "shown": "ranking points"
+              },
+              "team_ranking_points": {
+                "1": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "2": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                },
+                "3": {
+                  "q": "RankingPoints",
+                  "si": 2.0,
+                  "num": 2,
+                  "den": 1,
+                  "base": "ranking points",
+                  "shown": "ranking points"
+                }
+              },
+              "other_credit": {
+                "q": "OtherCredit",
+                "si": 0.0,
+                "num": 0,
+                "den": 1,
+                "base": "credits",
+                "shown": "credits"
+              },
+              "result": "WIN",
+              "lines": [
+                {
+                  "row": "award.speaker-note-auto",
+                  "term": "SPEAKER NOTE (not AMPLIFIED)",
+                  "label": "SPEAKER NOTE (not AMPLIFIED, AUTO)",
+                  "amount": {
+                    "q": "Points",
+                    "si": 25.0,
+                    "num": 25,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.speaker-note-teleop",
+                  "term": "SPEAKER NOTE (not AMPLIFIED)",
+                  "label": "SPEAKER NOTE (not AMPLIFIED, TELEOP)",
+                  "amount": {
+                    "q": "Points",
+                    "si": 22.0,
+                    "num": 22,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.leave",
+                  "term": "LEAVE",
+                  "label": "LEAVE",
+                  "amount": {
+                    "q": "Points",
+                    "si": 2.0,
+                    "num": 2,
+                    "den": 1,
+                    "base": "match points",
+                    "shown": "match points"
+                  }
+                },
+                {
+                  "row": "award.win",
+                  "term": "Win",
+                  "label": "Win",
+                  "amount": {
+                    "q": "RankingPoints",
+                    "si": 2.0,
+                    "num": 2,
+                    "den": 1,
+                    "base": "ranking points",
+                    "shown": "ranking points"
+                  }
+                }
+              ],
+              "reached": [
+                "ach.win"
+              ],
+              "notes": []
+            }
+          }
+        },
+        "credits": [
+          {
+            "achievement": "ach.leave",
+            "alliance": "BLUE",
+            "robot": "B1",
+            "period": "period.auto",
+            "count": 1,
+            "asserted": false,
+            "officials_call": false
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "alliance": "BLUE",
+            "robot": null,
+            "period": "period.auto",
+            "count": 5,
+            "asserted": true,
+            "officials_call": false
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "alliance": "BLUE",
+            "robot": null,
+            "period": "period.teleop",
+            "count": 11,
+            "asserted": true,
+            "officials_call": false
+          }
+        ],
+        "timeline": [
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 3.3
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 7.1
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 12.4
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 36.5
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 58.4
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 72.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 133.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 142.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
+            "at": 153.0
+          }
+        ],
+        "violations": [],
+        "undecided": [
+          {
+            "test": "ach.note-in-trap",
+            "holder": "BLUE",
+            "fact": "conditions.1",
+            "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "ach.note-in-trap",
+            "holder": "RED",
+            "fact": "conditions.1",
+            "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "ach.robot-awarded-ensemble-because-of-g424",
+            "holder": "B1",
+            "fact": "conditions.1",
+            "missing": "ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "limit.drive-team-size",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.drive-team as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g302-non-powered",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the POWER of thing.g302-non-powered",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-b",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.bumper-segment-detached",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-c",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.frame-corner-exposed",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-d",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "a count of ach.team-number-or-color-indeterminate",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-e-bottom",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g411-e-top",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g412-bottom",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g412-top",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.g413-b",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the EXTENSION of thing.robot",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.r704-bandwidth",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the DATA_RATE of thing.robot",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.r704-ports",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-1",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.coach as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-2",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.technician as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "limit.table-6-1-3",
+            "holder": "B1",
+            "fact": "measure",
+            "missing": "the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.6.3.1-starting-line",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.6.3.1-technician-area",
+            "holder": "thing.technician",
+            "fact": "actor",
+            "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g103-b",
+            "holder": "thing.team-member",
+            "fact": "actor",
+            "missing": "facts about thing.team-member (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "req.g104",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g211",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g212-robot",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 158.0,
+            "ticks": 23
+          },
+          {
+            "test": "req.g302-v",
+            "holder": "thing.g302-b-g",
+            "fact": "actor",
+            "missing": "facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g303-e",
+            "holder": "thing.team-provided-item",
+            "fact": "actor",
+            "missing": "facts about thing.team-provided-item (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g303-f-suspended",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "whether B1 hangs from what it touches (a support from above)",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g401",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 12.4,
+            "ticks": 6
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "a geometry item for zone zone.amp-inside",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g411-a-amp",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a-amp",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g411-a-chute",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and preload-b1-1 is made",
+            "first": 0.0,
+            "last": 0.0,
+            "ticks": 1
+          },
+          {
+            "test": "req.g411-a-chute",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "where the touch of B1 and thing.carpet none 1 is made",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g415-e",
+            "holder": "B1",
+            "fact": "demands.1",
+            "missing": "whether B1 hangs from what it touches (a support from above)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g421",
+            "holder": "B1",
+            "fact": "conditions.1",
+            "missing": "ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-a-alliance-area",
+            "holder": "thing.driver",
+            "fact": "actor",
+            "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-a-source-area",
+            "holder": "thing.driver",
+            "fact": "actor",
+            "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-c-alliance-area",
+            "holder": "thing.human-player",
+            "fact": "actor",
+            "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-c-source-area",
+            "holder": "thing.human-player",
+            "fact": "actor",
+            "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-d-coach-line",
+            "holder": "thing.coach",
+            "fact": "actor",
+            "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-d-outside",
+            "holder": "thing.coach",
+            "fact": "actor",
+            "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g425-e",
+            "holder": "thing.technician",
+            "fact": "actor",
+            "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          },
+          {
+            "test": "req.g427",
+            "holder": "thing.drive-team",
+            "fact": "actor",
+            "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
+            "first": 0.0,
+            "last": 142.0,
+            "ticks": 21
+          }
+        ],
+        "events": [
+          {
+            "at": 1.228,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "preload-b1-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 3.244,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 4.332,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 7.016,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 12.316,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-5",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 22.604,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-4",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 28.72,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 36.416,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 44.068,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 58.344,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 71.916,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 85.804,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 99.916,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 113.292,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 128.116,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 141.936,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          }
+        ]
+      }
+    ],
+    "rehearsal": {
+      "alliance": "BLUE",
+      "slot": 1,
+      "robot": "B1",
+      "full_match_robot_count": 6
+    }
+  }
+}

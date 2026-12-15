@@ -1,0 +1,87 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "physics3d",
+  "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
+  "id": "solo-scoring-2024",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "1a60295733720216dd459180c35ac4c92fe3aa7f4619510ebb13f48459f5801a"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "391a22b4d1e8821b16d6f9bde92986bd32d8cded7e4519378772f144648816ee"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
+      }
+    },
+    {
+      "id": "low-turret",
+      "basis": "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
+      "concept": {
+        "file": "../concepts/low-turret.json",
+        "sha256": "2e9c07449dacf3e42e92d0e6353672a93656d1851f9503f49e6ec5775c89d12d"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "3e7c970722a276ffa71d337275abff6729e0b502dd932d96ac08db82afe58077"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler.json",
+        "sha256": "f7af1ea1bc87490ef6c0b89d881e9e7a80a08844cfce40c7ba0d907986b4f4d1"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "06dccd6c1765b901fdab9047da999531e2f13092f900156c939758a84e67f0e3"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "solo",
+      "scenario": "../scenarios/solo-scenario.json",
+      "slot": "B1",
+      "basis": "Solo B1 capability evaluation on the full native 2024 CRESCENDO field."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "reference"
+}

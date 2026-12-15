@@ -60,19 +60,19 @@
       "value": 5.0,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "accel": {
-      "value": 6.0,
+      "value": 5.2,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "rotation": {
       "value": 450,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     }
   },
   "inputs": [
@@ -89,10 +89,10 @@
         "basis": "Full-width under-bumper roller intake ('touch it, own it')."
       },
       "extension": {
-        "value": 0.1,
+        "value": 0.16,
         "unit": "m",
         "label": "assumed",
-        "basis": "Rollers proud of the bumper."
+        "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
       },
       "headingTolerance": {
         "value": 35,
@@ -109,10 +109,10 @@
       "requiresStop": false,
       "acquireHeight": {
         "min": 0.0,
-        "max": 0.06,
+        "max": 0.42,
         "unit": "m",
         "label": "assumed",
-        "basis": "Floor pickup only (NOTE height 0.051 m)."
+        "basis": "Floor and SOURCE chute mouth pickup height band."
       }
     }
   ],
@@ -161,24 +161,24 @@
           "basis": "Exit height of the fixed flywheels."
         },
         "launchSpeed": {
-          "min": 5.4,
-          "max": 6.4,
+          "min": 2.0,
+          "max": 7.6,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Fixed flywheel speed sized for the SUBWOOFER shot (about 5.8 m/s from the robot centre against the face); the PODIUM shot would need about 7.1 m/s."
+          "basis": "Flywheel speed band: ~6.65 m/s from the SUBWOOFER approach and ~2.0-3.9 m/s throttled for close AMP lobs; PODIUM shots (> 8 m/s) remain out of reach."
         },
         "elevation": {
-          "min": 70,
-          "max": 70,
+          "min": 62,
+          "max": 62,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Fixed shooter angle: a 57 deg shot from 0.45 m cannot reach the opening from the SUBWOOFER."
+          "basis": "Fixed shooter angle sized to clear the SPEAKER hood lip from the SUBWOOFER approach (~6.55 m)."
         },
         "aimTolerance": {
-          "value": 3.0,
+          "value": 12.0,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Chassis heading error that still scores (no turret)."
+          "basis": "Chassis heading tolerance accepted by the 1.05 m wide SPEAKER opening at SUBWOOFER range (no turret)."
         }
       }
     }

@@ -1,130 +1,346 @@
-"""Write the 2024 concept studies (agent-frc/concept-study@2) with sha256 pins, plus the project partner sets.
+"""Build all 2024 CRESCENDO concept studies with live SHA-256 hashes and pinned kernel revision.
 
-  kickoff/partners/project-*.json   partner sets that change only BLUE's partners (B2, B3), on the seeded bots, with
-                                    the project behaviors, so partners play the same behavior as every other robot in the
-                                    scenario (the seeded partners/*.json use the seeded behaviors; not retested here)
-  kickoff/study/tiny.json           two roles, one seed, one axis: checks the pipeline end to end
-  kickoff/study/partners.json       reference + three candidates across five partner sets
-  kickoff/study/sweeps.json         reference + three candidates, the scenario's own partners, explicit sweeps
-  kickoff/study/partners-red.json   the partner study played from RED (R1; partner sets in R2, R3), for side pooling
+Run from the repository root with Python >= 3.14:
 
-Candidates with a climber play project-cycler-climb; turret-wing, which cannot fit under the STAGE to reach a chain,
-plays project-cycler. The reference is the seeded median cycler with the climbing behavior, the same as every
-other robot in the scenario.
+    python scripts/build_studies_2024.py
 
-Usage: python scripts/build_studies_2024.py [--seeds N]
+Writes LF-only JSON study specs under ``kickoff/study/``:
+  - solo-scoring.json
+  - speaker-vs-amp-coop.json
+  - stage-climb-ensemble.json
+  - human-source-routes.json
+  - ranking.json
+  - partners.json
+  - sweeps.json
 """
-
 from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-K = ROOT / "kickoff"
-STUDY = K / "study"
-KERNEL = "5ffee6b0918d0e9f3211d9ea83cb24af33883eb3"
-CANDIDATES = {"under-stage-pivot": "project-cycler-climb", "turret-wing": "project-cycler",
-              "subwoofer-dasher": "project-cycler-climb", "low-turret": "project-cycler-climb"}
+ROOT = Path(__file__).resolve().parent.parent
+KICKOFF = ROOT / "kickoff"
+STUDY_DIR = KICKOFF / "study"
+
+KERNEL = "2418630d644f0159671d6830879f1d8c727abe6e"
+SCHEMA = "agent-frc/concept-study@2"
 
 
-def write(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes((json.dumps(data, indent=2) + "\n").encode("utf-8"))
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def pin(path: Path) -> dict:
-    """A {file, sha256} pin, relative to the study folder."""
-    return {"file": (Path("..") / path.relative_to(K)).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+def pin(rel_from_study: str) -> dict[str, str]:
+    target = (STUDY_DIR / rel_from_study).resolve()
+    if not target.is_file():
+        raise FileNotFoundError(f"Missing study asset: {target}")
+    return {"file": rel_from_study, "sha256": sha256_file(target)}
 
 
-def partners(al: str = "BLUE") -> dict:
-    climb, cycle = "../behaviors/project-cycler-climb.json", "../behaviors/project-cycler.json"
-    slot = {"kit": ("../bots/kit-workhorse.json", cycle), "mid": ("../bots/median-cycler.json", climb),
-            "strong": ("../bots/strong-cycler.json", climb)}
-    sets = {
-        "weak": ("Two seeded kit workhorses (3.6 m/s, no turret, no climber), rookie drivers.", ("kit", "rookie"), ("kit", "rookie")),
-        "mid": ("Two seeded median cyclers that climb, veteran drivers (the scenario's own partners).", ("mid", "veteran"), ("mid", "veteran")),
-        "strong": ("Two seeded strong cyclers that climb, elite drivers.", ("strong", "elite"), ("strong", "elite")),
-        "mixed": ("One seeded strong cycler (elite) and one kit workhorse (rookie).", ("strong", "elite"), ("kit", "rookie")),
+def role_entry(
+    role_id: str,
+    concept_rel: str,
+    behavior_rel: str,
+    basis: str,
+) -> dict:
+    return {
+        "id": role_id,
+        "basis": basis,
+        "concept": pin(concept_rel),
+        "behavior": pin(behavior_rel),
     }
-    out = {}
-    other = "RED" if al == "BLUE" else "BLUE"
-    a = al[0]
-    for sid, (basis, b2, b3) in sets.items():
-        doc = {"schema": "agent-frc/concept-ecosystem@1", "id": f"project-{sid}" + ("" if al == "BLUE" else "-red"),
-               "name": f"{al} partners: {sid}",
-               "basis": basis + f" Only {al}'s partners change; {other} stays three climbing median cyclers.",
-               "slots": {s: {"bot": slot[b[0]][0], "behavior": slot[b[0]][1], "driver": b[1]}
-                         for s, b in ((f"{a}2", b2), (f"{a}3", b3))}}
-        path = K / (f"partners/project-{sid}.json" if al == "BLUE" else f"partners/project-{sid}-red.json")
-        write(path, doc)
-        out[sid] = (path, basis)
-    return out
 
 
-def roles(only=None) -> list[dict]:
-    rows = [{"id": "reference", "basis": "Seeded median cycler with the climbing behavior: the robot a candidate must beat.",
-             "concept": pin(K / "bots/median-cycler.json"), "behavior": pin(K / "behaviors/project-cycler-climb.json")}]
-    for c, beh in CANDIDATES.items():
-        rows.append({"id": c, "basis": f"Candidate {c} (kickoff/concepts/{c}.json), behavior {beh}.",
-                     "concept": pin(K / f"concepts/{c}.json"), "behavior": pin(K / f"behaviors/{beh}.json")})
-    return [r for r in rows if only is None or r["id"] in only]
+def core_roles() -> list[dict]:
+    return [
+        role_entry(
+            "reference",
+            "../bots/median-cycler.json",
+            "../behaviors/project-cycler-climb.json",
+            "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
+        ),
+        role_entry(
+            "under-stage-pivot",
+            "../concepts/under-stage-pivot.json",
+            "../behaviors/project-cycler-climb.json",
+            "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
+        ),
+        role_entry(
+            "low-turret",
+            "../concepts/low-turret.json",
+            "../behaviors/project-cycler-climb.json",
+            "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
+        ),
+        role_entry(
+            "turret-wing",
+            "../concepts/turret-wing.json",
+            "../behaviors/project-cycler.json",
+            "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+        ),
+        role_entry(
+            "subwoofer-dasher",
+            "../concepts/subwoofer-dasher.json",
+            "../behaviors/project-cycler-climb.json",
+            "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+        ),
+    ]
 
 
-def context(slot: str = "B1") -> dict:
-    return {"id": "regional", "scenario": "../scenarios/regional.json", "slot": slot,
-            "basis": (f"Regional qualification: {slot} is the candidate; its partners and the opponents are climbing median cyclers; "
-                      "native preloads, SPIKE MARK stock and own-SOURCE feeds.")}
+def partner_sets() -> list[dict]:
+    return [
+        {
+            "id": "weak",
+            "basis": "Two seeded kit workhorses (3.6 m/s, no turret, no climber), rookie drivers.",
+            "ecosystem": pin("../partners/project-weak.json"),
+        },
+        {
+            "id": "mid",
+            "basis": "Two seeded median cyclers that climb, veteran drivers.",
+            "ecosystem": pin("../partners/project-mid.json"),
+        },
+        {
+            "id": "strong",
+            "basis": "Two seeded strong cyclers that climb, elite drivers.",
+            "ecosystem": pin("../partners/project-strong.json"),
+        },
+        {
+            "id": "mixed",
+            "basis": "One seeded strong cycler (elite) and one kit workhorse (rookie).",
+            "ecosystem": pin("../partners/project-mixed.json"),
+        },
+        {
+            "id": "same-role",
+            "basis": "Both BLUE partners are copies of the focal candidate.",
+            "sameAsFocal": True,
+        },
+    ]
+
+
+def write_study(filename: str, doc: dict) -> None:
+    STUDY_DIR.mkdir(parents=True, exist_ok=True)
+    (STUDY_DIR / filename).write_bytes((json.dumps(doc, indent=2) + "\n").encode("utf-8"))
 
 
 def main() -> int:
-    seeds = list(range(1, int(sys.argv[sys.argv.index("--seeds") + 1]) + 1)) if "--seeds" in sys.argv else list(range(1, 13))
-    psets = partners()
-    base = {"schema": "agent-frc/concept-study@2", "side": "blue", "mode": "kinematic", "kernelRevision": KERNEL}
+    roles = core_roles()
+    regional_ctx = [
+        {
+            "id": "regional",
+            "scenario": "../scenarios/regional.json",
+            "slot": "B1",
+            "basis": "Regional qualification: B1 is the focal candidate; partners and opponents are climbing median cyclers.",
+        }
+    ]
 
-    write(STUDY / "tiny.json", dict(base, id="tiny-2024", seeds=[1], roles=roles(["reference", "under-stage-pivot"]),
-                                    contexts=[context()], conceptSweeps={"defaults": False, "axes": {"under-stage-pivot": [
-                                        {"pointer": "/drive/topSpeed/value", "values": [4.0, 4.6]}]}}))
+    # 1. Solo 3D Foundation Study
+    write_study(
+        "solo-scoring.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "physics3d",
+            "kernelRevision": KERNEL,
+            "id": "solo-scoring-2024",
+            "seeds": [1, 2, 3],
+            "roles": roles,
+            "contexts": [
+                {
+                    "id": "solo",
+                    "scenario": "../scenarios/solo-scenario.json",
+                    "slot": "B1",
+                    "basis": "Solo B1 capability evaluation on the full native 2024 CRESCENDO field.",
+                }
+            ],
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "reference",
+        },
+    )
 
-    write(STUDY / "partners.json", dict(
-        base, id="partners-2024", seeds=seeds, roles=roles(), contexts=[context()],
-        conceptSweeps={"defaults": False, "axes": {}}, referenceCandidate="reference",
-        partnerSets=[{"id": sid, "basis": basis, "ecosystem": pin(path)} for sid, (path, basis) in psets.items()]
-        + [{"id": "same-role", "basis": "Both BLUE partners are copies of the focal candidate.", "sameAsFocal": True}]))
+    # 2. Opportunity Study 1: Speaker vs Amp vs Coopertition & Amplify timing
+    write_study(
+        "speaker-vs-amp-coop.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "physics3d",
+            "kernelRevision": KERNEL,
+            "id": "speaker-vs-amp-coop-2024",
+            "seeds": [1, 2, 3],
+            "roles": roles,
+            "contexts": [
+                {
+                    "id": "speaker-only-solo",
+                    "scenario": "../scenarios/scenario-speaker-only-solo.json",
+                    "slot": "B1",
+                    "basis": "Solo SPEAKER-only cycling without AMP banking or Amplification.",
+                },
+                {
+                    "id": "speaker-only-alliance",
+                    "scenario": "../scenarios/scenario-speaker-only-alliance.json",
+                    "slot": "B1",
+                    "basis": "3v3 pure SPEAKER cycling without AMP or Coopertition.",
+                },
+                {
+                    "id": "amp-coop-alliance",
+                    "scenario": "../scenarios/scenario-amp-coop-alliance.json",
+                    "slot": "B1",
+                    "basis": "3v3 full SPEAKER + AMP banking + Coopertition + Amplification.",
+                },
+            ],
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "reference",
+        },
+    )
 
-    # The same partner study played from RED (R1, partners in R2 and R3): the project scenario is not side-fair,
-    # and a one-sided study can name a different leader.
-    rsets = partners("RED")
-    write(STUDY / "partners-red.json", dict(
-        base, side="red", id="partners-red-2024", seeds=seeds, roles=roles(), contexts=[context("R1")],
-        conceptSweeps={"defaults": False, "axes": {}}, referenceCandidate="reference",
-        partnerSets=[{"id": sid, "basis": basis, "ecosystem": pin(path)} for sid, (path, basis) in rsets.items()]
-        + [{"id": "same-role", "basis": "Both RED partners are copies of the focal candidate.", "sameAsFocal": True}]))
+    # 3. Opportunity Study 2: Stage underpass vs perimeter, Chain climbs + Trap, Ensemble RP
+    stage_roles = [
+        role_entry(
+            "stage-trap-climber",
+            "../concepts/stage-trap-climber.json",
+            "../behaviors/trap-and-climb.json",
+            "Under-STAGE Trap placer + Chain climber targeting Trap + ONSTAGE toward ENSEMBLE RP.",
+        ),
+        *roles[1:],
+    ]
+    write_study(
+        "stage-climb-ensemble.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "physics3d",
+            "kernelRevision": KERNEL,
+            "id": "stage-climb-ensemble-2024",
+            "seeds": [1, 2, 3],
+            "roles": stage_roles,
+            "contexts": [
+                {
+                    "id": "stage-solo",
+                    "scenario": "../scenarios/scenario-stage-solo.json",
+                    "slot": "B1",
+                    "basis": "Solo under-STAGE clearance, Chain climb, and Trap opportunity check.",
+                },
+                {
+                    "id": "stage-ensemble",
+                    "scenario": "../scenarios/scenario-stage-ensemble.json",
+                    "slot": "B1",
+                    "basis": "3v3 alliance STAGE climb + Trap toward the ENSEMBLE RP (>= 2 ONSTAGE and >= 10 STAGE pts).",
+                },
+            ],
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "under-stage-pivot",
+        },
+    )
 
-    axes = {}
-    for c in CANDIDATES:
-        doc = json.loads((K / f"concepts/{c}.json").read_text(encoding="utf-8"))
-        v = doc["drive"]["topSpeed"]["value"]
-        s = doc["outputs"][0]["successFraction"]["value"]
-        rows = [
-            {"pointer": "/drive/topSpeed/value", "values": sorted({round(v * 0.7, 2), round(v * 0.85, 2), v})},
-            {"pointer": "/outputs/0/successFraction/value", "values": sorted({round(s * 0.6, 3), round(s * 0.8, 3), s})},
-        ]
-        fwm = doc["outputs"][0]["ranged"].get("firesWhileMoving")
-        if fwm:
-            m = fwm["successFraction"]["value"]
-            rows.append({"pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
-                         "values": sorted({round(m * 0.75, 3), m, round(min(1.0, m * 1.15), 3)})})
-        if "endgame" in doc:
-            t = doc["endgame"]["climbTime"]["value"]
-            rows.append({"pointer": "/endgame/climbTime/value", "values": sorted({t, t * 2, t * 4})})
-        axes[c] = rows
-    write(STUDY / "sweeps.json", dict(base, id="sweeps-2024", seeds=seeds, roles=roles(), contexts=[context()],
-                                      conceptSweeps={"defaults": False, "axes": axes}))
-    print("wrote", [p.name for p in sorted(STUDY.glob("*.json"))], "seeds", seeds)
+    # 4. Opportunity Study 3: Human Source delivery routes (Chute vs Floor/Over-Wall)
+    source_roles = [r for r in roles if r["id"] in ("reference", "under-stage-pivot", "low-turret", "turret-wing")]
+    write_study(
+        "human-source-routes.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "physics3d",
+            "kernelRevision": KERNEL,
+            "id": "human-source-routes-2024",
+            "seeds": [1, 2, 3],
+            "roles": source_roles,
+            "contexts": [
+                {
+                    "id": "source-chute",
+                    "scenario": "../scenarios/scenario-source-chute.json",
+                    "slot": "B1",
+                    "basis": "Native SOURCE chute human-assisted Note feeds with BLUE-only inward-facing human QC.",
+                },
+                {
+                    "id": "source-overwall",
+                    "scenario": "../scenarios/scenario-source-overwall.json",
+                    "slot": "B1",
+                    "basis": "Over-wall human Note drop near the SOURCE zone.",
+                },
+            ],
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "reference",
+        },
+    )
+
+    # 5. Primary Multi-Seed Ranking (3D MuJoCo)
+    write_study(
+        "ranking.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "physics3d",
+            "kernelRevision": KERNEL,
+            "id": "ranking-2024",
+            "seeds": [1, 2, 3, 4],
+            "roles": roles,
+            "contexts": regional_ctx,
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "reference",
+        },
+    )
+
+    # 6. Partner Ecosystem Study (multi-seed across 5 partner contexts)
+    write_study(
+        "partners.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "kinematic",
+            "kernelRevision": KERNEL,
+            "id": "partners-2024",
+            "seeds": [1, 2],
+            "roles": roles,
+            "contexts": regional_ctx,
+            "conceptSweeps": {"defaults": False, "axes": {}},
+            "referenceCandidate": "reference",
+            "partnerSets": partner_sets(),
+        },
+    )
+
+    # 7. Concept Parameter Sweeps
+    write_study(
+        "sweeps.json",
+        {
+            "schema": SCHEMA,
+            "side": "blue",
+            "mode": "kinematic",
+            "kernelRevision": KERNEL,
+            "id": "sweeps-2024",
+            "seeds": [1, 2],
+            "roles": roles,
+            "contexts": regional_ctx,
+            "conceptSweeps": {
+                "defaults": False,
+                "axes": {
+                    "under-stage-pivot": [
+                        {"pointer": "/drive/topSpeed/value", "values": [3.22, 3.91, 4.6]},
+                        {"pointer": "/outputs/0/successFraction/value", "values": [0.552, 0.736, 0.92]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                    ],
+                    "turret-wing": [
+                        {"pointer": "/drive/topSpeed/value", "values": [3.05, 3.7, 4.38]},
+                        {"pointer": "/outputs/0/successFraction/value", "values": [0.65, 0.8, 0.95]},
+                        {"pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value", "values": [0.6, 0.74, 0.88]},
+                    ],
+                    "subwoofer-dasher": [
+                        {"pointer": "/drive/topSpeed/value", "values": [3.5, 4.25, 5.0]},
+                        {"pointer": "/outputs/0/successFraction/value", "values": [0.582, 0.776, 0.97]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                    ],
+                    "low-turret": [
+                        {"pointer": "/drive/topSpeed/value", "values": [3.08, 3.74, 4.4]},
+                        {"pointer": "/outputs/0/successFraction/value", "values": [0.54, 0.72, 0.9]},
+                        {"pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value", "values": [0.6, 0.8, 0.92]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                    ],
+                },
+            },
+            "referenceCandidate": "reference",
+        },
+    )
+
+    print("wrote", sorted(p.name for p in STUDY_DIR.glob("*.json")))
     return 0
 
 

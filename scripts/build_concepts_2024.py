@@ -22,7 +22,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "kickoff" / "concepts"
 
-SWERVE = ("Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, "
+SWERVE = ("Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, "
           "180-540 deg/s rotation); replace with the chosen module, ratio and current limits.")
 STAGE = "STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
 MASS = {"min": 46.7, "max": 52.4, "unit": "kg", "label": "assumed",
@@ -53,11 +53,11 @@ def intake(seconds, width=0.60):
     return [{
         "id": "under-bumper", "face": "front", "pieces": ["note"],
         "width": q(width, "m", "Full-width under-bumper roller intake ('touch it, own it')."),
-        "extension": q(0.10, "m", "Rollers proud of the bumper."),
+        "extension": q(0.16, "m", "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."),
         "headingTolerance": q(35, "deg", "A NOTE is a ring and centres in a wide roller mouth."),
         "secondsPerPiece": q(seconds, "s", "Touch-to-held time of a full-width roller intake."),
         "requiresStop": False,
-        "acquireHeight": r(0.0, 0.06, "m", "Floor pickup only (NOTE height 0.051 m)."),
+        "acquireHeight": r(0.0, 0.42, "m", "Floor and SOURCE chute mouth pickup height band."),
     }]
 
 
@@ -99,7 +99,7 @@ def main() -> int:
             "successFraction": q(0.92, "1", "Stationary SPEAKER shots inside 4 m with an aimed chassis."),
             "ranged": {
                 "releaseHeight": q(0.50, "m", "Exit height of the arm-mounted flywheels."),
-                "launchSpeed": r(8.0, 14.0, "m/s", "Flywheel exit speed band."),
+                "launchSpeed": r(2.0, 14.0, "m/s", "Flywheel exit speed band (throttled down to ~3-4 m/s for AMP lobs, up to 14 m/s for full-WING SPEAKER shots)."),
                 "elevation": r(25, 60, "deg", "Arm pivot travel."),
                 "elevationSlew": q(180, "deg/s", "Arm pivot rate."),
                 "aimTolerance": q(2.5, "deg", "Chassis heading error that still scores (no turret)."),
@@ -115,27 +115,27 @@ def main() -> int:
         "body": body(0.84, 1.15, f"Turret and hood stowed above the STAGE clearance on purpose: {STAGE}"),
         "mass": MASS,
         "drive": {"type": "swerve",
-                  "topSpeed": q(4.3, "m/s", SWERVE), "accel": q(4.5, "m/s2", SWERVE), "rotation": q(360, "deg/s", SWERVE)},
-        "inputs": intake(0.25),
-        "storage": storage(0.20),
+                  "topSpeed": q(4.38, "m/s", SWERVE), "accel": q(4.1, "m/s2", SWERVE), "rotation": q(360, "deg/s", SWERVE)},
+        "inputs": intake(0.35),
+        "storage": storage(0.25),
         "outputs": [{
             "id": "turret-shooter", "face": "front", "kind": "ranged", "pieces": ["note"],
-            "secondsPerPiece": q(0.30, "s", "Feed into spun-up flywheels."),
+            "secondsPerPiece": q(0.62, "s", "Turret indexing, hood trim, and flywheel recovery between shots."),
             "requiresStop": False,
-            "successFraction": q(0.90, "1", "Stationary SPEAKER shots with a turret and an adjustable hood."),
+            "successFraction": q(0.95, "1", "Stationary SPEAKER shots with a high-release turret and adjustable hood."),
             "ranged": {
                 "releaseHeight": q(0.75, "m", "Exit height of the turret flywheels."),
-                "launchSpeed": r(7.0, 8.5, "m/s", ("Flywheel band capped so the longest solvable SPEAKER shot is about "
-                                                   "5.7 m (the WING): the rehearsal's success fraction does not fall with "
-                                                   "range, so the cap keeps the 0.80/0.90 premises honest.")),
+                "launchSpeed": r(2.0, 7.2, "m/s", ("Flywheel band throttled down for close AMP lobs and capped at 7.2 m/s "
+                                                   "so solvable SPEAKER shots stay inside about 3.9 m (the WING interior), "
+                                                   "keeping moving shots honest relative to the around-STAGE travel time.")),
                 "elevation": r(35, 65, "deg", "Hood travel."),
-                "elevationSlew": q(180, "deg/s", "Hood rate."),
+                "elevationSlew": q(120, "deg/s", "Hood rate."),
                 "turret": r(-180, 180, "deg", "Full turret rotation."),
-                "turretSlew": q(360, "deg/s", "Turret slew rate."),
+                "turretSlew": q(150, "deg/s", "Turret slew rate for tall mast inertia."),
                 "aimTolerance": q(2.5, "deg", "Azimuth error that still scores."),
                 "firesWhileMoving": {
-                    "maxRobotSpeed": q(2.5, "m/s", "Speed cap for moving shots."),
-                    "successFraction": q(0.80, "1", "Share of moving shots that score."),
+                    "maxRobotSpeed": q(1.1, "m/s", "Speed cap for stable moving shots with a tall turret."),
+                    "successFraction": q(0.88, "1", "Share of moving shots that score."),
                 },
             },
         }],
@@ -149,7 +149,7 @@ def main() -> int:
         "mass": {"min": 40.0, "max": 47.0, "unit": "kg", "label": "assumed",
                  "basis": "70-83% of the 56.93 kg robot mass limit (limit.r103): no pivot or turret."},
         "drive": {"type": "swerve",
-                  "topSpeed": q(5.0, "m/s", SWERVE), "accel": q(6.0, "m/s2", SWERVE), "rotation": q(450, "deg/s", SWERVE)},
+                  "topSpeed": q(5.0, "m/s", SWERVE), "accel": q(5.2, "m/s2", SWERVE), "rotation": q(450, "deg/s", SWERVE)},
         "inputs": intake(0.25),
         "storage": storage(0.10),
         "outputs": [{
@@ -159,10 +159,11 @@ def main() -> int:
             "successFraction": q(0.97, "1", "Shots from against the SUBWOOFER face."),
             "ranged": {
                 "releaseHeight": q(0.55, "m", "Exit height of the fixed flywheels."),
-                "launchSpeed": r(5.4, 6.4, "m/s", ("Fixed flywheel speed sized for the SUBWOOFER shot (about 5.8 m/s from "
-                                                   "the robot centre against the face); the PODIUM shot would need about 7.1 m/s.")),
-                "elevation": r(70, 70, "deg", "Fixed shooter angle: a 57 deg shot from 0.45 m cannot reach the opening from the SUBWOOFER."),
-                "aimTolerance": q(3.0, "deg", "Chassis heading error that still scores (no turret)."),
+                "launchSpeed": r(2.0, 7.6, "m/s", ("Flywheel speed band: ~6.65 m/s from the SUBWOOFER approach and "
+                                                   "~2.0-3.9 m/s throttled for close AMP lobs; PODIUM shots (> 8 m/s) "
+                                                   "remain out of reach.")),
+                "elevation": r(62, 62, "deg", "Fixed shooter angle sized to clear the SPEAKER hood lip from the SUBWOOFER approach (~6.55 m)."),
+                "aimTolerance": q(12.0, "deg", "Chassis heading tolerance accepted by the 1.05 m wide SPEAKER opening at SUBWOOFER range (no turret)."),
             },
         }],
         "concurrency": {"intakeWhileScoring": False},
@@ -186,7 +187,7 @@ def main() -> int:
             "successFraction": q(0.90, "1", "Stationary SPEAKER shots with a turret and an adjustable hood."),
             "ranged": {
                 "releaseHeight": q(0.60, "m", "Exit height of the turret flywheels, lowered to fit under the STAGE."),
-                "launchSpeed": r(7.0, 9.0, "m/s", "Flywheel band; slightly faster than turret-wing to make up the lower release."),
+                "launchSpeed": r(2.0, 9.0, "m/s", "Flywheel band covering throttled close AMP lobs through mid-WING SPEAKER shots from the lower release."),
                 "elevation": r(35, 65, "deg", "Hood travel."),
                 "elevationSlew": q(180, "deg/s", "Hood rate."),
                 "turret": r(-180, 180, "deg", "Full turret rotation."),

@@ -60,19 +60,19 @@
       "value": 4.6,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "accel": {
       "value": 5.0,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "rotation": {
       "value": 400,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Default swerve bound from docs/concept-bots.md (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     }
   },
   "inputs": [
@@ -89,10 +89,10 @@
         "basis": "Full-width under-bumper roller intake ('touch it, own it')."
       },
       "extension": {
-        "value": 0.1,
+        "value": 0.16,
         "unit": "m",
         "label": "assumed",
-        "basis": "Rollers proud of the bumper."
+        "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
       },
       "headingTolerance": {
         "value": 35,
@@ -109,10 +109,10 @@
       "requiresStop": false,
       "acquireHeight": {
         "min": 0.0,
-        "max": 0.06,
+        "max": 0.42,
         "unit": "m",
         "label": "assumed",
-        "basis": "Floor pickup only (NOTE height 0.051 m)."
+        "basis": "Floor and SOURCE chute mouth pickup height band."
       }
     }
   ],
@@ -161,11 +161,11 @@
           "basis": "Exit height of the arm-mounted flywheels."
         },
         "launchSpeed": {
-          "min": 8.0,
+          "min": 2.0,
           "max": 14.0,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Flywheel exit speed band."
+          "basis": "Flywheel exit speed band (throttled down to ~3-4 m/s for AMP lobs, up to 14 m/s for full-WING SPEAKER shots)."
         },
         "elevation": {
           "min": 25,

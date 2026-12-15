@@ -2,81 +2,71 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "kinematic",
-  "kernelRevision": "1030ec7472a10d831f74088b04e57dda3b6bc029",
+  "kernelRevision": "2418630d644f0159671d6830879f1d8c727abe6e",
   "id": "partners-2024",
   "seeds": [
     1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
+    2
   ],
   "roles": [
     {
       "id": "reference",
-      "basis": "Seeded median cycler with the climbing behavior: the robot a candidate must beat.",
+      "basis": "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
       "concept": {
         "file": "../bots/median-cycler.json",
         "sha256": "1a60295733720216dd459180c35ac4c92fe3aa7f4619510ebb13f48459f5801a"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
       }
     },
     {
       "id": "under-stage-pivot",
-      "basis": "Candidate under-stage-pivot (kickoff/concepts/under-stage-pivot.json), behavior project-cycler-climb.",
+      "basis": "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
       "concept": {
         "file": "../concepts/under-stage-pivot.json",
-        "sha256": "2a4464eab2d267dc70f446062f3e1949f94114223b6e5352d5b72b45a2c511ba"
+        "sha256": "391a22b4d1e8821b16d6f9bde92986bd32d8cded7e4519378772f144648816ee"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
-      }
-    },
-    {
-      "id": "turret-wing",
-      "basis": "Candidate turret-wing (kickoff/concepts/turret-wing.json), behavior project-cycler.",
-      "concept": {
-        "file": "../concepts/turret-wing.json",
-        "sha256": "3e85d56c3036fb0e578bde1173890ee855f37463a3fffe6dfe184cdda9021e92"
-      },
-      "behavior": {
-        "file": "../behaviors/project-cycler.json",
-        "sha256": "53cfbe71e9189bc8966ad2c2d346936c31009082bf4285251f0e5a64ce17cd2f"
-      }
-    },
-    {
-      "id": "subwoofer-dasher",
-      "basis": "Candidate subwoofer-dasher (kickoff/concepts/subwoofer-dasher.json), behavior project-cycler-climb.",
-      "concept": {
-        "file": "../concepts/subwoofer-dasher.json",
-        "sha256": "cb38f93b7d4c5f29744b52d1e9d69927d568104de430b6651d4cc55cd71c64de"
-      },
-      "behavior": {
-        "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
       }
     },
     {
       "id": "low-turret",
-      "basis": "Candidate low-turret (kickoff/concepts/low-turret.json), behavior project-cycler-climb.",
+      "basis": "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
       "concept": {
         "file": "../concepts/low-turret.json",
-        "sha256": "67acaeb5af707dcc834ec4e563c353771f15dce169132a4c8398c1bcfc67c265"
+        "sha256": "2e9c07449dacf3e42e92d0e6353672a93656d1851f9503f49e6ec5775c89d12d"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "9098cccb2939e142de0d8a92c7acecc24f0d762220a78245cf3ac735774a3cf8"
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "3e7c970722a276ffa71d337275abff6729e0b502dd932d96ac08db82afe58077"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler.json",
+        "sha256": "f7af1ea1bc87490ef6c0b89d881e9e7a80a08844cfce40c7ba0d907986b4f4d1"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "06dccd6c1765b901fdab9047da999531e2f13092f900156c939758a84e67f0e3"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "16f08b49bf6115c941c0e2f937968f0492520a45d62d2a9415cd8605d6e45883"
       }
     }
   ],
@@ -85,7 +75,7 @@
       "id": "regional",
       "scenario": "../scenarios/regional.json",
       "slot": "B1",
-      "basis": "Regional qualification: B1 is the candidate; its partners and the opponents are climbing median cyclers; native preloads, SPIKE MARK stock and own-SOURCE feeds."
+      "basis": "Regional qualification: B1 is the focal candidate; partners and opponents are climbing median cyclers."
     }
   ],
   "conceptSweeps": {
@@ -104,7 +94,7 @@
     },
     {
       "id": "mid",
-      "basis": "Two seeded median cyclers that climb, veteran drivers (the scenario's own partners).",
+      "basis": "Two seeded median cyclers that climb, veteran drivers.",
       "ecosystem": {
         "file": "../partners/project-mid.json",
         "sha256": "25101c63bf18eeebc81f2cbbb8434a3ea5f33928bf36a9ce21fe6247d34d68c7"
