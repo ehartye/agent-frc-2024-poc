@@ -1,6 +1,6 @@
 # Conceptual Design Record: 2024 CRESCENDO SPEAKER / AMP / STAGE Cyclers
 
-**Status: ranked in 3D MuJoCo + kinematic sensitivity, team selection pending (`concept:select`).** This reboot evaluates the 2024 candidate pool on season `2024` (kernel revision `2418630d644f0159671d6830879f1d8c727abe6e`, `event.regional-district`, `QUALIFICATION` matches) starting from a passing **Solo 3D Foundation (`15/15` `physics3d --strict-qc`, `5/5` `soloExpectation`)**, three **Per-Opportunity 3D Studies (`physics3d --strict-qc`)**, and gated multi-seed **`ranking` (`physics3d`)**, **`partners`**, and **`sweeps`** studies.
+**Status: `CP1–CP4` approved — team selected [`under-stage-pivot`](concepts/under-stage-pivot.json) ([`concept-selection.json`](concept-selection.json), `7` locked design premises in [`premises/`](premises/)), ready for `concept:promote` to Preliminary Design 1.0.** This record evaluates the 2024 candidate pool on season `2024` (`event.regional-district`, `QUALIFICATION` matches; `6/6` `concept:check` receipts, `CP3b` candidate pool, `solo-scoring`, `ranking`, and `CP4` selection verified on kernel revision `4b41457e06850392f27f1fe10c00f76ce4ba7289`) across a passing **Solo 3D Foundation (`15/15` `physics3d --strict-qc`, `5/5` `soloExpectation`)**, three **Per-Opportunity 3D Studies (`physics3d --strict-qc`)**, and gated multi-seed **`ranking` (`physics3d`)**, **`partners`**, and **`sweeps`** studies.
 
 ---
 
@@ -14,9 +14,9 @@
 
 ---
 
-## 2. Candidate Pool & Verified Premises (`concept:check` 5/5 `valid: true`)
+## 2. Candidate Pool & Verified Premises (`concept:check` 6/6 `feasible: true`)
 
-All five concepts ([`under-stage-pivot`](concepts/under-stage-pivot.json), [`low-turret`](concepts/low-turret.json), [`turret-wing`](concepts/turret-wing.json), [`subwoofer-dasher`](concepts/subwoofer-dasher.json), and opportunity climber [`stage-trap-climber`](concepts/stage-trap-climber.json)) pass `concept:check` against kernel `2418630d644f0159671d6830879f1d8c727abe6e` with `0` rule failures across both `dispute.onstage-item-g` readings. Every performance number is labelled `assumed` (except `G408` capacity `1 NOTE`, `required`).
+All five concepts ([`under-stage-pivot`](concepts/under-stage-pivot.json), [`low-turret`](concepts/low-turret.json), [`turret-wing`](concepts/turret-wing.json), [`subwoofer-dasher`](concepts/subwoofer-dasher.json), and opportunity climber [`stage-trap-climber`](concepts/stage-trap-climber.json)) plus the seeded reference [`median-cycler`](bots/median-cycler.json) pass `concept:check` against kernel `4b41457e06850392f27f1fe10c00f76ce4ba7289` with `0` rule failures across both `dispute.onstage-item-g` readings. Every performance number is labelled `assumed` (except `G408` capacity `1 NOTE`, `required`).
 
 | Parameter | `under-stage-pivot` | `low-turret` | `turret-wing` | `subwoofer-dasher` | `stage-trap-climber` | `reference` (`median-cycler`) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,15 +34,15 @@ All five concepts ([`under-stage-pivot`](concepts/under-stage-pivot.json), [`low
 
 ### 3.1 Solo 3D Foundation ([`results/solo-scoring.json`](results/solo-scoring.json), [page](../docs/concept/studies/solo-scoring.html), [`solo-evaluation.md`](solo-evaluation.md))
 
-`15` `physics3d` matches (`5` roles × `3` seeds), **`15/15` `qcPassed: true`**, `0` violations, **`soloExpectation.allPassed: true` (`5/5`)**:
+`15` `physics3d` matches (`5` roles × `3` seeds on kernel `4b41457e`), **`15/15` `qcPassed: true`**, `0` violations, **`soloExpectation.allPassed: true` (`5/5`)**:
 
 | Rank | Candidate | Solo 3D mean | 95% CI | Mean RP | Stage underpass / climb |
 | ---: | --- | ---: | --- | ---: | --- |
-| 1 | `reference` (`median-cycler`) | **+52.33** | 46.08 to 58.59 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
-| 2 | `low-turret` | **+50.67** | 47.80 to 53.54 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
-| 3 | `turret-wing` | **+49.00** | 49.00 to 49.00 | 2.0 | Perimeter detour (`0.84 m`), no climb |
-| 4 | `under-stage-pivot` | **+48.00** | 43.70 to 52.30 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`), `pareto: true` |
-| 5 | `subwoofer-dasher` | **+47.33** | 44.46 to 50.20 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`), `pareto: true` |
+| 1 | `low-turret` | **+51.33** | 47.54 to 55.13 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
+| 2 | `reference` (`median-cycler`) | **+51.33** | 47.54 to 55.13 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
+| 3 | `turret-wing` | **+48.33** | 45.46 to 51.20 | 2.0 | Perimeter detour (`0.84 m`), no climb |
+| 4 | **`under-stage-pivot`** | **+48.00** | 48.00 to 48.00 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
+| 5 | `subwoofer-dasher` | **+45.00** | 40.70 to 49.30 | 2.0 | `100%` underpass, `TELEOP L1` (`3 pts`) |
 
 ### 3.2 Opportunity 1: Speaker vs. Amp, Coopertition & Amplify ([`results/speaker-vs-amp-coop.json`](results/speaker-vs-amp-coop.json), [page](../docs/concept/studies/speaker-vs-amp-coop.html))
 
@@ -89,15 +89,15 @@ All three comparative studies are gated with `--solo-foundation kickoff/results/
 
 ### 4.1 Comparative 3D Ranking ([`results/ranking.json`](results/ranking.json), [page](../docs/concept/studies/ranking.html))
 
-`20` `physics3d` qualification matches (`5` roles × seeds `1–4` on [`regional.json`](scenarios/regional.json)), `fragile: false`, `5/5` consequential `rank-*` 3D replays packed and QC-passed:
+`20` `physics3d` qualification matches (`5` roles × seeds `1–4` on [`regional.json`](scenarios/regional.json), kernel `4b41457e`, `checkpointStatus: "approved"`, `soloFoundation.verified: true`), `0` rule violations, `0/20` focal `B1` QC flags, `fragile: false`, overlapping 95% CIs, and `5/5` consequential 6-robot 3D replays packed and strict-QC passed:
 
-| Rank | Candidate | Mean margin | 95% CI | Mean RP | Pareto | Packed 3D replay (`score`) |
+| Rank | Candidate | Mean margin | 95% CI | Mean RP | Pareto | Packed 3D replay |
 | ---: | --- | ---: | --- | ---: | --- | --- |
-| 1 | `turret-wing` | **−1.50** | −8.68 to +5.68 | 1.75 | **yes** | `rank-turret-wing-regional-s1` (`63–71`) |
-| 2 | **`under-stage-pivot`** | **−2.50** | −31.85 to +26.85 | **2.25** | **yes** | `rank-under-stage-pivot-regional-s2` (`71–65`) |
-| 3 | `low-turret` | −4.00 | −36.79 to +28.79 | **2.25** | no | `rank-low-turret-regional-s2` (`52–77`) |
-| 4 | `reference` (`median-cycler`) | −8.25 | −25.60 to +9.10 | 1.25 | yes | `rank-reference-regional-s1` (`57–77`) |
-| 5 | `subwoofer-dasher` | −19.75 | −46.51 to +7.01 | 0.25 | yes | `rank-subwoofer-dasher-regional-s3` (`59–86`) |
+| 1 | `reference` (`median-cycler`) | **+8.00** | −16.48 to +32.48 | **2.50** | **yes** | `reference-s4` |
+| 2 | `low-turret` | **+2.25** | −9.32 to +13.82 | **2.50** | no | `low-turret-s2` |
+| 3 | `subwoofer-dasher` | −2.25 | −17.42 to +12.92 | 2.00 | **yes** | `subwoofer-dasher-s1` |
+| 4 | `turret-wing` | −3.00 | −23.21 to +17.21 | 1.50 | no | `turret-wing-s1` |
+| 5 | **`under-stage-pivot`** *(selected)* | −4.75 | −20.09 to +10.59 | 2.00 | no | `under-stage-pivot-s1` |
 
 ### 4.2 Partner Ecosystem Versatility ([`results/partners.json`](results/partners.json), [page](../docs/concept/studies/partners.html))
 
@@ -129,9 +129,10 @@ All three comparative studies are gated with `--solo-foundation kickoff/results/
 
 ---
 
-## 5. Showcase & Next Step
+## 5. CP4 Tournament Selection (`under-stage-pivot`) & Next Step
 
-All `41` packed `physics3d` MuJoCo replays and all `7` interactive study pages are published in [`docs/concept/index.html`](../docs/concept/index.html) (`5` `solo-*`, `8` `opp-stage-*`, `8` `opp-human-*`, `15` `opp-amp-*`, `5` `rank-*`; `0` violations).
+All `35` packed replays (`22` `physics3d` MuJoCo including `5` consequential 6-robot `ranking` replays + `8` CP1 rough cuts + `5` CP2 kinematic routines) and all `7` interactive study pages are published in [`docs/concept/index.html`](../docs/concept/index.html) (`0` dangling refs).
 
-- **Leading candidates for `concept:select`:** **`under-stage-pivot`** (`#2` in 3D `ranking` with highest RP `2.25`, `#1` candidate in `partners` at `+11.70` / `3.00` RP and `+23.0` `same-role`, `#1` in `sweeps` at `+22.0`, `#2` in `stage-climb-ensemble` at `+30.00` / `2.833` RP, `3`-feature simplicity) vs. **`low-turret`** (`#1` separated leader in `stage-climb-ensemble` at `+33.83` / `2.833` RP, `#1` candidate in `solo-scoring` at `+50.67`, positive in `amp-coop-alliance`, contingent on hitting `>= 0.88–0.92` moving shot accuracy) vs. **`turret-wing`** (`#1` raw margin in 3D `ranking` at `−1.50` and `speaker-vs-amp-coop` at `+21.11`, but drops `ENSEMBLE RP` without a `STAGE` climb).
-- **`subwoofer-dasher`** is recommended dropped (`−19.75` in 3D `ranking`, `0.25` RP, `+4.5` in `sweeps`).
+- **Selected concept (`CP4` approved by `2024 Strategy Subteam`):** **`under-stage-pivot`** ([`concept-selection.json`](concept-selection.json), `7` locked design premises under [`premises/`](premises/)).
+- **Selection basis:** Across overlapping 4-seed 3D `ranking` 95% CIs (`−4.75 [−20.09, +10.59]`, `2.00` RP, `0` focal `B1` QC flags, `15/15` `solo-scoring` `physics3d --strict-qc` PASS at `+48.00` with `100%` under-`STAGE` clearance & `ONSTAGE` chain climb), `under-stage-pivot` leads all build candidates in partner versatility (`+11.70`, `3.00` RP, `+23.0` `same-role`) and kinematic parameter sweeps (`+22.0`, `3.50` RP; break-evens `>= 4.46 m/s` drive and `>= 0.848` stationary shot accuracy), places `#2` in `stage-climb-ensemble` (`+30.00`, `2.833` RP), and avoids the `5`-feature under-`STAGE` turret + hood + climber packaging risk of `low-turret` with a `3`-feature pivoting shooter.
+- **Next step:** `CP1–CP4` are locked and clean (`kickoff-checkpoints.mjs status --dir kickoff --up-to CP4` `approved`, `--diff` `clean`); ready for `concept:promote` to Preliminary Design 1.0.

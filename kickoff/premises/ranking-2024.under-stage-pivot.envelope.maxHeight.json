@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.under-stage-pivot.envelope.maxHeight",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max height 0.95 m (950 mm), labelled assumed: Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      950
+    ]
+  },
+  "observes": "envelope.maxHeightMm",
+  "betterDirection": "lower",
+  "base": 950,
+  "authored": {
+    "value": 0.95,
+    "unit": "m"
+  }
+}

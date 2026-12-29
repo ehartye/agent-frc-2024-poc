@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-29T12:44:33.043Z",
+  "recordedAt": "2026-12-29T18:00:35.374Z",
   "actor": {
     "kind": "students",
     "who": "2024 Strategy Subteam"
@@ -10,7 +10,7 @@
     "file": "role-selection.json",
     "sha256": "0e76d5e6a14ceb002c7d6ca402e986a46ae451462a49db294e9fab1367b90fc4"
   },
-  "rationale": "Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 18d1e92a9a3e8de2bd193a49623382cdd374efeb) for CP4 comparative selection.",
+  "rationale": "Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 4b41457e06850392f27f1fe10c00f76ce4ba7289) for CP4 comparative selection.",
   "candidates": [
     {
       "id": "under-stage-pivot",
@@ -21,7 +21,7 @@
       },
       "checkReceipt": {
         "file": "checks/under-stage-pivot.json",
-        "sha256": "47bebed33728265df4b668844427f03fcdf182618b58031a8629328164cbf9c3",
+        "sha256": "fcaf6766f82c13169f61b3e38237f371f2f301ef963dc67819ad29e62ce84200",
         "feasible": true
       },
       "betsOn": "Low-profile (0.60 m) under-STAGE shortcutting, simple pivot hood (25-60 deg), 4.2 m/s swerve, and reliable 2 s ONSTAGE chain climb.",
@@ -48,7 +48,7 @@
       },
       "checkReceipt": {
         "file": "checks/low-turret.json",
-        "sha256": "3256d69df812c3ddf7f1ea288dce76adc0c8eea1005aeac1f106f8320bb94c69",
+        "sha256": "a1b7e0b31d1222b145626aa7da0b49f5f6c426f408a6f23bc2785970d2973f54",
         "feasible": true
       },
       "betsOn": "Under-STAGE clearance (0.60 m) plus +-180 deg turret shooting on the move (<= 2.5 m/s) and ONSTAGE chain climb.",
@@ -80,7 +80,7 @@
       },
       "checkReceipt": {
         "file": "checks/turret-wing.json",
-        "sha256": "5b4204d78964eafffb2933275ad34f4c7a7f5e03dc3d866036a2e09059699d03",
+        "sha256": "6f8571c973ec959f4957b55daa1e110976699cfe94cb6f5b4811aae6e3b75656",
         "feasible": true
       },
       "betsOn": "High moving/stationary accuracy (0.95/0.88) from a tall +-180 deg turret without climber weight.",
@@ -107,7 +107,7 @@
       },
       "checkReceipt": {
         "file": "checks/subwoofer-dasher.json",
-        "sha256": "8437de034afdde259fd69b3a12bcccc783400a691889d458bd1ac31ecc327a6a",
+        "sha256": "5695b737efb19200e31e612f225500cbc1574adc06165030c1650ae33e688f1b",
         "feasible": true
       },
       "betsOn": "Ultra-light (40-47 kg), low (0.52 m), fixed-hood (62 deg) simplicity with 0.97 close-range accuracy and ONSTAGE climb.",
@@ -134,7 +134,7 @@
       },
       "checkReceipt": {
         "file": "checks/stage-trap-climber.json",
-        "sha256": "59c77dd716877497bc1e224a560a69cba527a658ac624e63d9ef2e9784811e5d",
+        "sha256": "e551eaeb19be85e6c459f6afebf6fa5e722745b27e58f96da7bdc34a3538291e",
         "feasible": true
       },
       "betsOn": "Adds optional 5 pt TRAP placement on top of under-STAGE transit and ONSTAGE chain climb.",
@@ -156,7 +156,7 @@
       },
       "checkReceipt": {
         "file": "checks/median-cycler.json",
-        "sha256": "4c472de0b56f9d796386f52e5432ed3801d3a7735dbbd910de57eeccca20a0ec",
+        "sha256": "38fbc865560aff3374a93c9af2e9e0e7b963fdde04a548001dec5a7b11f06b0c",
         "feasible": true
       },
       "betsOn": "Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) used across ranking, partner, and sweep studies.",

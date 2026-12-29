@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KICKOFF = ROOT / "kickoff"
 STUDY_DIR = KICKOFF / "study"
 
-KERNEL = "a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3"
+KERNEL = "4b41457e06850392f27f1fe10c00f76ce4ba7289"
 SCHEMA = "agent-frc/concept-study@2"
 
 

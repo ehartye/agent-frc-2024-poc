@@ -1,0 +1,29 @@
+{
+  "id": "ranking-2024.under-stage-pivot.storage.capacity.note",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "storage",
+  "basis": "Conceptual storage capacity 1 pieces of note, labelled required: The in-play possession limit is one NOTE (G408 in the native rules).",
+  "unit": "pieces",
+  "interfaces": [
+    "storage"
+  ],
+  "criterion": {
+    "range": [
+      1,
+      200
+    ]
+  },
+  "observes": "storage.capacity.note",
+  "pointer": "/storage/capacity/note/value",
+  "betterDirection": "higher",
+  "base": 1,
+  "authored": {
+    "value": 1,
+    "unit": "pieces"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.under-stage-pivot.envelope.frameWidth",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope frame width 0.7 m (700 mm), labelled assumed: 27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      700
+    ]
+  },
+  "observes": "envelope.frameWidthMm",
+  "betterDirection": "lower",
+  "base": 700,
+  "authored": {
+    "value": 0.7,
+    "unit": "m"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "ranking-2024.under-stage-pivot.massKg",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "mass",
+  "basis": "Mass range 46.7–52.4 kg (46.7–52.4 kg), labelled assumed, from the concept document: 82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules. The drive and rate assumptions of under-stage-pivot were made for a robot at most 52.4 kg.",
+  "unit": "kg",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      52.4
+    ]
+  },
+  "observes": "mass.rangeKg",
+  "betterDirection": "lower",
+  "base": 52.4,
+  "authored": {
+    "min": 46.7,
+    "max": 52.4,
+    "unit": "kg"
+  }
+}
