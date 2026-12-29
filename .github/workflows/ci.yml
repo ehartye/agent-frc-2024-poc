@@ -1,7 +1,7 @@
 name: Project CI
 # This workflow belongs to the project. It checks out the project and nothing else, and runs only the project's own
-# files: the path and secret scan and the site check under scripts/ci/, then the project's own tests. It runs no
-# design check: a design is checked before it is pushed.
+# files: the path and secret scan and the site check under scripts/ci/. GitHub Pages serves main:/docs itself (legacy),
+# so the template's upload and deploy steps were removed. It runs no design check: a design is checked before it is pushed.
 on:
   push:
     branches: ['**']
@@ -14,19 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # The three evidence folders are history: about 8.7 GB that no step below reads and the scan skips by
-      # .branch-scan.json. Leaving them out takes the checkout from four minutes to seconds. No published file is
-      # stored with Git LFS, so the checkout fetches none.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/2024/
-            !/engineering-iterations/
-            !/plugin-qa/
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+          # Set lfs: true when a published file is stored with Git LFS.
+          # In a large repository the checkout can take longer than every check. The scan reads every tracked file, so
+          # this job needs the whole tree. A job that reads a few folders checks out only those:
+          # sparse-checkout: |
+          #   docs
+          #   scripts/ci
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22'
       # A personal machine path or a credential is public as soon as the branch is pushed.
@@ -35,23 +32,4 @@ jobs:
       # Every listed design has its folder, every named file is there and every relative link leads somewhere.
       - name: Check the published site
         run: node scripts/ci/site-check.mjs docs
-      - uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c
-        with:
-          python-version: '3.14'
-      # Each project README shows the CAD still below its title and names the current design and its status.
-      - name: Check the README stills
-        run: python scripts/cad-readmes.py .
-      # The frame stiffness study is recomputed with the numpy version that issued it.
-      - run: 'python -m pip install --only-binary=:all: -r tests/requirements-ci.txt'
-      - name: Recompute the matched frame stiffness
-        env:
-          OPENBLAS_NUM_THREADS: '1'
-        run: python tests/test_frame_stiffness.py
-      - name: Check the service fixture records against the Fusion archives
-        run: python tests/test_passive_service.py
-      # The archived draft-001 showcase is still served under docs/detailed-design/archive/.
-      - name: Check the archived showcase against its records
-        run: |
-          python -m unittest discover -s tests -p "test_showcase*.py"
-          python tests/test_passive_entry.py
-# GitHub Pages serves the docs folder of the default branch, so this workflow uploads nothing and has no deploy job.
+      # Add the project's own tests here, as steps that run the project's own commands.

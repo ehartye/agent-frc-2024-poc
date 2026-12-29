@@ -1,0 +1,125 @@
+{
+  "basis": "low-turret as B1 in kickoff/scenarios/regional.json with project-cycler-climb, seeds 1-12. 'base' is the sweep study's low-turret trial (moving-shot cap 2.5 m/s); 'cap44' raises outputs.0.ranged.firesWhileMoving.maxRobotSpeed to 4.4 m/s with concept-rehearsal --set. Agent FRC 0.176.0, kernel bd608d1.",
+  "runs": {
+    "1": {
+      "base": {
+        "blue": 169,
+        "red": 176
+      },
+      "cap44": {
+        "blue": 188.0,
+        "red": 156.0
+      }
+    },
+    "2": {
+      "base": {
+        "blue": 127,
+        "red": 176
+      },
+      "cap44": {
+        "blue": 138.0,
+        "red": 178.0
+      }
+    },
+    "3": {
+      "base": {
+        "blue": 149,
+        "red": 167
+      },
+      "cap44": {
+        "blue": 167.0,
+        "red": 167.0
+      }
+    },
+    "4": {
+      "base": {
+        "blue": 131,
+        "red": 188
+      },
+      "cap44": {
+        "blue": 157.0,
+        "red": 174.0
+      }
+    },
+    "5": {
+      "base": {
+        "blue": 166,
+        "red": 160
+      },
+      "cap44": {
+        "blue": 153.0,
+        "red": 182.0
+      }
+    },
+    "6": {
+      "base": {
+        "blue": 157,
+        "red": 186
+      },
+      "cap44": {
+        "blue": 163.0,
+        "red": 190.0
+      }
+    },
+    "7": {
+      "base": {
+        "blue": 171,
+        "red": 171
+      },
+      "cap44": {
+        "blue": 167.0,
+        "red": 173.0
+      }
+    },
+    "8": {
+      "base": {
+        "blue": 138,
+        "red": 183
+      },
+      "cap44": {
+        "blue": 167.0,
+        "red": 173.0
+      }
+    },
+    "9": {
+      "base": {
+        "blue": 140,
+        "red": 192
+      },
+      "cap44": {
+        "blue": 166.0,
+        "red": 174.0
+      }
+    },
+    "10": {
+      "base": {
+        "blue": 150,
+        "red": 153
+      },
+      "cap44": {
+        "blue": 166.0,
+        "red": 179.0
+      }
+    },
+    "11": {
+      "base": {
+        "blue": 175,
+        "red": 173
+      },
+      "cap44": {
+        "blue": 147.0,
+        "red": 160.0
+      }
+    },
+    "12": {
+      "base": {
+        "blue": 180,
+        "red": 174
+      },
+      "cap44": {
+        "blue": 184.0,
+        "red": 162.0
+      }
+    }
+  }
+}

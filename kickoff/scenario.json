@@ -1,0 +1,912 @@
+{
+  "id": "starter-2024",
+  "title": "Starter Scenario (2024)",
+  "scope": "starter-seeded-cast",
+  "season": "2024",
+  "corridorGraph": "corridor-graph.json",
+  "nativeAreas": [
+    "zone.alliance-area blue 1",
+    "zone.alliance-area red 1",
+    "zone.alliance-half blue 1",
+    "zone.alliance-half red 1",
+    "zone.amp-zone blue 1",
+    "zone.amp-zone red 1",
+    "zone.chute-inside blue 1",
+    "zone.chute-inside red 1",
+    "zone.robot-starting-zone blue 1",
+    "zone.robot-starting-zone red 1",
+    "zone.source-area blue 1",
+    "zone.source-area red 1",
+    "zone.source-zone blue 1",
+    "zone.source-zone red 1",
+    "zone.stage-zone blue 1",
+    "zone.stage-zone red 1",
+    "zone.wing blue 1",
+    "zone.wing red 1",
+    "zone.field none 1"
+  ],
+  "robots": [
+    {
+      "id": "B1",
+      "alliance": "BLUE",
+      "slot": 1,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.304,
+        -3.175
+      ],
+      "startYawRad": 3.1416
+    },
+    {
+      "id": "B2",
+      "alliance": "BLUE",
+      "slot": 2,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.304,
+        0.623
+      ],
+      "startYawRad": 3.1416
+    },
+    {
+      "id": "B3",
+      "alliance": "BLUE",
+      "slot": 3,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        7.304,
+        2.325
+      ],
+      "startYawRad": 3.1416
+    },
+    {
+      "id": "R1",
+      "alliance": "RED",
+      "slot": 1,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.304,
+        -3.175
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "R2",
+      "alliance": "RED",
+      "slot": 2,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.304,
+        0.623
+      ],
+      "startYawRad": 0.0
+    },
+    {
+      "id": "R3",
+      "alliance": "RED",
+      "slot": 3,
+      "bot": "bots/median-cycler.json",
+      "behavior": "behaviors/independent-cycler.json",
+      "driver": "veteran",
+      "startXY": [
+        -7.304,
+        2.325
+      ],
+      "startYawRad": 0.0
+    }
+  ],
+  "stock": "season",
+  "staffedSupplies": "season",
+  "preload": "season",
+  "scoringTargets": {
+    "BLUE": [
+      {
+        "mode": "place",
+        "supportKey": "thing.amp blue 1",
+        "centerXYZ": [
+          6.43,
+          -4.278,
+          1.349
+        ],
+        "shootXY": [
+          6.258,
+          -3.579
+        ],
+        "afterScore": "rest",
+        "priority": 1.0,
+        "ferryXY": [
+          4.549,
+          1.437
+        ]
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.amp-button blue 1",
+        "centerXYZ": [
+          6.828,
+          -4.385,
+          1.472
+        ],
+        "shootXY": [
+          6.602,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "openingKey": "thing.amp-pocket blue 1",
+        "centerXYZ": [
+          6.429,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          7.734,
+          -3.553
+        ],
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.chute blue 1",
+        "centerXYZ": [
+          -7.425,
+          3.65,
+          1.377
+        ],
+        "shootXY": [
+          -6.704,
+          3.404
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.coach-line blue 1",
+        "centerXYZ": [
+          8.236,
+          -4.625,
+          0.25
+        ],
+        "shootXY": [
+          7.804,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.coopertition-button blue 1",
+        "centerXYZ": [
+          6.033,
+          -4.385,
+          1.403
+        ],
+        "shootXY": [
+          5.927,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.core-gusset-plates blue 1",
+        "centerXYZ": [
+          3.403,
+          0.0,
+          0.717
+        ],
+        "shootXY": [
+          4.123,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.podium blue 1",
+        "centerXYZ": [
+          5.048,
+          0.0,
+          0.454
+        ],
+        "shootXY": [
+          5.768,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.speaker blue 1",
+        "centerXYZ": [
+          8.728,
+          -1.441,
+          2.2
+        ],
+        "shootXY": [
+          6.897,
+          -1.157
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "openingKey": "thing.speaker-opening blue 1",
+        "centerXYZ": [
+          8.042,
+          -1.441,
+          2.041
+        ],
+        "shootXY": [
+          6.827,
+          -1.441
+        ],
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing blue 1",
+        "centerXYZ": [
+          5.375,
+          0.0,
+          0.25
+        ],
+        "shootXY": [
+          6.095,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing blue 2",
+        "centerXYZ": [
+          5.375,
+          -1.448,
+          0.25
+        ],
+        "shootXY": [
+          5.375,
+          -0.728
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing blue 3",
+        "centerXYZ": [
+          5.375,
+          -2.896,
+          0.25
+        ],
+        "shootXY": [
+          5.375,
+          -2.176
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.stage blue 1",
+        "centerXYZ": [
+          3.403,
+          0.0,
+          2.072
+        ],
+        "shootXY": [
+          4.123,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.stage-core blue 1",
+        "centerXYZ": [
+          3.403,
+          -0.013,
+          2.2
+        ],
+        "shootXY": [
+          4.123,
+          -0.008
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.starting-line blue 1",
+        "centerXYZ": [
+          8.955,
+          -0.305,
+          0.25
+        ],
+        "shootXY": [
+          7.738,
+          -0.171
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.subwoofer blue 1",
+        "centerXYZ": [
+          7.904,
+          -1.442,
+          0.939
+        ],
+        "shootXY": [
+          6.9,
+          -1.085
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap blue 1",
+        "centerXYZ": [
+          3.603,
+          -0.347,
+          2.044
+        ],
+        "shootXY": [
+          4.135,
+          -0.209
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap blue 2",
+        "centerXYZ": [
+          3.603,
+          0.347,
+          2.044
+        ],
+        "shootXY": [
+          4.135,
+          0.209
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap blue 3",
+        "centerXYZ": [
+          3.002,
+          -0.0,
+          2.044
+        ],
+        "shootXY": [
+          3.722,
+          -0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs blue 1",
+        "centerXYZ": [
+          4.892,
+          0.0,
+          1.564
+        ],
+        "shootXY": [
+          5.649,
+          -0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs blue 2",
+        "centerXYZ": [
+          2.658,
+          1.289,
+          1.564
+        ],
+        "shootXY": [
+          3.42,
+          0.887
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs blue 3",
+        "centerXYZ": [
+          2.659,
+          -1.29,
+          1.564
+        ],
+        "shootXY": [
+          3.421,
+          -0.887
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      }
+    ],
+    "RED": [
+      {
+        "mode": "place",
+        "supportKey": "thing.amp red 1",
+        "centerXYZ": [
+          -6.429,
+          -4.278,
+          1.349
+        ],
+        "shootXY": [
+          -6.257,
+          -3.579
+        ],
+        "afterScore": "rest",
+        "priority": 1.0,
+        "ferryXY": [
+          -4.549,
+          1.437
+        ]
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.amp-button red 1",
+        "centerXYZ": [
+          -6.826,
+          -4.385,
+          1.472
+        ],
+        "shootXY": [
+          -6.6,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "openingKey": "thing.amp-pocket red 1",
+        "centerXYZ": [
+          -6.43,
+          -4.093,
+          0.889
+        ],
+        "shootXY": [
+          -7.734,
+          -3.553
+        ],
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.chute red 1",
+        "centerXYZ": [
+          7.425,
+          3.65,
+          1.377
+        ],
+        "shootXY": [
+          6.704,
+          3.404
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.coach-line red 1",
+        "centerXYZ": [
+          -8.236,
+          -4.625,
+          0.25
+        ],
+        "shootXY": [
+          -7.804,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.coopertition-button red 1",
+        "centerXYZ": [
+          -6.031,
+          -4.385,
+          1.403
+        ],
+        "shootXY": [
+          -5.925,
+          -3.626
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.core-gusset-plates red 1",
+        "centerXYZ": [
+          -3.403,
+          0.0,
+          0.717
+        ],
+        "shootXY": [
+          -4.123,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.podium red 1",
+        "centerXYZ": [
+          -5.048,
+          0.0,
+          0.454
+        ],
+        "shootXY": [
+          -5.768,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.speaker red 1",
+        "centerXYZ": [
+          -8.728,
+          -1.443,
+          2.2
+        ],
+        "shootXY": [
+          -6.897,
+          -1.159
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "openingKey": "thing.speaker-opening red 1",
+        "centerXYZ": [
+          -8.042,
+          -1.444,
+          2.041
+        ],
+        "shootXY": [
+          -6.827,
+          -1.444
+        ],
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing red 1",
+        "centerXYZ": [
+          -5.375,
+          0.0,
+          0.25
+        ],
+        "shootXY": [
+          -6.095,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing red 2",
+        "centerXYZ": [
+          -5.375,
+          -1.448,
+          0.25
+        ],
+        "shootXY": [
+          -5.375,
+          -0.728
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.spike-mark-wing red 3",
+        "centerXYZ": [
+          -5.375,
+          -2.896,
+          0.25
+        ],
+        "shootXY": [
+          -5.375,
+          -2.176
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.stage red 1",
+        "centerXYZ": [
+          -3.403,
+          -0.0,
+          2.072
+        ],
+        "shootXY": [
+          -4.123,
+          -0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.stage-core red 1",
+        "centerXYZ": [
+          -3.395,
+          0.0,
+          2.2
+        ],
+        "shootXY": [
+          -4.115,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.starting-line red 1",
+        "centerXYZ": [
+          -8.955,
+          -0.305,
+          0.25
+        ],
+        "shootXY": [
+          -7.738,
+          -0.171
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.subwoofer red 1",
+        "centerXYZ": [
+          -7.904,
+          -1.442,
+          0.939
+        ],
+        "shootXY": [
+          -6.9,
+          -1.085
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap red 1",
+        "centerXYZ": [
+          -3.603,
+          0.347,
+          2.044
+        ],
+        "shootXY": [
+          -4.135,
+          0.209
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap red 2",
+        "centerXYZ": [
+          -3.603,
+          -0.347,
+          2.044
+        ],
+        "shootXY": [
+          -4.135,
+          -0.209
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.trap red 3",
+        "centerXYZ": [
+          -3.002,
+          0.0,
+          2.044
+        ],
+        "shootXY": [
+          -3.722,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs red 1",
+        "centerXYZ": [
+          -4.892,
+          -0.0,
+          1.564
+        ],
+        "shootXY": [
+          -5.649,
+          0.0
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs red 2",
+        "centerXYZ": [
+          -2.659,
+          1.29,
+          1.564
+        ],
+        "shootXY": [
+          -3.421,
+          0.887
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      },
+      {
+        "mode": "place",
+        "supportKey": "thing.truss-legs red 3",
+        "centerXYZ": [
+          -2.658,
+          -1.289,
+          1.564
+        ],
+        "shootXY": [
+          -3.42,
+          -0.887
+        ],
+        "afterScore": "rest",
+        "priority": 1.0
+      }
+    ]
+  },
+  "endgameTargets": {
+    "BLUE": [
+      {
+        "key": "thing.stage blue 1",
+        "approachXY": [
+          4.103,
+          0.0
+        ],
+        "targetXYZ": [
+          3.403,
+          0.0,
+          2.072
+        ],
+        "endsXYZ": [
+          [
+            3.403,
+            -0.35,
+            2.072
+          ],
+          [
+            3.403,
+            0.35,
+            2.072
+          ]
+        ]
+      },
+      {
+        "key": "thing.stage-core blue 1",
+        "approachXY": [
+          4.103,
+          -0.008
+        ],
+        "targetXYZ": [
+          3.403,
+          -0.013,
+          2.242
+        ],
+        "endsXYZ": [
+          [
+            3.403,
+            -0.363,
+            2.242
+          ],
+          [
+            3.403,
+            0.337,
+            2.242
+          ]
+        ]
+      }
+    ],
+    "RED": [
+      {
+        "key": "thing.stage red 1",
+        "approachXY": [
+          -4.103,
+          -0.0
+        ],
+        "targetXYZ": [
+          -3.403,
+          -0.0,
+          2.072
+        ],
+        "endsXYZ": [
+          [
+            -3.403,
+            -0.35,
+            2.072
+          ],
+          [
+            -3.403,
+            0.35,
+            2.072
+          ]
+        ]
+      },
+      {
+        "key": "thing.stage-core red 1",
+        "approachXY": [
+          -4.095,
+          0.0
+        ],
+        "targetXYZ": [
+          -3.395,
+          0.0,
+          2.242
+        ],
+        "endsXYZ": [
+          [
+            -3.395,
+            -0.35,
+            2.242
+          ],
+          [
+            -3.395,
+            0.35,
+            2.242
+          ]
+        ]
+      }
+    ]
+  },
+  "physicalEvents": [
+    "event.regional-district"
+  ]
+}

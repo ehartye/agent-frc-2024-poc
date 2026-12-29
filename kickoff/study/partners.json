@@ -1,0 +1,125 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "kinematic",
+  "kernelRevision": "9cf882b85a3567398cd1c0418b538ad2270ea6bf",
+  "id": "partners-2024",
+  "seeds": [
+    1,
+    2
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "f930b942a2cc98ffcd31817bab5fcd3cbe32ce07b98f5b1f20fefbccccdaa8df"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "low-turret",
+      "basis": "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
+      "concept": {
+        "file": "../concepts/low-turret.json",
+        "sha256": "f5ecb3e9c13fc239dcab5e9755b3b54eb22187c3f3dcb4601865cbce577217ba"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "560482818b2ae3ccd19a047ab6482c6088db4cf32e31a7f11e17bd2d5ceefc6e"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler.json",
+        "sha256": "bfd946edfecbc37f91ad2e9eac6c9ee41900abe775905d05488fa95ed8a1ecc3"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "f6b2ac07ad352ed4539e1c3a81db3b4e10f6528e65893374347193c930f3bfbd"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "regional",
+      "scenario": "../scenarios/regional.json",
+      "slot": "B1",
+      "basis": "Regional qualification: B1 is the focal candidate; partners and opponents are climbing median cyclers."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "reference",
+  "partnerSets": [
+    {
+      "id": "weak",
+      "basis": "Two seeded kit workhorses (3.6 m/s, no turret, no climber), rookie drivers.",
+      "ecosystem": {
+        "file": "../partners/project-weak.json",
+        "sha256": "fb6d4a9cb6b1e599914a96e4386061743ad8902adee47d1465993979cf59ca53"
+      }
+    },
+    {
+      "id": "mid",
+      "basis": "Two seeded median cyclers that climb, veteran drivers.",
+      "ecosystem": {
+        "file": "../partners/project-mid.json",
+        "sha256": "25101c63bf18eeebc81f2cbbb8434a3ea5f33928bf36a9ce21fe6247d34d68c7"
+      }
+    },
+    {
+      "id": "strong",
+      "basis": "Two seeded strong cyclers that climb, elite drivers.",
+      "ecosystem": {
+        "file": "../partners/project-strong.json",
+        "sha256": "1d595496534ef2493f226ee6cdbe1f8c92240dba645b1d596b64dac8f3957e9b"
+      }
+    },
+    {
+      "id": "mixed",
+      "basis": "One seeded strong cycler (elite) and one kit workhorse (rookie).",
+      "ecosystem": {
+        "file": "../partners/project-mixed.json",
+        "sha256": "5960fb6c926d4e6e2cc6644201dc1b7e430b8611ebb0728d8464d5d66103b76a"
+      }
+    },
+    {
+      "id": "same-role",
+      "basis": "Both BLUE partners are copies of the focal candidate.",
+      "sameAsFocal": true
+    }
+  ]
+}

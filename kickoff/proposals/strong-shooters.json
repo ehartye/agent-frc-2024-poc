@@ -1,0 +1,97 @@
+{
+  "schema": "agent-frc/kickoff-proposal@1",
+  "id": "strong-shooters",
+  "title": "Faster SPEAKER cyclers",
+  "authors": [
+    "2024 rerun agent"
+  ],
+  "basis": "What a faster alliance would need: 7 AUTO (the clock caps AUTO near 7 at a 14 m trip) and 30 TELEOP NOTES.",
+  "feasibilityAssumptions": {
+    "freeSpeedMps": 4.4,
+    "efficiencyFactor": 0.72,
+    "defaultRoundTripM": 14.0,
+    "defaultHandlingS": 1.2,
+    "piecesPerTrip": 1,
+    "recycledStock": true
+  },
+  "matchLog": {
+    "level": "QUALIFICATION",
+    "events": [
+      "event.regional-district"
+    ],
+    "alliances": [
+      {
+        "alliance": "BLUE",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 7
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 30
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "alliance": "RED",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 6
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 20
+          }
+        ],
+        "penalties": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "project-mid",
+  "name": "BLUE partners: mid",
+  "basis": "Two seeded median cyclers that climb, veteran drivers (the scenario's own partners). Only BLUE's partners change; RED stays three climbing median cyclers.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "veteran"
+    }
+  }
+}

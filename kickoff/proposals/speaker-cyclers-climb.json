@@ -1,0 +1,133 @@
+{
+  "schema": "agent-frc/kickoff-proposal@1",
+  "id": "speaker-cyclers-climb",
+  "title": "Three SPEAKER cyclers that all climb",
+  "authors": [
+    "2024 rerun agent"
+  ],
+  "basis": "Same NOTES less one TELEOP cycle per climber, plus ONSTAGE for all three.",
+  "feasibilityAssumptions": {
+    "freeSpeedMps": 4.4,
+    "efficiencyFactor": 0.72,
+    "defaultRoundTripM": 14.0,
+    "defaultHandlingS": 1.2,
+    "piecesPerTrip": 1,
+    "recycledStock": true
+  },
+  "matchLog": {
+    "level": "QUALIFICATION",
+    "events": [
+      "event.regional-district"
+    ],
+    "alliances": [
+      {
+        "alliance": "BLUE",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 6
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 17
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 3,
+            "count": 1
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "alliance": "RED",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 6
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 20
+          }
+        ],
+        "penalties": []
+      }
+    ]
+  }
+}

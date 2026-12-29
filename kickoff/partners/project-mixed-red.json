@@ -1,0 +1,18 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "project-mixed-red",
+  "name": "RED partners: mixed",
+  "basis": "One seeded strong cycler (elite) and one kit workhorse (rookie). Only RED's partners change; BLUE stays three climbing median cyclers.",
+  "slots": {
+    "R2": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "elite"
+    },
+    "R3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "driver": "rookie"
+    }
+  }
+}

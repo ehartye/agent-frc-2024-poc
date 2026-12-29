@@ -1,0 +1,99 @@
+{
+  "schema": "agent-frc/concept-study@2",
+  "side": "blue",
+  "mode": "physics3d",
+  "kernelRevision": "9cf882b85a3567398cd1c0418b538ad2270ea6bf",
+  "id": "speaker-vs-amp-coop-2024",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "roles": [
+    {
+      "id": "reference",
+      "basis": "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "under-stage-pivot",
+      "basis": "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
+      "concept": {
+        "file": "../concepts/under-stage-pivot.json",
+        "sha256": "f930b942a2cc98ffcd31817bab5fcd3cbe32ce07b98f5b1f20fefbccccdaa8df"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "low-turret",
+      "basis": "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
+      "concept": {
+        "file": "../concepts/low-turret.json",
+        "sha256": "f5ecb3e9c13fc239dcab5e9755b3b54eb22187c3f3dcb4601865cbce577217ba"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "turret-wing",
+      "basis": "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+      "concept": {
+        "file": "../concepts/turret-wing.json",
+        "sha256": "560482818b2ae3ccd19a047ab6482c6088db4cf32e31a7f11e17bd2d5ceefc6e"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler.json",
+        "sha256": "bfd946edfecbc37f91ad2e9eac6c9ee41900abe775905d05488fa95ed8a1ecc3"
+      }
+    },
+    {
+      "id": "subwoofer-dasher",
+      "basis": "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+      "concept": {
+        "file": "../concepts/subwoofer-dasher.json",
+        "sha256": "f6b2ac07ad352ed4539e1c3a81db3b4e10f6528e65893374347193c930f3bfbd"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "speaker-only-solo",
+      "scenario": "../scenarios/scenario-speaker-only-solo.json",
+      "slot": "B1",
+      "basis": "Solo SPEAKER-only cycling without AMP banking or Amplification."
+    },
+    {
+      "id": "speaker-only-alliance",
+      "scenario": "../scenarios/scenario-speaker-only-alliance.json",
+      "slot": "B1",
+      "basis": "3v3 pure SPEAKER cycling without AMP or Coopertition."
+    },
+    {
+      "id": "amp-coop-alliance",
+      "scenario": "../scenarios/scenario-amp-coop-alliance.json",
+      "slot": "B1",
+      "basis": "3v3 full SPEAKER + AMP banking + Coopertition + Amplification."
+    }
+  ],
+  "conceptSweeps": {
+    "defaults": false,
+    "axes": {}
+  },
+  "referenceCandidate": "reference"
+}

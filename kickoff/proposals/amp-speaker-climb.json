@@ -1,0 +1,169 @@
+{
+  "schema": "agent-frc/kickoff-proposal@1",
+  "id": "amp-speaker-climb",
+  "title": "Two SPEAKER cyclers and one AMP-and-SPEAKER robot, all climbing",
+  "authors": [
+    "2024 rerun agent"
+  ],
+  "basis": "The speaker-cyclers-climb alliance with 4 of its 17 TELEOP NOTES put in the AMP instead (two AMPLIFICATIONS), and 8 of the remaining SPEAKER NOTES scored while AMPLIFIED. Tests whether AMPLIFICATION pays more than the AMP trips cost.",
+  "feasibilityAssumptions": {
+    "freeSpeedMps": 4.4,
+    "efficiencyFactor": 0.72,
+    "defaultRoundTripM": 14.0,
+    "defaultHandlingS": 1.2,
+    "piecesPerTrip": 1,
+    "recycledStock": true
+  },
+  "matchLog": {
+    "level": "QUALIFICATION",
+    "events": [
+      "event.regional-district"
+    ],
+    "alliances": [
+      {
+        "alliance": "BLUE",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 6
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage-not-spotlit",
+            "period": "period.teleop",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.onstage",
+            "period": "period.teleop",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 5
+          },
+          {
+            "achievement": "ach.amp-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 4
+          },
+          {
+            "achievement": "ach.amplified",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 2
+          },
+          {
+            "achievement": "ach.speaker-note-amplified",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 8
+          }
+        ],
+        "penalties": []
+      },
+      {
+        "alliance": "RED",
+        "happened": [
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 1,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 2,
+            "count": 1
+          },
+          {
+            "achievement": "ach.leave",
+            "period": "period.auto",
+            "robot": 3,
+            "count": 1
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.auto",
+            "robot": null,
+            "count": 6
+          },
+          {
+            "achievement": "ach.speaker-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 5
+          },
+          {
+            "achievement": "ach.amp-note",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 4
+          },
+          {
+            "achievement": "ach.amplified",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 2
+          },
+          {
+            "achievement": "ach.speaker-note-amplified",
+            "period": "period.teleop",
+            "robot": null,
+            "count": 8
+          }
+        ],
+        "penalties": []
+      }
+    ]
+  }
+}

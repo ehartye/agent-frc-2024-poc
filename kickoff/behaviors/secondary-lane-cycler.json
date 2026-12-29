@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "label": "Secondary-Lane Cycler",
+  "arbiter": {
+    "decision_interval_s": 0.25,
+    "commitment_s": 1.2,
+    "confirm_s": 2.0,
+    "recovery_s": 1.0,
+    "cooldown_s": 5.0
+  },
+  "behaviors": [
+    {
+      "module": "endgame_climb",
+      "priority": 4.0,
+      "params": {
+        "start_remaining_s": 12.0,
+        "expected_points": 10.0,
+        "cycle_points": 2.0
+      }
+    },
+    {
+      "module": "score_target",
+      "priority": 3.0,
+      "params": {
+        "min_batch": 1,
+        "when_closed": "defer"
+      }
+    },
+    {
+      "module": "collect_stock",
+      "priority": 2.0,
+      "params": {
+        "fill_target": 1
+      }
+    },
+    {
+      "module": "custom:source_staging_loop",
+      "priority": 0.8,
+      "when": {
+        "phases": [
+          "AUTONOMOUS",
+          "DRIVER_OPERATED"
+        ]
+      },
+      "params": {}
+    }
+  ],
+  "stock_selector": {
+    "module": "nearest",
+    "areas": {
+      "zone.field none 1": {
+        "priority": 3.0,
+        "max_route_m": 32.0
+      },
+      "zone.source-zone": {
+        "priority": 2.5,
+        "max_route_m": 38.0
+      },
+      "zone.wing": {
+        "priority": 1.8,
+        "max_route_m": 32.0
+      },
+      "zone.stage-zone": {
+        "priority": 1.5,
+        "max_route_m": 32.0
+      },
+      "zone.amp-zone": {
+        "priority": 1.5,
+        "max_route_m": 32.0
+      },
+      "zone.alliance-half": {
+        "priority": 1.5,
+        "max_route_m": 32.0
+      }
+    }
+  },
+  "custom": {
+    "source_staging_loop": {
+      "file": "custom_behaviors/source_staging_loop.py",
+      "capabilities": [
+        "drive"
+      ],
+      "reason": "Patrol own Source staging lane when no Note or chute slot is open instead of chasing opposing bots head-on.",
+      "limits": "Active only in DRIVER_OPERATED when no higher-priority collect, score, or climb action is eligible."
+    }
+  }
+}
