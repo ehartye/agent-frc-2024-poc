@@ -372,6 +372,83 @@ a.cp-step:hover{border-color:var(--blue)}
 .cp-tradeoff b{display:block;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .cp-tradeoff--bets b{color:var(--good)}
 .cp-tradeoff--gives b{color:#8a4018}
+
+.cp-wb-only[hidden]{display:none!important}
+.cp-wb-bar{margin:0 0 1rem;background:var(--navy);color:#ffffff;border:1px solid #0d2147;border-left:5px solid var(--orange);border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(20,47,99,.12)}
+.cp-wb-bar-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 14px}
+.cp-wb-bar-left{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.cp-wb-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:3px;background:rgba(255,178,130,.16);border:1px solid var(--orange);color:var(--orange);font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cp-wb-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block}
+.cp-wb-actor{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.86rem}
+.cp-wb-actor label{display:inline-flex;align-items:center;gap:6px;color:#dbe7f4;font:600 .74rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.cp-wb-actor select,.cp-wb-actor input{padding:4px 8px;border-radius:3px;border:1px solid rgba(255,255,255,.32);background:#0f244c;color:#ffffff;font:500 .86rem var(--body);min-width:110px}
+.cp-wb-actor input{min-width:170px}
+.cp-wb-actor select:focus-visible,.cp-wb-actor input:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.cp-wb-toast{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:3px;font:600 .78rem var(--mono);background:rgba(255,255,255,.1);color:#e6eef7;border:1px solid rgba(255,255,255,.22);min-height:26px}
+.cp-wb-toast[data-tone="ok"]{background:#d4efe3;color:#0f5132;border-color:#7cc1a1}
+.cp-wb-toast[data-tone="error"]{background:#fbe1dc;color:#932917;border-color:#e08a7a}
+.cp-wb-toast[data-tone="busy"]{background:#fff0e0;color:#8a4018;border-color:#e8a870}
+.cp-wb-delta{border-top:1px solid rgba(255,255,255,.16);background:#fff5f4;color:var(--ink)}
+.cp-wb-delta summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;cursor:pointer;list-style:none;font:700 .84rem var(--body);color:#7a1f12;background:#fbe1dc}
+.cp-wb-delta summary::-webkit-details-marker{display:none}
+.cp-wb-delta-summary-left{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.cp-wb-delta-body{padding:11px 14px 13px;border-top:1px solid #e6b8b0;display:grid;gap:8px;font-size:.88rem}
+.cp-wb-delta-body p{margin:0;color:var(--ink)}
+.cp-wb-delta-list{margin:0;padding-left:1.2rem;display:grid;gap:4px;font:500 .8rem var(--mono);color:#5c2017}
+.cp-wb-delta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+.cp-wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border-radius:4px;font:700 .84rem var(--body);cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#ffffff;transition:background .12s ease,border-color .12s ease}
+.cp-wb-btn:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.cp-wb-btn:disabled{opacity:.55;cursor:not-allowed}
+.cp-wb-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cp-wb-btn--primary{background:var(--orange);color:var(--ink);border-color:var(--ink)}
+.cp-wb-btn--primary:hover:not(:disabled){background:#ffa166;color:var(--ink);border-color:var(--ink)}
+.cp-wb-btn--secondary{background:var(--card);color:var(--navy);border-color:var(--line)}
+.cp-wb-btn--secondary:hover:not(:disabled){background:#eef5fc;border-color:var(--blue);color:var(--blue)}
+.cp-wb-btn--small{padding:3px 8px;font-size:.76rem;font-family:var(--mono)}
+.cp-wb-panel{margin-top:12px;padding:12px 14px;background:#f3f7fa;border:1px solid #c6d7e0;border-left:4px solid var(--blue);border-radius:4px;display:grid;gap:9px}
+.cp-wb-panel-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cp-wb-field{display:grid;gap:4px}
+.cp-wb-field label{font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cp-wb-input,.cp-wb-textarea,.cp-wb-select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:3px;background:#ffffff;color:var(--ink);font:400 .88rem var(--body)}
+.cp-wb-textarea{min-height:54px;resize:vertical;line-height:1.4}
+.cp-wb-input--mono{font-family:var(--mono);font-size:.82rem}
+.cp-wb-input:focus-visible,.cp-wb-textarea:focus-visible,.cp-wb-select:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.cp-wb-seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f0f5f8;width:100%}
+.cp-wb-seg button{flex:1 1 0;padding:5px 8px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.cp-wb-seg button:last-child{border-right:0}
+.cp-wb-seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;z-index:1}
+.cp-wb-seg button[data-disp="analyze"][aria-pressed="true"]{background:var(--good);color:#ffffff}
+.cp-wb-seg button[data-disp="defer"][aria-pressed="true"]{background:#c96d27;color:#ffffff}
+.cp-wb-seg button[data-disp="exclude"][aria-pressed="true"]{background:#4a5a6a;color:#ffffff}
+.cp-wb-inline-edit{margin-top:4px;padding-top:8px;border-top:1px dashed #cddbe3;display:grid;gap:7px}
+.cp-wb-chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cp-wb-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;background:#eaf2fb;color:var(--blue);border:1px solid #9fc0e6;font:600 .72rem var(--mono)}
+.cp-wb-chip button{border:0;background:transparent;color:var(--navy);cursor:pointer;font-weight:700;padding:0 2px;line-height:1}
+.cp-wb-add-row{display:flex;gap:6px;align-items:center}
+.cp-wb-add-row input{flex:1 1 auto;min-width:0}
+.cp-wb-drawer{margin-top:4px;border:1px solid #c6d7e0;border-radius:4px;background:#f8fbfd}
+.cp-wb-drawer>summary{padding:6px 10px;cursor:pointer;font:700 .78rem var(--mono);color:var(--blue);letter-spacing:.03em;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cp-wb-drawer>summary::-webkit-details-marker{display:none}
+.cp-wb-drawer>summary::after{content:"▸";color:var(--muted);font-size:.78rem}
+.cp-wb-drawer[open]>summary::after{content:"▾"}
+.cp-wb-drawer[open]>summary{border-bottom:1px solid #d5e2e7;background:#eef5fc}
+.cp-wb-drawer-body{padding:10px;display:grid;gap:8px}
+.cp-wb-kv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+.cp-wb-snap-btn{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:3px;background:#fff0e0;color:#8a4018;border:1px solid #e8a870;font:700 .7rem var(--mono);cursor:pointer}
+.cp-wb-snap-btn:hover{background:#ffe0c2}
+.cp-wb-snap-btn:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.cp-wb-scrubber{margin-top:6px;padding:8px 10px;border-top:1px solid #e0e9ee;background:#f4f8fb;border-radius:0 0 3px 3px;display:grid;gap:6px}
+.cp-wb-scrub-row{display:flex;align-items:center;gap:8px}
+.cp-wb-scrub-row input[type="range"]{flex:1 1 auto;accent-color:var(--blue);cursor:pointer;min-width:100px}
+.cp-wb-scrub-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font:600 .74rem var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.cp-wb-zone{display:inline-flex;align-items:center;padding:1px 6px;border-radius:3px;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.cp-wb-zone--below{background:#eaf2fb;color:var(--blue);border:1px solid #9fc0e6}
+.cp-wb-zone--knee{background:var(--good-bg);color:var(--good);border:1px solid #96ccb4}
+.cp-wb-zone--past{background:#fae3ce;color:#8a4018;border:1px solid #d79b68}
+.cp-wb-check{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:600;color:var(--navy);cursor:pointer}
+.cp-wb-check input{accent-color:var(--blue);width:15px;height:15px}
+.cp-wb-note{margin:0;font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.cp-wb-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -393,7 +470,1024 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
         </section>
-    <nav class="cp-stepper" aria-label="Kickoff checkpoint progress" data-checkpoint-stepper="true">
+    <div id="cp-workbench-bar" class="cp-wb-only" data-wb-only="true" hidden></div>
+<script>(function kickoffWorkbenchClientMain() {
+  if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
+
+  var PLACEHOLDER_WHO = /^(agent|ai|bot|llm|assistant|auto|placeholder|tbd|n\/a|none|unknown|agent-exploratory)$/i;
+  var CONCEPT_FIELDS = [
+    ['topSpeedMps', 'Top speed (m/s)', '0.1'],
+    ['storageCapacity', 'Hopper cap (pcs)', '1'],
+    ['intakeSecondsPerPiece', 'Intake (s/pc)', '0.05'],
+    ['outputSecondsPerPiece', 'Output (s/pc)', '0.05'],
+    ['stowedHeightM', 'Stowed height (m)', '0.02'],
+    ['massMaxKg', 'Max mass (kg)', '0.5'],
+  ];
+  var DRIVER_TIERS = ['novice', 'standard', 'experienced', 'veteran'];
+  var live = null;
+  var actorDraft = {kind: 'students', who: ''};
+  var toastState = {msg: 'Ready — changes write directly to kickoff/*.json', tone: ''};
+  var mounted = false;
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v == null || v === false) return;
+        if (k === 'className') node.className = String(v);
+        else if (k === 'textContent') node.textContent = String(v);
+        else if (k === 'value') node.value = String(v);
+        else if (k === 'checked') node.checked = Boolean(v);
+        else if (k === 'disabled') node.disabled = Boolean(v);
+        else if (k === 'open') node.open = Boolean(v);
+        else if (k.slice(0, 2) === 'on' && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      });
+    }
+    if (Array.isArray(children)) {
+      children.forEach(function (c) {
+        if (c == null || c === false) return;
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      });
+    }
+    return node;
+  }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] != null) node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    return node;
+  }
+
+  function fmt(n, d) {
+    var v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    return String(Number(v.toFixed(d == null ? 2 : d)));
+  }
+
+  function setToast(msg, tone) {
+    toastState = {msg: String(msg || ''), tone: tone || ''};
+    var node = document.getElementById('cp-wb-toast');
+    if (!node) return;
+    node.textContent = toastState.msg;
+    if (toastState.tone) node.setAttribute('data-tone', toastState.tone);
+    else node.removeAttribute('data-tone');
+  }
+
+  function getActor() {
+    var kindEl = document.getElementById('cp-wb-actor-kind');
+    var whoEl = document.getElementById('cp-wb-actor-who');
+    var kind = kindEl ? kindEl.value : actorDraft.kind;
+    var who = (whoEl ? whoEl.value : actorDraft.who).trim();
+    actorDraft = {kind: kind || 'students', who: who};
+    return actorDraft;
+  }
+
+  function requireValidActor() {
+    var actor = getActor();
+    if (!actor.who || PLACEHOLDER_WHO.test(actor.who)) {
+      setToast('Enter approving student or mentor name in "Approved by" first.', 'error');
+      var whoEl = document.getElementById('cp-wb-actor-who');
+      if (whoEl) whoEl.focus();
+      return null;
+    }
+    return actor;
+  }
+
+  function buildRerunPrompt(delta) {
+    var stale = Array.isArray(delta && delta.staleCheckpoints) ? delta.staleCheckpoints : [];
+    var actions = Array.isArray(delta && delta.deltaActions) ? delta.deltaActions : [];
+    var lines = [
+      'Kickoff checkpoint state has upstream changes needing surgical re-sync.',
+      stale.length ? ('Stale checkpoints: ' + stale.join(' -> ')) : '',
+      delta && delta.diffNarrative ? ('Summary: ' + delta.diffNarrative) : '',
+      actions.length ? 'Please run only these minimal delta steps:' : '',
+    ].filter(Boolean);
+    actions.forEach(function (a, i) { lines.push((i + 1) + '. ' + a); });
+    lines.push('Then rebuild docs/concept/index.html without re-running unaffected studies.');
+    return lines.join('\n');
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise(function (resolve) {
+      var ta = el('textarea', {value: text});
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_e) { /* ignore */ }
+      ta.remove();
+      resolve();
+    });
+  }
+
+  function findCommentPair(startText, endText) {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT, null);
+    var startNode = null;
+    var endNode = null;
+    var cur;
+    while ((cur = walker.nextNode())) {
+      var val = (cur.nodeValue || '').trim();
+      if (!startNode && val === startText) startNode = cur;
+      else if (startNode && val === endText) { endNode = cur; break; }
+    }
+    return startNode && endNode ? {startNode: startNode, endNode: endNode} : null;
+  }
+
+  function replaceBetweenComments(startText, endText, html) {
+    var pair = findCommentPair(startText, endText);
+    if (!pair) return false;
+    var range = document.createRange();
+    range.setStartAfter(pair.startNode);
+    range.setEndBefore(pair.endNode);
+    range.deleteContents();
+    var frag = range.createContextualFragment(html || '');
+    pair.startNode.parentNode.insertBefore(frag, pair.endNode);
+    return true;
+  }
+
+  function postCheckpoint(endpoint, payload, btn) {
+    var savedY = window.scrollY;
+    if (btn) btn.disabled = true;
+    setToast('Saving ' + endpoint.replace('./__kickoff/', '').toUpperCase() + '…', 'busy');
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      cache: 'no-store',
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().catch(function () { return {ok: false, error: 'HTTP ' + res.status}; }).then(function (body) {
+          if (!res.ok || !body || body.ok === false) {
+            throw new Error((body && body.error) || ('Request failed (HTTP ' + res.status + ')'));
+          }
+          return body;
+        });
+      })
+      .then(function (body) {
+        live = body;
+        if (typeof body.stepperHtml === 'string') {
+          if (!replaceBetweenComments('agent-frc:cp-stepper', '/agent-frc:cp-stepper', body.stepperHtml)) {
+            var oldStepper = document.querySelector('[data-checkpoint-stepper="true"]');
+            if (oldStepper) {
+              var tmp = el('div');
+              tmp.innerHTML = body.stepperHtml;
+              if (tmp.firstElementChild) oldStepper.replaceWith(tmp.firstElementChild);
+            }
+          }
+        }
+        if (typeof body.sectionsHtml === 'string') {
+          replaceBetweenComments('agent-frc:cp-sections', '/agent-frc:cp-sections', body.sectionsHtml);
+        }
+        if (typeof window.__agentFrcBindModals === 'function') window.__agentFrcBindModals();
+        var savedLabel = body.saved ? ('Saved ' + body.saved) : 'Saved';
+        var staleCount = body.delta && Array.isArray(body.delta.staleCheckpoints) ? body.delta.staleCheckpoints.length : 0;
+        setToast(staleCount > 0 ? (savedLabel + ' · ' + staleCount + ' downstream stale') : savedLabel, 'ok');
+        mountAll();
+        window.scrollTo({top: savedY, behavior: 'instant'});
+      })
+      .catch(function (err) {
+        setToast(err && err.message ? err.message : 'Save failed', 'error');
+      })
+      .finally(function () {
+        if (btn && document.contains(btn)) btn.disabled = false;
+      });
+  }
+
+  function renderWorkbenchBar() {
+    var bar = document.getElementById('cp-workbench-bar');
+    if (!bar) return;
+    bar.removeAttribute('hidden');
+    bar.className = 'cp-wb-bar cp-wb-only';
+    bar.innerHTML = '';
+
+    var kindSelect = el('select', {
+      id: 'cp-wb-actor-kind',
+      'aria-label': 'Reviewer role',
+      onchange: function () { actorDraft.kind = kindSelect.value; },
+    }, [
+      el('option', {value: 'students', textContent: 'Students'}),
+      el('option', {value: 'mentor', textContent: 'Mentor'}),
+    ]);
+    kindSelect.value = actorDraft.kind === 'mentor' ? 'mentor' : 'students';
+
+    var whoInput = el('input', {
+      id: 'cp-wb-actor-who',
+      type: 'text',
+      placeholder: 'e.g. Strategy Subteam',
+      'aria-label': 'Approved by name',
+      value: actorDraft.who,
+      oninput: function () { actorDraft.who = whoInput.value; },
+    });
+
+    var toast = el('span', {
+      id: 'cp-wb-toast',
+      className: 'cp-wb-toast',
+      role: 'status',
+      'aria-live': 'polite',
+      textContent: toastState.msg,
+    });
+    if (toastState.tone) toast.setAttribute('data-tone', toastState.tone);
+
+    bar.appendChild(el('div', {className: 'cp-wb-bar-main'}, [
+      el('div', {className: 'cp-wb-bar-left'}, [
+        el('span', {className: 'cp-wb-badge', textContent: 'LIVE WORKBENCH'}),
+        el('div', {className: 'cp-wb-actor'}, [
+          el('label', {}, ['Role ', kindSelect]),
+          el('label', {}, ['Approved by ', whoInput]),
+        ]),
+      ]),
+      toast,
+    ]));
+
+    var delta = live && live.delta;
+    var stale = delta && Array.isArray(delta.staleCheckpoints) ? delta.staleCheckpoints : [];
+    if (stale.length > 0) {
+      var copyBtn = el('button', {
+        type: 'button',
+        className: 'cp-wb-btn cp-wb-btn--primary cp-wb-btn--small',
+        textContent: 'Copy Rerun Prompt for Agent',
+        onclick: function () {
+          var prompt = buildRerunPrompt(delta);
+          copyText(prompt).then(function () {
+            copyBtn.textContent = 'Copied Rerun Prompt';
+            setToast('Copied surgical rerun prompt to clipboard', 'ok');
+            setTimeout(function () {
+              if (document.contains(copyBtn)) copyBtn.textContent = 'Copy Rerun Prompt for Agent';
+            }, 2400);
+          });
+        },
+      });
+      var actions = Array.isArray(delta.deltaActions) ? delta.deltaActions : [];
+      var details = el('details', {className: 'cp-wb-delta', open: true}, [
+        el('summary', {}, [
+          el('span', {className: 'cp-wb-delta-summary-left'}, [
+            el('strong', {textContent: 'Surgical Delta Required:'}),
+            el('span', {style: 'display:inline-flex;flex-wrap:wrap;gap:5px'}, stale.map(function (id) {
+              return el('span', {className: 'cp-pill cp-pill--stale', textContent: id});
+            })),
+          ]),
+          el('span', {style: 'font:600 .72rem var(--mono)', textContent: 'Toggle details'}),
+        ]),
+        el('div', {className: 'cp-wb-delta-body'}, [
+          delta.diffNarrative ? el('p', {textContent: delta.diffNarrative}) : null,
+          actions.length ? el('ol', {className: 'cp-wb-delta-list'}, actions.map(function (a) {
+            return el('li', {textContent: a});
+          })) : null,
+          el('div', {className: 'cp-wb-delta-actions'}, [copyBtn]),
+        ]),
+      ]);
+      bar.appendChild(details);
+    }
+  }
+
+  function parseScalar(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    var n = Number(s);
+    return Number.isFinite(n) && s !== '' ? n : s;
+  }
+
+  function mountCp1() {
+    var section = document.getElementById('cp1-motions');
+    if (!section) return;
+    var scope = (live && live.state && live.state.motionScope) || {};
+    var existingById = {};
+    (scope.decisions || []).forEach(function (d) {
+      if (d && d.motionId) existingById[d.motionId] = d;
+    });
+
+    var cardState = {};
+    var cards = section.querySelectorAll('article.cp-motion-card[data-param]');
+    cards.forEach(function (card) {
+      var motionId = card.getAttribute('data-param');
+      if (!motionId) return;
+      var prev = existingById[motionId] || {};
+      var disp = prev.disposition || card.getAttribute('data-disposition') || '';
+      if (disp === 'unscoped') disp = '';
+      var tweaksObj = prev.tweaks && typeof prev.tweaks === 'object' ? Object.assign({}, prev.tweaks) : {};
+      cardState[motionId] = {disposition: disp, reason: prev.reason || '', tweaks: tweaksObj};
+
+      var segBtns = [];
+      function syncSeg() {
+        var cur = cardState[motionId].disposition;
+        if (cur) card.setAttribute('data-disposition', cur);
+        segBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-disp') === cur ? 'true' : 'false');
+        });
+      }
+      var seg = el('div', {className: 'cp-wb-seg', role: 'group', 'aria-label': 'Disposition for ' + motionId});
+      [['analyze', 'Analyze'], ['defer', 'Defer'], ['exclude', 'Exclude']].forEach(function (pair) {
+        var b = el('button', {
+          type: 'button',
+          'data-disp': pair[0],
+          'aria-pressed': cardState[motionId].disposition === pair[0] ? 'true' : 'false',
+          textContent: pair[1],
+          onclick: function () {
+            cardState[motionId].disposition = pair[0];
+            syncSeg();
+          },
+        });
+        segBtns.push(b);
+        seg.appendChild(b);
+      });
+
+      var reasonInput = el('input', {
+        type: 'text',
+        className: 'cp-wb-input',
+        placeholder: 'Why analyze, defer, or exclude?',
+        'aria-label': 'Reason for ' + motionId,
+        value: cardState[motionId].reason,
+        oninput: function () { cardState[motionId].reason = reasonInput.value; },
+      });
+
+      var chipsWrap = el('div', {className: 'cp-wb-chips'});
+      function renderChips() {
+        chipsWrap.innerHTML = '';
+        Object.keys(cardState[motionId].tweaks).forEach(function (k) {
+          var v = cardState[motionId].tweaks[k];
+          chipsWrap.appendChild(el('span', {className: 'cp-wb-chip'}, [
+            k + '=' + v,
+            el('button', {
+              type: 'button',
+              'aria-label': 'Remove tweak ' + k,
+              textContent: '×',
+              onclick: function () {
+                delete cardState[motionId].tweaks[k];
+                renderChips();
+              },
+            }),
+          ]));
+        });
+      }
+      renderChips();
+
+      var tweakInput = el('input', {
+        type: 'text',
+        className: 'cp-wb-input cp-wb-input--mono',
+        placeholder: 'param=val (e.g. maxRangeM=4.5)',
+        'aria-label': 'Add tweak for ' + motionId,
+      });
+      function addTweak() {
+        var raw = tweakInput.value.trim();
+        var eq = raw.indexOf('=');
+        if (eq <= 0 || eq === raw.length - 1) {
+          setToast('Use param=val format (for example: maxRangeM=4.5).', 'error');
+          return;
+        }
+        var k = raw.slice(0, eq).trim();
+        var v = parseScalar(raw.slice(eq + 1));
+        if (!k) return;
+        cardState[motionId].tweaks[k] = v;
+        tweakInput.value = '';
+        renderChips();
+      }
+      tweakInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); addTweak(); }
+      });
+
+      card.appendChild(el('div', {className: 'cp-wb-inline-edit', 'data-wb-only': 'true'}, [
+        seg,
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Decision reason'}), reasonInput]),
+        el('div', {className: 'cp-wb-field'}, [
+          el('label', {textContent: 'Parameter tweaks'}),
+          chipsWrap,
+          el('div', {className: 'cp-wb-add-row'}, [
+            tweakInput,
+            el('button', {type: 'button', className: 'cp-wb-btn cp-wb-btn--secondary cp-wb-btn--small', textContent: '+ Add', onclick: addTweak}),
+          ]),
+        ]),
+      ]));
+      syncSeg();
+    });
+
+    if (!cards.length) return;
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize the team scope rationale for CP1...',
+      'aria-label': 'CP1 rationale',
+      value: scope.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP1',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP1 rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var decisions = [];
+        var ids = Object.keys(cardState);
+        for (var i = 0; i < ids.length; i++) {
+          var id = ids[i];
+          var st = cardState[id];
+          if (!st.disposition) {
+            setToast('Select Analyze, Defer, or Exclude for ' + id + '.', 'error');
+            return;
+          }
+          if (!st.reason.trim()) {
+            setToast('Enter a decision reason for ' + id + '.', 'error');
+            return;
+          }
+          var entry = {motionId: id, disposition: st.disposition, reason: st.reason.trim()};
+          if (Object.keys(st.tweaks).length > 0) entry.tweaks = st.tweaks;
+          decisions.push(entry);
+        }
+        postCheckpoint('./__kickoff/cp1', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          decisions: decisions,
+        }, saveBtn);
+      },
+    });
+    section.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP1 scope rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/motion-scope.json and flags downstream checkpoints stale if changed.'}),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function interpolateCurve(points, xVal) {
+    if (!points.length) return {value: xVal, meanPts: 0, sePts: 0};
+    if (xVal <= points[0].value) return points[0];
+    if (xVal >= points[points.length - 1].value) return points[points.length - 1];
+    for (var i = 0; i < points.length - 1; i++) {
+      var a = points[i];
+      var b = points[i + 1];
+      if (xVal >= a.value && xVal <= b.value) {
+        var span = b.value - a.value;
+        var t = span > 0 ? (xVal - a.value) / span : 0;
+        return {
+          value: xVal,
+          meanPts: a.meanPts + (b.meanPts - a.meanPts) * t,
+          sePts: a.sePts + (b.sePts - a.sePts) * t,
+        };
+      }
+    }
+    return points[points.length - 1];
+  }
+
+  function mountCurveScrubbers(section) {
+    var figs = section.querySelectorAll('figure.cp-curve-card[data-curve-points]');
+    figs.forEach(function (fig) {
+      var raw = fig.getAttribute('data-curve-points');
+      var svg = fig.querySelector('svg.cp-curve-svg');
+      if (!raw || !svg) return;
+      var data;
+      try { data = JSON.parse(raw); } catch (_e) { return; }
+      var pts = Array.isArray(data.points) ? data.points.slice().sort(function (a, b) { return a.value - b.value; }) : [];
+      if (pts.length < 2) return;
+
+      var plot = data.plot || {};
+      var W = plot.W || 440, H = plot.H || 205;
+      var padL = plot.padL || 48, padR = plot.padR || 20, padT = plot.padT || 30, padB = plot.padB || 34;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var xMin = pts[0].value, xMax = pts[pts.length - 1].value;
+      var xSpan = xMax > xMin ? xMax - xMin : 1;
+      var yMin = Number.isFinite(plot.yMin) ? plot.yMin : Math.min.apply(null, pts.map(function (p) { return p.meanPts - p.sePts; }));
+      var yMax = Number.isFinite(plot.yMax) ? plot.yMax : Math.max.apply(null, pts.map(function (p) { return p.meanPts + p.sePts; }));
+      var ySpan = yMax > yMin ? yMax - yMin : 1;
+      var sx = function (v) { return padL + ((v - xMin) / xSpan) * plotW; };
+      var sy = function (v) { return padT + plotH - ((v - yMin) / ySpan) * plotH; };
+      var kneeVal = Number.isFinite(Number(data.kneeValue)) ? Number(data.kneeValue) : null;
+      var kneeTol = Math.max(xSpan * 0.055, 1e-6);
+      var unitSuffix = data.unit ? (' ' + data.unit) : '';
+
+      var overlay = svgEl('g', {class: 'cp-scrub-overlay', 'pointer-events': 'none'});
+      var guideLine = svgEl('line', {y1: padT, y2: padT + plotH, stroke: '#194fb0', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: '0.85'});
+      var halo = svgEl('circle', {r: 9, fill: '#194fb0', 'fill-opacity': '0.18'});
+      var dot = svgEl('circle', {r: 5, fill: '#194fb0', stroke: '#ffffff', 'stroke-width': 2});
+      overlay.appendChild(guideLine);
+      overlay.appendChild(halo);
+      overlay.appendChild(dot);
+      svg.appendChild(overlay);
+
+      var step = xSpan / 100;
+      var startVal = kneeVal != null ? Math.max(xMin, Math.min(xMax, kneeVal)) : (xMin + xSpan / 2);
+      var range = el('input', {
+        type: 'range',
+        min: String(xMin),
+        max: String(xMax),
+        step: String(step),
+        value: String(startVal),
+        'aria-label': 'Scrub ' + (data.label || data.pointer || 'curve'),
+      });
+      var readout = el('span', {className: 'cp-wb-scrub-val'});
+      var zoneBadge = el('span', {className: 'cp-wb-zone'});
+
+      function update(rawV) {
+        var v = Math.max(xMin, Math.min(xMax, Number(rawV)));
+        var pt = interpolateCurve(pts, v);
+        var cx = sx(v);
+        var cy = sy(pt.meanPts);
+        guideLine.setAttribute('x1', cx.toFixed(1));
+        guideLine.setAttribute('x2', cx.toFixed(1));
+        halo.setAttribute('cx', cx.toFixed(1));
+        halo.setAttribute('cy', cy.toFixed(1));
+        dot.setAttribute('cx', cx.toFixed(1));
+        dot.setAttribute('cy', cy.toFixed(1));
+
+        var col = '#194fb0';
+        var zClass = 'cp-wb-zone cp-wb-zone--below';
+        var zText = 'Explore';
+        if (kneeVal != null) {
+          var diff = v - kneeVal;
+          if (Math.abs(diff) <= kneeTol) {
+            col = '#0f5132';
+            zClass = 'cp-wb-zone cp-wb-zone--knee';
+            zText = 'At knee sweet spot';
+          } else if (diff < 0) {
+            col = '#194fb0';
+            zClass = 'cp-wb-zone cp-wb-zone--below';
+            zText = 'Below knee';
+          } else {
+            col = '#c96d27';
+            zClass = 'cp-wb-zone cp-wb-zone--past';
+            zText = 'Past knee (diminishing returns)';
+          }
+        }
+        dot.setAttribute('fill', col);
+        halo.setAttribute('fill', col);
+        guideLine.setAttribute('stroke', col);
+        zoneBadge.className = zClass;
+        zoneBadge.textContent = zText;
+        readout.textContent = fmt(v, 2) + unitSuffix + ' → ' + fmt(pt.meanPts, 1) + ' pts' + (pt.sePts > 0 ? (' ± ' + fmt(pt.sePts, 1)) : '');
+      }
+
+      range.addEventListener('input', function () { update(range.value); });
+      var snapBtn = kneeVal != null
+        ? el('button', {
+            type: 'button',
+            className: 'cp-wb-snap-btn',
+            textContent: 'Knee',
+            onclick: function () { range.value = String(kneeVal); update(kneeVal); },
+          })
+        : null;
+
+      fig.appendChild(el('div', {className: 'cp-wb-scrubber', 'data-wb-only': 'true'}, [
+        el('div', {className: 'cp-wb-scrub-row'}, [range, snapBtn]),
+        el('div', {className: 'cp-wb-scrub-meta'}, [readout, zoneBadge]),
+      ]));
+      update(startVal);
+    });
+  }
+
+  function leafParamKey(pointer) {
+    var parts = String(pointer || '').split(/[./]/).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : String(pointer || '');
+  }
+
+  function mountCp2() {
+    var section = document.getElementById('cp2-archetypes');
+    if (!section) return;
+    mountCurveScrubbers(section);
+
+    var approval = (live && live.state && live.state.archetypes) || {};
+    var baseList = Array.isArray(approval.archetypes) ? approval.archetypes : [];
+    if (!baseList.length) return;
+
+    var drafts = {};
+    baseList.forEach(function (a) {
+      drafts[a.id] = {
+        id: a.id,
+        name: a.name || a.id,
+        roleSummary: a.roleSummary || '',
+        driverTier: a.driverTier || 'standard',
+        headline: Object.assign({}, a.headline || {}),
+        origHeadline: Object.assign({}, a.headline || {}),
+        studentTweaks: Array.isArray(a.studentTweaks) ? a.studentTweaks.slice() : [],
+      };
+    });
+
+    section.querySelectorAll('article.cp-archetype-card[data-param]').forEach(function (card) {
+      var id = card.getAttribute('data-param');
+      var draft = drafts[id];
+      var base = baseList.find(function (a) { return a.id === id; });
+      if (!draft || !base) return;
+
+      var tierOptions = DRIVER_TIERS.slice();
+      if (draft.driverTier && tierOptions.indexOf(draft.driverTier) === -1) tierOptions.push(draft.driverTier);
+      var tierSel = el('select', {
+        className: 'cp-wb-select',
+        'aria-label': 'Driver tier for ' + id,
+        onchange: function () { draft.driverTier = tierSel.value; },
+      }, tierOptions.map(function (t) { return el('option', {value: t, textContent: t}); }));
+      tierSel.value = draft.driverTier;
+
+      var summaryTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Role summary for ' + id,
+        value: draft.roleSummary,
+        oninput: function () { draft.roleSummary = summaryTa.value; },
+      });
+
+      var headlineWrap = el('div', {className: 'cp-wb-kv-grid'});
+      function renderHeadlineInputs() {
+        headlineWrap.innerHTML = '';
+        Object.keys(draft.headline).forEach(function (k) {
+          var inp = el('input', {
+            type: 'text',
+            className: 'cp-wb-input cp-wb-input--mono',
+            'aria-label': id + ' ' + k,
+            value: String(draft.headline[k]),
+            oninput: function () { draft.headline[k] = parseScalar(inp.value); },
+          });
+          headlineWrap.appendChild(el('div', {className: 'cp-wb-field'}, [el('label', {textContent: k}), inp]));
+        });
+      }
+      renderHeadlineInputs();
+
+      var kneeCitations = Array.isArray(base.kneeCitations) ? base.kneeCitations : [];
+      var snapChips = kneeCitations.filter(function (kc) {
+        return kc && typeof kc === 'object' && Number.isFinite(Number(kc.value));
+      }).map(function (kc) {
+        var leaf = leafParamKey(kc.pointer || kc.curveId);
+        var matchKey = Object.keys(draft.headline).find(function (hk) {
+          return hk.toLowerCase() === leaf.toLowerCase() || (kc.pointer && kc.pointer.toLowerCase().indexOf(hk.toLowerCase()) >= 0);
+        }) || leaf;
+        return el('button', {
+          type: 'button',
+          className: 'cp-wb-snap-btn',
+          textContent: 'Snap to Knee: ' + matchKey + '=' + fmt(kc.value, 2),
+          onclick: function () {
+            draft.headline[matchKey] = Number(kc.value);
+            renderHeadlineInputs();
+            setToast('Snapped ' + id + '.' + matchKey + ' to ' + fmt(kc.value, 2) + ' (save CP2 to commit)', '');
+          },
+        });
+      });
+
+      var addKey = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', placeholder: 'param key', 'aria-label': 'New headline key'});
+      var addVal = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', placeholder: 'value', 'aria-label': 'New headline value'});
+      var addBtn = el('button', {
+        type: 'button',
+        className: 'cp-wb-btn cp-wb-btn--secondary cp-wb-btn--small',
+        textContent: '+ Add',
+        onclick: function () {
+          var k = addKey.value.trim();
+          var v = addVal.value.trim();
+          if (!k || !v) return;
+          draft.headline[k] = parseScalar(v);
+          addKey.value = '';
+          addVal.value = '';
+          renderHeadlineInputs();
+        },
+      });
+
+      var drawer = el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true'}, [
+        el('summary', {textContent: 'Tweak Parameters'}),
+        el('div', {className: 'cp-wb-drawer-body'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Driver tier'}), tierSel]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role summary'}), summaryTa]),
+          snapChips.length ? el('div', {className: 'cp-wb-chips'}, snapChips) : null,
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Headline parameters'}), headlineWrap]),
+          el('div', {className: 'cp-wb-add-row'}, [addKey, addVal, addBtn]),
+        ]),
+      ]);
+      card.appendChild(drawer);
+    });
+
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize the approved archetype roster rationale...',
+      'aria-label': 'CP2 rationale',
+      value: approval.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP2',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP2 rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var payloadArchs = baseList.map(function (a) {
+          var d = drafts[a.id];
+          var tweaks = d.studentTweaks.slice();
+          Object.keys(d.headline).forEach(function (k) {
+            if (String(d.headline[k]) !== String(d.origHeadline[k])) {
+              var stamp = k + '=' + d.headline[k];
+              if (tweaks.indexOf(stamp) === -1) tweaks.push(stamp);
+            }
+          });
+          return {
+            id: d.id,
+            name: d.name,
+            roleSummary: d.roleSummary.trim(),
+            driverTier: d.driverTier,
+            headline: d.headline,
+            studentTweaks: tweaks,
+          };
+        });
+        postCheckpoint('./__kickoff/cp2', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          archetypes: payloadArchs,
+        }, saveBtn);
+      },
+    });
+    section.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP2 archetype rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/archetype-approval.json with tweak provenance and checks downstream staleness.'}),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function mountCp3a(section) {
+    var st = (live && live.state) || {};
+    var roleSel = st.roleSelection || {};
+    var meta = st.metaReport || {};
+    var archs = (st.archetypes && Array.isArray(st.archetypes.archetypes)) ? st.archetypes.archetypes : [];
+    var cp3aStale = Boolean(st.checkpoints && st.checkpoints.cp3a && st.checkpoints.cp3a.stale);
+
+    var suggestions = {};
+    function addSug(val) {
+      var s = String(val || '').trim();
+      if (s) suggestions[s] = true;
+    }
+    addSug(roleSel.role);
+    addSug(roleSel.fallbackRole);
+    (meta.pressures || []).forEach(function (pr) {
+      (pr.leaderboard || []).forEach(function (row) {
+        addSug(row.id);
+        addSug(row.roleClass);
+      });
+    });
+    archs.forEach(function (a) { addSug(a.id); });
+
+    var dlId = 'cp-wb-role-suggestions';
+    var datalist = el('datalist', {id: dlId}, Object.keys(suggestions).map(function (s) {
+      return el('option', {value: s});
+    }));
+
+    var roleInput = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', list: dlId, value: roleSel.role || '', placeholder: 'e.g. primary-orb-cycler', 'aria-label': 'Match role ID'});
+    var titleInput = el('input', {type: 'text', className: 'cp-wb-input', value: roleSel.title || '', placeholder: 'e.g. Primary High-Goal Cycler', 'aria-label': 'Role title'});
+    var fallbackInput = el('input', {type: 'text', className: 'cp-wb-input cp-wb-input--mono', list: dlId, value: roleSel.fallbackRole || '', placeholder: 'e.g. under-arch-support', 'aria-label': 'Fallback role'});
+    var patternTa = el('textarea', {className: 'cp-wb-textarea', value: roleSel.patternNarrative || '', placeholder: 'What meta pattern held across pressures?', 'aria-label': 'Meta pattern narrative'});
+    var rationaleTa = el('textarea', {className: 'cp-wb-textarea', value: roleSel.rationale || '', placeholder: 'Why commit to this match role?', 'aria-label': 'CP3a rationale'});
+
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP3a',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        if (!roleInput.value.trim()) {
+          setToast('Enter a role ID before saving CP3a.', 'error');
+          roleInput.focus();
+          return;
+        }
+        if (!rationaleTa.value.trim()) {
+          setToast('Enter a rationale before saving CP3a.', 'error');
+          rationaleTa.focus();
+          return;
+        }
+        postCheckpoint('./__kickoff/cp3a', {
+          actorKind: actor.kind,
+          who: actor.who,
+          role: roleInput.value.trim(),
+          title: titleInput.value.trim(),
+          fallbackRole: fallbackInput.value.trim(),
+          patternNarrative: patternTa.value.trim(),
+          rationale: rationaleTa.value.trim(),
+        }, saveBtn);
+      },
+    });
+
+    var drawer = el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true', open: cp3aStale || !st.roleSelection}, [
+      el('summary', {textContent: 'Edit / Re-Confirm Match Role'}),
+      el('div', {className: 'cp-wb-drawer-body'}, [
+        datalist,
+        el('div', {className: 'cp-wb-kv-grid'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role ID'}), roleInput]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Display title'}), titleInput]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Fallback role'}), fallbackInput]),
+        ]),
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Meta pattern narrative'}), patternTa]),
+        el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Role selection rationale'}), rationaleTa]),
+        el('div', {className: 'cp-wb-panel-row'}, [
+          el('span', {className: 'cp-wb-note', textContent: 'Writes kickoff/role-selection.json pinned to current CP2 approval.'}),
+          saveBtn,
+        ]),
+      ]),
+    ]);
+
+    var roleCard = section.querySelector('.cp-role-card');
+    var metaGrid = section.querySelector('.cp-meta-grid');
+    if (roleCard && roleCard.nextSibling) roleCard.parentNode.insertBefore(drawer, roleCard.nextSibling);
+    else if (roleCard) roleCard.parentNode.appendChild(drawer);
+    else if (metaGrid && metaGrid.nextSibling) metaGrid.parentNode.insertBefore(drawer, metaGrid.nextSibling);
+    else section.appendChild(drawer);
+  }
+
+  function mountCp3b(section) {
+    var poolWrap = section.querySelector('[data-checkpoint="cp3b"]');
+    var pool = (live && live.state && live.state.candidatePool) || null;
+    if (!poolWrap || !pool || !Array.isArray(pool.candidates) || !pool.candidates.length) return;
+    var concepts = (live && live.concepts) || {};
+    var drafts = {};
+
+    pool.candidates.forEach(function (cand) {
+      var cMeta = concepts[cand.id] || null;
+      var origParams = (cMeta && cMeta.params) || {};
+      drafts[cand.id] = {
+        id: cand.id,
+        name: cand.name || cand.id,
+        betsOn: cand.betsOn || '',
+        givesUp: cand.givesUp || '',
+        kneeCitations: Array.isArray(cand.kneeCitations) ? cand.kneeCitations.slice() : [],
+        origParams: Object.assign({}, origParams),
+        conceptParams: Object.assign({}, origParams),
+        editableConcept: Boolean(cMeta && cMeta.editable),
+      };
+    });
+
+    poolWrap.querySelectorAll('article.cp-pool-card[data-param]').forEach(function (card) {
+      var id = card.getAttribute('data-param');
+      var draft = drafts[id];
+      if (!draft) return;
+      var cMeta = concepts[id] || null;
+
+      var betsTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Bets on for ' + id,
+        value: draft.betsOn,
+        oninput: function () { draft.betsOn = betsTa.value; },
+      });
+      var givesTa = el('textarea', {
+        className: 'cp-wb-textarea',
+        'aria-label': 'Gives up for ' + id,
+        value: draft.givesUp,
+        oninput: function () { draft.givesUp = givesTa.value; },
+      });
+
+      var paramBlock = null;
+      if (draft.editableConcept) {
+        var grid = el('div', {className: 'cp-wb-kv-grid'});
+        CONCEPT_FIELDS.forEach(function (spec) {
+          var key = spec[0], label = spec[1], step = spec[2];
+          var curVal = draft.origParams[key];
+          var inp = el('input', {
+            type: 'number',
+            step: step,
+            className: 'cp-wb-input cp-wb-input--mono',
+            'aria-label': id + ' ' + key,
+            value: curVal != null && Number.isFinite(Number(curVal)) ? String(curVal) : '',
+            oninput: function () {
+              if (inp.value === '') delete draft.conceptParams[key];
+              else draft.conceptParams[key] = Number(inp.value);
+            },
+          });
+          grid.appendChild(el('div', {className: 'cp-wb-field'}, [el('label', {textContent: label}), inp]));
+        });
+        paramBlock = el('div', {className: 'cp-wb-field'}, [
+          el('label', {textContent: 'Concept parameters (' + (cMeta && cMeta.file ? cMeta.file : 'editable') + ')'}),
+          grid,
+        ]);
+      } else if (cMeta && cMeta.file) {
+        paramBlock = el('p', {className: 'cp-wb-note', textContent: 'Read-only concept file (' + cMeta.file + ') — edit tradeoffs only.'});
+      }
+
+      card.appendChild(el('details', {className: 'cp-wb-drawer', 'data-wb-only': 'true'}, [
+        el('summary', {textContent: 'Edit Allocation & Tradeoffs'}),
+        el('div', {className: 'cp-wb-drawer-body'}, [
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Bets on'}), betsTa]),
+          el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'Gives up'}), givesTa]),
+          paramBlock,
+        ]),
+      ]));
+    });
+
+    var rerunCheck = el('input', {type: 'checkbox', checked: false});
+    var rationaleEl = el('textarea', {
+      className: 'cp-wb-textarea',
+      placeholder: 'Summarize why these concepts belong in the candidate pool...',
+      'aria-label': 'CP3b rationale',
+      value: pool.rationale || '',
+    });
+    var saveBtn = el('button', {
+      type: 'button',
+      className: 'cp-wb-btn cp-wb-btn--primary',
+      textContent: 'Save & Approve CP3b',
+      onclick: function () {
+        var actor = requireValidActor();
+        if (!actor) return;
+        var rationale = rationaleEl.value.trim();
+        if (!rationale) {
+          setToast('Enter a CP3b rationale before saving.', 'error');
+          rationaleEl.focus();
+          return;
+        }
+        var candidates = pool.candidates.map(function (c) {
+          var d = drafts[c.id];
+          var item = {
+            id: d.id,
+            name: d.name,
+            betsOn: d.betsOn.trim(),
+            givesUp: d.givesUp.trim(),
+            kneeCitations: d.kneeCitations,
+          };
+          if (d.editableConcept) {
+            var changed = {};
+            CONCEPT_FIELDS.forEach(function (spec) {
+              var key = spec[0];
+              var nextVal = d.conceptParams[key];
+              var prevVal = d.origParams[key];
+              if (Number.isFinite(Number(nextVal)) && Number(nextVal) !== Number(prevVal)) {
+                changed[key] = Number(nextVal);
+              }
+            });
+            if (Object.keys(changed).length > 0) item.conceptParams = changed;
+          }
+          return item;
+        });
+        postCheckpoint('./__kickoff/cp3b', {
+          actorKind: actor.kind,
+          who: actor.who,
+          rationale: rationale,
+          runConceptCheck: rerunCheck.checked,
+          candidates: candidates,
+        }, saveBtn);
+      },
+    });
+    poolWrap.appendChild(el('div', {className: 'cp-wb-panel', 'data-wb-only': 'true'}, [
+      el('div', {className: 'cp-wb-field'}, [el('label', {textContent: 'CP3b candidate pool rationale'}), rationaleEl]),
+      el('div', {className: 'cp-wb-panel-row'}, [
+        el('label', {className: 'cp-wb-check'}, [rerunCheck, 'Re-run concept:check on save']),
+        saveBtn,
+      ]),
+    ]));
+  }
+
+  function mountAll() {
+    renderWorkbenchBar();
+    mountCp1();
+    mountCp2();
+    var cp3 = document.getElementById('cp3-role-candidates');
+    if (cp3) {
+      mountCp3a(cp3);
+      mountCp3b(cp3);
+    }
+    mounted = true;
+  }
+
+  function probe() {
+    if (mounted) return;
+    try {
+      fetch('./__kickoff/state', {cache: 'no-store'})
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          return res.json().catch(function () { return null; });
+        })
+        .then(function (data) {
+          if (!data || data.editable !== true) return;
+          live = data;
+          actorDraft = {
+            kind: (data.defaultActor && data.defaultActor.kind) === 'mentor' ? 'mentor' : 'students',
+            who: (data.defaultActor && data.defaultActor.who) || '',
+          };
+          mountAll();
+        })
+        .catch(function () { /* Static host or read-only server: remain silently inert. */ });
+    } catch (_e) { /* Ignore cleanly. */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', probe, {once: true});
+  } else {
+    probe();
+  }
+})();</script>
+    <!--agent-frc:cp-stepper--><nav class="cp-stepper" aria-label="Kickoff checkpoint progress" data-checkpoint-stepper="true">
     <a class="cp-step" href="#cp1-motions" data-checkpoint="cp1" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 1</span>
@@ -438,9 +1532,9 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       
     </a>
-  </nav>
+  </nav><!--/agent-frc:cp-stepper-->
     <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a></nav>
-    <section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
+    <!--agent-frc:cp-sections--><section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
     <div class="cp-section-head">
       <div>
         <p class="eyebrow">Checkpoint 1 · Candidate Robot Motions &amp; Scope</p>
@@ -694,7 +1788,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-speaker-note-source-area">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Across the solo SOURCE AREA &lt;-&gt; SPEAKER loop, top speed reaches its diminishing-returns knee at 3.2 m/s (42.5 -&gt; 44.5 pts, flat through 5.5 m/s) because accel-limited segments and turn transitions dominate travel time. Moving-shot accuracy is the steepest lever: climbing from 0.60 (38.5 pts) to the 0.75 knee (44.5 pts) adds +6 pts, and reaching 0.92 adds another +4 pts (48.5 pts).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:drive.topSpeed" data-param="/drive/topSpeed/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;speaker:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SPEAKER Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Loop Top Speed</strong>
       <code class="cp-hash">/drive/topSpeed/value</code>
@@ -726,7 +1820,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:movingAccuracy" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:movingAccuracy" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value" data-curve-points="{&quot;id&quot;:&quot;speaker:movingAccuracy&quot;,&quot;pointer&quot;:&quot;/outputs/0/ranged/firesWhileMoving/successFraction/value&quot;,&quot;label&quot;:&quot;SPEAKER Moving Shot Accuracy&quot;,&quot;unit&quot;:&quot;1&quot;,&quot;kneeValue&quot;:0.75,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.6,&quot;xMax&quot;:0.97,&quot;yMin&quot;:37.1,&quot;yMax&quot;:49.9},&quot;points&quot;:[{&quot;value&quot;:0.6,&quot;meanPts&quot;:38.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.75,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.85,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.92,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.97,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Moving Shot Accuracy</strong>
       <code class="cp-hash">/outputs/0/ranged/firesWhileMoving/successFraction/value</code>
@@ -771,7 +1865,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-amp-note-source-area">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">On the combined SOURCE AREA &lt;-&gt; SPEAKER/AMP loop, drive speed again plateaus at 3.2 m/s (44.5 pts). Intake acquisition cadence hits diminishing returns at 0.6 s/NOTE (41.5 pts at 1.6 s -&gt; 43.5 pts at 0.6 s -&gt; 44.5 pts at 0.3 s and 0.15 s), so sub-0.3 s pickups yield &lt;1 pt solo.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:drive.topSpeed" data-param="/drive/topSpeed/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;amp:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SOURCE/AMP Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">SOURCE/AMP Loop Top Speed</strong>
       <code class="cp-hash">/drive/topSpeed/value</code>
@@ -803,7 +1897,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:intakeCadence" data-param="/inputs/0/secondsPerPiece/value">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:intakeCadence" data-param="/inputs/0/secondsPerPiece/value" data-curve-points="{&quot;id&quot;:&quot;amp:intakeCadence&quot;,&quot;pointer&quot;:&quot;/inputs/0/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;Intake Acquisition Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:0.6,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.15,&quot;xMax&quot;:1.6,&quot;yMin&quot;:40.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:0.15,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.3,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.6,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:1,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:1.6,&quot;meanPts&quot;:41.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">Intake Acquisition Cadence</strong>
       <code class="cp-hash">/inputs/0/secondsPerPiece/value</code>
@@ -848,7 +1942,7 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-endgame-onstage-not-spotlit">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">With endgame climb triggered at 16 s remaining, ONSTAGE chain climb duration is remarkably insensitive across 2-18 s (43.5 pts at 14-18 s vs 44.5 pts at 2-10 s — a 1 pt spread). Drive speed similarly plateaus at 3.2 m/s (44.5 pts).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:climbTime" data-param="/endgame/climbTime/value">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:climbTime" data-param="/endgame/climbTime/value" data-curve-points="{&quot;id&quot;:&quot;stage:climbTime&quot;,&quot;pointer&quot;:&quot;/endgame/climbTime/value&quot;,&quot;label&quot;:&quot;STAGE Chain Climb Time&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:18,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2,&quot;xMax&quot;:18,&quot;yMin&quot;:42.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:6,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:10,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:14,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:18,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">STAGE Chain Climb Time</strong>
       <code class="cp-hash">/endgame/climbTime/value</code>
@@ -880,7 +1974,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <span><strong>Bottleneck at knee: travelLoadedS (46%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:drive.topSpeed" data-param="/drive/topSpeed/value">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;stage:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;STAGE/Cycle Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <strong style="font-size:.95rem;color:var(--navy)">STAGE/Cycle Loop Top Speed</strong>
       <code class="cp-hash">/drive/topSpeed/value</code>
@@ -1236,21 +2330,26 @@ a.cp-step:hover{border-color:var(--blue)}
       </dialog>
       <script type="application/json" id="cp-sketch-data">{"fieldSketch":{"bounds":{"xMin":-8.27,"xMax":8.27,"yMin":-4.11,"yMax":4.11},"structures":[{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"blue","z0":0,"z1":1.98,"plan":[[8.28,-4.08],[8.28,-4.11],[8.28,-4.11],[8.28,-4.12],[8.29,-4.12],[8.75,-4.1],[8.85,-4.07],[8.86,-4.07],[8.86,-4.06],[8.86,3],[8.86,3.01],[8.85,3.02],[8.75,3.04],[8.3,3.06],[8.29,3.06],[8.28,3.06],[8.28,3.05],[8.28,3.02]]},{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"red","z0":0,"z1":1.98,"plan":[[-8.86,-4.06],[-8.86,-4.07],[-8.85,-4.07],[-8.75,-4.1],[-8.29,-4.12],[-8.28,-4.12],[-8.28,-4.11],[-8.28,-4.11],[-8.28,-4.08],[-8.28,3.02],[-8.28,3.05],[-8.28,3.06],[-8.29,3.06],[-8.3,3.06],[-8.75,3.04],[-8.85,3.02],[-8.86,3.01],[-8.86,3]]},{"of":"amp","label":"AMP","alliance":"blue","z0":0,"z1":1.35,"plan":[[5.85,-4.11],[5.9,-4.64],[6.96,-4.64],[7.01,-4.11],[7.01,-4.09],[5.85,-4.09]]},{"of":"amp","label":"AMP","alliance":"red","z0":0,"z1":1.35,"plan":[[-7.01,-4.11],[-6.96,-4.64],[-5.9,-4.64],[-5.84,-4.11],[-5.84,-4.09],[-7.01,-4.09]]},{"of":"chute","label":"CHUTE","alliance":"blue","z0":0.93,"z1":1.38,"plan":[[-8.37,3.38],[-8.19,3.07],[-8.19,3.07],[-6.54,4.02],[-6.54,4.03],[-6.71,4.33]]},{"of":"chute","label":"CHUTE","alliance":"red","z0":0.93,"z1":1.38,"plan":[[6.54,4.03],[6.54,4.02],[8.19,3.07],[8.19,3.07],[8.37,3.38],[6.71,4.33]]},{"of":"podium","label":"PODIUM","alliance":"blue","z0":0,"z1":0.45,"plan":[[5.04,-0.13],[5.05,-0.13],[5.05,0.13],[5.04,0.13]]},{"of":"podium","label":"PODIUM","alliance":"red","z0":0,"z1":0.45,"plan":[[-5.05,-0.13],[-5.04,-0.13],[-5.04,0.13],[-5.05,0.13]]},{"of":"source-wall","label":"SOURCE WALL","alliance":"blue","z0":0,"z1":1.7,"plan":[[-8.47,3.42],[-8.32,3.03],[-8.31,3.03],[-8.3,3.02],[-8.29,3.02],[-8.24,3.04],[-8.24,3.04],[-6.49,4.05],[-6.45,4.09],[-6.44,4.09],[-6.44,4.1],[-6.44,4.11],[-6.7,4.44],[-6.71,4.44],[-8.46,3.43]]},{"of":"source-wall","label":"SOURCE WALL","alliance":"red","z0":0,"z1":1.7,"plan":[[6.44,4.1],[6.44,4.09],[6.49,4.05],[8.24,3.04],[8.3,3.02],[8.31,3.02],[8.31,3.03],[8.32,3.03],[8.47,3.42],[8.46,3.43],[6.71,4.44],[6.71,4.44],[6.44,4.11]]},{"of":"speaker","label":"SPEAKER","alliance":"blue","z0":1.98,"z1":2.5,"plan":[[7.8,-2.03],[7.81,-2.04],[7.83,-2.04],[9.05,-2.04],[9.31,-2.04],[9.32,-2.04],[9.32,-2.03],[9.32,-0.85],[9.32,-0.84],[9.31,-0.84],[9.05,-0.84],[7.83,-0.84],[7.81,-0.84],[7.8,-0.85]]},{"of":"speaker","label":"SPEAKER","alliance":"red","z0":1.98,"z1":2.5,"plan":[[-9.32,-2.04],[-9.32,-2.04],[-9.31,-2.05],[-9.05,-2.05],[-7.83,-2.05],[-7.81,-2.05],[-7.8,-2.04],[-7.8,-0.86],[-7.81,-0.84],[-7.83,-0.84],[-9.05,-0.84],[-9.31,-0.84],[-9.32,-0.85],[-9.32,-0.85]]},{"of":"stage","label":"STAGE","alliance":"blue","z0":0.72,"z1":1.18,"plan":[[2.5,-1.17],[2.51,-1.21],[2.51,-1.21],[2.51,-1.21],[2.53,-1.17],[2.53,1.17],[2.51,1.21],[2.51,1.21],[2.51,1.21],[2.5,1.17]]},{"of":"stage","label":"STAGE","alliance":"red","z0":0.72,"z1":1.18,"plan":[[-4.9,0.17],[-4.89,0.16],[-4.86,0.17],[-2.83,1.35],[-2.8,1.37],[-2.8,1.38],[-2.8,1.38],[-2.84,1.37],[-4.87,0.2],[-4.9,0.17]]},{"of":"stage-core","label":"STAGE CORE","alliance":"blue","z0":1.94,"z1":2.24,"plan":[[3.59,-0.35],[3.59,-0.36],[3.59,-0.36],[3.59,-0.37],[3.6,-0.37],[3.61,-0.37],[3.62,-0.37],[3.63,-0.36],[3.63,-0.35],[3.63,-0.35],[3.62,-0.34],[3.61,-0.33],[3.61,-0.33],[3.6,-0.33],[3.59,-0.34]]},{"of":"stage-core","label":"STAGE CORE","alliance":"red","z0":1.94,"z1":2.24,"plan":[[-3.02,-0.01],[-3.01,-0.01],[-3.01,-0.02],[-3,-0.02],[-2.99,-0.02],[-2.98,-0.01],[-2.97,-0.01],[-2.97,0],[-2.98,0.01],[-2.99,0.02],[-2.99,0.02],[-3,0.02],[-3.01,0.01],[-3.02,0]]},{"of":"subwoofer","label":"SUBWOOFER","alliance":"blue","z0":0.16,"z1":0.94,"plan":[[7.36,-1.96],[7.36,-1.97],[8.26,-2.49],[8.26,-2.48],[8.28,-2.22],[8.29,-1.95],[8.29,-0.94],[8.28,-0.66],[8.26,-0.4],[8.26,-0.4],[7.36,-0.92],[7.36,-0.93]]},{"of":"subwoofer","label":"SUBWOOFER","alliance":"red","z0":0.16,"z1":0.94,"plan":[[-8.29,-1.95],[-8.28,-2.22],[-8.26,-2.48],[-8.26,-2.49],[-7.36,-1.97],[-7.36,-1.96],[-7.36,-0.93],[-7.36,-0.92],[-8.26,-0.4],[-8.26,-0.4],[-8.28,-0.66],[-8.29,-0.94]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[3.33,-0.46],[3.37,-0.53],[3.45,-0.49],[3.81,-0.29],[3.88,-0.24],[3.84,-0.16],[3.81,-0.16],[3.34,-0.44]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[3.33,0.46],[3.34,0.44],[3.81,0.16],[3.84,0.16],[3.88,0.24],[3.81,0.29],[3.45,0.49],[3.37,0.53]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[2.95,-0.2],[2.96,-0.3],[3.05,-0.3],[3.06,-0.28],[3.06,0.28],[3.05,0.3],[2.96,0.3],[2.95,0.2]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.88,0.24],[-3.84,0.16],[-3.81,0.16],[-3.34,0.44],[-3.33,0.46],[-3.37,0.53],[-3.45,0.49],[-3.81,0.29]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.88,-0.24],[-3.81,-0.29],[-3.45,-0.49],[-3.37,-0.53],[-3.33,-0.46],[-3.34,-0.44],[-3.81,-0.16],[-3.84,-0.16]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.06,-0.28],[-3.05,-0.3],[-2.96,-0.3],[-2.95,-0.2],[-2.95,0.2],[-2.96,0.3],[-3.05,0.3],[-3.06,0.28]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[4.59,-0.3],[5.2,-0.3],[5.2,0.31],[4.59,0.31]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[2.24,1.4],[2.55,0.87],[3.07,1.18],[2.77,1.71]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[2.24,-1.4],[2.77,-1.71],[3.07,-1.18],[2.55,-0.87]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-5.2,-0.31],[-4.59,-0.31],[-4.59,0.3],[-5.2,0.3]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-3.07,1.18],[-2.55,0.87],[-2.24,1.4],[-2.77,1.71]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-3.07,-1.18],[-2.77,-1.71],[-2.24,-1.4],[-2.55,-0.87]]}]},"motions":{"score-amp-note-source-area":{"id":"score-amp-note-source-area","title":"AMP NOTE (SOURCE AREA \u003c-> AMP)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.42,2.737,0],[-7.209,2.715,0],[-6.999,2.692,0],[-6.789,2.669,0],[-6.578,2.647,0],[-6.368,2.624,0],[-6.157,2.602,0],[-5.947,2.579,0],[-5.737,2.556,0],[-5.526,2.534,0],[-5.316,2.511,0],[-5.106,2.488,0],[-4.895,2.466,0],[-4.685,2.443,0],[-4.475,2.42,0],[-4.264,2.398,0],[-4.054,2.375,0],[-3.844,2.352,0],[-3.633,2.33,0],[-3.423,2.307,0],[-3.212,2.285,0],[-3.002,2.262,0],[-2.792,2.239,0],[-2.581,2.217,0],[-2.371,2.194,0],[-2.211,2.047,0],[-2.051,1.901,0],[-1.891,1.754,0],[-1.731,1.607,0],[-1.571,1.461,0],[-1.411,1.314,0],[-1.251,1.167,0],[-1.091,1.021,0],[-0.931,0.874,0],[-0.771,0.727,0],[-0.611,0.581,0],[-0.451,0.434,0],[-0.291,0.287,0],[-0.131,0.141,0],[0.029,-0.006,0],[0.189,-0.153,0],[0.349,-0.299,0],[0.509,-0.446,0],[0.669,-0.593,0],[0.829,-0.739,0],[0.989,-0.886,0],[1.149,-1.033,0],[1.309,-1.179,0],[1.469,-1.326,0],[1.629,-1.473,0],[1.789,-1.619,0],[1.949,-1.766,0],[2.109,-1.913,0],[2.269,-2.059,0],[2.429,-2.206,0],[2.64,-2.234,0],[2.85,-2.262,0],[3.061,-2.29,0],[3.271,-2.318,0],[3.482,-2.347,0],[3.692,-2.375,0],[3.903,-2.403,0],[4.114,-2.431,0],[4.324,-2.459,0],[4.535,-2.487,0],[4.745,-2.515,0],[4.956,-2.543,0],[5.167,-2.571,0],[5.377,-2.599,0],[5.588,-2.628,0],[5.798,-2.656,0],[6.009,-2.684,0],[6.219,-2.712,0],[6.43,-2.74,0]],"returnPath":[[6.43,-2.74,0],[6.23,-2.747,0],[6.03,-2.753,0],[5.83,-2.76,0],[5.63,-2.766,0],[5.429,-2.773,0],[5.229,-2.78,0],[5.029,-2.786,0],[4.829,-2.793,0],[4.629,-2.799,0],[4.429,-2.806,0],[4.229,-2.746,0],[4.029,-2.686,0],[3.829,-2.626,0],[3.629,-2.566,0],[3.429,-2.506,0],[3.229,-2.446,0],[3.029,-2.386,0],[2.829,-2.326,0],[2.629,-2.266,0],[2.429,-2.206,0],[2.275,-2.068,0],[2.121,-1.929,0],[1.967,-1.791,0],[1.814,-1.652,0],[1.66,-1.514,0],[1.506,-1.375,0],[1.352,-1.237,0],[1.198,-1.098,0],[1.044,-0.96,0],[0.891,-0.821,0],[0.737,-0.683,0],[0.583,-0.544,0],[0.429,-0.406,0],[0.275,-0.252,0],[0.121,-0.098,0],[-0.033,0.056,0],[-0.186,0.209,0],[-0.34,0.363,0],[-0.494,0.517,0],[-0.648,0.671,0],[-0.802,0.825,0],[-0.956,0.979,0],[-1.109,1.132,0],[-1.263,1.286,0],[-1.417,1.44,0],[-1.571,1.594,0],[-1.742,1.68,0],[-1.914,1.765,0],[-2.085,1.851,0],[-2.257,1.937,0],[-2.428,2.023,0],[-2.6,2.108,0],[-2.771,2.194,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.194,0],[-5.571,2.194,0],[-5.771,2.194,0],[-5.971,2.194,0],[-6.171,2.194,0],[-6.371,2.194,0],[-6.571,2.194,0],[-6.771,2.194,0],[-6.943,2.307,0],[-7.115,2.42,0],[-7.286,2.534,0],[-7.458,2.647,0],[-7.63,2.76,0]],"goal":{"label":"AMP","xyz":[6.43,-4.09,0.89],"arcZ":1.37},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to AMP","3. Deliver into AMP","4. Return to SOURCE AREA (closed loop)"]}},"score-speaker-note-source-area":{"id":"score-speaker-note-source-area","title":"SPEAKER NOTE (SOURCE AREA \u003c-> SPEAKER)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.412,2.737,0],[-7.193,2.715,0],[-6.975,2.692,0],[-6.757,2.669,0],[-6.538,2.647,0],[-6.32,2.624,0],[-6.101,2.602,0],[-5.883,2.579,0],[-5.665,2.556,0],[-5.446,2.534,0],[-5.228,2.511,0],[-5.01,2.488,0],[-4.791,2.466,0],[-4.573,2.443,0],[-4.355,2.42,0],[-4.136,2.398,0],[-3.918,2.375,0],[-3.7,2.352,0],[-3.481,2.33,0],[-3.263,2.307,0],[-3.044,2.285,0],[-2.826,2.262,0],[-2.608,2.239,0],[-2.389,2.217,0],[-2.171,2.194,0],[-2.012,2.042,0],[-1.854,1.891,0],[-1.695,1.739,0],[-1.537,1.587,0],[-1.378,1.435,0],[-1.219,1.284,0],[-1.061,1.132,0],[-0.902,0.98,0],[-0.743,0.828,0],[-0.585,0.677,0],[-0.426,0.525,0],[-0.268,0.373,0],[-0.109,0.222,0],[0.05,0.07,0],[0.208,-0.082,0],[0.367,-0.234,0],[0.526,-0.385,0],[0.684,-0.537,0],[0.843,-0.689,0],[1.001,-0.84,0],[1.16,-0.992,0],[1.319,-1.144,0],[1.477,-1.296,0],[1.636,-1.447,0],[1.795,-1.599,0],[1.953,-1.751,0],[2.112,-1.903,0],[2.27,-2.054,0],[2.429,-2.206,0],[2.642,-2.168,0],[2.855,-2.129,0],[3.068,-2.091,0],[3.281,-2.053,0],[3.494,-2.015,0],[3.707,-1.976,0],[3.92,-1.938,0],[4.133,-1.9,0],[4.346,-1.861,0],[4.559,-1.823,0],[4.773,-1.785,0],[4.986,-1.746,0],[5.199,-1.708,0],[5.412,-1.67,0],[5.625,-1.631,0],[5.838,-1.593,0],[6.051,-1.555,0],[6.264,-1.517,0],[6.477,-1.478,0],[6.69,-1.44,0]],"returnPath":[[6.69,-1.44,0],[6.612,-1.255,0],[6.533,-1.07,0],[6.455,-0.885,0],[6.377,-0.7,0],[6.299,-0.515,0],[6.22,-0.331,0],[6.142,-0.146,0],[6.064,0.039,0],[5.986,0.224,0],[5.907,0.409,0],[5.829,0.594,0],[5.647,0.685,0],[5.465,0.776,0],[5.284,0.867,0],[5.102,0.958,0],[4.92,1.049,0],[4.738,1.139,0],[4.556,1.23,0],[4.374,1.321,0],[4.193,1.412,0],[4.011,1.503,0],[3.829,1.594,0],[3.662,1.694,0],[3.496,1.794,0],[3.329,1.894,0],[3.162,1.994,0],[2.996,2.094,0],[2.829,2.194,0],[2.629,2.194,0],[2.429,2.194,0],[2.229,2.194,0],[2.029,2.194,0],[1.829,2.194,0],[1.629,2.194,0],[1.429,2.194,0],[1.229,2.194,0],[1.029,2.194,0],[0.829,2.194,0],[0.629,2.194,0],[0.429,2.194,0],[0.229,2.194,0],[0.029,2.194,0],[-0.171,2.194,0],[-0.371,2.194,0],[-0.571,2.194,0],[-0.771,2.194,0],[-0.971,2.194,0],[-1.171,2.194,0],[-1.371,2.194,0],[-1.571,2.194,0],[-1.771,2.194,0],[-1.971,2.194,0],[-2.171,2.194,0],[-2.371,2.194,0],[-2.571,2.194,0],[-2.771,2.194,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.214,0],[-5.571,2.234,0],[-5.771,2.254,0],[-5.971,2.274,0],[-6.171,2.294,0],[-6.371,2.314,0],[-6.571,2.334,0],[-6.771,2.354,0],[-6.971,2.374,0],[-7.171,2.394,0],[-7.324,2.516,0],[-7.477,2.638,0],[-7.63,2.76,0]],"goal":{"label":"SPEAKER","xyz":[8.04,-1.44,2.04],"arcZ":2.52},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to SPEAKER","3. Deliver into SPEAKER","4. Return to SOURCE AREA (closed loop)"]}},"endgame-harmony":{"id":"endgame-harmony","title":"HARMONY","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[4.22,0.53,0]},"dock":{"label":"HARMONY (HARMONY)","xyz":[5.99,0.3,0]},"path":[[4.22,0.53,0],[4.224,0.662,0],[4.229,0.794,0],[4.429,0.794,0],[4.629,0.794,0],[4.829,0.794,0],[5.029,0.794,0],[5.229,0.794,0],[5.429,0.794,0],[5.629,0.794,0],[5.749,0.629,0],[5.87,0.465,0],[5.99,0.3,0]],"climbZ":0.9,"steps":["1. Rough robot leaves field play","2. Aligns at HARMONY (HARMONY)","3. Lifts to 0.90 m (HARMONY)"]}},"score-note-in-trap-source-area":{"id":"score-note-in-trap-source-area","title":"NOTE in TRAP (SOURCE AREA \u003c-> TRAP)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.42,2.737,0],[-7.209,2.715,0],[-6.999,2.692,0],[-6.789,2.669,0],[-6.578,2.647,0],[-6.368,2.624,0],[-6.157,2.602,0],[-5.947,2.579,0],[-5.737,2.556,0],[-5.526,2.534,0],[-5.316,2.511,0],[-5.106,2.488,0],[-4.895,2.466,0],[-4.685,2.443,0],[-4.475,2.42,0],[-4.264,2.398,0],[-4.054,2.375,0],[-3.844,2.352,0],[-3.633,2.33,0],[-3.423,2.307,0],[-3.212,2.285,0],[-3.002,2.262,0],[-2.792,2.239,0],[-2.581,2.217,0],[-2.371,2.194,0],[-2.175,2.098,0],[-1.978,2.003,0],[-1.782,1.907,0],[-1.585,1.811,0],[-1.389,1.716,0],[-1.193,1.62,0],[-0.996,1.525,0],[-0.8,1.429,0],[-0.603,1.333,0],[-0.407,1.238,0],[-0.211,1.142,0],[-0.014,1.046,0],[0.182,0.951,0],[0.379,0.855,0],[0.575,0.759,0],[0.772,0.664,0],[0.968,0.568,0],[1.164,0.473,0],[1.361,0.377,0],[1.557,0.281,0],[1.754,0.186,0],[1.95,0.09,0]],"returnPath":[[1.95,0.09,0],[1.79,0.232,0],[1.63,0.374,0],[1.47,0.516,0],[1.31,0.658,0],[1.15,0.8,0],[0.989,0.942,0],[0.829,1.084,0],[0.669,1.226,0],[0.509,1.368,0],[0.349,1.51,0],[0.189,1.652,0],[0.029,1.794,0],[-0.171,1.814,0],[-0.371,1.834,0],[-0.571,1.854,0],[-0.771,1.874,0],[-0.971,1.894,0],[-1.171,1.914,0],[-1.371,1.934,0],[-1.571,1.954,0],[-1.771,1.974,0],[-1.971,1.994,0],[-2.171,2.034,0],[-2.371,2.074,0],[-2.571,2.114,0],[-2.771,2.154,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.194,0],[-5.571,2.194,0],[-5.771,2.194,0],[-5.971,2.194,0],[-6.171,2.194,0],[-6.371,2.194,0],[-6.571,2.194,0],[-6.771,2.194,0],[-6.971,2.194,0],[-7.136,2.335,0],[-7.301,2.477,0],[-7.465,2.619,0],[-7.63,2.76,0]],"goal":{"label":"TRAP","xyz":[3.6,-0.35,1.73],"arcZ":2.21},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to TRAP","3. Deliver into TRAP","4. Return to SOURCE AREA (closed loop)"]}},"endgame-leave":{"id":"endgame-leave","title":"LEAVE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[5.63,-0.31,0]},"dock":{"label":"ROBOT STARTING ZONE (LEAVE)","xyz":[6.84,-0.31,0]},"path":[[5.63,-0.31,0],[5.832,-0.31,0],[6.033,-0.31,0],[6.235,-0.31,0],[6.437,-0.31,0],[6.638,-0.31,0],[6.84,-0.31,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at ROBOT STARTING ZONE (LEAVE)","3. Completes LEAVE"]}},"endgame-onstage-not-spotlit":{"id":"endgame-onstage-not-spotlit","title":"ONSTAGE (not SPOTLIT)","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[1.4,0,0]},"dock":{"label":"ONSTAGE (ONSTAGE (not SPOTLIT))","xyz":[2.94,0,0]},"path":[[1.4,0,0],[1.62,0,0],[1.84,0,0],[2.06,0,0],[2.28,0,0],[2.5,0,0],[2.72,0,0],[2.94,0,0]],"climbZ":1.4,"steps":["1. Rough robot leaves field play","2. Aligns at ONSTAGE (ONSTAGE (not SPOTLIT))","3. Lifts to 1.40 m (ONSTAGE (not SPOTLIT))"]}},"endgame-park":{"id":"endgame-park","title":"PARK","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[1.4,0,0]},"dock":{"label":"STAGE ZONE (PARK)","xyz":[2.94,0,0]},"path":[[1.4,0,0],[1.62,0,0],[1.84,0,0],[2.06,0,0],[2.28,0,0],[2.5,0,0],[2.72,0,0],[2.94,0,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at STAGE ZONE (PARK)","3. Completes PARK"]}},"score-onstage-spotlit-alliance-area":{"id":"score-onstage-spotlit-alliance-area","title":"ONSTAGE (SPOTLIT) (ALLIANCE AREA \u003c-> STAGE)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"HIGH NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[8.4,-2.88,0.06]},"path":[[7.77,-2.71,0],[7.575,-2.629,0],[7.381,-2.548,0],[7.186,-2.467,0],[6.991,-2.386,0],[6.796,-2.305,0],[6.602,-2.224,0],[6.407,-2.143,0],[6.212,-2.062,0],[6.017,-1.981,0],[5.823,-1.899,0],[5.628,-1.818,0],[5.433,-1.737,0],[5.238,-1.656,0],[5.044,-1.575,0],[4.849,-1.494,0],[4.654,-1.413,0],[4.459,-1.332,0],[4.265,-1.251,0],[4.07,-1.17,0]],"returnPath":[[4.07,-1.17,0],[4.266,-1.214,0],[4.462,-1.257,0],[4.658,-1.301,0],[4.854,-1.344,0],[5.05,-1.388,0],[5.245,-1.432,0],[5.441,-1.475,0],[5.637,-1.519,0],[5.833,-1.562,0],[6.029,-1.606,0],[6.185,-1.739,0],[6.34,-1.873,0],[6.496,-2.006,0],[6.651,-2.139,0],[6.807,-2.273,0],[6.962,-2.406,0],[7.118,-2.539,0],[7.273,-2.673,0],[7.429,-2.806,0],[7.599,-2.758,0],[7.77,-2.71,0]],"goal":{"label":"STAGE","xyz":[3.4,0,1.4],"arcZ":1.88},"steps":["1. Acquire HIGH NOTE at ALLIANCE AREA","2. Drive to STAGE","3. Deliver into STAGE","4. Return to ALLIANCE AREA (closed loop)"]}}}}</script>
       <script>(function(){
-        var dataEl=document.getElementById('cp-sketch-data');
-        var dlg=document.getElementById('cp-sketch-modal');
-        var canvas=document.getElementById('cp-sketch-canvas');
-        if(!dataEl||!dlg||!canvas)return;
-        var DATA=JSON.parse(dataEl.textContent||'{}');
-        var ctx=canvas.getContext('2d');
-        var titleEl=document.getElementById('cp-sketch-title');
-        var stepsEl=document.getElementById('cp-sketch-steps');
-        var rangeEl=document.getElementById('cp-sketch-range');
-        var viewBtn=document.getElementById('cp-sketch-view');
-        var playBtn=document.getElementById('cp-sketch-play');
-        var closeBtn=document.getElementById('cp-sketch-close');
+        var dataEl,dlg,canvas,DATA,ctx,titleEl,stepsEl,rangeEl,viewBtn,playBtn,closeBtn;
         var active=null,playing=true,topDown=false,u=0,lastTs=0,raf=0;
         var cam={yaw:-0.55,pitch:0.62,zoom:1.0};
         var drag=null;
+        function syncRefs(){
+          dataEl=document.getElementById('cp-sketch-data');
+          dlg=document.getElementById('cp-sketch-modal');
+          canvas=document.getElementById('cp-sketch-canvas');
+          if(!dataEl||!dlg||!canvas)return false;
+          try{DATA=JSON.parse(dataEl.textContent||'{}');}catch(_e){DATA={};}
+          ctx=canvas.getContext('2d');
+          titleEl=document.getElementById('cp-sketch-title');
+          stepsEl=document.getElementById('cp-sketch-steps');
+          rangeEl=document.getElementById('cp-sketch-range');
+          viewBtn=document.getElementById('cp-sketch-view');
+          playBtn=document.getElementById('cp-sketch-play');
+          closeBtn=document.getElementById('cp-sketch-close');
+          return true;
+        }
+        if(!syncRefs())return;
         function lerp(a,b,t){return a+(b-a)*t;}
         function lerpAngle(a0,a1,t){var d=((a1-a0+Math.PI)%(2*Math.PI));if(d<0)d+=2*Math.PI;return a0+(d-Math.PI)*t;}
         function clamp01(t){return t<0?0:(t>1?1:t);}
@@ -1497,6 +2596,7 @@ a.cp-step:hover{border-color:var(--blue)}
           raf=requestAnimationFrame(tick);
         }
         function openSketch(motionId){
+          if(!syncRefs())return;
           active=DATA.motions&&DATA.motions[motionId];
           if(!active)return;
           titleEl.textContent=active.title;
@@ -1505,18 +2605,33 @@ a.cp-step:hover{border-color:var(--blue)}
           dlg.showModal();resize();renderFrame();
           if(!raf)raf=requestAnimationFrame(tick);
         }
-        dlg.addEventListener('close',function(){if(raf){cancelAnimationFrame(raf);raf=0;}active=null;});
-        dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
-        closeBtn.addEventListener('click',function(){dlg.close();});
-        playBtn.addEventListener('click',function(){playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';});
-        viewBtn.addEventListener('click',function(){topDown=!topDown;viewBtn.textContent=topDown?'3D Iso View':'Top-Down 2D';renderFrame();});
-        rangeEl.addEventListener('input',function(){playing=false;playBtn.textContent='▶ Play';u=Number(rangeEl.value)/1000;renderFrame();});
-        canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};canvas.setPointerCapture(e.pointerId);});
-        canvas.addEventListener('pointermove',function(e){if(!drag||topDown)return;cam.yaw=drag.yaw-(e.clientX-drag.x)*0.008;cam.pitch=Math.max(0.18,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*0.007));renderFrame();});
-        canvas.addEventListener('pointerup',function(){drag=null;});
-        canvas.addEventListener('wheel',function(e){e.preventDefault();cam.zoom=Math.max(0.55,Math.min(2.2,cam.zoom*(e.deltaY>0?0.92:1.08)));renderFrame();},{passive:false});
-        window.addEventListener('resize',function(){if(dlg.open){resize();renderFrame();}});
-        document.querySelectorAll('button.cp-sketch-btn').forEach(function(btn){btn.addEventListener('click',function(){openSketch(btn.dataset.sketchMotion);});});
+        function bindSketchControls(){
+          if(!syncRefs()||dlg.dataset.bound==='1')return;
+          dlg.dataset.bound='1';
+          dlg.addEventListener('close',function(){if(raf){cancelAnimationFrame(raf);raf=0;}active=null;});
+          dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+          closeBtn.addEventListener('click',function(){dlg.close();});
+          playBtn.addEventListener('click',function(){playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';});
+          viewBtn.addEventListener('click',function(){topDown=!topDown;viewBtn.textContent=topDown?'3D Iso View':'Top-Down 2D';renderFrame();});
+          rangeEl.addEventListener('input',function(){playing=false;playBtn.textContent='▶ Play';u=Number(rangeEl.value)/1000;renderFrame();});
+          canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};canvas.setPointerCapture(e.pointerId);});
+          canvas.addEventListener('pointermove',function(e){if(!drag||topDown)return;cam.yaw=drag.yaw-(e.clientX-drag.x)*0.008;cam.pitch=Math.max(0.18,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*0.007));renderFrame();});
+          canvas.addEventListener('pointerup',function(){drag=null;});
+          canvas.addEventListener('wheel',function(e){e.preventDefault();cam.zoom=Math.max(0.55,Math.min(2.2,cam.zoom*(e.deltaY>0?0.92:1.08)));renderFrame();},{passive:false});
+        }
+        bindSketchControls();
+        if(!window.__agentFrcSketchDelegated){
+          window.__agentFrcSketchDelegated=true;
+          document.addEventListener('click',function(e){
+            var btn=e.target&&e.target.closest?e.target.closest('button.cp-sketch-btn'):null;
+            if(!btn)return;
+            bindSketchControls();
+            openSketch(btn.dataset.sketchMotion);
+          });
+          window.addEventListener('resize',function(){if(dlg&&dlg.open){resize();renderFrame();}});
+        }
+        window.__agentFrcBindSketchModal=bindSketchControls;
+        window.__agentFrcBindModals=function(){bindSketchControls();if(typeof window.__agentFrcBindReplayModal==='function')window.__agentFrcBindReplayModal();};
       })();</script>
 <dialog class="cp-replay-modal" id="cp-replay-modal" aria-label="3D motion preview">
         <div class="cp-replay-modal-shell">
@@ -1530,7 +2645,7 @@ a.cp-step:hover{border-color:var(--blue)}
           <div class="cp-replay-modal-stage" id="cp-replay-modal-stage"></div>
         </div>
       </dialog>
-      <script>(function(){var dlg=document.getElementById('cp-replay-modal');if(!dlg)return;var titleEl=document.getElementById('cp-replay-modal-title');var openEl=document.getElementById('cp-replay-modal-open');var closeBtn=document.getElementById('cp-replay-modal-close');var stage=document.getElementById('cp-replay-modal-stage');function clearStage(){if(stage)stage.innerHTML='';}dlg.addEventListener('close',clearStage);dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});if(closeBtn)closeBtn.addEventListener('click',function(){dlg.close();});document.querySelectorAll('a.cp-watch-btn').forEach(function(link){link.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||typeof dlg.showModal!=='function')return;e.preventDefault();var url=link.getAttribute('href')||'';if(titleEl)titleEl.textContent=link.dataset.motionTitle||'3D Motion Preview';if(openEl)openEl.setAttribute('href',url);if(stage){var f=document.createElement('iframe');f.className='cp-replay-modal-iframe';f.src=url;f.title=link.dataset.motionTitle||'3D motion preview';stage.innerHTML='';stage.appendChild(f);}dlg.showModal();});});})();</script>
+      <script>(function(){function bindReplayModal(){var dlg=document.getElementById('cp-replay-modal');if(!dlg||dlg.dataset.bound==='1')return;dlg.dataset.bound='1';var closeBtn=document.getElementById('cp-replay-modal-close');function clearStage(){var st=document.getElementById('cp-replay-modal-stage');if(st)st.innerHTML='';}dlg.addEventListener('close',clearStage);dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});if(closeBtn)closeBtn.addEventListener('click',function(){dlg.close();});}bindReplayModal();if(!window.__agentFrcReplayDelegated){window.__agentFrcReplayDelegated=true;document.addEventListener('click',function(e){var link=e.target&&e.target.closest?e.target.closest('a.cp-watch-btn'):null;if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;var dlg=document.getElementById('cp-replay-modal');if(!dlg||typeof dlg.showModal!=='function')return;bindReplayModal();e.preventDefault();var url=link.getAttribute('href')||'';var titleEl=document.getElementById('cp-replay-modal-title');var openEl=document.getElementById('cp-replay-modal-open');var stage=document.getElementById('cp-replay-modal-stage');if(titleEl)titleEl.textContent=link.dataset.motionTitle||'3D Motion Preview';if(openEl)openEl.setAttribute('href',url);if(stage){var f=document.createElement('iframe');f.className='cp-replay-modal-iframe';f.src=url;f.title=link.dataset.motionTitle||'3D motion preview';stage.innerHTML='';stage.appendChild(f);}dlg.showModal();});}window.__agentFrcBindReplayModal=bindReplayModal;window.__agentFrcBindModals=function(){if(typeof window.__agentFrcBindSketchModal==='function')window.__agentFrcBindSketchModal();bindReplayModal();};})();</script><!--/agent-frc:cp-sections-->
     <section id="solo-scoring-study">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
           <h2>Solo Bot Scoring Study</h2>
