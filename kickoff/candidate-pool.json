@@ -1,0 +1,178 @@
+{
+  "schema": "agent-frc/kickoff-candidate-pool@1",
+  "status": "approved",
+  "recordedAt": "2026-12-29T12:44:33.043Z",
+  "actor": {
+    "kind": "students",
+    "who": "2024 Strategy Subteam"
+  },
+  "upstreamRoleSelection": {
+    "file": "role-selection.json",
+    "sha256": "0e76d5e6a14ceb002c7d6ca402e986a46ae451462a49db294e9fab1367b90fc4"
+  },
+  "rationale": "Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 18d1e92a9a3e8de2bd193a49623382cdd374efeb) for CP4 comparative selection.",
+  "candidates": [
+    {
+      "id": "under-stage-pivot",
+      "name": "Under-STAGE pivot shooter with climb",
+      "concept": {
+        "file": "concepts/under-stage-pivot.json",
+        "sha256": "f930b942a2cc98ffcd31817bab5fcd3cbe32ce07b98f5b1f20fefbccccdaa8df"
+      },
+      "checkReceipt": {
+        "file": "checks/under-stage-pivot.json",
+        "sha256": "47bebed33728265df4b668844427f03fcdf182618b58031a8629328164cbf9c3",
+        "feasible": true
+      },
+      "betsOn": "Low-profile (0.60 m) under-STAGE shortcutting, simple pivot hood (25-60 deg), 4.2 m/s swerve, and reliable 2 s ONSTAGE chain climb.",
+      "givesUp": "Stop-to-shoot cadence (0.92 stationary accuracy) and no rotating turret.",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "thresholdValue": 14
+        }
+      ]
+    },
+    {
+      "id": "low-turret",
+      "name": "Low turret shooter that fits under the STAGE and climbs",
+      "concept": {
+        "file": "concepts/low-turret.json",
+        "sha256": "f5ecb3e9c13fc239dcab5e9755b3b54eb22187c3f3dcb4601865cbce577217ba"
+      },
+      "checkReceipt": {
+        "file": "checks/low-turret.json",
+        "sha256": "3256d69df812c3ddf7f1ea288dce76adc0c8eea1005aeac1f106f8320bb94c69",
+        "feasible": true
+      },
+      "betsOn": "Under-STAGE clearance (0.60 m) plus +-180 deg turret shooting on the move (<= 2.5 m/s) and ONSTAGE chain climb.",
+      "givesUp": "Higher packaging/controls complexity to maintain moving-shot accuracy inside a low envelope.",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        },
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "thresholdValue": 14
+        }
+      ]
+    },
+    {
+      "id": "turret-wing",
+      "name": "Tall turret shooter, fires while moving",
+      "concept": {
+        "file": "concepts/turret-wing.json",
+        "sha256": "560482818b2ae3ccd19a047ab6482c6088db4cf32e31a7f11e17bd2d5ceefc6e"
+      },
+      "checkReceipt": {
+        "file": "checks/turret-wing.json",
+        "sha256": "5b4204d78964eafffb2933275ad34f4c7a7f5e03dc3d866036a2e09059699d03",
+        "feasible": true
+      },
+      "betsOn": "High moving/stationary accuracy (0.95/0.88) from a tall +-180 deg turret without climber weight.",
+      "givesUp": "Exceeds 0.711 m under-STAGE clearance (0.84 m stowed) and omits the ONSTAGE chain climb (drops ENSEMBLE RP).",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        },
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        }
+      ]
+    },
+    {
+      "id": "subwoofer-dasher",
+      "name": "Light SUBWOOFER shooter with climb",
+      "concept": {
+        "file": "concepts/subwoofer-dasher.json",
+        "sha256": "f6b2ac07ad352ed4539e1c3a81db3b4e10f6528e65893374347193c930f3bfbd"
+      },
+      "checkReceipt": {
+        "file": "checks/subwoofer-dasher.json",
+        "sha256": "8437de034afdde259fd69b3a12bcccc783400a691889d458bd1ac31ecc327a6a",
+        "feasible": true
+      },
+      "betsOn": "Ultra-light (40-47 kg), low (0.52 m), fixed-hood (62 deg) simplicity with 0.97 close-range accuracy and ONSTAGE climb.",
+      "givesUp": "Restricted to close-range SUBWOOFER shots, sacrificing mid-range flexibility under traffic or defense.",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "amp:intakeCadence",
+          "pointer": "/inputs/0/secondsPerPiece/value",
+          "thresholdValue": 0.6
+        }
+      ]
+    },
+    {
+      "id": "stage-trap-climber",
+      "name": "Under-STAGE Trap placer + Chain climber",
+      "concept": {
+        "file": "concepts/stage-trap-climber.json",
+        "sha256": "1638c1422f9cdba02e7646a0532c5e0d038182c8e22f4464ec213e8fb2b1b539"
+      },
+      "checkReceipt": {
+        "file": "checks/stage-trap-climber.json",
+        "sha256": "59c77dd716877497bc1e224a560a69cba527a658ac624e63d9ef2e9784811e5d",
+        "feasible": true
+      },
+      "betsOn": "Adds optional 5 pt TRAP placement on top of under-STAGE transit and ONSTAGE chain climb.",
+      "givesUp": "Lower cruise speed (3.9 m/s), heavier packaging, and extra endgame mechanism risk for 1-3 TRAP attempts.",
+      "kneeCitations": [
+        {
+          "curveId": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "thresholdValue": 14
+        }
+      ]
+    },
+    {
+      "id": "median-cycler",
+      "name": "Median Regional Cycler (Seeded Reference)",
+      "concept": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "checkReceipt": {
+        "file": "checks/median-cycler.json",
+        "sha256": "4c472de0b56f9d796386f52e5432ed3801d3a7735dbbd910de57eeccca20a0ec",
+        "feasible": true
+      },
+      "betsOn": "Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) used across ranking, partner, and sweep studies.",
+      "givesUp": "Control benchmark rather than a specialized build candidate.",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        }
+      ]
+    }
+  ]
+}

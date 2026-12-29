@@ -1,0 +1,56 @@
+{
+  "schema": "agent-frc/kickoff-motion-scope@1",
+  "status": "approved",
+  "recordedAt": "2026-12-29T12:27:07.836Z",
+  "actor": {
+    "kind": "students",
+    "who": "2024 Strategy Subteam"
+  },
+  "catalog": {
+    "file": "motions-catalog.json",
+    "sha256": "b35a6c374356fedbe57378027ad369e0d6ad87898e10be76718fbcc3f2889393"
+  },
+  "rationale": "Focus Tier-1 kinematic sensitivity sweeps on the three core robot-driven CRESCENDO circuits (SOURCE->SPEAKER, SOURCE->AMP, and STAGE ONSTAGE climb), deferring TRAP placement, HARMONY coordination, Human Player HIGH NOTE spotlighting, PARK fallback, and trivial AUTO LEAVE.",
+  "decisions": [
+    {
+      "motionId": "score-speaker-note-source-area",
+      "disposition": "analyze",
+      "reason": "Primary high-value scoring circuit (5 pts Auto, 2 pts Teleop, 5 pts Amplified; drives MELODY RP). Swept on the native regional SOURCE AREA <-> SPEAKER loop for speed, shot accuracy, and cycle cadence knees."
+    },
+    {
+      "motionId": "score-amp-note-source-area",
+      "disposition": "analyze",
+      "reason": "Enables Coopertition (lowers MELODY RP threshold from 18 to 15) and unlocks 10-second 5-pt Amplified SPEAKER windows. Swept on the native SOURCE AREA <-> AMP loop to bound top speed and intake cadence."
+    },
+    {
+      "motionId": "endgame-onstage-not-spotlit",
+      "disposition": "analyze",
+      "reason": "Primary robot Endgame scoring circuit (3 pts ONSTAGE, drives ENSEMBLE RP). Swept for climb time and drivetrain cycle tradeoffs against continuous Teleop SPEAKER cycling."
+    },
+    {
+      "motionId": "score-note-in-trap-source-area",
+      "disposition": "defer",
+      "reason": "High mechanism complexity for at most 1-3 endgame-only attempts (5 pts each). Deferred from baseline sweeps; tracked as an optional differentiator on stage-trap-climber and evaluated in stage-climb-ensemble."
+    },
+    {
+      "motionId": "endgame-harmony",
+      "disposition": "defer",
+      "reason": "Multi-robot shared-chain bonus (+2 pts) requiring partner coordination on the same chain. Deferred until single-robot ONSTAGE baseline is locked."
+    },
+    {
+      "motionId": "score-onstage-spotlit-alliance-area",
+      "disposition": "defer",
+      "reason": "Depends on a Human Player throwing a HIGH NOTE onto the microphone (+1 pt bonus). Outside robot mechanism sizing scope."
+    },
+    {
+      "motionId": "endgame-park",
+      "disposition": "defer",
+      "reason": "1 pt fallback when a robot cannot climb a STAGE chain. Covered by every mobile drivetrain without dedicated hardware."
+    },
+    {
+      "motionId": "endgame-leave",
+      "disposition": "defer",
+      "reason": "2 pt autonomous exit across the starting line. Satisfied incidentally by every mobile cycler auto routine."
+    }
+  ]
+}

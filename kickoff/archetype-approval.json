@@ -1,0 +1,200 @@
+{
+  "schema": "agent-frc/kickoff-archetype-approval@1",
+  "status": "approved",
+  "recordedAt": "2026-12-29T12:36:48.038Z",
+  "actor": {
+    "kind": "students",
+    "who": "2024 Strategy Subteam"
+  },
+  "upstreamMotionScope": {
+    "file": "motion-scope.json",
+    "sha256": "91543a4d5d9ee7ccb283ef570227c3c9890e20951f781cea0022ad50af12f98c"
+  },
+  "motionNarratives": {
+    "file": "motion-narratives.json",
+    "sha256": "72fd4748e43326bb9cfbdb43fad76349b8cb3fb6fee9ad0aa71902e6f9046307"
+  },
+  "rationale": "Calibrate five CRESCENDO robot archetypes against verified CP2 diminishing-returns knees (3.2 m/s speed plateau, 0.75 moving-shot accuracy knee, 0.6 s intake knee, 14 s climb-time knee) and 5 whole-match 1-robot routine combinations to seed the CP3a empirical alliance matrix.",
+  "archetypes": [
+    {
+      "id": "speaker-amp-cycler-climber",
+      "name": "Speaker/Amp Cycler + Climber",
+      "roleSummary": "Balanced independent full-field NOTE cycler switching between SPEAKER and AMP with reliable ONSTAGE chain climb.",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "intakeCadenceS": 0.3,
+        "movingAccuracy": 0.84,
+        "climbTimeS": 2.5
+      },
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        },
+        {
+          "curveId": "amp:intakeCadence",
+          "pointer": "/inputs/0/secondsPerPiece/value",
+          "thresholdValue": 0.6
+        },
+        {
+          "curveId": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "thresholdValue": 14
+        }
+      ],
+      "soloScorePts": 45,
+      "replayRunId": "cp2-combo-speaker-amp-climb"
+    },
+    {
+      "id": "speaker-only-cycler-climber",
+      "name": "Speaker-Only Cycler + Climber",
+      "roleSummary": "Dedicated SOURCE-to-SPEAKER cycler without AMP detours, finishing with an ONSTAGE chain climb.",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "intakeCadenceS": 0.3,
+        "movingAccuracy": 0.84,
+        "climbTimeS": 2.5
+      },
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        }
+      ],
+      "soloScorePts": 45,
+      "replayRunId": "cp2-combo-speaker-only-climb"
+    },
+    {
+      "id": "no-climb-pure-cycler",
+      "name": "Pure Cycler (No Climb)",
+      "roleSummary": "Cycles NOTES through the final buzzer without climber mass or complexity; trades ENSEMBLE RP for shooting uptime.",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler.json",
+        "sha256": "bfd946edfecbc37f91ad2e9eac6c9ee41900abe775905d05488fa95ed8a1ecc3"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "intakeCadenceS": 0.3,
+        "movingAccuracy": 0.84,
+        "climbTimeS": null
+      },
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "amp:intakeCadence",
+          "pointer": "/inputs/0/secondsPerPiece/value",
+          "thresholdValue": 0.6
+        }
+      ],
+      "soloScorePts": 44,
+      "replayRunId": "cp2-combo-no-climb-cycler"
+    },
+    {
+      "id": "high-speed-strong-cycler",
+      "name": "High-Speed Cycler + Climber",
+      "roleSummary": "Upper-bound 5.1 m/s swerve cycler with high acceleration and ONSTAGE climb to benchmark diminishing speed returns.",
+      "bot": {
+        "file": "bots/strong-cycler.json",
+        "sha256": "6d1f69d218e7cfcf21a661f2f3272ef4d26cdffd7375cee3fa08c770a056a62a"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "driverTier": "elite",
+      "headline": {
+        "topSpeedMps": 5.1,
+        "intakeCadenceS": 0.25,
+        "movingAccuracy": 0.9,
+        "climbTimeS": 2.5
+      },
+      "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "stage:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        }
+      ],
+      "soloScorePts": 48,
+      "replayRunId": "cp2-combo-strong-cycler-climb"
+    },
+    {
+      "id": "wing-ferry-feeder",
+      "name": "Wing Ferry Feeder",
+      "roleSummary": "Support robot that relays SOURCE NOTES into the WING staging area for partner cyclers instead of direct scoring.",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/ferry-feeder.json",
+        "sha256": "70237108fb32ec30a2e26519118038878f9db8aaf52d207d121748b9c4aa9405"
+      },
+      "driverTier": "veteran",
+      "headline": {
+        "topSpeedMps": 4,
+        "intakeCadenceS": 0.3,
+        "movingAccuracy": null,
+        "climbTimeS": null
+      },
+      "kneeCitations": [
+        {
+          "curveId": "amp:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "amp:intakeCadence",
+          "pointer": "/inputs/0/secondsPerPiece/value",
+          "thresholdValue": 0.6
+        }
+      ],
+      "soloScorePts": 2,
+      "replayRunId": "cp2-combo-ferry-wing"
+    }
+  ]
+}

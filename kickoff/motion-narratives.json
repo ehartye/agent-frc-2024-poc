@@ -1,0 +1,573 @@
+{
+  "schema": "agent-frc/kickoff-motion-narratives@1",
+  "upstreamMotionScope": {
+    "file": "motion-scope.json",
+    "sha256": "91543a4d5d9ee7ccb283ef570227c3c9890e20951f781cea0022ad50af12f98c"
+  },
+  "studies": [
+    {
+      "motionId": "score-speaker-note-source-area",
+      "title": "SPEAKER NOTE (SOURCE AREA <-> SPEAKER)",
+      "evidenceFiles": [
+        {
+          "file": "sweeps/cp2-speaker-speed.json",
+          "sha256": "1d2d9edd9c12a1820aa1d1386ea442496b597169cea383500020620f589addeb"
+        },
+        {
+          "file": "sweeps/cp2-speaker-accuracy.json",
+          "sha256": "948450b749a75ad8ccffca45aa6a82af348c34ebb7fce49ee6ce1a7bac06ccb0"
+        }
+      ],
+      "replayRunId": "cp1-score-speaker-note-source-area",
+      "curves": [
+        {
+          "id": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "label": "SPEAKER Loop Top Speed",
+          "unit": "m/s",
+          "betterDirection": "higher",
+          "points": [
+            {
+              "value": 2.5,
+              "meanPts": 42.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.438
+            },
+            {
+              "value": 3.2,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4.8,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.414
+            },
+            {
+              "value": 5.5,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.411
+            }
+          ],
+          "kneeValue": 3.2,
+          "kneeIndex": 1,
+          "gainToKneePts": 2,
+          "marginalGainBeyondKneePts": 0,
+          "dominantBottleneckAtKnee": "travelEmptyS",
+          "dominantBottleneckShare": 0.415
+        },
+        {
+          "id": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "label": "SPEAKER Moving Shot Accuracy",
+          "unit": "1",
+          "betterDirection": "higher",
+          "points": [
+            {
+              "value": 0.6,
+              "meanPts": 38.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.417
+            },
+            {
+              "value": 0.75,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 0.85,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 0.92,
+              "meanPts": 48.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.412
+            },
+            {
+              "value": 0.97,
+              "meanPts": 48.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.412
+            }
+          ],
+          "kneeValue": 0.75,
+          "kneeIndex": 1,
+          "gainToKneePts": 6,
+          "marginalGainBeyondKneePts": 4,
+          "dominantBottleneckAtKnee": "travelLoadedS",
+          "dominantBottleneckShare": 0.415
+        }
+      ],
+      "narrative": {
+        "summary": "Across the solo SOURCE AREA <-> SPEAKER loop, top speed reaches its diminishing-returns knee at 3.2 m/s (42.5 -> 44.5 pts, flat through 5.5 m/s) because accel-limited segments and turn transitions dominate travel time. Moving-shot accuracy is the steepest lever: climbing from 0.60 (38.5 pts) to the 0.75 knee (44.5 pts) adds +6 pts, and reaching 0.92 adds another +4 pts (48.5 pts).",
+        "diminishingReturns": [
+          {
+            "curveId": "speaker:drive.topSpeed",
+            "pointer": "/drive/topSpeed/value",
+            "thresholdValue": 3.2,
+            "note": "Flat solo loop ceiling (44.5 pts) from 3.2 to 5.5 m/s; prioritize acceleration and reliability over extreme peak speed."
+          },
+          {
+            "curveId": "speaker:movingAccuracy",
+            "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+            "thresholdValue": 0.75,
+            "note": "Steepest gain up to 0.75 (+6 pts), with an additional +4 pt upside to 0.92 for shoot-on-the-move designs."
+          }
+        ],
+        "archetypeImplications": "Favor reliable 3.6-4.4 m/s swerve drivetrains paired with high-accuracy (>= 0.85) shooting. Pure top-speed chasing yields minimal solo points unless paired with faster acquisition and transit shortcuts under the STAGE."
+      }
+    },
+    {
+      "motionId": "score-amp-note-source-area",
+      "title": "AMP NOTE (SOURCE AREA <-> AMP)",
+      "evidenceFiles": [
+        {
+          "file": "sweeps/cp2-amp-speed.json",
+          "sha256": "056e0216335fb65eacb76fe37ae97c8560f0d7becfc4e24b70ae0d9c0f90dc2e"
+        },
+        {
+          "file": "sweeps/cp2-amp-intake.json",
+          "sha256": "5338fc1d52f8ac7ba4d7832ed6187af788edc89f87ee276703f06584d372e263"
+        }
+      ],
+      "replayRunId": "cp1-score-amp-note-source-area",
+      "curves": [
+        {
+          "id": "amp:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "label": "SOURCE/AMP Loop Top Speed",
+          "unit": "m/s",
+          "betterDirection": "higher",
+          "points": [
+            {
+              "value": 2.5,
+              "meanPts": 42.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.438
+            },
+            {
+              "value": 3.2,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4.8,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.414
+            },
+            {
+              "value": 5.5,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.411
+            }
+          ],
+          "kneeValue": 3.2,
+          "kneeIndex": 1,
+          "gainToKneePts": 2,
+          "marginalGainBeyondKneePts": 0,
+          "dominantBottleneckAtKnee": "travelEmptyS",
+          "dominantBottleneckShare": 0.415
+        },
+        {
+          "id": "amp:intakeCadence",
+          "pointer": "/inputs/0/secondsPerPiece/value",
+          "label": "Intake Acquisition Cadence",
+          "unit": "s",
+          "betterDirection": "lower",
+          "points": [
+            {
+              "value": 1.6,
+              "meanPts": 41.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.348
+            },
+            {
+              "value": 1,
+              "meanPts": 42.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.383
+            },
+            {
+              "value": 0.6,
+              "meanPts": 43.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.391
+            },
+            {
+              "value": 0.3,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 0.15,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.422
+            }
+          ],
+          "kneeValue": 0.6,
+          "kneeIndex": 2,
+          "gainToKneePts": 2,
+          "marginalGainBeyondKneePts": 1,
+          "dominantBottleneckAtKnee": "travelLoadedS",
+          "dominantBottleneckShare": 0.391
+        }
+      ],
+      "narrative": {
+        "summary": "On the combined SOURCE AREA <-> SPEAKER/AMP loop, drive speed again plateaus at 3.2 m/s (44.5 pts). Intake acquisition cadence hits diminishing returns at 0.6 s/NOTE (41.5 pts at 1.6 s -> 43.5 pts at 0.6 s -> 44.5 pts at 0.3 s and 0.15 s), so sub-0.3 s pickups yield <1 pt solo.",
+        "diminishingReturns": [
+          {
+            "curveId": "amp:drive.topSpeed",
+            "pointer": "/drive/topSpeed/value",
+            "thresholdValue": 3.2,
+            "note": "Solo loop output plateaus at 3.2 m/s (44.5 pts) across the full SOURCE/AMP/SPEAKER loop."
+          },
+          {
+            "curveId": "amp:intakeCadence",
+            "pointer": "/inputs/0/secondsPerPiece/value",
+            "thresholdValue": 0.6,
+            "note": "Cutting pickup time from 1.6 s to 0.6 s recovers +2 pts; further speedups to 0.15 s recover only +1 pt total."
+          }
+        ],
+        "archetypeImplications": "Design intakes for reliable <= 0.30-0.60 s touch-and-go capture rather than exotic ultra-fast mechanisms, and reserve shooter power range so the same bot can drop into AMP when Coopertition or Amplification pays."
+      }
+    },
+    {
+      "motionId": "endgame-onstage-not-spotlit",
+      "title": "ONSTAGE (not SPOTLIT)",
+      "evidenceFiles": [
+        {
+          "file": "sweeps/cp2-stage-climb.json",
+          "sha256": "0c504e14434b70e838aa8bdc1351941b5bc16d4bbf0648ed14398747bd9d43b8"
+        },
+        {
+          "file": "sweeps/cp2-stage-speed.json",
+          "sha256": "5f61b67d3675c15ba00f14c54c6782a11b332f5f5124bc7dd6d987686fb8ed44"
+        }
+      ],
+      "replayRunId": "cp1-endgame-onstage-not-spotlit",
+      "curves": [
+        {
+          "id": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "label": "STAGE Chain Climb Time",
+          "unit": "s",
+          "betterDirection": "lower",
+          "points": [
+            {
+              "value": 18,
+              "meanPts": 43.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.46
+            },
+            {
+              "value": 14,
+              "meanPts": 43.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 10,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 6,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 2,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            }
+          ],
+          "kneeValue": 18,
+          "kneeIndex": 0,
+          "gainToKneePts": 0,
+          "marginalGainBeyondKneePts": 1,
+          "dominantBottleneckAtKnee": "travelLoadedS",
+          "dominantBottleneckShare": 0.46
+        },
+        {
+          "id": "stage:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "label": "STAGE/Cycle Loop Top Speed",
+          "unit": "m/s",
+          "betterDirection": "higher",
+          "points": [
+            {
+              "value": 2.5,
+              "meanPts": 42.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.438
+            },
+            {
+              "value": 3.2,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.415
+            },
+            {
+              "value": 4.8,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelLoadedS",
+              "dominantShare": 0.414
+            },
+            {
+              "value": 5.5,
+              "meanPts": 44.5,
+              "sePts": 0,
+              "dominantBucket": "travelEmptyS",
+              "dominantShare": 0.411
+            }
+          ],
+          "kneeValue": 3.2,
+          "kneeIndex": 1,
+          "gainToKneePts": 2,
+          "marginalGainBeyondKneePts": 0,
+          "dominantBottleneckAtKnee": "travelEmptyS",
+          "dominantBottleneckShare": 0.415
+        }
+      ],
+      "narrative": {
+        "summary": "With endgame climb triggered at 16 s remaining, ONSTAGE chain climb duration is remarkably insensitive across 2-18 s (43.5 pts at 14-18 s vs 44.5 pts at 2-10 s — a 1 pt spread). Drive speed similarly plateaus at 3.2 m/s (44.5 pts).",
+        "diminishingReturns": [
+          {
+            "curveId": "stage:climbTime",
+            "pointer": "/endgame/climbTime/value",
+            "thresholdValue": 14,
+            "note": "Only 1 pt separates 14-18 s climbs from 2 s climbs when triggered in the final 16 s window; reliability beats raw climb speed."
+          },
+          {
+            "curveId": "stage:drive.topSpeed",
+            "pointer": "/drive/topSpeed/value",
+            "thresholdValue": 3.2,
+            "note": "Solo scoring plateaus at 3.2 m/s (44.5 pts) with climb enabled."
+          }
+        ],
+        "archetypeImplications": "Keep chain climbers simple, light, and repeatable (<= 10 s cycle). Omitting the climb (44 pts no-climb combo vs 45 pts climbing) costs direct score margin AND sacrifices ENSEMBLE RP contribution in alliance play."
+      }
+    }
+  ],
+  "routineCombinations": [
+    {
+      "id": "cp2-combo-speaker-amp-climb",
+      "title": "Speaker/Amp Cycling + Stage Chain Climb",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "routineSchedule": {
+        "auto": "preload + wing notes",
+        "teleop": "source-to-speaker/amp",
+        "endgame": "stage-chain-climb"
+      },
+      "totalSoloPts": 45,
+      "cyclePts": 42,
+      "endgamePts": 3,
+      "timeBuckets": {
+        "travelEmptyS": 58.4,
+        "acquireS": 7.6,
+        "travelLoadedS": 61.4,
+        "windowWaitS": 0,
+        "deliverS": 7.2,
+        "endgameS": 14.5
+      },
+      "bottleneckHint": "Travel-bound (58.4 s empty + 61.4 s loaded); reaches 45 pts solo with ONSTAGE L1 at 141.6 s.",
+      "replayRunId": "cp2-combo-speaker-amp-climb"
+    },
+    {
+      "id": "cp2-combo-speaker-only-climb",
+      "title": "Speaker-Only Cycling + Stage Chain Climb",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "routineSchedule": {
+        "auto": "preload + wing notes",
+        "teleop": "source-to-speaker-only",
+        "endgame": "stage-chain-climb"
+      },
+      "totalSoloPts": 45,
+      "cyclePts": 42,
+      "endgamePts": 3,
+      "timeBuckets": {
+        "travelEmptyS": 58.4,
+        "acquireS": 7.6,
+        "travelLoadedS": 61.4,
+        "windowWaitS": 0,
+        "deliverS": 7.2,
+        "endgameS": 14.5
+      },
+      "bottleneckHint": "Matches balanced solo loop at 45 pts (14 SPEAKER Notes + ONSTAGE L1 at 141.6 s).",
+      "replayRunId": "cp2-combo-speaker-only-climb"
+    },
+    {
+      "id": "cp2-combo-no-climb-cycler",
+      "title": "Speaker/Amp Cycling Without Climb",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler.json",
+        "sha256": "bfd946edfecbc37f91ad2e9eac6c9ee41900abe775905d05488fa95ed8a1ecc3"
+      },
+      "routineSchedule": {
+        "auto": "preload + wing notes",
+        "teleop": "source-to-speaker/amp",
+        "endgame": "continue-cycling"
+      },
+      "totalSoloPts": 44,
+      "cyclePts": 44,
+      "endgamePts": 0,
+      "timeBuckets": {
+        "travelEmptyS": 63.7,
+        "acquireS": 8.4,
+        "travelLoadedS": 67.8,
+        "windowWaitS": 0,
+        "deliverS": 7.6,
+        "endgameS": 0
+      },
+      "bottleneckHint": "15 SPEAKER Notes but no climb = 44 pts (-1 pt vs climbing, forfeits ENSEMBLE RP contribution).",
+      "replayRunId": "cp2-combo-no-climb-cycler"
+    },
+    {
+      "id": "cp2-combo-strong-cycler-climb",
+      "title": "High-Speed Strong Cycler (5.1 m/s) + Climb",
+      "bot": {
+        "file": "bots/strong-cycler.json",
+        "sha256": "6d1f69d218e7cfcf21a661f2f3272ef4d26cdffd7375cee3fa08c770a056a62a"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "routineSchedule": {
+        "auto": "preload + wing notes",
+        "teleop": "fast source-to-speaker/amp",
+        "endgame": "stage-chain-climb"
+      },
+      "totalSoloPts": 48,
+      "cyclePts": 45,
+      "endgamePts": 3,
+      "timeBuckets": {
+        "travelEmptyS": 63.6,
+        "acquireS": 8.2,
+        "travelLoadedS": 59.6,
+        "windowWaitS": 0,
+        "deliverS": 3.6,
+        "endgameS": 14.5
+      },
+      "bottleneckHint": "48 pts solo (+3 pts vs 4.0 m/s baseline), confirming diminishing returns past 3.2-4.8 m/s.",
+      "replayRunId": "cp2-combo-strong-cycler-climb"
+    },
+    {
+      "id": "cp2-combo-ferry-wing",
+      "title": "Wing Ferry Feeder Only",
+      "bot": {
+        "file": "bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
+      },
+      "behavior": {
+        "file": "behaviors/ferry-feeder.json",
+        "sha256": "70237108fb32ec30a2e26519118038878f9db8aaf52d207d121748b9c4aa9405"
+      },
+      "routineSchedule": {
+        "auto": "leave",
+        "teleop": "source-to-wing ferry",
+        "endgame": "none"
+      },
+      "totalSoloPts": 2,
+      "cyclePts": 2,
+      "endgamePts": 0,
+      "timeBuckets": {
+        "travelEmptyS": 0.9,
+        "acquireS": 45.3,
+        "travelLoadedS": 2.1,
+        "windowWaitS": 0,
+        "deliverS": 92.1,
+        "endgameS": 0
+      },
+      "bottleneckHint": "Scores 2 pts solo (LEAVE only); viable only as a support role paired with dedicated scorers.",
+      "replayRunId": "cp2-combo-ferry-wing"
+    }
+  ]
+}

@@ -1,13 +1,27 @@
 {
   "schema": "agent-frc/role-selection@1",
   "role": "speaker-cycler",
-  "title": "Independent SPEAKER cycler; climb only when it pays",
-  "status": "provisional",
-  "recordedAt": "2026-12-08T23:22:21.621Z",
-  "recordedBy": "Agent (provisional; team decision pending)",
+  "title": "Independent SPEAKER cycler with Coop/Amp switching & Stage climb",
+  "status": "selected",
+  "recordedAt": "2026-12-29T12:44:09.040Z",
+  "recordedBy": "2024 Strategy Subteam",
+  "actor": {
+    "kind": "students",
+    "who": "2024 Strategy Subteam"
+  },
+  "upstreamArchetypeApproval": {
+    "file": "archetype-approval.json",
+    "sha256": "a58cbe682dbbfb83776df61a79a199d14349049123e715e8d73edd44b1c017cc"
+  },
+  "fallbackRole": "ferry-feeder",
+  "patternNarrative": "Split-lane independent cyclers dominate the empirical meta by minimizing double-commits and corridor blocks while staying immune to pin-and-release defense.",
   "season": "2024",
-  "rationale": "In the meta matrix on the WING-ferry scenario (4 seeds, 85 matches), the split-lane and independent cyclers led (+21.1 and +18.1 mean margin; split-lane +6 head to head). Ferry feeding (-8.2), corridor denial (-13.8) and pin defense (-17.1) each cost more than they denied. An AMP-first alliance lost by 85 and 122 points in two probe seeds because AMPLIFICATION was never credited. A chain climb cost -2.4 margin against cycling to the end (12 paired seeds, 95% interval -4.0 to -0.8). Recorded by the agent to frame the concept study; the team has not chosen the role.",
+  "rationale": "In the checkpoint-gated CP3a meta matrix on regional-ferry.json (2 seeds, 45 matches), split-lane-offense (+14.00 mean margin, 8-0 W-L, nashWeight 0.9993) and baseline-cyclers (+9.75, 6-2 W-L) swept feeder-synergy (-4.19), pin-pressure (-6.56), and choke-control (-13.00, dominated). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.",
   "evidence": [
+    {
+      "file": "meta-matrix.json",
+      "sha256": "0fad3d19a562bab6d31f36751960483d1bd32f0bcfe9f36571ba1c10184ecbb6"
+    },
     {
       "file": "meta/meta-matrix.json",
       "sha256": "7016e70606680ec45600eb0acf78fa2f7a132060d1640d178c5146883ade8f07"
@@ -15,10 +29,6 @@
     {
       "file": "../experiments/endgame/results.json",
       "sha256": "6cc3d24a02e80329e02214fe751ccbbdb892f93b5774a46507dc9fbee4d22501"
-    },
-    {
-      "file": "evidence/proposal-amp-speaker-climb.txt",
-      "sha256": "9392b1828f348d86e97a24183507a53d942af2a772575e306e0b04491d9b89a8"
     },
     {
       "file": "evidence/amp-first-probe.json",
