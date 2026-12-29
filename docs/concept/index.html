@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#142f63">
   <link rel="icon" href="data:,">
-  <title>2024 CRESCENDO Conceptual Design Showcase · Agent FRC</title>
+  <title>Conceptual Design Showcase · Agent FRC</title>
   <style>/* Theme fonts embedded from Agent FRC. Latin subsets as distributed by Fontsource 5.2.5.
 
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
@@ -210,6 +210,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+a{color:var(--blue)}
 header.site-header{background:var(--navy);color:#ffffff;border-bottom:4px solid var(--orange)}
 .site-bar{max-width:78rem;margin:0 auto;padding:0 clamp(14px,3vw,40px);min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
 .site-brand{display:inline-flex;align-items:center;gap:.7rem;font:700 21px/1 var(--body);letter-spacing:-.03em;color:#ffffff}
@@ -261,6 +262,8 @@ h3{font-size:1.3rem}
 .opp-table th,.opp-table td{padding:6px 8px;border-bottom:1px solid #e4ecef;text-align:left;vertical-align:top}
 .opp-table th{background:#f0f5f8;font:700 .72rem var(--mono);text-transform:uppercase;color:var(--navy)}
 .opp-table td.n{text-align:right}
+.opp-table a{color:var(--blue);font-weight:700;text-decoration:none}
+.opp-table a:hover{text-decoration:underline}
 
 .cp-stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:1.1rem 0 1.5rem}
 .cp-step{display:flex;flex-direction:column;gap:6px;padding:11px 13px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink)}
@@ -455,21 +458,21 @@ a.cp-step:hover{border-color:var(--blue)}
   <header class="site-header">
     <div class="site-bar">
       <span class="site-brand"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent FRC</span>
-      <span class="site-context">Kickoff &amp; conceptual design · In progress</span>
+      <span class="site-context">Conceptual design · Selected concept showcase</span>
     </div>
   </header>
   <main>
-    <p class="eyebrow">stage-climb-ensemble-2024</p>
-    <h1>2024 CRESCENDO Conceptual Design Showcase</h1>
-    <p class="lead">Candidate pool under evaluation, linked directly to the consequential 3D matches and capability studies.</p>
-    <section class="status-banner" id="selection-status">
-          <div>
-            <span class="status-pill">CANDIDATE POOL · AWAITING TEAM SELECTION</span>
-            <p style="margin:.4rem 0 0">Observe each candidate in the local 3D match simulator below, then record the team's selection with <code>npm run concept:select</code>.</p>
-            
-          </div>
-          <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
-        </section>
+    <p class="eyebrow">ranking-2024</p>
+    <h1>Conceptual Design Showcase</h1>
+    <p class="lead">Selected conceptual design and candidate pool linked directly to the consequential 3D matches that decided the study.</p>
+    <section class="status-banner selected" id="selection-status">
+        <div>
+          <span class="status-pill">SELECTED FOR PRELIMINARY DESIGN</span>
+          <p style="margin:.4rem 0 0"><strong>Selected:</strong> under-stage-pivot</p>
+          
+        </div>
+        <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
+      </section>
     <div id="cp-workbench-bar" class="cp-wb-only" data-wb-only="true" hidden></div>
 <script>(function kickoffWorkbenchClientMain() {
   if (typeof window === 'undefined' || window.location.protocol === 'file:') return;
@@ -1513,7 +1516,7 @@ a.cp-step:hover{border-color:var(--blue)}
 <a class="cp-step" href="#cp3-role-candidates" data-checkpoint="cp3" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 3</span>
-        <span class="cp-hash">3a:0e76d5e6</span><span class="cp-hash">3b:64088951</span>
+        <span class="cp-hash">3a:0e76d5e6</span><span class="cp-hash">3b:7b6644fb</span>
       </div>
       <div class="cp-step-title">3. Meta, Role &amp; Candidate Pool</div>
       <div class="cp-step-meta">
@@ -1521,19 +1524,19 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       
     </a>
-<a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="next-up">
+<a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 4</span>
-        
+        <span class="cp-hash">20029de6</span>
       </div>
       <div class="cp-step-title">4. Tournament &amp; Selection</div>
       <div class="cp-step-meta">
-        <span class="cp-pill cp-pill--next">NEXT UP</span>
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
       </div>
       
     </a>
   </nav><!--/agent-frc:cp-stepper-->
-    <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a></nav>
+    <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a><a class="cta secondary" href="#match-reel">Saved Matches (5)</a></nav>
     <!--agent-frc:cp-sections--><section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
     <div class="cp-section-head">
       <div>
@@ -2212,11 +2215,11 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
-            <span class="cp-hash">sha256:64088951</span>
+            <span class="cp-hash">sha256:7b6644fb</span>
           </div>
         </div>
         
-        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 18d1e92a9a3e8de2bd193a49623382cdd374efeb) for CP4 comparative selection.</div>
+        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 4b41457e06850392f27f1fe10c00f76ce4ba7289) for CP4 comparative selection.</div>
         <div class="cp-pool-grid"><article class="cp-pool-card" data-checkpoint="cp3b" data-param="under-stage-pivot">
       <div class="cp-card-top">
         <div>
@@ -2661,43 +2664,19 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #1</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>49.3</dd></div>
-        <div><dt>Worst seed</dt><dd>49.3</dd></div>
+        <div><dt>Mean solo pts</dt><dd>51.3</dd></div>
+        <div><dt>Worst seed</dt><dd>51.3</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>3.0°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 32.8–61 · Act 50 (+3.1)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
-            <span class="opp-pill">Path PASS (1 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</p>
+            <span class="opp-pill">Exp 33.4–62 · Act 51 (+3.3)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (33/33)</span>
+            <span class="opp-pill">Path PASS (0 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 51.0 pts vs expected 47.7 [33.4, 62.0] (underpass-stage-blue 100% (33/33)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1"><strong>Watch 3D solo: #1 low-turret [solo] (seed 2, 50-0)</strong><small>Rank #1 (low-turret) median-margin trial on solo (seed 2, margin +50 pts).</small></a></li></ul>
-      </div>
-    </article>
-<article class="cand-card" data-solo-candidate="turret-wing">
-      <div class="cand-head">
-        <div>
-          <h3>Tall turret shooter, fires while moving</h3>
-          <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
-        </div>
-        <span class="rank-badge">SOLO #2</span>
-      </div>
-      <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>49</dd></div>
-        <div><dt>Worst seed</dt><dd>49</dd></div>
-        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
-        <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
-      </dl>
-      <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 29.6–57.6 · Act 49 (+5.4)</span>
-            <span class="opp-pill">perimeter-stage-blue 100% (25/25)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</p>
-      <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="reference">
@@ -2706,22 +2685,46 @@ a.cp-step:hover{border-color:var(--blue)}
           <h3>reference</h3>
           <p class="muted" style="margin:2px 0 0"><code>reference</code></p>
         </div>
-        <span class="rank-badge">SOLO #3</span>
+        <span class="rank-badge">SOLO #2</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>46.3</dd></div>
-        <div><dt>Worst seed</dt><dd>46.3</dd></div>
+        <div><dt>Mean solo pts</dt><dd>51.3</dd></div>
+        <div><dt>Worst seed</dt><dd>51.3</dd></div>
         <div><dt>Hopper</dt><dd>—</dd></div>
         <div><dt>Peak pitch</dt><dd>6.5°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 33.7–62.5 · Act 48 (-0.1)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</p>
+            <span class="opp-pill">Exp 34.2–63.6 · Act 51 (+2.1)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
+            <span class="opp-pill">Path PASS (1 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 51.0 pts vs expected 48.9 [34.2, 63.6] (underpass-stage-blue 100% (31/31)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-reference-s1&amp;bot=B1"><strong>Watch 3D solo: #3 reference [solo] (seed 1, 48-0)</strong><small>Rank #3 (reference) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
+      </div>
+    </article>
+<article class="cand-card" data-solo-candidate="turret-wing">
+      <div class="cand-head">
+        <div>
+          <h3>Tall turret shooter, fires while moving</h3>
+          <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
+        </div>
+        <span class="rank-badge">SOLO #3</span>
+      </div>
+      <dl class="metrics">
+        <div><dt>Mean solo pts</dt><dd>48.3</dd></div>
+        <div><dt>Worst seed</dt><dd>48.3</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
+      </dl>
+      <div class="opp-pills" style="margin-top:2px">
+            <span class="opp-pill">Exp 27.9–55.9 · Act 49 (+7.1)</span>
+            <span class="opp-pill">perimeter-stage-blue 100% (22/22)</span>
+            <span class="opp-pill">Path PASS (1 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 41.9 [27.9, 55.9] (perimeter-stage-blue 100% (22/22)).</p>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="under-stage-pivot">
@@ -2733,16 +2736,16 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #4</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>46.3</dd></div>
-        <div><dt>Worst seed</dt><dd>46.3</dd></div>
+        <div><dt>Mean solo pts</dt><dd>48</dd></div>
+        <div><dt>Worst seed</dt><dd>48</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 25.6–53.6 · Act 48 (+8.4)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</p>
+            <span class="opp-pill">Exp 28.1–56.1 · Act 48 (+5.9)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (34/34)</span>
+            <span class="opp-pill">Path PASS (2 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 42.1 [28.1, 56.1] (underpass-stage-blue 100% (34/34)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1"><strong>Watch 3D solo: #4 under-stage-pivot [solo] (seed 1, 48-0)</strong><small>Rank #4 (under-stage-pivot) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
@@ -2757,16 +2760,16 @@ a.cp-step:hover{border-color:var(--blue)}
         <span class="rank-badge">SOLO #5</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>43</dd></div>
-        <div><dt>Worst seed</dt><dd>43</dd></div>
+        <div><dt>Mean solo pts</dt><dd>45</dd></div>
+        <div><dt>Worst seed</dt><dd>45</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Peak pitch</dt><dd>4.5°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 27.7–55.7 · Act 43 (+1.3)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (28/28)</span>
+            <span class="opp-pill">Exp 30.3–58.3 · Act 46 (+1.7)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (29/29)</span>
             <span class="opp-pill">Path PASS (1 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</p>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 46.0 pts vs expected 44.3 [30.3, 58.3] (underpass-stage-blue 100% (29/29)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher [solo] (seed 2, 43-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +43 pts).</small></a></li></ul>
@@ -2785,72 +2788,72 @@ a.cp-step:hover{border-color:var(--blue)}
               <thead><tr><th>Candidate / Study</th><th>Expected (Range)</th><th>Actual 3D (Δ)</th><th>Breakdown</th><th>Lane &amp; Path QC</th><th>Verdict &amp; Explanation</th><th>Replay</th></tr></thead>
               <tbody><tr>
             <td><strong>reference</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">48.1 (33.7–62.5)</td>
-            <td class="n"><strong>48</strong> <small class="muted">(-0.1)</small></td>
-            <td>A:25 / T:23 / C:3</td>
-            <td>underpass-stage-blue 100% (32/32) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</small></td>
-            <td><a href="replays/index.html?run=solo-reference-s1&amp;bot=B1">Watch 3D</a></td>
+            <td class="n">48.9 (34.2–63.6)</td>
+            <td class="n"><strong>51</strong> <small class="muted">(+2.1)</small></td>
+            <td>A:30 / T:21 / C:3</td>
+            <td>underpass-stage-blue 100% (31/31) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 51.0 pts vs expected 48.9 [34.2, 63.6] (underpass-stage-blue 100% (31/31)).</small></td>
+            <td><a href="replays/index.html?run=solo-reference-solo-s3&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>under-stage-pivot</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">39.6 (25.6–53.6)</td>
-            <td class="n"><strong>48</strong> <small class="muted">(+8.4)</small></td>
+            <td class="n">42.1 (28.1–56.1)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+5.9)</small></td>
             <td>A:25 / T:23 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
+            <td>underpass-stage-blue 100% (34/34) · Path PASS (2 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 42.1 [28.1, 56.1] (underpass-stage-blue 100% (34/34)).</small></td>
+            <td><a href="replays/index.html?run=solo-under-stage-pivot-solo-s2&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>low-turret</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">46.9 (32.8–61)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(+3.1)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (32/32) · Path PASS (1 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</small></td>
-            <td><a href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
+            <td class="n">47.7 (33.4–62)</td>
+            <td class="n"><strong>51</strong> <small class="muted">(+3.3)</small></td>
+            <td>A:30 / T:21 / C:3</td>
+            <td>underpass-stage-blue 100% (33/33) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 51.0 pts vs expected 47.7 [33.4, 62.0] (underpass-stage-blue 100% (33/33)).</small></td>
+            <td><a href="replays/index.html?run=solo-low-turret-solo-s1&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>turret-wing</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">43.6 (29.6–57.6)</td>
-            <td class="n"><strong>49</strong> <small class="muted">(+5.4)</small></td>
+            <td class="n">41.9 (27.9–55.9)</td>
+            <td class="n"><strong>49</strong> <small class="muted">(+7.1)</small></td>
             <td>A:25 / T:24</td>
-            <td>perimeter-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</small></td>
-            <td><a href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
+            <td>perimeter-stage-blue 100% (22/22) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 41.9 [27.9, 55.9] (perimeter-stage-blue 100% (22/22)).</small></td>
+            <td><a href="replays/index.html?run=solo-turret-wing-solo-s1&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">41.7 (27.7–55.7)</td>
-            <td class="n"><strong>43</strong> <small class="muted">(+1.3)</small></td>
-            <td>A:20 / T:23 / C:3</td>
-            <td>underpass-stage-blue 100% (28/28) · Path PASS (1 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</small></td>
-            <td><a href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
+            <td class="n">44.3 (30.3–58.3)</td>
+            <td class="n"><strong>46</strong> <small class="muted">(+1.7)</small></td>
+            <td>A:25 / T:21 / C:3</td>
+            <td>underpass-stage-blue 100% (29/29) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 46.0 pts vs expected 44.3 [30.3, 58.3] (underpass-stage-blue 100% (29/29)).</small></td>
+            <td><a href="replays/index.html?run=solo-subwoofer-dasher-solo-s1&amp;bot=B1">Watch 3D</a></td>
           </tr></tbody>
             </table>
           </div>
         </div>
       </section>
     <h2>Candidate pool</h2>
-    <section class="candidate-grid" id="candidates" data-checkpoint="cp4"><article class="cand-card" data-candidate="under-stage-pivot">
+    <section class="candidate-grid" id="candidates" data-checkpoint="cp4"><article class="cand-card is-selected" data-candidate="under-stage-pivot" data-selected="true">
       <div class="cand-head">
         <div>
-          <h3>under-stage-pivot</h3>
+          <h3>Under-STAGE pivot shooter with climb</h3>
           <p class="muted" style="margin:2px 0 0"><code>under-stage-pivot</code></p>
         </div>
-        <span class="rank-badge">RANK #1</span>
+        <span class="selected-badge">SELECTED</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>10.4</dd></div>
-        <div><dt>Worst margin</dt><dd>-10</dd></div>
+        <div><dt>Mean margin</dt><dd>-4.8</dd></div>
+        <div><dt>Worst margin</dt><dd>-4.8</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
-        <p class="muted">No saved replays linked to this candidate yet.</p>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=under-stage-pivot-s1&amp;bot=B1"><strong>Watch: #5 under-stage-pivot (seed 1, 80-72)</strong><small>Rank #5 (under-stage-pivot) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 3).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-candidate="reference">
@@ -2859,78 +2862,78 @@ a.cp-step:hover{border-color:var(--blue)}
           <h3>reference</h3>
           <p class="muted" style="margin:2px 0 0"><code>reference</code> · median-cycler</p>
         </div>
-        <span class="rank-badge">RANK #2</span>
+        <span class="rank-badge">RANK #1</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>7.4</dd></div>
-        <div><dt>Worst margin</dt><dd>-8.3</dd></div>
+        <div><dt>Mean margin</dt><dd>8</dd></div>
+        <div><dt>Worst margin</dt><dd>8</dd></div>
         <div><dt>Hopper</dt><dd>—</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
-        <p class="muted">No saved replays linked to this candidate yet.</p>
-      </div>
-    </article>
-<article class="cand-card" data-candidate="turret-wing">
-      <div class="cand-head">
-        <div>
-          <h3>turret-wing</h3>
-          <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
-        </div>
-        <span class="rank-badge">RANK #3</span>
-      </div>
-      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
-      <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>6.7</dd></div>
-        <div><dt>Worst margin</dt><dd>-10</dd></div>
-        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
-        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
-      </dl>
-      <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
-        <p class="muted">No saved replays linked to this candidate yet.</p>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=reference-s4&amp;bot=B1"><strong>Watch: #1 reference (seed 4, 83-68)</strong><small>Rank #1 (reference) median-margin trial on regional (seed 4, margin +15 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-candidate="low-turret">
       <div class="cand-head">
         <div>
-          <h3>low-turret</h3>
+          <h3>Low turret shooter that fits under the STAGE and climbs</h3>
           <p class="muted" style="margin:2px 0 0"><code>low-turret</code></p>
         </div>
-        <span class="rank-badge">RANK #4</span>
+        <span class="rank-badge">RANK #2</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>2</dd></div>
-        <div><dt>Worst margin</dt><dd>-9.5</dd></div>
+        <div><dt>Mean margin</dt><dd>2.3</dd></div>
+        <div><dt>Worst margin</dt><dd>2.3</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
-        <p class="muted">No saved replays linked to this candidate yet.</p>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=low-turret-s2&amp;bot=B1"><strong>Watch: #2 low-turret (seed 2, 88-79)</strong><small>Rank #2 (low-turret) neighboring-seed trial on regional (seed 2, margin +9 pts; fallback after QC failure on median seed 1).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-candidate="subwoofer-dasher">
       <div class="cand-head">
         <div>
-          <h3>subwoofer-dasher</h3>
+          <h3>Light SUBWOOFER shooter with climb</h3>
           <p class="muted" style="margin:2px 0 0"><code>subwoofer-dasher</code></p>
         </div>
-        <span class="rank-badge">RANK #5</span>
+        <span class="rank-badge">RANK #3</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>-3.3</dd></div>
-        <div><dt>Worst margin</dt><dd>-19.8</dd></div>
+        <div><dt>Mean margin</dt><dd>-2.3</dd></div>
+        <div><dt>Worst margin</dt><dd>-2.3</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
-        <div><dt>Mass max</dt><dd>103.6 lb</dd></div>
+        <div><dt>Mass max</dt><dd>110.2 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
-        <p class="muted">No saved replays linked to this candidate yet.</p>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=subwoofer-dasher-s1&amp;bot=B1"><strong>Watch: #3 subwoofer-dasher (seed 1, 76-68)</strong><small>Rank #3 (subwoofer-dasher) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 2).</small></a></li></ul>
+      </div>
+    </article>
+<article class="cand-card" data-candidate="turret-wing">
+      <div class="cand-head">
+        <div>
+          <h3>Tall turret shooter, fires while moving</h3>
+          <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
+        </div>
+        <span class="rank-badge">RANK #4</span>
+      </div>
+      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
+      <dl class="metrics">
+        <div><dt>Mean margin</dt><dd>-3</dd></div>
+        <div><dt>Worst margin</dt><dd>-3</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
+      </dl>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=turret-wing-s1&amp;bot=B1"><strong>Watch: #4 turret-wing (seed 1, 74-76)</strong><small>Rank #4 (turret-wing) median-margin trial on regional (seed 1, margin -2 pts).</small></a></li></ul>
       </div>
     </article></section>
     <section id="scoring-opportunity-studies">
@@ -3310,6 +3313,32 @@ a.cp-step:hover{border-color:var(--blue)}
     </article></div>
       </section>
     <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/sweeps.html">sweeps</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/speaker-vs-amp-coop.html">speaker-vs-amp-coop</a><a class="cta secondary" href="studies/stage-climb-ensemble.html">stage-climb-ensemble</a><a class="cta secondary" href="studies/human-source-routes.html">human-source-routes</a></div></section>
+    <h2>Saved consequential matches (5)</h2>
+    <section class="reel" id="match-reel"><article class="reel-card">
+      <a href="replays/index.html?run=reference-s4">#1 reference (seed 4, 83-68)</a>
+      <span class="muted">Blue 83 – Red 68 · RP 3–2</span>
+      <p style="margin:0;font-size:.88rem">Rank #1 (reference) median-margin trial on regional (seed 4, margin +15 pts).</p>
+    </article>
+<article class="reel-card">
+      <a href="replays/index.html?run=low-turret-s2">#2 low-turret (seed 2, 88-79)</a>
+      <span class="muted">Blue 88 – Red 79 · RP 4–2</span>
+      <p style="margin:0;font-size:.88rem">Rank #2 (low-turret) neighboring-seed trial on regional (seed 2, margin +9 pts; fallback after QC failure on median seed 1).</p>
+    </article>
+<article class="reel-card">
+      <a href="replays/index.html?run=subwoofer-dasher-s1">#3 subwoofer-dasher (seed 1, 76-68)</a>
+      <span class="muted">Blue 76 – Red 68 · RP 4–1</span>
+      <p style="margin:0;font-size:.88rem">Rank #3 (subwoofer-dasher) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 2).</p>
+    </article>
+<article class="reel-card">
+      <a href="replays/index.html?run=turret-wing-s1">#4 turret-wing (seed 1, 74-76)</a>
+      <span class="muted">Blue 74 – Red 76 · RP 1–4</span>
+      <p style="margin:0;font-size:.88rem">Rank #4 (turret-wing) median-margin trial on regional (seed 1, margin -2 pts).</p>
+    </article>
+<article class="reel-card">
+      <a href="replays/index.html?run=under-stage-pivot-s1">#5 under-stage-pivot (seed 1, 80-72)</a>
+      <span class="muted">Blue 80 – Red 72 · RP 4–2</span>
+      <p style="margin:0;font-size:.88rem">Rank #5 (under-stage-pivot) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 3).</p>
+    </article></section>
   </main>
 </body>
 </html>

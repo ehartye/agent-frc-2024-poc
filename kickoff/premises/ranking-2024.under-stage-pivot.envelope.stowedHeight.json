@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.under-stage-pivot.envelope.stowedHeight",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope stowed height 0.6 m (600 mm), labelled assumed: Stowed under the STAGE with 0.11 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom).",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      600
+    ]
+  },
+  "observes": "envelope.stowedHeightMm",
+  "betterDirection": "lower",
+  "base": 600,
+  "authored": {
+    "value": 0.6,
+    "unit": "m"
+  }
+}

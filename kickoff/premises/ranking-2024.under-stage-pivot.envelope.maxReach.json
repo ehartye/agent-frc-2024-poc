@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.under-stage-pivot.envelope.maxReach",
+  "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max horizontal reach 0.2 m (200 mm), labelled assumed: Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      200
+    ]
+  },
+  "observes": "envelope.maxReachMm",
+  "betterDirection": "lower",
+  "base": 200,
+  "authored": {
+    "value": 0.2,
+    "unit": "m"
+  }
+}

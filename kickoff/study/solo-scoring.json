@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "physics3d",
-  "kernelRevision": "9cf882b85a3567398cd1c0418b538ad2270ea6bf",
+  "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
   "id": "solo-scoring-2024",
   "seeds": [
     1,
