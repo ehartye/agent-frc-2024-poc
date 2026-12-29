@@ -261,28 +261,1276 @@ h3{font-size:1.3rem}
 .opp-table th,.opp-table td{padding:6px 8px;border-bottom:1px solid #e4ecef;text-align:left;vertical-align:top}
 .opp-table th{background:#f0f5f8;font:700 .72rem var(--mono);text-transform:uppercase;color:var(--navy)}
 .opp-table td.n{text-align:right}
+
+.cp-stepper{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:1.1rem 0 1.5rem}
+.cp-step{display:flex;flex-direction:column;gap:6px;padding:11px 13px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink)}
+a.cp-step:hover{border-color:var(--blue)}
+.cp-step[data-status="approved"]{border-top-color:var(--good)}
+.cp-step[data-status="exploratory"]{border-top-color:#c96d27}
+.cp-step[data-status="stale"]{border-top-color:#b3261e;background:#fff7f6}
+.cp-step[data-status="next-up"]{border-top-color:var(--orange);background:#fffdf9;box-shadow:0 3px 10px rgba(20,47,99,.07)}
+.cp-step[data-status="upcoming"]{border-top-color:#cad6dc;opacity:.68}
+.cp-step-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cp-step-num{font:700 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cp-step-title{font:700 1.02rem var(--display);color:var(--navy);line-height:1.15}
+.cp-step-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}
+.cp-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font:700 .71rem var(--mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid transparent}
+.cp-pill--approved{background:var(--good-bg);color:var(--good);border-color:#96ccb4}
+.cp-pill--exploratory{background:#fae3ce;color:#8a4018;border-color:#d79b68}
+.cp-pill--stale{background:#fbe1dc;color:#932917;border-color:#d98b7c}
+.cp-pill--next{background:#fff0e0;color:#8a4018;border-color:#e8a870}
+.cp-pill--upcoming{background:#edf2f5;color:var(--muted);border-color:#d0dce2}
+.cp-pill--tweak{background:#eaf2fb;color:var(--blue);border-color:#9fc0e6}
+.cp-supply-box{background:#f3f7fa;border:1px solid #cddbe3;border-left:4px solid var(--blue);padding:11px 14px;border-radius:4px;margin:.7rem 0 1.2rem}
+.cp-supply-box h3{font-size:1.02rem;margin:0 0 6px}
+.cp-supply-list{margin:0;padding-left:1.15rem;display:grid;gap:4px;font-size:.88rem}
+.cp-group-head{margin:1.35rem 0 .6rem;font-size:1.22rem;color:var(--navy);border-bottom:1px solid #dbe5ea;padding-bottom:4px}
+.cp-route-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border-radius:3px;background:#eef5fc;color:var(--navy);font:600 .78rem var(--mono);border:1px solid #c9ddf2}
+.cp-design-q{margin:0;padding:7px 10px;background:#f7fafc;border-left:3px solid var(--blue);font-size:.85rem;color:var(--ink)}
+.cp-anim-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.cp-replay-modal{width:min(95vw,1560px);height:88vh;max-width:95vw;max-height:90vh;margin:auto;padding:0;border:2px solid var(--navy);border-radius:6px;background:#0e1b2d;color:#ffffff;box-shadow:0 24px 64px rgba(10,22,40,.5);overflow:hidden}
+.cp-replay-modal::backdrop{background:rgba(12,24,44,.7);backdrop-filter:blur(2px)}
+.cp-replay-modal-shell{display:flex;flex-direction:column;width:100%;height:100%}
+.cp-replay-modal-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--navy);border-bottom:3px solid var(--orange);color:#ffffff;flex:0 0 auto}
+.cp-replay-modal-title{font:700 1.1rem var(--display);letter-spacing:.01em;color:#ffffff;margin:0}
+.cp-replay-modal-actions{display:flex;align-items:center;gap:8px}
+.cp-replay-modal-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:4px;font:700 .82rem var(--body);cursor:pointer;text-decoration:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#ffffff}
+.cp-replay-modal-btn.close{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.cp-replay-modal-stage{flex:1 1 auto;width:100%;min-height:0;background:#0e1b2d;position:relative;display:flex;flex-direction:column}
+.cp-replay-modal-iframe{width:100%;height:100%;border:0;display:block}
+.cp-sketch-canvas{flex:1 1 auto;width:100%;min-height:0;display:block;cursor:grab;background:radial-gradient(circle at 50% 40%,#172a46 0%,#0c1728 100%)}
+.cp-sketch-canvas:active{cursor:grabbing}
+.cp-sketch-footer{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 16px;background:#10223b;border-top:1px solid rgba(255,255,255,.14);color:#e5eef7;font-size:.86rem}
+.cp-sketch-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cp-sketch-step{padding:3px 9px;border-radius:3px;font:600 .76rem var(--mono);background:rgba(255,255,255,.08);color:#a9bfd6;border:1px solid transparent}
+.cp-sketch-step.active{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.cp-sketch-scrub{display:flex;align-items:center;gap:10px;min-width:210px}
+.cp-sketch-scrub input[type="range"]{width:160px;accent-color:var(--orange)}
+.cp-sketch-tag{display:inline-block;padding:2px 7px;border-radius:3px;font:600 .7rem var(--mono);background:rgba(255,178,130,.18);color:var(--orange);border:1px solid rgba(255,178,130,.45);letter-spacing:.04em}
+.cp-hash{font:500 .72rem var(--mono);color:var(--muted);background:#f0f5f8;padding:1px 5px;border-radius:3px}
+.cp-section{margin:1.8rem 0 2.2rem;padding-top:1.2rem;border-top:2px solid #dbe5ea}
+.cp-section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px;margin-bottom:.8rem}
+.cp-section-head h2{margin:0}
+.cp-rationale{background:#f1f6f9;border-left:4px solid var(--navy);padding:10px 14px;margin:.6rem 0 1rem;font-size:.94rem}
+.cp-rationale strong{color:var(--navy)}
+.cp-stale-alert{background:#fbe1dc;border-left:4px solid #b3261e;color:#7a1f12;padding:9px 13px;margin:.6rem 0 1rem;font-size:.9rem}
+.cp-strip{display:flex;flex-wrap:wrap;gap:8px 16px;padding:9px 13px;background:var(--card);border:1px solid var(--line);border-radius:4px;margin:.6rem 0 1rem;font:500 .84rem var(--mono);color:var(--ink)}
+.cp-strip span{display:inline-flex;gap:5px;align-items:baseline}
+.cp-strip b{color:var(--navy);font-weight:700}
+.cp-motion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.cp-motion-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:13px 15px;display:flex;flex-direction:column;gap:8px}
+.cp-motion-card[data-disposition="analyze"]{border-top-color:var(--good)}
+.cp-motion-card[data-disposition="defer"]{border-top-color:#c96d27}
+.cp-motion-card[data-disposition="exclude"]{border-top-color:#8a99a8;opacity:.82}
+.cp-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cp-tags{display:flex;flex-wrap:wrap;gap:5px}
+.cp-tag{display:inline-block;padding:2px 6px;border-radius:3px;font:600 .71rem var(--mono);background:#edf3f7;color:var(--navy);border:1px solid #d0dde4}
+.cp-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px 10px;padding:7px 0;border-top:1px solid #e4ecef;border-bottom:1px solid #e4ecef;font-variant-numeric:tabular-nums}
+.cp-kv div{display:flex;flex-direction:column}
+.cp-kv dt{font:600 .66rem var(--mono);color:var(--muted);text-transform:uppercase}
+.cp-kv dd{margin:2px 0 0;font:700 .92rem var(--mono);color:var(--ink)}
+.cp-study-block{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:15px 16px;margin-bottom:16px}
+.cp-curve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin:.8rem 0}
+.cp-curve-card{background:#fbfdfd;border:1px solid #d5e2e7;border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.cp-curve-svg{width:100%;height:auto;display:block;overflow:visible}
+.cp-curve-caption{display:flex;flex-wrap:wrap;gap:6px 12px;font:500 .76rem var(--mono);color:var(--muted)}
+.cp-curve-caption strong{color:var(--ink)}
+.cp-dr-list{margin:.5rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+.cp-combo-block{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--orange);padding:15px 16px;margin:1.2rem 0 1.4rem}
+.cp-combo-scroll{overflow-x:auto;margin-top:.65rem}
+.cp-combo-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.cp-combo-table th,.cp-combo-table td{padding:9px 10px;border-bottom:1px solid #e4ecef;text-align:left;vertical-align:top}
+.cp-combo-table th{background:#edf3f7;font:700 .72rem var(--mono);text-transform:uppercase;color:var(--navy)}
+.cp-combo-table td.n,.cp-combo-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp-sched-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.cp-sched-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:3px;font:500 .71rem var(--mono);background:#f3f7fa;border:1px solid #d0dde4;color:var(--ink)}
+.cp-sched-chip b{color:var(--navy)}
+.cp-tbar{display:flex;width:100%;min-width:150px;height:12px;border-radius:3px;overflow:hidden;background:#e4ecef;margin-bottom:4px}
+.cp-tbar-seg{display:block;height:100%}
+.cp-tbar-seg--travel{background:#194fb0}
+.cp-tbar-seg--acquire{background:#0f766e}
+.cp-tbar-seg--deliver{background:#d97706}
+.cp-tbar-seg--wait{background:#b91c1c}
+.cp-tbar-seg--endgame{background:#6d28d9}
+.cp-tbar-seg--idle{background:#94a3b8}
+.cp-tbar-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:.45rem;font:500 .72rem var(--mono);color:var(--muted)}
+.cp-tbar-legend span{display:inline-flex;align-items:center;gap:5px}
+.cp-tbar-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.cp-archetype-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:.8rem}
+.cp-archetype-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:14px 15px;display:flex;flex-direction:column;gap:9px}
+.cp-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin:.8rem 0 1.2rem}
+.cp-meta-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:13px 15px}
+.cp-role-card{background:#eef7f2;border:1px solid #96ccb4;border-left:5px solid var(--good);padding:14px 16px;margin:1rem 0 1.3rem}
+.cp-role-card.exploratory{background:#fdf3e9;border-color:#d79b68;border-left-color:#c96d27}
+.cp-role-card.stale{background:#fff5f4;border-color:#d98b7c;border-left-color:#b3261e}
+.cp-pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px;margin-top:.8rem}
+.cp-pool-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:14px 15px;display:flex;flex-direction:column;gap:9px}
+.cp-tradeoffs{display:grid;grid-template-columns:1fr;gap:7px;margin-top:2px}
+.cp-tradeoff{padding:7px 10px;border-radius:4px;font-size:.88rem;line-height:1.4}
+.cp-tradeoff--bets{background:#eef7f2;border-left:3px solid var(--good)}
+.cp-tradeoff--gives{background:#fdf3e9;border-left:3px solid #c96d27}
+.cp-tradeoff b{display:block;font:700 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.cp-tradeoff--bets b{color:var(--good)}
+.cp-tradeoff--gives b{color:#8a4018}
 </style>
 </head>
 <body>
   <header class="site-header">
     <div class="site-bar">
       <span class="site-brand"><span class="site-mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent FRC</span>
-      <span class="site-context">Conceptual design · Candidate showcase</span>
+      <span class="site-context">Kickoff &amp; conceptual design · In progress</span>
     </div>
   </header>
   <main>
     <p class="eyebrow">stage-climb-ensemble-2024</p>
     <h1>2024 CRESCENDO Conceptual Design Showcase</h1>
-    <p class="lead">Top conceptual design candidates linked directly to the consequential 3D matches that determine the candidate pool.</p>
+    <p class="lead">Candidate pool under evaluation, linked directly to the consequential 3D matches and capability studies.</p>
     <section class="status-banner" id="selection-status">
+          <div>
+            <span class="status-pill">CANDIDATE POOL · AWAITING TEAM SELECTION</span>
+            <p style="margin:.4rem 0 0">Observe each candidate in the local 3D match simulator below, then record the team's selection with <code>npm run concept:select</code>.</p>
+            
+          </div>
+          <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
+        </section>
+    <nav class="cp-stepper" aria-label="Kickoff checkpoint progress" data-checkpoint-stepper="true">
+    <a class="cp-step" href="#cp1-motions" data-checkpoint="cp1" data-status="approved">
+      <div class="cp-step-head">
+        <span class="cp-step-num">Checkpoint 1</span>
+        <span class="cp-hash">91543a4d</span>
+      </div>
+      <div class="cp-step-title">1. Robot Motions &amp; Scope</div>
+      <div class="cp-step-meta">
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+      </div>
+      
+    </a>
+<a class="cp-step" href="#cp2-archetypes" data-checkpoint="cp2" data-status="approved">
+      <div class="cp-step-head">
+        <span class="cp-step-num">Checkpoint 2</span>
+        <span class="cp-hash">a58cbe68</span>
+      </div>
+      <div class="cp-step-title">2. Motion Curves &amp; Archetypes</div>
+      <div class="cp-step-meta">
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+      </div>
+      
+    </a>
+<a class="cp-step" href="#cp3-role-candidates" data-checkpoint="cp3" data-status="approved">
+      <div class="cp-step-head">
+        <span class="cp-step-num">Checkpoint 3</span>
+        <span class="cp-hash">3a:0e76d5e6</span><span class="cp-hash">3b:64088951</span>
+      </div>
+      <div class="cp-step-title">3. Meta, Role &amp; Candidate Pool</div>
+      <div class="cp-step-meta">
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+      </div>
+      
+    </a>
+<a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="next-up">
+      <div class="cp-step-head">
+        <span class="cp-step-num">Checkpoint 4</span>
+        
+      </div>
+      <div class="cp-step-title">4. Tournament &amp; Selection</div>
+      <div class="cp-step-meta">
+        <span class="cp-pill cp-pill--next">NEXT UP</span>
+      </div>
+      
+    </a>
+  </nav>
+    <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a></nav>
+    <section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
+    <div class="cp-section-head">
+      <div>
+        <p class="eyebrow">Checkpoint 1 · Candidate Robot Motions &amp; Scope</p>
+        <h2>1. Candidate Robot Motions &amp; Route Regimes (8)</h2>
+      </div>
+      <div class="cp-tags" style="align-items:center">
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+        <span class="cp-hash">sha256:91543a4d</span>
+        <a class="cta secondary" href="replays/index.html">Open 3D Field Explorer</a>
+      </div>
+    </div>
+    
+    
+    <div class="cp-rationale"><strong>Team scope rationale:</strong> Focus Tier-1 kinematic sensitivity sweeps on the three core robot-driven CRESCENDO circuits (SOURCE-&gt;SPEAKER, SOURCE-&gt;AMP, and STAGE ONSTAGE climb), deferring TRAP placement, HARMONY coordination, Human Player HIGH NOTE spotlighting, PARK fallback, and trivial AUTO LEAVE.</div>
+    <div class="cp-strip"><span><b>Clock:</b> Auto 15s · Teleop 135s · Endgame 20s</span><span><b>Max mass:</b> 56.9 kg</span><span><b>Perimeter:</b> 3.05 m</span><span><b>Max height:</b> 1.22 m</span><span><b>Pieces:</b> HIGH NOTE, NOTE</span></div>
+    <aside class="cp-supply-box">
+        <h3>Field Supply &amp; Human Feed Context (Not Robot Mechanisms)</h3>
+        <ul class="cp-supply-list">
+          <li><strong>Human Player: SOURCE AREA -&gt; FIELD:</strong> NOTE introduced to the FIELD through the SOURCE</li>
+<li><strong>Human Player: ALLIANCE AREA -&gt; FIELD:</strong> HIGH NOTE entered on to the FIELD from in front of the COACH LINE</li>
+        </ul>
+      </aside>
+    <h3 class="cp-group-head">Scoring &amp; Piece-Handling Motions (4)</h3><div class="cp-motion-grid"><article class="cp-motion-card" data-checkpoint="cp1" data-param="score-amp-note-source-area" data-disposition="analyze">
+      <div class="cp-card-top">
         <div>
-          <span class="status-pill">CANDIDATE POOL · AWAITING TEAM SELECTION</span>
-          <p style="margin:.4rem 0 0">Observe each candidate in the local 3D match simulator below, then record the team's selection with <code>npm run concept:select</code>.</p>
-          
+          <h3>AMP NOTE (SOURCE AREA &lt;-&gt; AMP)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-amp-note-source-area</code> · auto+teleop</p>
         </div>
-        <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
-      </section>
-    <nav class="cta-row" aria-label="Showcase sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a></nav>
+        <span class="cp-pill cp-pill--approved">ANALYZE</span>
+      </div>
+      <div class="cp-route-bar"><span>SOURCE AREA</span><span>↔</span><span>AMP</span><span title="Closed-loop circuit">↻</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Closed-loop open-floor circuit: collect NOTE at SOURCE AREA, drive unobstructed to AMP, deliver, and return to SOURCE AREA (31.8 m round trip).</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> On this unobstructed 31.8 m SOURCE AREA &lt;-&gt; AMP loop, where do intake cadence, onboard capacity, and scoring speed hit diminishing returns?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Auto: 2 pts · Teleop: 1 pt</dd></div>
+        <div><dt>RP</dt><dd>+1 RP via MELODY (threshold 18)</dd></div>
+        <div><dt>Clearance</dt><dd>0.46 m</dd></div>
+        <div><dt>Circuit loop</dt><dd>31.8 m</dd></div>
+        <div><dt>Est. cycle</dt><dd>8.5–14.9 s</dd></div>
+      </dl>
+      
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-score-amp-note-source-area&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="AMP NOTE (SOURCE AREA &lt;-&gt; AMP)">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.amp-note-auto</span><span class="cp-tag">ach.amp-note</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.1</span><span class="cp-tag">Table 6-2</span><span class="cp-tag">award.amp-note-teleop</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> Enables Coopertition (lowers MELODY RP threshold from 18 to 15) and unlocks 10-second 5-pt Amplified SPEAKER windows. Swept on the native SOURCE AREA &lt;-&gt; AMP loop to bound top speed and intake cadence.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="score-speaker-note-source-area" data-disposition="analyze">
+      <div class="cp-card-top">
+        <div>
+          <h3>SPEAKER NOTE (SOURCE AREA &lt;-&gt; SPEAKER)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-speaker-note-source-area</code> · auto+teleop</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">ANALYZE</span>
+      </div>
+      <div class="cp-route-bar"><span>SOURCE AREA</span><span>↔</span><span>SPEAKER</span><span title="Closed-loop circuit">↻</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Closed-loop open-floor circuit: collect NOTE at SOURCE AREA, drive unobstructed to SPEAKER, deliver, and return to SOURCE AREA (32.4 m round trip).</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> On this unobstructed 32.4 m SOURCE AREA &lt;-&gt; SPEAKER loop, where do intake cadence, onboard capacity, and scoring speed hit diminishing returns?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Auto: 5 pts · Teleop: 2–5 pts</dd></div>
+        <div><dt>RP</dt><dd>+1 RP via MELODY (threshold 18)</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        <div><dt>Circuit loop</dt><dd>32.4 m</dd></div>
+        <div><dt>Est. cycle</dt><dd>8.6–15.2 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> not AMPLIFIED</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-score-speaker-note-source-area&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="SPEAKER NOTE (SOURCE AREA &lt;-&gt; SPEAKER)">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.speaker-note-auto</span><span class="cp-tag">ach.speaker-note</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.1</span><span class="cp-tag">Table 6-2</span><span class="cp-tag">award.speaker-note-teleop</span><span class="cp-tag">award.speaker-note-amplified</span><span class="cp-tag">ach.speaker-note-amplified</span><span class="cp-tag">6.5.3</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> Primary high-value scoring circuit (5 pts Auto, 2 pts Teleop, 5 pts Amplified; drives MELODY RP). Swept on the native regional SOURCE AREA &lt;-&gt; SPEAKER loop for speed, shot accuracy, and cycle cadence knees.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="score-note-in-trap-source-area" data-disposition="defer">
+      <div class="cp-card-top">
+        <div>
+          <h3>NOTE in TRAP (SOURCE AREA &lt;-&gt; TRAP)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-note-in-trap-source-area</code> · teleop</p>
+        </div>
+        <span class="cp-pill cp-pill--exploratory">DEFER</span>
+      </div>
+      <div class="cp-route-bar"><span>SOURCE AREA</span><span>↔</span><span>TRAP</span><span title="Closed-loop circuit">↻</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Closed-loop open-floor circuit: collect NOTE at SOURCE AREA, drive unobstructed to TRAP, deliver, and return to SOURCE AREA (20.6 m round trip).</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> On this unobstructed 20.6 m SOURCE AREA &lt;-&gt; TRAP loop, where do intake cadence, onboard capacity, and scoring speed hit diminishing returns?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Teleop: 5 pts</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        <div><dt>Circuit loop</dt><dd>20.6 m</dd></div>
+        <div><dt>Est. cycle</dt><dd>5.8–10.4 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> max. 1/TRAP</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-score-note-in-trap-source-area&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="NOTE in TRAP (SOURCE AREA &lt;-&gt; TRAP)">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.note-in-trap</span><span class="cp-tag">ach.note-in-trap</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.1</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> High mechanism complexity for at most 1-3 endgame-only attempts (5 pts each). Deferred from baseline sweeps; tracked as an optional differentiator on stage-trap-climber and evaluated in stage-climb-ensemble.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="score-onstage-spotlit-alliance-area" data-disposition="defer">
+      <div class="cp-card-top">
+        <div>
+          <h3>ONSTAGE (SPOTLIT) (ALLIANCE AREA &lt;-&gt; STAGE)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-onstage-spotlit-alliance-area</code> · teleop</p>
+        </div>
+        <span class="cp-pill cp-pill--exploratory">DEFER</span>
+      </div>
+      <div class="cp-route-bar"><span>ALLIANCE AREA</span><span>↔</span><span>STAGE</span><span title="Closed-loop circuit">↻</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Closed-loop open-floor circuit: collect HIGH NOTE at ALLIANCE AREA, drive unobstructed to STAGE, deliver, and return to ALLIANCE AREA (8.2 m round trip).</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> On this unobstructed 8.2 m ALLIANCE AREA &lt;-&gt; STAGE loop, where do intake cadence, onboard capacity, and scoring speed hit diminishing returns?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Teleop: 4 pts</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        <div><dt>Circuit loop</dt><dd>8.2 m</dd></div>
+        <div><dt>Est. cycle</dt><dd>2.9–5.5 s</dd></div>
+      </dl>
+      
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-score-onstage-spotlit-alliance-area&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="ONSTAGE (SPOTLIT) (ALLIANCE AREA &lt;-&gt; STAGE)">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.onstage-spotlit</span><span class="cp-tag">ach.onstage-spotlit</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.4</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> Depends on a Human Player throwing a HIGH NOTE onto the microphone (+1 pt bonus). Outside robot mechanism sizing scope.</p>
+      
+    </article></div>
+<h3 class="cp-group-head">Endgame &amp; Climb Motions (4)</h3><div class="cp-motion-grid"><article class="cp-motion-card" data-checkpoint="cp1" data-param="endgame-onstage-not-spotlit" data-disposition="analyze">
+      <div class="cp-card-top">
+        <div>
+          <h3>ONSTAGE (not SPOTLIT)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>endgame-onstage-not-spotlit</code> · endgame</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">ANALYZE</span>
+      </div>
+      <div class="cp-route-bar"><span>Field play -&gt; Climb approach</span><span>→</span><span>ONSTAGE (ONSTAGE (not SPOTLIT))</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Break off from piece cycling, align on ONSTAGE, and complete &#39;ONSTAGE (not SPOTLIT)&#39; (Endgame: 3 pts). Window: Final 20.0s window.</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> How many seconds of piece scoring can we trade for this climb, and how much mass and height budget does the mechanism take?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Endgame: 3 pts</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        
+        <div><dt>Est. cycle</dt><dd>2–8 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> Final 20.0s window</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-endgame-onstage-not-spotlit&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="ONSTAGE (not SPOTLIT)">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.onstage</span><span class="cp-tag">ach.onstage-not-spotlit</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.2</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> Primary robot Endgame scoring circuit (3 pts ONSTAGE, drives ENSEMBLE RP). Swept for climb time and drivetrain cycle tradeoffs against continuous Teleop SPEAKER cycling.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="endgame-harmony" data-disposition="defer">
+      <div class="cp-card-top">
+        <div>
+          <h3>HARMONY</h3>
+          <p class="muted" style="margin:2px 0 0"><code>endgame-harmony</code> · endgame</p>
+        </div>
+        <span class="cp-pill cp-pill--exploratory">DEFER</span>
+      </div>
+      <div class="cp-route-bar"><span>Field play -&gt; Climb approach</span><span>→</span><span>HARMONY (HARMONY)</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Break off from piece cycling, align on HARMONY, and complete &#39;HARMONY&#39; (Endgame: 2 pts). Window: Final 20.0s window.</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> How many seconds of piece scoring can we trade for this climb, and how much mass and height budget does the mechanism take?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Endgame: 2 pts</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        
+        <div><dt>Est. cycle</dt><dd>2–8 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> Final 20.0s window</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-endgame-harmony&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="HARMONY">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.harmony</span><span class="cp-tag">ach.harmony</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.2</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> Multi-robot shared-chain bonus (+2 pts) requiring partner coordination on the same chain. Deferred until single-robot ONSTAGE baseline is locked.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="endgame-leave" data-disposition="defer">
+      <div class="cp-card-top">
+        <div>
+          <h3>LEAVE</h3>
+          <p class="muted" style="margin:2px 0 0"><code>endgame-leave</code> · auto</p>
+        </div>
+        <span class="cp-pill cp-pill--exploratory">DEFER</span>
+      </div>
+      <div class="cp-route-bar"><span>Field play -&gt; Climb approach</span><span>→</span><span>ROBOT STARTING ZONE (LEAVE)</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Break off from piece cycling, align on ROBOT STARTING ZONE, and complete &#39;LEAVE&#39; (Auto: 2 pts). Window: During auto phase.</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> How many seconds of piece scoring can we trade for this climb, and how much mass and height budget does the mechanism take?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Auto: 2 pts</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        
+        <div><dt>Est. cycle</dt><dd>2–8 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> During auto phase</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-endgame-leave&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="LEAVE">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.leave</span><span class="cp-tag">ach.leave</span><span class="cp-tag">6.5.2</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> 2 pt autonomous exit across the starting line. Satisfied incidentally by every mobile cycler auto routine.</p>
+      
+    </article>
+<article class="cp-motion-card" data-checkpoint="cp1" data-param="endgame-park" data-disposition="defer">
+      <div class="cp-card-top">
+        <div>
+          <h3>PARK</h3>
+          <p class="muted" style="margin:2px 0 0"><code>endgame-park</code> · endgame</p>
+        </div>
+        <span class="cp-pill cp-pill--exploratory">DEFER</span>
+      </div>
+      <div class="cp-route-bar"><span>Field play -&gt; Climb approach</span><span>→</span><span>STAGE ZONE (PARK)</span></div>
+      <p style="margin:0;font-size:.93rem;line-height:1.48">Break off from piece cycling, align on STAGE ZONE, and complete &#39;PARK&#39; (Endgame: 1 pt). Window: Final 20.0s window.</p>
+      <p class="cp-design-q"><strong>CP2 study question:</strong> How many seconds of piece scoring can we trade for this climb, and how much mass and height budget does the mechanism take?</p>
+      <dl class="cp-kv">
+        <div><dt>Points</dt><dd>Endgame: 1 pt</dd></div>
+        <div><dt>RP</dt><dd>—</dd></div>
+        <div><dt>Clearance</dt><dd>—</dd></div>
+        
+        <div><dt>Est. cycle</dt><dd>2–8 s</dd></div>
+      </dl>
+      <p class="muted" style="margin:0;font-size:.82rem"><strong>Window / rule note:</strong> Final 20.0s window</p>
+      <div class="cp-anim-actions">
+        <a class="cta cp-watch-btn" href="replays/index.html?run=cp1-endgame-park&amp;bot=ROUGH-BOT&amp;sketch=1" data-motion-title="PARK">▶ Watch Rough-Cut 3D Motion</a>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">award.park</span><span class="cp-tag">ach.park</span><span class="cp-tag">6.5</span><span class="cp-tag">6.5.2</span><span class="cp-tag">Table 6-2</span></div>
+      <p style="margin:0;font-size:.86rem"><strong>Team decision:</strong> 1 pt fallback when a robot cannot climb a STAGE chain. Covered by every mobile drivetrain without dedicated hardware.</p>
+      
+    </article></div>
+  </section>
+<section class="cp-section" id="cp2-archetypes" data-checkpoint="cp2">
+    <div class="cp-section-head">
+      <div>
+        <p class="eyebrow">Checkpoint 2 · Motion Sensitivity &amp; Archetype Cards</p>
+        <h2>2. Motion Curves &amp; Archetypes</h2>
+      </div>
+      <div class="cp-tags" style="align-items:center">
+        <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+        <span class="cp-hash">sha256:a58cbe68</span>
+      </div>
+    </div>
+    
+    <div class="cp-rationale"><strong>Archetype approval rationale:</strong> Calibrate five CRESCENDO robot archetypes against verified CP2 diminishing-returns knees (3.2 m/s speed plateau, 0.75 moving-shot accuracy knee, 0.6 s intake knee, 14 s climb-time knee) and 5 whole-match 1-robot routine combinations to seed the CP3a empirical alliance matrix.</div>
+    <article class="cp-study-block" data-checkpoint="cp2" data-param="score-speaker-note-source-area">
+      <div class="cp-card-top">
+        <div>
+          <h3>SPEAKER NOTE (SOURCE AREA &lt;-&gt; SPEAKER)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-speaker-note-source-area</code></p>
+        </div>
+        <a class="cta secondary" href="replays/index.html?run=cp1-score-speaker-note-source-area">Watch Motion Replay</a>
+      </div>
+      <p style="margin:.5rem 0 .7rem">Across the solo SOURCE AREA &lt;-&gt; SPEAKER loop, top speed reaches its diminishing-returns knee at 3.2 m/s (42.5 -&gt; 44.5 pts, flat through 5.5 m/s) because accel-limited segments and turn transitions dominate travel time. Moving-shot accuracy is the steepest lever: climbing from 0.60 (38.5 pts) to the 0.75 knee (44.5 pts) adds +6 pts, and reaching 0.92 adds another +4 pts (48.5 pts).</p>
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:drive.topSpeed" data-param="/drive/topSpeed/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Loop Top Speed</strong>
+      <code class="cp-hash">/drive/topSpeed/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SPEAKER Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
+      <title>SPEAKER Loop Top Speed</title>
+      <desc>SPEAKER Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">42</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">44</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">46</text>
+      <polygon points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3 420.0,65.3 333.2,65.3 234.0,65.3 134.8,65.3 48.0,135.8" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="135.8" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>2.5 m/s: 42.5 pts</title></circle><circle cx="134.8" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>3.2 m/s: 44.5 pts</title></circle><circle cx="234.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4 m/s: 44.5 pts</title></circle><circle cx="333.2" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4.8 m/s: 44.5 pts</title></circle><circle cx="420.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>5.5 m/s: 44.5 pts</title></circle>
+      
+      <line x1="134.8" y1="30" x2="134.8" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="134.8" cy="65.3" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="82.6" y="5" width="104.4" height="19" rx="3" fill="#142f63" />
+      <text x="134.8" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 3.2 m/s</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">2.5</text><text x="134.8" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">3.2</text><text x="234.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4</text><text x="333.2" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4.8</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">5.5</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">SPEAKER Loop Top Speed (m/s)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+2 pts to knee</strong></span>
+      <span>Marginal: <strong>+0 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
+    </figcaption>
+  </figure>
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:movingAccuracy" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Moving Shot Accuracy</strong>
+      <code class="cp-hash">/outputs/0/ranged/firesWhileMoving/successFraction/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SPEAKER Moving Shot Accuracy. Knee at 0.75 1. +4 pts beyond knee. Bottleneck at knee: travelLoadedS (42%)">
+      <title>SPEAKER Moving Shot Accuracy</title>
+      <desc>SPEAKER Moving Shot Accuracy. Knee at 0.75 1. +4 pts beyond knee. Bottleneck at knee: travelLoadedS (42%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">37</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">44</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">50</text>
+      <polygon points="48.0,155.6 198.8,89.5 299.4,89.5 369.7,45.4 420.0,45.4 420.0,45.4 369.7,45.4 299.4,89.5 198.8,89.5 48.0,155.6" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,155.6 198.8,89.5 299.4,89.5 369.7,45.4 420.0,45.4" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="155.6" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.6 1: 38.5 pts</title></circle><circle cx="198.8" cy="89.5" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.75 1: 44.5 pts</title></circle><circle cx="299.4" cy="89.5" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.85 1: 44.5 pts</title></circle><circle cx="369.7" cy="45.4" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.92 1: 48.5 pts</title></circle><circle cx="420.0" cy="45.4" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.97 1: 48.5 pts</title></circle>
+      
+      <line x1="198.8" y1="30" x2="198.8" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="198.8" cy="89.5" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="150.0" y="5" width="97.6" height="19" rx="3" fill="#142f63" />
+      <text x="198.8" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 0.75 1</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.6</text><text x="198.8" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.75</text><text x="299.4" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.85</text><text x="369.7" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.92</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.97</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">SPEAKER Moving Shot Accuracy (1)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+6 pts to knee</strong></span>
+      <span>Marginal: <strong>+4 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelLoadedS (42%)</strong></span>
+    </figcaption>
+  </figure></div>
+      <h4 style="margin:.6rem 0 .3rem;font-size:.92rem;color:var(--navy)">Diminishing Returns</h4><ul class="cp-dr-list"><li data-checkpoint="cp2" data-param="/drive/topSpeed/value"><strong>/drive/topSpeed/value</strong> (knee at <code>3.2</code>): </li>
+<li data-checkpoint="cp2" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value"><strong>/outputs/0/ranged/firesWhileMoving/successFraction/value</strong> (knee at <code>0.75</code>): </li></ul>
+      <p class="muted" style="margin:.6rem 0 0"><strong>Archetype implications:</strong> Favor reliable 3.6-4.4 m/s swerve drivetrains paired with high-accuracy (&gt;= 0.85) shooting. Pure top-speed chasing yields minimal solo points unless paired with faster acquisition and transit shortcuts under the STAGE.</p>
+    </article>
+<article class="cp-study-block" data-checkpoint="cp2" data-param="score-amp-note-source-area">
+      <div class="cp-card-top">
+        <div>
+          <h3>AMP NOTE (SOURCE AREA &lt;-&gt; AMP)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>score-amp-note-source-area</code></p>
+        </div>
+        <a class="cta secondary" href="replays/index.html?run=cp1-score-amp-note-source-area">Watch Motion Replay</a>
+      </div>
+      <p style="margin:.5rem 0 .7rem">On the combined SOURCE AREA &lt;-&gt; SPEAKER/AMP loop, drive speed again plateaus at 3.2 m/s (44.5 pts). Intake acquisition cadence hits diminishing returns at 0.6 s/NOTE (41.5 pts at 1.6 s -&gt; 43.5 pts at 0.6 s -&gt; 44.5 pts at 0.3 s and 0.15 s), so sub-0.3 s pickups yield &lt;1 pt solo.</p>
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:drive.topSpeed" data-param="/drive/topSpeed/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">SOURCE/AMP Loop Top Speed</strong>
+      <code class="cp-hash">/drive/topSpeed/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SOURCE/AMP Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
+      <title>SOURCE/AMP Loop Top Speed</title>
+      <desc>SOURCE/AMP Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">42</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">44</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">46</text>
+      <polygon points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3 420.0,65.3 333.2,65.3 234.0,65.3 134.8,65.3 48.0,135.8" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="135.8" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>2.5 m/s: 42.5 pts</title></circle><circle cx="134.8" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>3.2 m/s: 44.5 pts</title></circle><circle cx="234.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4 m/s: 44.5 pts</title></circle><circle cx="333.2" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4.8 m/s: 44.5 pts</title></circle><circle cx="420.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>5.5 m/s: 44.5 pts</title></circle>
+      
+      <line x1="134.8" y1="30" x2="134.8" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="134.8" cy="65.3" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="82.6" y="5" width="104.4" height="19" rx="3" fill="#142f63" />
+      <text x="134.8" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 3.2 m/s</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">2.5</text><text x="134.8" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">3.2</text><text x="234.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4</text><text x="333.2" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4.8</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">5.5</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">SOURCE/AMP Loop Top Speed (m/s)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+2 pts to knee</strong></span>
+      <span>Marginal: <strong>+0 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
+    </figcaption>
+  </figure>
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:intakeCadence" data-param="/inputs/0/secondsPerPiece/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">Intake Acquisition Cadence</strong>
+      <code class="cp-hash">/inputs/0/secondsPerPiece/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="Intake Acquisition Cadence. Knee at 0.6 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (39%)">
+      <title>Intake Acquisition Cadence</title>
+      <desc>Intake Acquisition Cadence. Knee at 0.6 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (39%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">41</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">43</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">46</text>
+      <polygon points="48.0,58.2 86.5,58.2 163.4,86.4 266.1,114.6 420.0,142.8 420.0,142.8 266.1,114.6 163.4,86.4 86.5,58.2 48.0,58.2" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,58.2 86.5,58.2 163.4,86.4 266.1,114.6 420.0,142.8" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="58.2" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.15 s: 44.5 pts</title></circle><circle cx="86.5" cy="58.2" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.3 s: 44.5 pts</title></circle><circle cx="163.4" cy="86.4" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>0.6 s: 43.5 pts</title></circle><circle cx="266.1" cy="114.6" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>1 s: 42.5 pts</title></circle><circle cx="420.0" cy="142.8" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>1.6 s: 41.5 pts</title></circle>
+      
+      <line x1="163.4" y1="30" x2="163.4" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="163.4" cy="86.4" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="118.0" y="5" width="90.8" height="19" rx="3" fill="#142f63" />
+      <text x="163.4" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 0.6 s</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.15</text><text x="86.5" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.3</text><text x="163.4" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">0.6</text><text x="266.1" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">1</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">1.6</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">Intake Acquisition Cadence (s)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+2 pts to knee</strong></span>
+      <span>Marginal: <strong>+1 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelLoadedS (39%)</strong></span>
+    </figcaption>
+  </figure></div>
+      <h4 style="margin:.6rem 0 .3rem;font-size:.92rem;color:var(--navy)">Diminishing Returns</h4><ul class="cp-dr-list"><li data-checkpoint="cp2" data-param="/drive/topSpeed/value"><strong>/drive/topSpeed/value</strong> (knee at <code>3.2</code>): </li>
+<li data-checkpoint="cp2" data-param="/inputs/0/secondsPerPiece/value"><strong>/inputs/0/secondsPerPiece/value</strong> (knee at <code>0.6</code>): </li></ul>
+      <p class="muted" style="margin:.6rem 0 0"><strong>Archetype implications:</strong> Design intakes for reliable &lt;= 0.30-0.60 s touch-and-go capture rather than exotic ultra-fast mechanisms, and reserve shooter power range so the same bot can drop into AMP when Coopertition or Amplification pays.</p>
+    </article>
+<article class="cp-study-block" data-checkpoint="cp2" data-param="endgame-onstage-not-spotlit">
+      <div class="cp-card-top">
+        <div>
+          <h3>ONSTAGE (not SPOTLIT)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>endgame-onstage-not-spotlit</code></p>
+        </div>
+        <a class="cta secondary" href="replays/index.html?run=cp1-endgame-onstage-not-spotlit">Watch Motion Replay</a>
+      </div>
+      <p style="margin:.5rem 0 .7rem">With endgame climb triggered at 16 s remaining, ONSTAGE chain climb duration is remarkably insensitive across 2-18 s (43.5 pts at 14-18 s vs 44.5 pts at 2-10 s — a 1 pt spread). Drive speed similarly plateaus at 3.2 m/s (44.5 pts).</p>
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:climbTime" data-param="/endgame/climbTime/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">STAGE Chain Climb Time</strong>
+      <code class="cp-hash">/endgame/climbTime/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="STAGE Chain Climb Time. Knee at 18 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (46%)">
+      <title>STAGE Chain Climb Time</title>
+      <desc>STAGE Chain Climb Time. Knee at 18 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (46%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">43</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">44</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">46</text>
+      <polygon points="48.0,77.0 94.5,77.0 141.0,77.0 234.0,77.0 327.0,124.0 420.0,124.0 420.0,124.0 327.0,124.0 234.0,77.0 141.0,77.0 94.5,77.0 48.0,77.0" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,77.0 94.5,77.0 141.0,77.0 234.0,77.0 327.0,124.0 420.0,124.0" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="77.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>2 s: 44.5 pts</title></circle><circle cx="94.5" cy="77.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4 s: 44.5 pts</title></circle><circle cx="141.0" cy="77.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>6 s: 44.5 pts</title></circle><circle cx="234.0" cy="77.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>10 s: 44.5 pts</title></circle><circle cx="327.0" cy="124.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>14 s: 43.5 pts</title></circle><circle cx="420.0" cy="124.0" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>18 s: 43.5 pts</title></circle>
+      
+      <line x1="420.0" y1="30" x2="420.0" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="420.0" cy="124.0" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="336.0" y="5" width="84.0" height="19" rx="3" fill="#142f63" />
+      <text x="378.0" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 18 s</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">2</text><text x="234.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">10</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">18</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">STAGE Chain Climb Time (s)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+0 pts to knee</strong></span>
+      <span>Marginal: <strong>+1 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelLoadedS (46%)</strong></span>
+    </figcaption>
+  </figure>
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:drive.topSpeed" data-param="/drive/topSpeed/value">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <strong style="font-size:.95rem;color:var(--navy)">STAGE/Cycle Loop Top Speed</strong>
+      <code class="cp-hash">/drive/topSpeed/value</code>
+    </div>
+    <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="STAGE/Cycle Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
+      <title>STAGE/Cycle Loop Top Speed</title>
+      <desc>STAGE/Cycle Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)</desc>
+      <rect x="48" y="30" width="372" height="141" fill="#ffffff" stroke="#d0dde4" stroke-width="1" />
+      <line x1="48" y1="171.0" x2="420" y2="171.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="174.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">42</text><line x1="48" y1="100.5" x2="420" y2="100.5" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="104.0" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">44</text><line x1="48" y1="30.0" x2="420" y2="30.0" stroke="#dde7ec" stroke-width="1" />
+      <text x="42" y="33.5" text-anchor="end" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">46</text>
+      <polygon points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3 420.0,65.3 333.2,65.3 234.0,65.3 134.8,65.3 48.0,135.8" fill="#194fb0" fill-opacity="0.16" />
+      <polyline points="48.0,135.8 134.8,65.3 234.0,65.3 333.2,65.3 420.0,65.3" fill="none" stroke="#194fb0" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="48.0" cy="135.8" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>2.5 m/s: 42.5 pts</title></circle><circle cx="134.8" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>3.2 m/s: 44.5 pts</title></circle><circle cx="234.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4 m/s: 44.5 pts</title></circle><circle cx="333.2" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>4.8 m/s: 44.5 pts</title></circle><circle cx="420.0" cy="65.3" r="3.4" fill="#194fb0" stroke="#ffffff" stroke-width="1.2"><title>5.5 m/s: 44.5 pts</title></circle>
+      
+      <line x1="134.8" y1="30" x2="134.8" y2="171.0" stroke="#c96d27" stroke-width="1.8" stroke-dasharray="5 4" data-knee-line="true" />
+      <circle cx="134.8" cy="65.3" r="5.5" fill="#ffb282" stroke="#142f63" stroke-width="2" />
+      <rect x="82.6" y="5" width="104.4" height="19" rx="3" fill="#142f63" />
+      <text x="134.8" y="18" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">Knee: 3.2 m/s</text>
+    
+      <text x="48.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">2.5</text><text x="134.8" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">3.2</text><text x="234.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4</text><text x="333.2" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">4.8</text><text x="420.0" y="190" text-anchor="middle" fill="#516677" font-size="10" font-family="IBM Plex Mono,ui-monospace,Consolas,monospace">5.5</text>
+      <text x="234" y="203" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif">STAGE/Cycle Loop Top Speed (m/s)</text>
+      <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
+    </svg>
+    <figcaption class="cp-curve-caption">
+      <span><strong>+2 pts to knee</strong></span>
+      <span>Marginal: <strong>+0 pts beyond knee</strong></span>
+      <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
+    </figcaption>
+  </figure></div>
+      <h4 style="margin:.6rem 0 .3rem;font-size:.92rem;color:var(--navy)">Diminishing Returns</h4><ul class="cp-dr-list"><li data-checkpoint="cp2" data-param="/endgame/climbTime/value"><strong>/endgame/climbTime/value</strong> (knee at <code>14</code>): </li>
+<li data-checkpoint="cp2" data-param="/drive/topSpeed/value"><strong>/drive/topSpeed/value</strong> (knee at <code>3.2</code>): </li></ul>
+      <p class="muted" style="margin:.6rem 0 0"><strong>Archetype implications:</strong> Keep chain climbers simple, light, and repeatable (&lt;= 10 s cycle). Omitting the climb (44 pts no-climb combo vs 45 pts climbing) costs direct score margin AND sacrifices ENSEMBLE RP contribution in alliance play.</p>
+    </article>
+    <div class="cp-combo-block" data-checkpoint="cp2" id="cp2-routine-combinations">
+          <div class="cp-card-top">
+            <div>
+              <p class="eyebrow" style="margin-bottom:2px">Whole-Match 1-Robot Playbooks</p>
+              <h3>Routine Combinations Comparison (5)</h3>
+            </div>
+          </div>
+          <p class="muted" style="margin:.35rem 0 0;font-size:.88rem">How individual CP1 circuits combine on one robot across the match clock (Auto → Open/Primary → Closed/Fallback → Endgame) before 6-robot alliance meta.</p>
+          <div class="cp-tbar-legend" aria-hidden="true">
+            <span><i style="background:#194fb0"></i>Travel</span>
+            <span><i style="background:#0f766e"></i>Acquire</span>
+            <span><i style="background:#d97706"></i>Deliver</span>
+            <span><i style="background:#b91c1c"></i>Window wait</span>
+            <span><i style="background:#6d28d9"></i>Endgame</span>
+            <span><i style="background:#94a3b8"></i>Idle</span>
+          </div>
+          <div class="cp-combo-scroll">
+            <table class="opp-table cp-combo-table">
+              <thead><tr><th>Combination &amp; Schedule</th><th class="n">Solo Score</th><th>Match Clock Split</th><th>Leading Bottleneck</th><th>Replay</th></tr></thead>
+              <tbody><tr data-checkpoint="cp2" data-param="cp2-combo-strong-cycler-climb">
+            <td><strong>High-Speed Strong Cycler (5.1 m/s) + Climb</strong><div class="cp-sched-list"><span class="cp-sched-chip"><b>Auto:</b> preload + wing notes</span><span class="cp-sched-chip"><b>End:</b> stage-chain-climb</span></div></td>
+            <td class="n"><strong>48 pts</strong><br><small class="muted">45 cycle + 3 end</small></td>
+            <td style="min-width:190px"><div class="cp-tbar" aria-label="Travel 123s, Acq 8s, Del 4s, Wait 0s, End 15s"><span class="cp-tbar-seg cp-tbar-seg--travel" style="width:82.4%" title="Travel: 123.2 s"></span><span class="cp-tbar-seg cp-tbar-seg--acquire" style="width:5.5%" title="Acquire: 8.2 s"></span><span class="cp-tbar-seg cp-tbar-seg--deliver" style="width:2.4%" title="Deliver: 3.6 s"></span><span class="cp-tbar-seg cp-tbar-seg--endgame" style="width:9.7%" title="Endgame: 14.5 s"></span></div><small class="muted">Travel 123s · Acq 8s · Del 4s · Wait 0s · End 15s</small></td>
+            <td style="font-size:.82rem">48 pts solo (+3 pts vs 4.0 m/s baseline), confirming diminishing returns past 3.2-4.8 m/s.</td>
+            <td style="white-space:nowrap"><a class="cta cp-watch-btn" href="replays/index.html?run=cp2-combo-strong-cycler-climb&amp;bot=B1" data-motion-title="High-Speed Strong Cycler (5.1 m/s) + Climb">▶ Watch 3D</a></td>
+          </tr>
+<tr data-checkpoint="cp2" data-param="cp2-combo-speaker-amp-climb">
+            <td><strong>Speaker/Amp Cycling + Stage Chain Climb</strong><div class="cp-sched-list"><span class="cp-sched-chip"><b>Auto:</b> preload + wing notes</span><span class="cp-sched-chip"><b>End:</b> stage-chain-climb</span></div></td>
+            <td class="n"><strong>45 pts</strong><br><small class="muted">42 cycle + 3 end</small></td>
+            <td style="min-width:190px"><div class="cp-tbar" aria-label="Travel 120s, Acq 8s, Del 7s, Wait 0s, End 15s"><span class="cp-tbar-seg cp-tbar-seg--travel" style="width:80.3%" title="Travel: 119.8 s"></span><span class="cp-tbar-seg cp-tbar-seg--acquire" style="width:5.1%" title="Acquire: 7.6 s"></span><span class="cp-tbar-seg cp-tbar-seg--deliver" style="width:4.8%" title="Deliver: 7.2 s"></span><span class="cp-tbar-seg cp-tbar-seg--endgame" style="width:9.7%" title="Endgame: 14.5 s"></span></div><small class="muted">Travel 120s · Acq 8s · Del 7s · Wait 0s · End 15s</small></td>
+            <td style="font-size:.82rem">Travel-bound (58.4 s empty + 61.4 s loaded); reaches 45 pts solo with ONSTAGE L1 at 141.6 s.</td>
+            <td style="white-space:nowrap"><a class="cta cp-watch-btn" href="replays/index.html?run=cp2-combo-speaker-amp-climb&amp;bot=B1" data-motion-title="Speaker/Amp Cycling + Stage Chain Climb">▶ Watch 3D</a></td>
+          </tr>
+<tr data-checkpoint="cp2" data-param="cp2-combo-speaker-only-climb">
+            <td><strong>Speaker-Only Cycling + Stage Chain Climb</strong><div class="cp-sched-list"><span class="cp-sched-chip"><b>Auto:</b> preload + wing notes</span><span class="cp-sched-chip"><b>End:</b> stage-chain-climb</span></div></td>
+            <td class="n"><strong>45 pts</strong><br><small class="muted">42 cycle + 3 end</small></td>
+            <td style="min-width:190px"><div class="cp-tbar" aria-label="Travel 120s, Acq 8s, Del 7s, Wait 0s, End 15s"><span class="cp-tbar-seg cp-tbar-seg--travel" style="width:80.3%" title="Travel: 119.8 s"></span><span class="cp-tbar-seg cp-tbar-seg--acquire" style="width:5.1%" title="Acquire: 7.6 s"></span><span class="cp-tbar-seg cp-tbar-seg--deliver" style="width:4.8%" title="Deliver: 7.2 s"></span><span class="cp-tbar-seg cp-tbar-seg--endgame" style="width:9.7%" title="Endgame: 14.5 s"></span></div><small class="muted">Travel 120s · Acq 8s · Del 7s · Wait 0s · End 15s</small></td>
+            <td style="font-size:.82rem">Matches balanced solo loop at 45 pts (14 SPEAKER Notes + ONSTAGE L1 at 141.6 s).</td>
+            <td style="white-space:nowrap"><a class="cta cp-watch-btn" href="replays/index.html?run=cp2-combo-speaker-only-climb&amp;bot=B1" data-motion-title="Speaker-Only Cycling + Stage Chain Climb">▶ Watch 3D</a></td>
+          </tr>
+<tr data-checkpoint="cp2" data-param="cp2-combo-no-climb-cycler">
+            <td><strong>Speaker/Amp Cycling Without Climb</strong><div class="cp-sched-list"><span class="cp-sched-chip"><b>Auto:</b> preload + wing notes</span><span class="cp-sched-chip"><b>End:</b> continue-cycling</span></div></td>
+            <td class="n"><strong>44 pts</strong><br><small class="muted">44 cycle + 0 end</small></td>
+            <td style="min-width:190px"><div class="cp-tbar" aria-label="Travel 132s, Acq 8s, Del 8s, Wait 0s"><span class="cp-tbar-seg cp-tbar-seg--travel" style="width:89.2%" title="Travel: 131.5 s"></span><span class="cp-tbar-seg cp-tbar-seg--acquire" style="width:5.7%" title="Acquire: 8.4 s"></span><span class="cp-tbar-seg cp-tbar-seg--deliver" style="width:5.2%" title="Deliver: 7.6 s"></span></div><small class="muted">Travel 132s · Acq 8s · Del 8s · Wait 0s</small></td>
+            <td style="font-size:.82rem">15 SPEAKER Notes but no climb = 44 pts (-1 pt vs climbing, forfeits ENSEMBLE RP contribution).</td>
+            <td style="white-space:nowrap"><a class="cta cp-watch-btn" href="replays/index.html?run=cp2-combo-no-climb-cycler&amp;bot=B1" data-motion-title="Speaker/Amp Cycling Without Climb">▶ Watch 3D</a></td>
+          </tr>
+<tr data-checkpoint="cp2" data-param="cp2-combo-ferry-wing">
+            <td><strong>Wing Ferry Feeder Only</strong><div class="cp-sched-list"><span class="cp-sched-chip"><b>Auto:</b> leave</span><span class="cp-sched-chip"><b>End:</b> none</span></div></td>
+            <td class="n"><strong>2 pts</strong><br><small class="muted">2 cycle + 0 end</small></td>
+            <td style="min-width:190px"><div class="cp-tbar" aria-label="Travel 3s, Acq 45s, Del 92s, Wait 0s"><span class="cp-tbar-seg cp-tbar-seg--travel" style="width:2.1%" title="Travel: 3 s"></span><span class="cp-tbar-seg cp-tbar-seg--acquire" style="width:32.3%" title="Acquire: 45.3 s"></span><span class="cp-tbar-seg cp-tbar-seg--deliver" style="width:65.6%" title="Deliver: 92.1 s"></span></div><small class="muted">Travel 3s · Acq 45s · Del 92s · Wait 0s</small></td>
+            <td style="font-size:.82rem">Scores 2 pts solo (LEAVE only); viable only as a support role paired with dedicated scorers.</td>
+            <td style="white-space:nowrap"><a class="cta cp-watch-btn" href="replays/index.html?run=cp2-combo-ferry-wing&amp;bot=B1" data-motion-title="Wing Ferry Feeder Only">▶ Watch 3D</a></td>
+          </tr></tbody>
+            </table>
+          </div>
+        </div>
+    <h3 style="margin:1.2rem 0 .4rem">Approved Archetype Roster (5)</h3><div class="cp-archetype-grid"><article class="cp-archetype-card" data-checkpoint="cp2" data-param="speaker-amp-cycler-climber">
+      <div class="cp-card-top">
+        <div>
+          <h3>Speaker/Amp Cycler + Climber</h3>
+          <p class="muted" style="margin:2px 0 0"><code>speaker-amp-cycler-climber</code> · driver: veteran</p>
+        </div>
+        <span class="rank-badge">45 solo pts</span>
+      </div>
+      <p style="margin:0;font-size:.9rem">Balanced independent full-field NOTE cycler switching between SPEAKER and AMP with reliable ONSTAGE chain climb.</p>
+      <dl class="cp-kv"><div data-param="speaker-amp-cycler-climber.topSpeedMps"><dt>topSpeedMps</dt><dd>4</dd></div><div data-param="speaker-amp-cycler-climber.intakeCadenceS"><dt>intakeCadenceS</dt><dd>0.3</dd></div><div data-param="speaker-amp-cycler-climber.movingAccuracy"><dt>movingAccuracy</dt><dd>0.84</dd></div><div data-param="speaker-amp-cycler-climber.climbTimeS"><dt>climbTimeS</dt><dd>2.5</dd></div></dl>
+      <div class="cp-tags"><span class="cp-tag">speaker:drive.topSpeed: /drive/topSpeed/value @ </span><span class="cp-tag">speaker:movingAccuracy: /outputs/0/ranged/firesWhileMoving/successFraction/value @ </span><span class="cp-tag">amp:intakeCadence: /inputs/0/secondsPerPiece/value @ </span><span class="cp-tag">stage:climbTime: /endgame/climbTime/value @ </span></div>
+      
+      <a class="match-link" href="replays/index.html?run=cp2-combo-speaker-amp-climb"><strong>Watch 3D Archetype Replay</strong><small>run=cp2-combo-speaker-amp-climb</small></a>
+    </article>
+<article class="cp-archetype-card" data-checkpoint="cp2" data-param="speaker-only-cycler-climber">
+      <div class="cp-card-top">
+        <div>
+          <h3>Speaker-Only Cycler + Climber</h3>
+          <p class="muted" style="margin:2px 0 0"><code>speaker-only-cycler-climber</code> · driver: veteran</p>
+        </div>
+        <span class="rank-badge">45 solo pts</span>
+      </div>
+      <p style="margin:0;font-size:.9rem">Dedicated SOURCE-to-SPEAKER cycler without AMP detours, finishing with an ONSTAGE chain climb.</p>
+      <dl class="cp-kv"><div data-param="speaker-only-cycler-climber.topSpeedMps"><dt>topSpeedMps</dt><dd>4</dd></div><div data-param="speaker-only-cycler-climber.intakeCadenceS"><dt>intakeCadenceS</dt><dd>0.3</dd></div><div data-param="speaker-only-cycler-climber.movingAccuracy"><dt>movingAccuracy</dt><dd>0.84</dd></div><div data-param="speaker-only-cycler-climber.climbTimeS"><dt>climbTimeS</dt><dd>2.5</dd></div></dl>
+      <div class="cp-tags"><span class="cp-tag">speaker:drive.topSpeed: /drive/topSpeed/value @ </span><span class="cp-tag">speaker:movingAccuracy: /outputs/0/ranged/firesWhileMoving/successFraction/value @ </span></div>
+      
+      <a class="match-link" href="replays/index.html?run=cp2-combo-speaker-only-climb"><strong>Watch 3D Archetype Replay</strong><small>run=cp2-combo-speaker-only-climb</small></a>
+    </article>
+<article class="cp-archetype-card" data-checkpoint="cp2" data-param="no-climb-pure-cycler">
+      <div class="cp-card-top">
+        <div>
+          <h3>Pure Cycler (No Climb)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>no-climb-pure-cycler</code> · driver: veteran</p>
+        </div>
+        <span class="rank-badge">44 solo pts</span>
+      </div>
+      <p style="margin:0;font-size:.9rem">Cycles NOTES through the final buzzer without climber mass or complexity; trades ENSEMBLE RP for shooting uptime.</p>
+      <dl class="cp-kv"><div data-param="no-climb-pure-cycler.topSpeedMps"><dt>topSpeedMps</dt><dd>4</dd></div><div data-param="no-climb-pure-cycler.intakeCadenceS"><dt>intakeCadenceS</dt><dd>0.3</dd></div><div data-param="no-climb-pure-cycler.movingAccuracy"><dt>movingAccuracy</dt><dd>0.84</dd></div><div data-param="no-climb-pure-cycler.climbTimeS"><dt>climbTimeS</dt><dd></dd></div></dl>
+      <div class="cp-tags"><span class="cp-tag">speaker:drive.topSpeed: /drive/topSpeed/value @ </span><span class="cp-tag">amp:intakeCadence: /inputs/0/secondsPerPiece/value @ </span></div>
+      
+      <a class="match-link" href="replays/index.html?run=cp2-combo-no-climb-cycler"><strong>Watch 3D Archetype Replay</strong><small>run=cp2-combo-no-climb-cycler</small></a>
+    </article>
+<article class="cp-archetype-card" data-checkpoint="cp2" data-param="high-speed-strong-cycler">
+      <div class="cp-card-top">
+        <div>
+          <h3>High-Speed Cycler + Climber</h3>
+          <p class="muted" style="margin:2px 0 0"><code>high-speed-strong-cycler</code> · driver: elite</p>
+        </div>
+        <span class="rank-badge">48 solo pts</span>
+      </div>
+      <p style="margin:0;font-size:.9rem">Upper-bound 5.1 m/s swerve cycler with high acceleration and ONSTAGE climb to benchmark diminishing speed returns.</p>
+      <dl class="cp-kv"><div data-param="high-speed-strong-cycler.topSpeedMps"><dt>topSpeedMps</dt><dd>5.1</dd></div><div data-param="high-speed-strong-cycler.intakeCadenceS"><dt>intakeCadenceS</dt><dd>0.25</dd></div><div data-param="high-speed-strong-cycler.movingAccuracy"><dt>movingAccuracy</dt><dd>0.9</dd></div><div data-param="high-speed-strong-cycler.climbTimeS"><dt>climbTimeS</dt><dd>2.5</dd></div></dl>
+      <div class="cp-tags"><span class="cp-tag">speaker:drive.topSpeed: /drive/topSpeed/value @ </span><span class="cp-tag">stage:drive.topSpeed: /drive/topSpeed/value @ </span></div>
+      
+      <a class="match-link" href="replays/index.html?run=cp2-combo-strong-cycler-climb"><strong>Watch 3D Archetype Replay</strong><small>run=cp2-combo-strong-cycler-climb</small></a>
+    </article>
+<article class="cp-archetype-card" data-checkpoint="cp2" data-param="wing-ferry-feeder">
+      <div class="cp-card-top">
+        <div>
+          <h3>Wing Ferry Feeder</h3>
+          <p class="muted" style="margin:2px 0 0"><code>wing-ferry-feeder</code> · driver: veteran</p>
+        </div>
+        <span class="rank-badge">2 solo pts</span>
+      </div>
+      <p style="margin:0;font-size:.9rem">Support robot that relays SOURCE NOTES into the WING staging area for partner cyclers instead of direct scoring.</p>
+      <dl class="cp-kv"><div data-param="wing-ferry-feeder.topSpeedMps"><dt>topSpeedMps</dt><dd>4</dd></div><div data-param="wing-ferry-feeder.intakeCadenceS"><dt>intakeCadenceS</dt><dd>0.3</dd></div><div data-param="wing-ferry-feeder.movingAccuracy"><dt>movingAccuracy</dt><dd></dd></div><div data-param="wing-ferry-feeder.climbTimeS"><dt>climbTimeS</dt><dd></dd></div></dl>
+      <div class="cp-tags"><span class="cp-tag">amp:drive.topSpeed: /drive/topSpeed/value @ </span><span class="cp-tag">amp:intakeCadence: /inputs/0/secondsPerPiece/value @ </span></div>
+      
+      <a class="match-link" href="replays/index.html?run=cp2-combo-ferry-wing"><strong>Watch 3D Archetype Replay</strong><small>run=cp2-combo-ferry-wing</small></a>
+    </article></div>
+  </section>
+<section class="cp-section" id="cp3-role-candidates" data-checkpoint="cp3">
+    <div class="cp-section-head">
+      <div>
+        <p class="eyebrow">Checkpoint 3 · Meta Discovery, Match Role &amp; Candidate Pool</p>
+        <h2>3. Meta, Role &amp; Candidate Pool</h2>
+      </div>
+    </div>
+    <div class="cp-meta-grid"><article class="cp-meta-card" data-checkpoint="cp3a" data-param="default">
+      <h3 style="margin-bottom:6px">default</h3>
+      <div style="overflow-x:auto">
+        <table class="opp-table">
+          <thead><tr><th>Rank</th><th>Archetype</th><th class="n">Mean (±SE)</th><th>Status</th><th>Class</th></tr></thead>
+          <tbody><tr>
+        <td>#1</td>
+        <td><strong>Split-Lane Offense</strong></td>
+        <td class="n">14 ± 3.8</td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled-leader</span></td>
+      </tr>
+<tr>
+        <td>#2</td>
+        <td><strong>Baseline Independent Cyclers</strong></td>
+        <td class="n">9.8 ± 4</td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled</span></td>
+      </tr>
+<tr>
+        <td>#3</td>
+        <td><strong>Scorer + Ferry Feeder</strong></td>
+        <td class="n">-4.2 ± 3.4</td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled</span></td>
+      </tr>
+<tr>
+        <td>#4</td>
+        <td><strong>Scorer + Pin-and-Release Defender</strong></td>
+        <td class="n">-6.6 ± 1.1</td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled</span></td>
+      </tr>
+<tr>
+        <td>#5</td>
+        <td><strong>Scorer + Corridor Warden</strong></td>
+        <td class="n">-13 ± 4.3</td>
+        <td><span class="cp-pill cp-pill--approved">SETTLED</span></td>
+        <td><span class="cp-tag">dominated</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </article></div>
+    <article class="cp-role-card" data-checkpoint="cp3a" data-param="speaker-cycler">
+        <div class="cp-card-top">
+          <div>
+            <p class="eyebrow" style="margin-bottom:3px">CP3a · Match Role Selection</p>
+            <h3>Independent SPEAKER cycler with Coop/Amp switching &amp; Stage climb <code class="cp-hash">speaker-cycler</code></h3>
+          </div>
+          <div class="cp-tags" style="align-items:center">
+            <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+            <span class="cp-hash">sha256:0e76d5e6</span>
+          </div>
+        </div>
+        
+        <p style="margin:.45rem 0 0"><strong>Fallback role:</strong> <code>ferry-feeder</code></p>
+        <p style="margin:.45rem 0 0"><strong>Meta pattern narrative:</strong> Split-lane independent cyclers dominate the empirical meta by minimizing double-commits and corridor blocks while staying immune to pin-and-release defense.</p>
+        <p style="margin:.45rem 0 0"><strong>Rationale:</strong> In the checkpoint-gated CP3a meta matrix on regional-ferry.json (2 seeds, 45 matches), split-lane-offense (+14.00 mean margin, 8-0 W-L, nashWeight 0.9993) and baseline-cyclers (+9.75, 6-2 W-L) swept feeder-synergy (-4.19), pin-pressure (-6.56), and choke-control (-13.00, dominated). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.</p>
+      </article>
+    <div data-checkpoint="cp3b" style="margin-top:1.2rem">
+        <div class="cp-section-head" style="margin-bottom:.4rem">
+          <div>
+            <p class="eyebrow">CP3b · Pre-Screened Candidate Concept Pool</p>
+            <h3>Candidate Concept Pool (6)</h3>
+          </div>
+          <div class="cp-tags" style="align-items:center">
+            <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
+            <span class="cp-hash">sha256:64088951</span>
+          </div>
+        </div>
+        
+        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 18d1e92a9a3e8de2bd193a49623382cdd374efeb) for CP4 comparative selection.</div>
+        <div class="cp-pool-grid"><article class="cp-pool-card" data-checkpoint="cp3b" data-param="under-stage-pivot">
+      <div class="cp-card-top">
+        <div>
+          <h3>Under-STAGE pivot shooter with climb</h3>
+          <p class="muted" style="margin:2px 0 0"><code>under-stage-pivot</code> · concepts/under-stage-pivot.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>Low-profile (0.60 m) under-STAGE shortcutting, simple pivot hood (25-60 deg), 4.2 m/s swerve, and reliable 2 s ONSTAGE chain climb.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Stop-to-shoot cadence (0.92 stationary accuracy) and no rotating turret.</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/drive/topSpeed/value</span><span class="cp-tag">/endgame/climbTime/value</span></div>
+    </article>
+<article class="cp-pool-card" data-checkpoint="cp3b" data-param="low-turret">
+      <div class="cp-card-top">
+        <div>
+          <h3>Low turret shooter that fits under the STAGE and climbs</h3>
+          <p class="muted" style="margin:2px 0 0"><code>low-turret</code> · concepts/low-turret.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>Under-STAGE clearance (0.60 m) plus +-180 deg turret shooting on the move (&lt;= 2.5 m/s) and ONSTAGE chain climb.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Higher packaging/controls complexity to maintain moving-shot accuracy inside a low envelope.</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/outputs/0/ranged/firesWhileMoving/successFraction/value</span><span class="cp-tag">/drive/topSpeed/value</span><span class="cp-tag">/endgame/climbTime/value</span></div>
+    </article>
+<article class="cp-pool-card" data-checkpoint="cp3b" data-param="turret-wing">
+      <div class="cp-card-top">
+        <div>
+          <h3>Tall turret shooter, fires while moving</h3>
+          <p class="muted" style="margin:2px 0 0"><code>turret-wing</code> · concepts/turret-wing.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>High moving/stationary accuracy (0.95/0.88) from a tall +-180 deg turret without climber weight.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Exceeds 0.711 m under-STAGE clearance (0.84 m stowed) and omits the ONSTAGE chain climb (drops ENSEMBLE RP).</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/outputs/0/ranged/firesWhileMoving/successFraction/value</span><span class="cp-tag">/drive/topSpeed/value</span></div>
+    </article>
+<article class="cp-pool-card" data-checkpoint="cp3b" data-param="subwoofer-dasher">
+      <div class="cp-card-top">
+        <div>
+          <h3>Light SUBWOOFER shooter with climb</h3>
+          <p class="muted" style="margin:2px 0 0"><code>subwoofer-dasher</code> · concepts/subwoofer-dasher.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>Ultra-light (40-47 kg), low (0.52 m), fixed-hood (62 deg) simplicity with 0.97 close-range accuracy and ONSTAGE climb.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Restricted to close-range SUBWOOFER shots, sacrificing mid-range flexibility under traffic or defense.</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/drive/topSpeed/value</span><span class="cp-tag">/inputs/0/secondsPerPiece/value</span></div>
+    </article>
+<article class="cp-pool-card" data-checkpoint="cp3b" data-param="stage-trap-climber">
+      <div class="cp-card-top">
+        <div>
+          <h3>Under-STAGE Trap placer + Chain climber</h3>
+          <p class="muted" style="margin:2px 0 0"><code>stage-trap-climber</code> · concepts/stage-trap-climber.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>Adds optional 5 pt TRAP placement on top of under-STAGE transit and ONSTAGE chain climb.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Lower cruise speed (3.9 m/s), heavier packaging, and extra endgame mechanism risk for 1-3 TRAP attempts.</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/endgame/climbTime/value</span></div>
+    </article>
+<article class="cp-pool-card" data-checkpoint="cp3b" data-param="median-cycler">
+      <div class="cp-card-top">
+        <div>
+          <h3>Median Regional Cycler (Seeded Reference)</h3>
+          <p class="muted" style="margin:2px 0 0"><code>median-cycler</code> · bots/median-cycler.json</p>
+        </div>
+        <span class="cp-pill cp-pill--approved">concept:check PASS</span>
+      </div>
+      <div class="cp-tradeoffs">
+        <div class="cp-tradeoff cp-tradeoff--bets"><b>Bets On</b>Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) used across ranking, partner, and sweep studies.</div>
+        <div class="cp-tradeoff cp-tradeoff--gives"><b>Gives Up</b>Control benchmark rather than a specialized build candidate.</div>
+      </div>
+      <div class="cp-tags"><span class="cp-tag">/drive/topSpeed/value</span><span class="cp-tag">/outputs/0/ranged/firesWhileMoving/successFraction/value</span></div>
+    </article></div>
+      </div>
+  </section>
+<dialog class="cp-replay-modal" id="cp-sketch-modal" aria-label="Rough-cut motion sketch">
+        <div class="cp-replay-modal-shell">
+          <div class="cp-replay-modal-bar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <h3 class="cp-replay-modal-title" id="cp-sketch-title">Rough-Cut Motion Sketch</h3>
+              <span class="cp-sketch-tag">ZERO-PHYSICS ROUGH SKETCH · NO PHASES</span>
+            </div>
+            <div class="cp-replay-modal-actions">
+              <button type="button" class="cp-replay-modal-btn" id="cp-sketch-view">Top-Down 2D</button>
+              <button type="button" class="cp-replay-modal-btn" id="cp-sketch-play">⏸ Pause</button>
+              <button type="button" class="cp-replay-modal-btn close" id="cp-sketch-close">✕ Close (Esc)</button>
+            </div>
+          </div>
+          <div class="cp-replay-modal-stage">
+            <canvas class="cp-sketch-canvas" id="cp-sketch-canvas"></canvas>
+            <div class="cp-sketch-footer">
+              <div class="cp-sketch-steps" id="cp-sketch-steps"></div>
+              <div class="cp-sketch-scrub">
+                <span class="muted" style="color:#a9bfd6;font-size:.76rem">Drag to orbit · Scroll to zoom</span>
+                <input type="range" id="cp-sketch-range" min="0" max="1000" value="0" aria-label="Animation progress">
+              </div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+      <script type="application/json" id="cp-sketch-data">{"fieldSketch":{"bounds":{"xMin":-8.27,"xMax":8.27,"yMin":-4.11,"yMax":4.11},"structures":[{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"blue","z0":0,"z1":1.98,"plan":[[8.28,-4.08],[8.28,-4.11],[8.28,-4.11],[8.28,-4.12],[8.29,-4.12],[8.75,-4.1],[8.85,-4.07],[8.86,-4.07],[8.86,-4.06],[8.86,3],[8.86,3.01],[8.85,3.02],[8.75,3.04],[8.3,3.06],[8.29,3.06],[8.28,3.06],[8.28,3.05],[8.28,3.02]]},{"of":"alliance-wall","label":"ALLIANCE WALL","alliance":"red","z0":0,"z1":1.98,"plan":[[-8.86,-4.06],[-8.86,-4.07],[-8.85,-4.07],[-8.75,-4.1],[-8.29,-4.12],[-8.28,-4.12],[-8.28,-4.11],[-8.28,-4.11],[-8.28,-4.08],[-8.28,3.02],[-8.28,3.05],[-8.28,3.06],[-8.29,3.06],[-8.3,3.06],[-8.75,3.04],[-8.85,3.02],[-8.86,3.01],[-8.86,3]]},{"of":"amp","label":"AMP","alliance":"blue","z0":0,"z1":1.35,"plan":[[5.85,-4.11],[5.9,-4.64],[6.96,-4.64],[7.01,-4.11],[7.01,-4.09],[5.85,-4.09]]},{"of":"amp","label":"AMP","alliance":"red","z0":0,"z1":1.35,"plan":[[-7.01,-4.11],[-6.96,-4.64],[-5.9,-4.64],[-5.84,-4.11],[-5.84,-4.09],[-7.01,-4.09]]},{"of":"chute","label":"CHUTE","alliance":"blue","z0":0.93,"z1":1.38,"plan":[[-8.37,3.38],[-8.19,3.07],[-8.19,3.07],[-6.54,4.02],[-6.54,4.03],[-6.71,4.33]]},{"of":"chute","label":"CHUTE","alliance":"red","z0":0.93,"z1":1.38,"plan":[[6.54,4.03],[6.54,4.02],[8.19,3.07],[8.19,3.07],[8.37,3.38],[6.71,4.33]]},{"of":"podium","label":"PODIUM","alliance":"blue","z0":0,"z1":0.45,"plan":[[5.04,-0.13],[5.05,-0.13],[5.05,0.13],[5.04,0.13]]},{"of":"podium","label":"PODIUM","alliance":"red","z0":0,"z1":0.45,"plan":[[-5.05,-0.13],[-5.04,-0.13],[-5.04,0.13],[-5.05,0.13]]},{"of":"source-wall","label":"SOURCE WALL","alliance":"blue","z0":0,"z1":1.7,"plan":[[-8.47,3.42],[-8.32,3.03],[-8.31,3.03],[-8.3,3.02],[-8.29,3.02],[-8.24,3.04],[-8.24,3.04],[-6.49,4.05],[-6.45,4.09],[-6.44,4.09],[-6.44,4.1],[-6.44,4.11],[-6.7,4.44],[-6.71,4.44],[-8.46,3.43]]},{"of":"source-wall","label":"SOURCE WALL","alliance":"red","z0":0,"z1":1.7,"plan":[[6.44,4.1],[6.44,4.09],[6.49,4.05],[8.24,3.04],[8.3,3.02],[8.31,3.02],[8.31,3.03],[8.32,3.03],[8.47,3.42],[8.46,3.43],[6.71,4.44],[6.71,4.44],[6.44,4.11]]},{"of":"speaker","label":"SPEAKER","alliance":"blue","z0":1.98,"z1":2.5,"plan":[[7.8,-2.03],[7.81,-2.04],[7.83,-2.04],[9.05,-2.04],[9.31,-2.04],[9.32,-2.04],[9.32,-2.03],[9.32,-0.85],[9.32,-0.84],[9.31,-0.84],[9.05,-0.84],[7.83,-0.84],[7.81,-0.84],[7.8,-0.85]]},{"of":"speaker","label":"SPEAKER","alliance":"red","z0":1.98,"z1":2.5,"plan":[[-9.32,-2.04],[-9.32,-2.04],[-9.31,-2.05],[-9.05,-2.05],[-7.83,-2.05],[-7.81,-2.05],[-7.8,-2.04],[-7.8,-0.86],[-7.81,-0.84],[-7.83,-0.84],[-9.05,-0.84],[-9.31,-0.84],[-9.32,-0.85],[-9.32,-0.85]]},{"of":"stage","label":"STAGE","alliance":"blue","z0":0.72,"z1":1.18,"plan":[[2.5,-1.17],[2.51,-1.21],[2.51,-1.21],[2.51,-1.21],[2.53,-1.17],[2.53,1.17],[2.51,1.21],[2.51,1.21],[2.51,1.21],[2.5,1.17]]},{"of":"stage","label":"STAGE","alliance":"red","z0":0.72,"z1":1.18,"plan":[[-4.9,0.17],[-4.89,0.16],[-4.86,0.17],[-2.83,1.35],[-2.8,1.37],[-2.8,1.38],[-2.8,1.38],[-2.84,1.37],[-4.87,0.2],[-4.9,0.17]]},{"of":"stage-core","label":"STAGE CORE","alliance":"blue","z0":1.94,"z1":2.24,"plan":[[3.59,-0.35],[3.59,-0.36],[3.59,-0.36],[3.59,-0.37],[3.6,-0.37],[3.61,-0.37],[3.62,-0.37],[3.63,-0.36],[3.63,-0.35],[3.63,-0.35],[3.62,-0.34],[3.61,-0.33],[3.61,-0.33],[3.6,-0.33],[3.59,-0.34]]},{"of":"stage-core","label":"STAGE CORE","alliance":"red","z0":1.94,"z1":2.24,"plan":[[-3.02,-0.01],[-3.01,-0.01],[-3.01,-0.02],[-3,-0.02],[-2.99,-0.02],[-2.98,-0.01],[-2.97,-0.01],[-2.97,0],[-2.98,0.01],[-2.99,0.02],[-2.99,0.02],[-3,0.02],[-3.01,0.01],[-3.02,0]]},{"of":"subwoofer","label":"SUBWOOFER","alliance":"blue","z0":0.16,"z1":0.94,"plan":[[7.36,-1.96],[7.36,-1.97],[8.26,-2.49],[8.26,-2.48],[8.28,-2.22],[8.29,-1.95],[8.29,-0.94],[8.28,-0.66],[8.26,-0.4],[8.26,-0.4],[7.36,-0.92],[7.36,-0.93]]},{"of":"subwoofer","label":"SUBWOOFER","alliance":"red","z0":0.16,"z1":0.94,"plan":[[-8.29,-1.95],[-8.28,-2.22],[-8.26,-2.48],[-8.26,-2.49],[-7.36,-1.97],[-7.36,-1.96],[-7.36,-0.93],[-7.36,-0.92],[-8.26,-0.4],[-8.26,-0.4],[-8.28,-0.66],[-8.29,-0.94]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[3.33,-0.46],[3.37,-0.53],[3.45,-0.49],[3.81,-0.29],[3.88,-0.24],[3.84,-0.16],[3.81,-0.16],[3.34,-0.44]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[3.33,0.46],[3.34,0.44],[3.81,0.16],[3.84,0.16],[3.88,0.24],[3.81,0.29],[3.45,0.49],[3.37,0.53]]},{"of":"trap","label":"TRAP","alliance":"blue","z0":1.42,"z1":2.04,"plan":[[2.95,-0.2],[2.96,-0.3],[3.05,-0.3],[3.06,-0.28],[3.06,0.28],[3.05,0.3],[2.96,0.3],[2.95,0.2]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.88,0.24],[-3.84,0.16],[-3.81,0.16],[-3.34,0.44],[-3.33,0.46],[-3.37,0.53],[-3.45,0.49],[-3.81,0.29]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.88,-0.24],[-3.81,-0.29],[-3.45,-0.49],[-3.37,-0.53],[-3.33,-0.46],[-3.34,-0.44],[-3.81,-0.16],[-3.84,-0.16]]},{"of":"trap","label":"TRAP","alliance":"red","z0":1.42,"z1":2.04,"plan":[[-3.06,-0.28],[-3.05,-0.3],[-2.96,-0.3],[-2.95,-0.2],[-2.95,0.2],[-2.96,0.3],[-3.05,0.3],[-3.06,0.28]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[4.59,-0.3],[5.2,-0.3],[5.2,0.31],[4.59,0.31]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[2.24,1.4],[2.55,0.87],[3.07,1.18],[2.77,1.71]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"blue","z0":0,"z1":1.56,"plan":[[2.24,-1.4],[2.77,-1.71],[3.07,-1.18],[2.55,-0.87]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-5.2,-0.31],[-4.59,-0.31],[-4.59,0.3],[-5.2,0.3]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-3.07,1.18],[-2.55,0.87],[-2.24,1.4],[-2.77,1.71]]},{"of":"truss-legs","label":"TRUSS LEGS","alliance":"red","z0":0,"z1":1.56,"plan":[[-3.07,-1.18],[-2.77,-1.71],[-2.24,-1.4],[-2.55,-0.87]]}]},"motions":{"score-amp-note-source-area":{"id":"score-amp-note-source-area","title":"AMP NOTE (SOURCE AREA \u003c-> AMP)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.42,2.737,0],[-7.209,2.715,0],[-6.999,2.692,0],[-6.789,2.669,0],[-6.578,2.647,0],[-6.368,2.624,0],[-6.157,2.602,0],[-5.947,2.579,0],[-5.737,2.556,0],[-5.526,2.534,0],[-5.316,2.511,0],[-5.106,2.488,0],[-4.895,2.466,0],[-4.685,2.443,0],[-4.475,2.42,0],[-4.264,2.398,0],[-4.054,2.375,0],[-3.844,2.352,0],[-3.633,2.33,0],[-3.423,2.307,0],[-3.212,2.285,0],[-3.002,2.262,0],[-2.792,2.239,0],[-2.581,2.217,0],[-2.371,2.194,0],[-2.211,2.047,0],[-2.051,1.901,0],[-1.891,1.754,0],[-1.731,1.607,0],[-1.571,1.461,0],[-1.411,1.314,0],[-1.251,1.167,0],[-1.091,1.021,0],[-0.931,0.874,0],[-0.771,0.727,0],[-0.611,0.581,0],[-0.451,0.434,0],[-0.291,0.287,0],[-0.131,0.141,0],[0.029,-0.006,0],[0.189,-0.153,0],[0.349,-0.299,0],[0.509,-0.446,0],[0.669,-0.593,0],[0.829,-0.739,0],[0.989,-0.886,0],[1.149,-1.033,0],[1.309,-1.179,0],[1.469,-1.326,0],[1.629,-1.473,0],[1.789,-1.619,0],[1.949,-1.766,0],[2.109,-1.913,0],[2.269,-2.059,0],[2.429,-2.206,0],[2.64,-2.234,0],[2.85,-2.262,0],[3.061,-2.29,0],[3.271,-2.318,0],[3.482,-2.347,0],[3.692,-2.375,0],[3.903,-2.403,0],[4.114,-2.431,0],[4.324,-2.459,0],[4.535,-2.487,0],[4.745,-2.515,0],[4.956,-2.543,0],[5.167,-2.571,0],[5.377,-2.599,0],[5.588,-2.628,0],[5.798,-2.656,0],[6.009,-2.684,0],[6.219,-2.712,0],[6.43,-2.74,0]],"returnPath":[[6.43,-2.74,0],[6.23,-2.747,0],[6.03,-2.753,0],[5.83,-2.76,0],[5.63,-2.766,0],[5.429,-2.773,0],[5.229,-2.78,0],[5.029,-2.786,0],[4.829,-2.793,0],[4.629,-2.799,0],[4.429,-2.806,0],[4.229,-2.746,0],[4.029,-2.686,0],[3.829,-2.626,0],[3.629,-2.566,0],[3.429,-2.506,0],[3.229,-2.446,0],[3.029,-2.386,0],[2.829,-2.326,0],[2.629,-2.266,0],[2.429,-2.206,0],[2.275,-2.068,0],[2.121,-1.929,0],[1.967,-1.791,0],[1.814,-1.652,0],[1.66,-1.514,0],[1.506,-1.375,0],[1.352,-1.237,0],[1.198,-1.098,0],[1.044,-0.96,0],[0.891,-0.821,0],[0.737,-0.683,0],[0.583,-0.544,0],[0.429,-0.406,0],[0.275,-0.252,0],[0.121,-0.098,0],[-0.033,0.056,0],[-0.186,0.209,0],[-0.34,0.363,0],[-0.494,0.517,0],[-0.648,0.671,0],[-0.802,0.825,0],[-0.956,0.979,0],[-1.109,1.132,0],[-1.263,1.286,0],[-1.417,1.44,0],[-1.571,1.594,0],[-1.742,1.68,0],[-1.914,1.765,0],[-2.085,1.851,0],[-2.257,1.937,0],[-2.428,2.023,0],[-2.6,2.108,0],[-2.771,2.194,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.194,0],[-5.571,2.194,0],[-5.771,2.194,0],[-5.971,2.194,0],[-6.171,2.194,0],[-6.371,2.194,0],[-6.571,2.194,0],[-6.771,2.194,0],[-6.943,2.307,0],[-7.115,2.42,0],[-7.286,2.534,0],[-7.458,2.647,0],[-7.63,2.76,0]],"goal":{"label":"AMP","xyz":[6.43,-4.09,0.89],"arcZ":1.37},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to AMP","3. Deliver into AMP","4. Return to SOURCE AREA (closed loop)"]}},"score-speaker-note-source-area":{"id":"score-speaker-note-source-area","title":"SPEAKER NOTE (SOURCE AREA \u003c-> SPEAKER)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.412,2.737,0],[-7.193,2.715,0],[-6.975,2.692,0],[-6.757,2.669,0],[-6.538,2.647,0],[-6.32,2.624,0],[-6.101,2.602,0],[-5.883,2.579,0],[-5.665,2.556,0],[-5.446,2.534,0],[-5.228,2.511,0],[-5.01,2.488,0],[-4.791,2.466,0],[-4.573,2.443,0],[-4.355,2.42,0],[-4.136,2.398,0],[-3.918,2.375,0],[-3.7,2.352,0],[-3.481,2.33,0],[-3.263,2.307,0],[-3.044,2.285,0],[-2.826,2.262,0],[-2.608,2.239,0],[-2.389,2.217,0],[-2.171,2.194,0],[-2.012,2.042,0],[-1.854,1.891,0],[-1.695,1.739,0],[-1.537,1.587,0],[-1.378,1.435,0],[-1.219,1.284,0],[-1.061,1.132,0],[-0.902,0.98,0],[-0.743,0.828,0],[-0.585,0.677,0],[-0.426,0.525,0],[-0.268,0.373,0],[-0.109,0.222,0],[0.05,0.07,0],[0.208,-0.082,0],[0.367,-0.234,0],[0.526,-0.385,0],[0.684,-0.537,0],[0.843,-0.689,0],[1.001,-0.84,0],[1.16,-0.992,0],[1.319,-1.144,0],[1.477,-1.296,0],[1.636,-1.447,0],[1.795,-1.599,0],[1.953,-1.751,0],[2.112,-1.903,0],[2.27,-2.054,0],[2.429,-2.206,0],[2.642,-2.168,0],[2.855,-2.129,0],[3.068,-2.091,0],[3.281,-2.053,0],[3.494,-2.015,0],[3.707,-1.976,0],[3.92,-1.938,0],[4.133,-1.9,0],[4.346,-1.861,0],[4.559,-1.823,0],[4.773,-1.785,0],[4.986,-1.746,0],[5.199,-1.708,0],[5.412,-1.67,0],[5.625,-1.631,0],[5.838,-1.593,0],[6.051,-1.555,0],[6.264,-1.517,0],[6.477,-1.478,0],[6.69,-1.44,0]],"returnPath":[[6.69,-1.44,0],[6.612,-1.255,0],[6.533,-1.07,0],[6.455,-0.885,0],[6.377,-0.7,0],[6.299,-0.515,0],[6.22,-0.331,0],[6.142,-0.146,0],[6.064,0.039,0],[5.986,0.224,0],[5.907,0.409,0],[5.829,0.594,0],[5.647,0.685,0],[5.465,0.776,0],[5.284,0.867,0],[5.102,0.958,0],[4.92,1.049,0],[4.738,1.139,0],[4.556,1.23,0],[4.374,1.321,0],[4.193,1.412,0],[4.011,1.503,0],[3.829,1.594,0],[3.662,1.694,0],[3.496,1.794,0],[3.329,1.894,0],[3.162,1.994,0],[2.996,2.094,0],[2.829,2.194,0],[2.629,2.194,0],[2.429,2.194,0],[2.229,2.194,0],[2.029,2.194,0],[1.829,2.194,0],[1.629,2.194,0],[1.429,2.194,0],[1.229,2.194,0],[1.029,2.194,0],[0.829,2.194,0],[0.629,2.194,0],[0.429,2.194,0],[0.229,2.194,0],[0.029,2.194,0],[-0.171,2.194,0],[-0.371,2.194,0],[-0.571,2.194,0],[-0.771,2.194,0],[-0.971,2.194,0],[-1.171,2.194,0],[-1.371,2.194,0],[-1.571,2.194,0],[-1.771,2.194,0],[-1.971,2.194,0],[-2.171,2.194,0],[-2.371,2.194,0],[-2.571,2.194,0],[-2.771,2.194,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.214,0],[-5.571,2.234,0],[-5.771,2.254,0],[-5.971,2.274,0],[-6.171,2.294,0],[-6.371,2.314,0],[-6.571,2.334,0],[-6.771,2.354,0],[-6.971,2.374,0],[-7.171,2.394,0],[-7.324,2.516,0],[-7.477,2.638,0],[-7.63,2.76,0]],"goal":{"label":"SPEAKER","xyz":[8.04,-1.44,2.04],"arcZ":2.52},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to SPEAKER","3. Deliver into SPEAKER","4. Return to SOURCE AREA (closed loop)"]}},"endgame-harmony":{"id":"endgame-harmony","title":"HARMONY","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[4.22,0.53,0]},"dock":{"label":"HARMONY (HARMONY)","xyz":[5.99,0.3,0]},"path":[[4.22,0.53,0],[4.224,0.662,0],[4.229,0.794,0],[4.429,0.794,0],[4.629,0.794,0],[4.829,0.794,0],[5.029,0.794,0],[5.229,0.794,0],[5.429,0.794,0],[5.629,0.794,0],[5.749,0.629,0],[5.87,0.465,0],[5.99,0.3,0]],"climbZ":0.9,"steps":["1. Rough robot leaves field play","2. Aligns at HARMONY (HARMONY)","3. Lifts to 0.90 m (HARMONY)"]}},"score-note-in-trap-source-area":{"id":"score-note-in-trap-source-area","title":"NOTE in TRAP (SOURCE AREA \u003c-> TRAP)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"SOURCE AREA","xyz":[-8.73,3.86,0.06]},"path":[[-7.63,2.76,0],[-7.42,2.737,0],[-7.209,2.715,0],[-6.999,2.692,0],[-6.789,2.669,0],[-6.578,2.647,0],[-6.368,2.624,0],[-6.157,2.602,0],[-5.947,2.579,0],[-5.737,2.556,0],[-5.526,2.534,0],[-5.316,2.511,0],[-5.106,2.488,0],[-4.895,2.466,0],[-4.685,2.443,0],[-4.475,2.42,0],[-4.264,2.398,0],[-4.054,2.375,0],[-3.844,2.352,0],[-3.633,2.33,0],[-3.423,2.307,0],[-3.212,2.285,0],[-3.002,2.262,0],[-2.792,2.239,0],[-2.581,2.217,0],[-2.371,2.194,0],[-2.175,2.098,0],[-1.978,2.003,0],[-1.782,1.907,0],[-1.585,1.811,0],[-1.389,1.716,0],[-1.193,1.62,0],[-0.996,1.525,0],[-0.8,1.429,0],[-0.603,1.333,0],[-0.407,1.238,0],[-0.211,1.142,0],[-0.014,1.046,0],[0.182,0.951,0],[0.379,0.855,0],[0.575,0.759,0],[0.772,0.664,0],[0.968,0.568,0],[1.164,0.473,0],[1.361,0.377,0],[1.557,0.281,0],[1.754,0.186,0],[1.95,0.09,0]],"returnPath":[[1.95,0.09,0],[1.79,0.232,0],[1.63,0.374,0],[1.47,0.516,0],[1.31,0.658,0],[1.15,0.8,0],[0.989,0.942,0],[0.829,1.084,0],[0.669,1.226,0],[0.509,1.368,0],[0.349,1.51,0],[0.189,1.652,0],[0.029,1.794,0],[-0.171,1.814,0],[-0.371,1.834,0],[-0.571,1.854,0],[-0.771,1.874,0],[-0.971,1.894,0],[-1.171,1.914,0],[-1.371,1.934,0],[-1.571,1.954,0],[-1.771,1.974,0],[-1.971,1.994,0],[-2.171,2.034,0],[-2.371,2.074,0],[-2.571,2.114,0],[-2.771,2.154,0],[-2.971,2.194,0],[-3.171,2.194,0],[-3.371,2.194,0],[-3.571,2.194,0],[-3.771,2.194,0],[-3.971,2.194,0],[-4.171,2.194,0],[-4.371,2.194,0],[-4.571,2.194,0],[-4.771,2.194,0],[-4.971,2.194,0],[-5.171,2.194,0],[-5.371,2.194,0],[-5.571,2.194,0],[-5.771,2.194,0],[-5.971,2.194,0],[-6.171,2.194,0],[-6.371,2.194,0],[-6.571,2.194,0],[-6.771,2.194,0],[-6.971,2.194,0],[-7.136,2.335,0],[-7.301,2.477,0],[-7.465,2.619,0],[-7.63,2.76,0]],"goal":{"label":"TRAP","xyz":[3.6,-0.35,1.73],"arcZ":2.21},"steps":["1. Acquire NOTE at SOURCE AREA","2. Drive to TRAP","3. Deliver into TRAP","4. Return to SOURCE AREA (closed loop)"]}},"endgame-leave":{"id":"endgame-leave","title":"LEAVE","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[5.63,-0.31,0]},"dock":{"label":"ROBOT STARTING ZONE (LEAVE)","xyz":[6.84,-0.31,0]},"path":[[5.63,-0.31,0],[5.832,-0.31,0],[6.033,-0.31,0],[6.235,-0.31,0],[6.437,-0.31,0],[6.638,-0.31,0],[6.84,-0.31,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at ROBOT STARTING ZONE (LEAVE)","3. Completes LEAVE"]}},"endgame-onstage-not-spotlit":{"id":"endgame-onstage-not-spotlit","title":"ONSTAGE (not SPOTLIT)","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[1.4,0,0]},"dock":{"label":"ONSTAGE (ONSTAGE (not SPOTLIT))","xyz":[2.94,0,0]},"path":[[1.4,0,0],[1.62,0,0],[1.84,0,0],[2.06,0,0],[2.28,0,0],[2.5,0,0],[2.72,0,0],[2.94,0,0]],"climbZ":1.4,"steps":["1. Rough robot leaves field play","2. Aligns at ONSTAGE (ONSTAGE (not SPOTLIT))","3. Lifts to 1.40 m (ONSTAGE (not SPOTLIT))"]}},"endgame-park":{"id":"endgame-park","title":"PARK","roughCut":{"mode":"climb","botBoxM":[0.74,0.74,0.52],"start":{"label":"Field play","xyz":[1.4,0,0]},"dock":{"label":"STAGE ZONE (PARK)","xyz":[2.94,0,0]},"path":[[1.4,0,0],[1.62,0,0],[1.84,0,0],[2.06,0,0],[2.28,0,0],[2.5,0,0],[2.72,0,0],[2.94,0,0]],"climbZ":0,"steps":["1. Rough robot leaves field play","2. Aligns at STAGE ZONE (PARK)","3. Completes PARK"]}},"score-onstage-spotlit-alliance-area":{"id":"score-onstage-spotlit-alliance-area","title":"ONSTAGE (SPOTLIT) (ALLIANCE AREA \u003c-> STAGE)","roughCut":{"mode":"piece-cycle","isCircuit":true,"botBoxM":[0.74,0.74,0.72],"piece":{"term":"HIGH NOTE","shape":"RING","radiusM":0.06},"pickup":{"label":"ALLIANCE AREA","xyz":[8.4,-2.88,0.06]},"path":[[7.77,-2.71,0],[7.575,-2.629,0],[7.381,-2.548,0],[7.186,-2.467,0],[6.991,-2.386,0],[6.796,-2.305,0],[6.602,-2.224,0],[6.407,-2.143,0],[6.212,-2.062,0],[6.017,-1.981,0],[5.823,-1.899,0],[5.628,-1.818,0],[5.433,-1.737,0],[5.238,-1.656,0],[5.044,-1.575,0],[4.849,-1.494,0],[4.654,-1.413,0],[4.459,-1.332,0],[4.265,-1.251,0],[4.07,-1.17,0]],"returnPath":[[4.07,-1.17,0],[4.266,-1.214,0],[4.462,-1.257,0],[4.658,-1.301,0],[4.854,-1.344,0],[5.05,-1.388,0],[5.245,-1.432,0],[5.441,-1.475,0],[5.637,-1.519,0],[5.833,-1.562,0],[6.029,-1.606,0],[6.185,-1.739,0],[6.34,-1.873,0],[6.496,-2.006,0],[6.651,-2.139,0],[6.807,-2.273,0],[6.962,-2.406,0],[7.118,-2.539,0],[7.273,-2.673,0],[7.429,-2.806,0],[7.599,-2.758,0],[7.77,-2.71,0]],"goal":{"label":"STAGE","xyz":[3.4,0,1.4],"arcZ":1.88},"steps":["1. Acquire HIGH NOTE at ALLIANCE AREA","2. Drive to STAGE","3. Deliver into STAGE","4. Return to ALLIANCE AREA (closed loop)"]}}}}</script>
+      <script>(function(){
+        var dataEl=document.getElementById('cp-sketch-data');
+        var dlg=document.getElementById('cp-sketch-modal');
+        var canvas=document.getElementById('cp-sketch-canvas');
+        if(!dataEl||!dlg||!canvas)return;
+        var DATA=JSON.parse(dataEl.textContent||'{}');
+        var ctx=canvas.getContext('2d');
+        var titleEl=document.getElementById('cp-sketch-title');
+        var stepsEl=document.getElementById('cp-sketch-steps');
+        var rangeEl=document.getElementById('cp-sketch-range');
+        var viewBtn=document.getElementById('cp-sketch-view');
+        var playBtn=document.getElementById('cp-sketch-play');
+        var closeBtn=document.getElementById('cp-sketch-close');
+        var active=null,playing=true,topDown=false,u=0,lastTs=0,raf=0;
+        var cam={yaw:-0.55,pitch:0.62,zoom:1.0};
+        var drag=null;
+        function lerp(a,b,t){return a+(b-a)*t;}
+        function lerpAngle(a0,a1,t){var d=((a1-a0+Math.PI)%(2*Math.PI));if(d<0)d+=2*Math.PI;return a0+(d-Math.PI)*t;}
+        function clamp01(t){return t<0?0:(t>1?1:t);}
+        function smooth(t){t=clamp01(t);return t*t*(3-2*t);}
+        function resize(){var r=canvas.getBoundingClientRect();var dpr=window.devicePixelRatio||1;canvas.width=Math.max(300,Math.floor(r.width*dpr));canvas.height=Math.max(200,Math.floor(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
+        function project(x,y,z,W,H,bounds){
+          var cx=(bounds.xMin+bounds.xMax)/2, cy=(bounds.yMin+bounds.yMax)/2;
+          var spanX=Math.max(6,bounds.xMax-bounds.xMin), spanY=Math.max(4,bounds.yMax-bounds.yMin);
+          var px=x-cx, py=y-cy, pz=z;
+          if(topDown){
+            var s=Math.min(W/(spanX+2.4),H/(spanY+2.4))*cam.zoom;
+            return [W/2+px*s, H/2-py*s, pz];
+          }
+          var cyaw=Math.cos(cam.yaw), syaw=Math.sin(cam.yaw);
+          var rx=px*cyaw - py*syaw, ry=px*syaw + py*cyaw;
+          var cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+          var ry2=ry*sp + pz*cp, camDepth=Math.max(2, Math.max(spanX,spanY)*1.45 + ry*cp - pz*sp);
+          var dist=Math.max(spanX,spanY)*1.45;
+          var persp=dist/camDepth;
+          var scale=Math.min(W,H)*0.056*cam.zoom*persp;
+          return [W/2+rx*scale, H/2-ry2*scale, camDepth];
+        }
+        function drawPoly(pts,fill,stroke,lw){
+          if(pts.length<2)return;
+          ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+          for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);
+          ctx.closePath();
+          if(fill){ctx.fillStyle=fill;ctx.fill();}
+          if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+        }
+        function drawPrism(plan,z0,z1,W,H,bounds,fillTop,fillSide,stroke){
+          var bot=plan.map(function(p){return project(p[0],p[1],z0,W,H,bounds);});
+          var top=plan.map(function(p){return project(p[0],p[1],z1,W,H,bounds);});
+          if(!topDown && z1>z0+0.02){
+            for(var i=0;i<plan.length;i++){
+              var j=(i+1)%plan.length;
+              drawPoly([bot[i],bot[j],top[j],top[i]],fillSide,stroke,1);
+            }
+          }
+          drawPoly(top,fillTop,stroke,1.25);
+        }
+        function boxPlan(cx,cy,lx,ly,ang){
+          var ca=Math.cos(ang), sa=Math.sin(ang), hx=lx/2, hy=ly/2;
+          return [[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy]].map(function(c){return [cx+c[0]*ca-c[1]*sa, cy+c[0]*sa+c[1]*ca];});
+        }
+        function evalPath(pts,t){
+          if(!pts||pts.length===0)return {x:0,y:0,z:0,ang:0};
+          if(pts.length===1)return {x:pts[0][0],y:pts[0][1],z:pts[0][2]||0,ang:0};
+          var segs=[],tot=0;
+          for(var i=0;i<pts.length-1;i++){var d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);segs.push(d);tot+=d;}
+          if(tot<1e-4)return {x:pts[0][0],y:pts[0][1],z:pts[0][2]||0,ang:0};
+          var target=clamp01(t)*tot, acc=0;
+          for(var j=0;j<segs.length;j++){
+            if(acc+segs[j]>=target||j===segs.length-1){
+              var lt=segs[j]>1e-4?(target-acc)/segs[j]:0;
+              var p0=pts[j], p1=pts[j+1];
+              return {x:lerp(p0[0],p1[0],lt), y:lerp(p0[1],p1[1],lt), z:lerp(p0[2]||0,p1[2]||0,lt), ang:Math.atan2(p1[1]-p0[1],p1[0]-p0[0])};
+            }
+            acc+=segs[j];
+          }
+        }
+        function renderFrame(){
+          if(!active)return;
+          var r=canvas.getBoundingClientRect(), W=r.width, H=r.height;
+          var fs=DATA.fieldSketch||{bounds:{xMin:-8.25,xMax:8.25,yMin:-4.05,yMax:4.05},structures:[]};
+          var b=fs.bounds;
+          ctx.clearRect(0,0,W,H);
+          // Carpet & grid
+          var carpet=[[b.xMin,b.yMin],[b.xMax,b.yMin],[b.xMax,b.yMax],[b.xMin,b.yMax]].map(function(p){return project(p[0],p[1],0,W,H,b);});
+          drawPoly(carpet,'#1b304d','#4e7094',1.8);
+          ctx.strokeStyle='rgba(140,180,220,0.14)';ctx.lineWidth=1;
+          for(var gx=Math.ceil(b.xMin);gx<=Math.floor(b.xMax);gx+=2){
+            var a=project(gx,b.yMin,0,W,H,b), c=project(gx,b.yMax,0,W,H,b);
+            ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(c[0],c[1]);ctx.stroke();
+          }
+          var m0=project(0,b.yMin,0,W,H,b), m1=project(0,b.yMax,0,W,H,b);
+          ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.lineWidth=1.5;ctx.setLineDash([6,6]);
+          ctx.beginPath();ctx.moveTo(m0[0],m0[1]);ctx.lineTo(m1[0],m1[1]);ctx.stroke();ctx.setLineDash([]);
+          // Structures depth-sorted
+          var structs=(fs.structures||[]).map(function(s){
+            var sx=0,sy=0;for(var i=0;i<s.plan.length;i++){sx+=s.plan[i][0];sy+=s.plan[i][1];}
+            sx/=s.plan.length;sy/=s.plan.length;
+            var pr=project(sx,sy,(s.z0+s.z1)/2,W,H,b);
+            return {s:s,depth:pr[2],cx:sx,cy:sy};
+          }).sort(function(a,b2){return b2.depth-a.depth;});
+          for(var si=0;si<structs.length;si++){
+            var st=structs[si].s;
+            var colTop=st.alliance==='blue'?'rgba(62,135,235,0.34)':(st.alliance==='red'?'rgba(220,78,78,0.28)':'rgba(148,175,202,0.30)');
+            var colSide=st.alliance==='blue'?'rgba(38,94,180,0.26)':(st.alliance==='red'?'rgba(165,54,54,0.22)':'rgba(98,125,152,0.24)');
+            var colEdge=st.alliance==='blue'?'rgba(130,192,255,0.65)':(st.alliance==='red'?'rgba(245,142,142,0.5)':'rgba(195,214,232,0.55)');
+            drawPrism(st.plan,st.z0,st.z1,W,H,b,colTop,colSide,colEdge);
+          }
+          // Motion sketch keyframes
+          var rc=active.roughCut;
+          var stepIdx=0;
+          var botX=0,botY=0,botZ=0,botAng=0,botL=rc.botBoxM[0],botW=rc.botBoxM[1],botH=rc.botBoxM[2];
+          var piecePos=null;
+          if(rc.mode==='piece-cycle'){
+            var pathPts=rc.path||[[rc.pickup.xyz[0],rc.pickup.xyz[1],0]];
+            var retPts=Array.isArray(rc.returnPath)&&rc.returnPath.length>=2?rc.returnPath:null;
+            // Dashed floor path (outbound + return loop if present)
+            ctx.strokeStyle='rgba(255,178,130,0.75)';ctx.lineWidth=2.4;ctx.setLineDash([7,5]);
+            ctx.beginPath();
+            for(var pi=0;pi<pathPts.length;pi++){var pp=project(pathPts[pi][0],pathPts[pi][1],(pathPts[pi][2]||0)+0.04,W,H,b);if(pi===0)ctx.moveTo(pp[0],pp[1]);else ctx.lineTo(pp[0],pp[1]);}
+            ctx.stroke();ctx.setLineDash([]);
+            if(retPts){
+              ctx.strokeStyle='rgba(125,211,252,0.65)';ctx.lineWidth=2.0;ctx.setLineDash([5,5]);
+              ctx.beginPath();
+              for(var ri=0;ri<retPts.length;ri++){var rp=project(retPts[ri][0],retPts[ri][1],(retPts[ri][2]||0)+0.04,W,H,b);if(ri===0)ctx.moveTo(rp[0],rp[1]);else ctx.lineTo(rp[0],rp[1]);}
+              ctx.stroke();ctx.setLineDash([]);
+            }
+            // Pickup & Goal markers
+            var pk=project(rc.pickup.xyz[0],rc.pickup.xyz[1],0.05,W,H,b);
+            var gl=project(rc.goal.xyz[0],rc.goal.xyz[1],rc.goal.xyz[2],W,H,b);
+            ctx.fillStyle='#57d9a3';ctx.beginPath();ctx.arc(pk[0],pk[1],7,0,Math.PI*2);ctx.fill();
+            ctx.fillStyle='#ff8f40';ctx.beginPath();ctx.arc(gl[0],gl[1],8,0,Math.PI*2);ctx.fill();
+            ctx.font='700 12px "IBM Plex Mono",monospace';ctx.fillStyle='#c4f5df';ctx.fillText('PICKUP',pk[0]+10,pk[1]+4);
+            ctx.fillStyle='#ffd2b0';ctx.fillText('GOAL: '+rc.goal.label,gl[0]+11,gl[1]+4);
+            var startPos=pathPts[0], endPos=pathPts[pathPts.length-1];
+            if(retPts){
+              var outStartYaw=pathPts.length>=2?Math.atan2(pathPts[1][1]-startPos[1],pathPts[1][0]-startPos[0]):0;
+              var pkDx=rc.pickup.xyz[0]-startPos[0], pkDy=rc.pickup.xyz[1]-startPos[1];
+              var pkYaw=Math.hypot(pkDx,pkDy)>1e-3?Math.atan2(pkDy,pkDx):outStartYaw;
+              var outEndYaw=pathPts.length>=2?Math.atan2(endPos[1]-pathPts[pathPts.length-2][1],endPos[0]-pathPts[pathPts.length-2][0]):outStartYaw;
+              var glYaw=Math.atan2(rc.goal.xyz[1]-endPos[1],rc.goal.xyz[0]-endPos[0]);
+              var retEndYaw=Math.atan2(retPts[retPts.length-1][1]-retPts[retPts.length-2][1],retPts[retPts.length-1][0]-retPts[retPts.length-2][0]);
+              if(u<0.14){
+                stepIdx=0;
+                var tc0=smooth(u/0.14);
+                botX=startPos[0]; botY=startPos[1]; botZ=startPos[2]||0; botAng=lerpAngle(pkYaw,outStartYaw,tc0);
+                piecePos=[lerp(rc.pickup.xyz[0],botX,tc0),lerp(rc.pickup.xyz[1],botY,tc0),lerp(rc.pickup.xyz[2],botZ+botH+rc.piece.radiusM,tc0)];
+              }else if(u<0.48){
+                stepIdx=1;
+                var epOut=evalPath(pathPts,smooth((u-0.14)/0.34));
+                botX=epOut.x; botY=epOut.y; botZ=epOut.z; botAng=epOut.ang;
+                piecePos=[botX,botY,botZ+botH+rc.piece.radiusM];
+              }else if(u<0.64){
+                stepIdx=2;
+                var tc2=smooth((u-0.48)/0.16);
+                botX=endPos[0]; botY=endPos[1]; botZ=endPos[2]||0; botAng=lerpAngle(outEndYaw,glYaw,Math.min(1,tc2*3));
+                var zS=botZ+botH+rc.piece.radiusM, zE=rc.goal.xyz[2], zP=rc.goal.arcZ||Math.max(zS,zE)+0.5;
+                var zA=(1-tc2)*(1-tc2)*zS + 2*(1-tc2)*tc2*zP + tc2*tc2*zE;
+                piecePos=[lerp(botX,rc.goal.xyz[0],tc2), lerp(botY,rc.goal.xyz[1],tc2), zA];
+                ctx.strokeStyle='rgba(255,210,120,0.65)';ctx.lineWidth=1.8;ctx.setLineDash([4,4]);ctx.beginPath();
+                for(var k=0;k<=14;k++){var tk=k/14;var zk=(1-tk)*(1-tk)*zS+2*(1-tk)*tk*zP+tk*tk*zE;var kp=project(lerp(botX,rc.goal.xyz[0],tk),lerp(botY,rc.goal.xyz[1],tk),zk,W,H,b);if(k===0)ctx.moveTo(kp[0],kp[1]);else ctx.lineTo(kp[0],kp[1]);}
+                ctx.stroke();ctx.setLineDash([]);
+              }else if(u<0.95){
+                stepIdx=3;
+                var epRet=evalPath(retPts,smooth((u-0.64)/0.31));
+                botX=epRet.x; botY=epRet.y; botZ=epRet.z; botAng=epRet.ang;
+                piecePos=[rc.pickup.xyz[0],rc.pickup.xyz[1],rc.pickup.xyz[2]];
+              }else{
+                stepIdx=3;
+                var tc4=smooth((u-0.95)/0.05);
+                botX=startPos[0]; botY=startPos[1]; botZ=startPos[2]||0; botAng=lerpAngle(retEndYaw,pkYaw,tc4);
+                piecePos=[rc.pickup.xyz[0],rc.pickup.xyz[1],rc.pickup.xyz[2]];
+              }
+            }else if(u<0.18){
+              stepIdx=0;
+              var t0=smooth(u/0.18);
+              botX=lerp(startPos[0]-0.75,startPos[0],t0); botY=startPos[1]; botAng=0;
+              piecePos=[rc.pickup.xyz[0],rc.pickup.xyz[1],rc.pickup.xyz[2]];
+            }else if(u<0.32){
+              stepIdx=1;
+              var t1=smooth((u-0.18)/0.14);
+              botX=startPos[0]; botY=startPos[1]; botAng=Math.atan2(endPos[1]-startPos[1],endPos[0]-startPos[0]);
+              piecePos=[lerp(rc.pickup.xyz[0],botX,t1),lerp(rc.pickup.xyz[1],botY,t1),lerp(rc.pickup.xyz[2],botH+rc.piece.radiusM,t1)];
+            }else if(u<0.72){
+              stepIdx=2;
+              var ep=evalPath(pathPts,smooth((u-0.32)/0.40));
+              botX=ep.x; botY=ep.y; botZ=ep.z; botAng=ep.ang;
+              piecePos=[botX,botY,botZ+botH+rc.piece.radiusM];
+            }else if(u<0.92){
+              stepIdx=3;
+              var t3=smooth((u-0.72)/0.20);
+              botX=endPos[0]; botY=endPos[1]; botAng=Math.atan2(rc.goal.xyz[1]-botY,rc.goal.xyz[0]-botX);
+              var zStart=botH+rc.piece.radiusM, zEnd=rc.goal.xyz[2], zPeak=rc.goal.arcZ||Math.max(zStart,zEnd)+0.5;
+              var zArc=(1-t3)*(1-t3)*zStart + 2*(1-t3)*t3*zPeak + t3*t3*zEnd;
+              piecePos=[lerp(botX,rc.goal.xyz[0],t3), lerp(botY,rc.goal.xyz[1],t3), zArc];
+              // Dotted launch arc
+              ctx.strokeStyle='rgba(255,210,120,0.65)';ctx.lineWidth=1.8;ctx.setLineDash([4,4]);ctx.beginPath();
+              for(var k=0;k<=14;k++){var tk=k/14;var zk=(1-tk)*(1-tk)*zStart+2*(1-tk)*tk*zPeak+tk*tk*zEnd;var kp=project(lerp(botX,rc.goal.xyz[0],tk),lerp(botY,rc.goal.xyz[1],tk),zk,W,H,b);if(k===0)ctx.moveTo(kp[0],kp[1]);else ctx.lineTo(kp[0],kp[1]);}
+              ctx.stroke();ctx.setLineDash([]);
+            }else{
+              stepIdx=3;
+              botX=endPos[0]; botY=endPos[1]; botAng=Math.atan2(rc.goal.xyz[1]-botY,rc.goal.xyz[0]-botX);
+              piecePos=[rc.goal.xyz[0],rc.goal.xyz[1],rc.goal.xyz[2]];
+            }
+          }else if(rc.mode==='climb'){
+            var stP=rc.start.xyz, dkP=rc.dock.xyz;
+            var pA=project(stP[0],stP[1],0.04,W,H,b), pD=project(dkP[0],dkP[1],0.04,W,H,b), pTop=project(dkP[0],dkP[1],rc.climbZ,W,H,b);
+            ctx.strokeStyle='rgba(255,178,130,0.75)';ctx.lineWidth=2.4;ctx.setLineDash([7,5]);
+            ctx.beginPath();ctx.moveTo(pA[0],pA[1]);ctx.lineTo(pD[0],pD[1]);ctx.lineTo(pTop[0],pTop[1]);ctx.stroke();ctx.setLineDash([]);
+            ctx.fillStyle='#ff8f40';ctx.beginPath();ctx.arc(pTop[0],pTop[1],7,0,Math.PI*2);ctx.fill();
+            ctx.font='700 12px "IBM Plex Mono",monospace';ctx.fillStyle='#ffd2b0';ctx.fillText('CLIMB: '+rc.climbZ.toFixed(2)+' m',pTop[0]+10,pTop[1]+4);
+            if(u<0.45){
+              stepIdx=0; var tc=smooth(u/0.45);
+              botX=lerp(stP[0],dkP[0],tc); botY=lerp(stP[1],dkP[1],tc); botZ=0; botAng=Math.atan2(dkP[1]-stP[1],dkP[0]-stP[0]);
+            }else if(u<0.58){
+              stepIdx=1; botX=dkP[0]; botY=dkP[1]; botZ=0; botAng=Math.atan2(dkP[1]-stP[1],dkP[0]-stP[0]);
+            }else{
+              stepIdx=2; var tl=smooth((u-0.58)/0.32);
+              botX=dkP[0]; botY=dkP[1]; botZ=lerp(0,rc.climbZ,tl); botAng=Math.atan2(dkP[1]-stP[1],dkP[0]-stP[0]);
+            }
+          }else if(rc.mode==='traversal'){
+            var sT=rc.start.xyz, mT=rc.crossing.xyz, eT=rc.end.xyz;
+            var p1=project(sT[0],sT[1],0.04,W,H,b), p2=project(mT[0],mT[1],mT[2]+0.04,W,H,b), p3=project(eT[0],eT[1],0.04,W,H,b);
+            ctx.strokeStyle='rgba(255,178,130,0.8)';ctx.lineWidth=2.5;ctx.setLineDash([7,5]);
+            ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.lineTo(p3[0],p3[1]);ctx.stroke();ctx.setLineDash([]);
+            if(rc.crossing.ceilingZ){
+              var bar=boxPlan(mT[0],mT[1],0.35,1.4,0);
+              drawPrism(bar,rc.crossing.ceilingZ,rc.crossing.ceilingZ+0.12,W,H,b,'rgba(255,143,64,0.85)','rgba(210,100,30,0.75)','#ffd2b0');
+              var lbl=project(mT[0],mT[1],rc.crossing.ceilingZ+0.22,W,H,b);
+              ctx.font='700 12px "IBM Plex Mono",monospace';ctx.fillStyle='#ffd2b0';ctx.fillText('CEILING '+rc.crossing.ceilingZ+' m',lbl[0]+10,lbl[1]);
+            }
+            var tr=smooth(u<0.88?u/0.88:1);
+            stepIdx=tr<0.32?0:(tr<0.68?1:2);
+            botX=lerp(sT[0],eT[0],tr); botY=lerp(sT[1],eT[1],tr); botAng=Math.atan2(eT[1]-sT[1],eT[0]-sT[0]);
+            var bumpLift=mT[2]>0.02?Math.max(0,1-Math.abs(tr-0.5)*4.2)*mT[2]:0;
+            botZ=bumpLift;
+          }
+          // Draw Rough Robot Shape (translucent cyan/blue rough block)
+          var bp=boxPlan(botX,botY,botL,botW,botAng);
+          drawPrism(bp,botZ,botZ+botH,W,H,b,'rgba(56,189,248,0.78)','rgba(14,116,144,0.68)','#e0f7ff');
+          var bl=project(botX,botY,botZ+botH+0.18,W,H,b);
+          ctx.font='700 11px "IBM Plex Mono",monospace';ctx.fillStyle='#e0f7ff';ctx.fillText('ROUGH BOT ('+botH.toFixed(2)+' m)',bl[0]-52,bl[1]-6);
+          // Draw Game Piece
+          if(piecePos){
+            var gp=project(piecePos[0],piecePos[1],piecePos[2],W,H,b);
+            var gr=Math.max(6,rc.piece.radiusM*58*cam.zoom);
+            ctx.fillStyle='#facc15';ctx.strokeStyle='#713f12';ctx.lineWidth=2;
+            ctx.beginPath();ctx.arc(gp[0],gp[1],gr,0,Math.PI*2);ctx.fill();ctx.stroke();
+          }
+          // Highlight active step pill
+          var pills=stepsEl.querySelectorAll('.cp-sketch-step');
+          for(var idx=0;idx<pills.length;idx++)pills[idx].classList.toggle('active',idx===stepIdx);
+        }
+        function tick(ts){
+          if(!dlg.open){raf=0;return;}
+          if(!lastTs)lastTs=ts;
+          var dt=(ts-lastTs)/1000;lastTs=ts;
+          if(playing){u=(u+dt/6.4)%1;rangeEl.value=String(Math.round(u*1000));}
+          renderFrame();
+          raf=requestAnimationFrame(tick);
+        }
+        function openSketch(motionId){
+          active=DATA.motions&&DATA.motions[motionId];
+          if(!active)return;
+          titleEl.textContent=active.title;
+          stepsEl.innerHTML=(active.roughCut.steps||[]).map(function(s){return '<span class="cp-sketch-step">'+s.replace(/</g,'&lt;')+'</span>';}).join('');
+          u=0;playing=true;lastTs=0;playBtn.textContent='⏸ Pause';rangeEl.value='0';
+          dlg.showModal();resize();renderFrame();
+          if(!raf)raf=requestAnimationFrame(tick);
+        }
+        dlg.addEventListener('close',function(){if(raf){cancelAnimationFrame(raf);raf=0;}active=null;});
+        dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+        closeBtn.addEventListener('click',function(){dlg.close();});
+        playBtn.addEventListener('click',function(){playing=!playing;playBtn.textContent=playing?'⏸ Pause':'▶ Play';});
+        viewBtn.addEventListener('click',function(){topDown=!topDown;viewBtn.textContent=topDown?'3D Iso View':'Top-Down 2D';renderFrame();});
+        rangeEl.addEventListener('input',function(){playing=false;playBtn.textContent='▶ Play';u=Number(rangeEl.value)/1000;renderFrame();});
+        canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch};canvas.setPointerCapture(e.pointerId);});
+        canvas.addEventListener('pointermove',function(e){if(!drag||topDown)return;cam.yaw=drag.yaw-(e.clientX-drag.x)*0.008;cam.pitch=Math.max(0.18,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*0.007));renderFrame();});
+        canvas.addEventListener('pointerup',function(){drag=null;});
+        canvas.addEventListener('wheel',function(e){e.preventDefault();cam.zoom=Math.max(0.55,Math.min(2.2,cam.zoom*(e.deltaY>0?0.92:1.08)));renderFrame();},{passive:false});
+        window.addEventListener('resize',function(){if(dlg.open){resize();renderFrame();}});
+        document.querySelectorAll('button.cp-sketch-btn').forEach(function(btn){btn.addEventListener('click',function(){openSketch(btn.dataset.sketchMotion);});});
+      })();</script>
+<dialog class="cp-replay-modal" id="cp-replay-modal" aria-label="3D motion preview">
+        <div class="cp-replay-modal-shell">
+          <div class="cp-replay-modal-bar">
+            <h3 class="cp-replay-modal-title" id="cp-replay-modal-title">3D Motion Preview</h3>
+            <div class="cp-replay-modal-actions">
+              <a class="cp-replay-modal-btn" id="cp-replay-modal-open" href="replays/index.html" target="_blank" rel="noopener">Open Full Tab ↗</a>
+              <button type="button" class="cp-replay-modal-btn close" id="cp-replay-modal-close">✕ Close (Esc)</button>
+            </div>
+          </div>
+          <div class="cp-replay-modal-stage" id="cp-replay-modal-stage"></div>
+        </div>
+      </dialog>
+      <script>(function(){var dlg=document.getElementById('cp-replay-modal');if(!dlg)return;var titleEl=document.getElementById('cp-replay-modal-title');var openEl=document.getElementById('cp-replay-modal-open');var closeBtn=document.getElementById('cp-replay-modal-close');var stage=document.getElementById('cp-replay-modal-stage');function clearStage(){if(stage)stage.innerHTML='';}dlg.addEventListener('close',clearStage);dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});if(closeBtn)closeBtn.addEventListener('click',function(){dlg.close();});document.querySelectorAll('a.cp-watch-btn').forEach(function(link){link.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||typeof dlg.showModal!=='function')return;e.preventDefault();var url=link.getAttribute('href')||'';if(titleEl)titleEl.textContent=link.dataset.motionTitle||'3D Motion Preview';if(openEl)openEl.setAttribute('href',url);if(stage){var f=document.createElement('iframe');f.className='cp-replay-modal-iframe';f.src=url;f.title=link.dataset.motionTitle||'3D motion preview';stage.innerHTML='';stage.appendChild(f);}dlg.showModal();});});})();</script>
     <section id="solo-scoring-study">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
           <h2>Solo Bot Scoring Study</h2>
@@ -470,7 +1718,7 @@ h3{font-size:1.3rem}
         </div>
       </section>
     <h2>Candidate pool</h2>
-    <section class="candidate-grid" id="candidates"><article class="cand-card" data-candidate="under-stage-pivot">
+    <section class="candidate-grid" id="candidates" data-checkpoint="cp4"><article class="cand-card" data-candidate="under-stage-pivot">
       <div class="cand-head">
         <div>
           <h3>under-stage-pivot</h3>
@@ -947,8 +2195,6 @@ h3{font-size:1.3rem}
     </article></div>
       </section>
     <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/sweeps.html">sweeps</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/speaker-vs-amp-coop.html">speaker-vs-amp-coop</a><a class="cta secondary" href="studies/stage-climb-ensemble.html">stage-climb-ensemble</a><a class="cta secondary" href="studies/human-source-routes.html">human-source-routes</a></div></section>
-    <h2>Saved consequential matches (0)</h2>
-    <section class="reel" id="match-reel"><p class="muted">No saved matches found in replays/manifest.json.</p></section>
   </main>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # 2024 CRESCENDO robot project (proof of concept)
 
-Conceptual design reboot for a 2024 CRESCENDO robot on season `2024` (`event.regional-district`, `QUALIFICATION` matches; `concept:check` and showcase verified on kernel revision `a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3`). Everything here is modelled in 3D MuJoCo and kinematic simulation; no physical robot has been built yet, and team concept selection (`concept:select`) is still pending.
+Conceptual design reboot for a 2024 CRESCENDO robot on season `2024` (`event.regional-district`, `QUALIFICATION` matches; Kickoff storyboard checkpoints `CP1–CP3b` and `concept:check` receipts verified on kernel revision `18d1e92a9a3e8de2bd193a49623382cdd374efeb`). Everything here is modelled in 3D MuJoCo and kinematic simulation; no physical robot has been built yet, and team concept selection (`CP4` / `concept:select`) is still pending.
 
 ## Summary
 
@@ -19,5 +19,6 @@ Conceptual design reboot for a 2024 CRESCENDO robot on season `2024` (`event.reg
 
 ## Showcase & Workflow
 
-- **Interactive Showcase:** [`docs/index.html`](docs/index.html) -> [`docs/concept/index.html`](docs/concept/index.html) publishes `17` packed 3D MuJoCo match replays (`docs/concept/replays/manifest.json`) and all `7` interactive study pages (`docs/concept/studies/`).
+- **Kickoff Storyboard (`CP1–CP3b` approved, `CP4` in review):** [`motions-catalog.json`](kickoff/motions-catalog.json) (`8` motions, `8` `cp1-*` rough-cut traces) -> [`motion-scope.json`](kickoff/motion-scope.json) (`3` analyzed, `5` deferred) -> [`motion-narratives.json`](kickoff/motion-narratives.json) (`6` kinematic sweeps + `5` `cp2-combo-*` whole-match routines) -> [`archetype-approval.json`](kickoff/archetype-approval.json) (`5` calibrated archetypes) -> [`meta-matrix.json`](kickoff/meta-matrix.json) (`45` matches, `split-lane-offense` `+14.00` `8–0`, featured replay [`cp3a-replays`](docs/concept/cp3a-replays/index.html)) & [`role-selection.json`](kickoff/role-selection.json) (`speaker-cycler`, fallback `ferry-feeder`) -> [`candidate-pool.json`](kickoff/candidate-pool.json) (`6/6` feasible receipts under [`kickoff/checks/`](kickoff/checks/)).
+- **Interactive Showcase:** [`docs/index.html`](docs/index.html) -> [`docs/concept/index.html`](docs/concept/index.html) publishes `30` packed replays in `docs/concept/replays/manifest.json` (`17` 3D MuJoCo + `8` CP1 sketch rough cuts + `5` CP2 kinematic routine combinations), the featured CP3a match replay (`docs/concept/cp3a-replays/`), and all `7` interactive study pages (`docs/concept/studies/`).
 - **Workflow Index:** [`docs/workflow.md`](docs/workflow.md).
