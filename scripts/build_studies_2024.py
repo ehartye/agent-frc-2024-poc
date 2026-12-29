@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KICKOFF = ROOT / "kickoff"
 STUDY_DIR = KICKOFF / "study"
 
-KERNEL = "2418630d644f0159671d6830879f1d8c727abe6e"
+KERNEL = "a52d8fc8b7bbe454fcaf7cacadb247ecffe8efa3"
 SCHEMA = "agent-frc/concept-study@2"
 
 
@@ -316,7 +316,7 @@ def main() -> int:
                     "under-stage-pivot": [
                         {"pointer": "/drive/topSpeed/value", "values": [3.22, 3.91, 4.6]},
                         {"pointer": "/outputs/0/successFraction/value", "values": [0.552, 0.736, 0.92]},
-                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 6.0]},
                     ],
                     "turret-wing": [
                         {"pointer": "/drive/topSpeed/value", "values": [3.05, 3.7, 4.38]},
@@ -326,13 +326,13 @@ def main() -> int:
                     "subwoofer-dasher": [
                         {"pointer": "/drive/topSpeed/value", "values": [3.5, 4.25, 5.0]},
                         {"pointer": "/outputs/0/successFraction/value", "values": [0.582, 0.776, 0.97]},
-                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 6.0]},
                     ],
                     "low-turret": [
                         {"pointer": "/drive/topSpeed/value", "values": [3.08, 3.74, 4.4]},
                         {"pointer": "/outputs/0/successFraction/value", "values": [0.54, 0.72, 0.9]},
                         {"pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value", "values": [0.6, 0.8, 0.92]},
-                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 8.0]},
+                        {"pointer": "/endgame/climbTime/value", "values": [2.0, 4.0, 6.0]},
                     ],
                 },
             },

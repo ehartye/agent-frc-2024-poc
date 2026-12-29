@@ -3,10 +3,10 @@
   "label": "Independent Cycler",
   "arbiter": {
     "decision_interval_s": 0.25,
-    "commitment_s": 0.45,
-    "confirm_s": 4.0,
+    "commitment_s": 1.2,
+    "confirm_s": 2.0,
     "recovery_s": 1.0,
-    "cooldown_s": 1.5
+    "cooldown_s": 5.0
   },
   "behaviors": [
     {
@@ -34,16 +34,15 @@
       }
     },
     {
-      "module": "defend_zone",
-      "priority": 1.2,
+      "module": "custom:source_staging_loop",
+      "priority": 0.8,
       "when": {
         "phases": [
+          "AUTONOMOUS",
           "DRIVER_OPERATED"
         ]
       },
-      "params": {
-        "pin_margin_frac": 0.78
-      }
+      "params": {}
     }
   ],
   "stock_selector": {
@@ -51,72 +50,66 @@
     "areas": {
       "zone.alliance-half blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.alliance-half red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.amp-zone blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.amp-zone red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
-      },
-      "zone.chute-inside blue 1": {
-        "priority": 2.0,
-        "max_route_m": 28.0
-      },
-      "zone.chute-inside red 1": {
-        "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.robot-starting-zone blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.robot-starting-zone red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
-      },
-      "zone.source-area blue 1": {
-        "priority": 2.0,
-        "max_route_m": 28.0
-      },
-      "zone.source-area red 1": {
-        "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.source-zone blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.source-zone red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.stage-zone blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.stage-zone red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.wing blue 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.wing red 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       },
       "zone.field none 1": {
         "priority": 2.0,
-        "max_route_m": 28.0
+        "max_route_m": 32.0
       }
+    }
+  },
+  "custom": {
+    "source_staging_loop": {
+      "file": "custom_behaviors/source_staging_loop.py",
+      "capabilities": [
+        "drive"
+      ],
+      "reason": "Patrol own Source staging lane when no Note or chute slot is open instead of chasing opposing bots head-on.",
+      "limits": "Active only in DRIVER_OPERATED when no higher-priority collect, score, or climb action is eligible."
     }
   }
 }

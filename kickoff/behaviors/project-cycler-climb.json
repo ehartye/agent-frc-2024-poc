@@ -2,11 +2,11 @@
   "format": 1,
   "label": "2024 SPEAKER/AMP cycler that climbs (project)",
   "arbiter": {
-    "decision_interval_s": 0.1,
-    "commitment_s": 0.45,
-    "confirm_s": 4.0,
+    "decision_interval_s": 0.2,
+    "commitment_s": 1.5,
+    "confirm_s": 2.0,
     "recovery_s": 1.0,
-    "cooldown_s": 1.5
+    "cooldown_s": 5.0
   },
   "behaviors": [
     {
@@ -34,16 +34,15 @@
       }
     },
     {
-      "module": "defend_zone",
-      "priority": 1.2,
+      "module": "custom:source_staging_loop",
+      "priority": 0.8,
       "when": {
         "phases": [
+          "AUTONOMOUS",
           "DRIVER_OPERATED"
         ]
       },
-      "params": {
-        "pin_margin_frac": 0.78
-      }
+      "params": {}
     }
   ],
   "stock_selector": {
@@ -73,6 +72,16 @@
         "priority": 2.0,
         "max_route_m": 38.0
       }
+    }
+  },
+  "custom": {
+    "source_staging_loop": {
+      "file": "custom_behaviors/source_staging_loop.py",
+      "capabilities": [
+        "drive"
+      ],
+      "reason": "Patrol own Source staging lane when no Note or chute slot is open instead of chasing opposing bots head-on.",
+      "limits": "Active only in DRIVER_OPERATED when no higher-priority collect, score, or climb action is eligible."
     }
   }
 }

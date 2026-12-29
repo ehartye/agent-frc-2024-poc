@@ -57,13 +57,13 @@
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.4,
+      "value": 4.2,
       "unit": "m/s",
       "label": "assumed",
       "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
     },
     "accel": {
-      "value": 4.5,
+      "value": 4.2,
       "unit": "m/s2",
       "label": "assumed",
       "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
@@ -162,13 +162,13 @@
         },
         "launchSpeed": {
           "min": 2.0,
-          "max": 9.0,
+          "max": 9.6,
           "unit": "m/s",
           "label": "assumed",
           "basis": "Flywheel band covering throttled close AMP lobs through mid-WING SPEAKER shots from the lower release."
         },
         "elevation": {
-          "min": 35,
+          "min": 28,
           "max": 65,
           "unit": "deg",
           "label": "assumed",
@@ -227,10 +227,10 @@
       "basis": "Hook and winch onto a chain (the 2024 rehearsal latches after min(2 s, climbTime))."
     },
     "reachHeight": {
-      "value": 0.75,
+      "value": 0.88,
       "unit": "m",
       "label": "assumed",
-      "basis": "Hook height that reaches a chain (chain low point about 0.72 m)."
+      "basis": "Hook height that reaches cleanly above a chain (chain low point about 0.72 m)."
     }
   }
 }

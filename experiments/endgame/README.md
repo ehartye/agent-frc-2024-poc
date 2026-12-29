@@ -2,7 +2,7 @@
 
 **Question.** In the regional scenario, does `under-stage-pivot` score more for its alliance by climbing a chain at the end than by cycling NOTES to the buzzer?
 
-**Setup.** [`run.sh`](run.sh) plays the [regional scenario](../../kickoff/scenarios/regional.json) with `under-stage-pivot` as B1, kinematic mode, seeds 1–12 (`SEEDS=12 bash experiments/endgame/run.sh`), under three closing plans. Every other robot is a climbing median cycler. Agent FRC 0.176.0 (same kernel `bd608d1` as 0.175.0). ONSTAGE is paid natively (`ach.onstage-not-spotlit`, 3 points).
+**Setup.** Historical paired experiment playing the [regional scenario](../../kickoff/scenarios/regional.json) with `under-stage-pivot` as B1, kinematic mode, seeds 1–12, under three closing plans. Every other robot is a climbing median cycler. Agent FRC 0.176.0 (same kernel `bd608d1` as 0.175.0). ONSTAGE is paid natively (`ach.onstage-not-spotlit`, 3 points).
 
 | Plan | B1 behavior |
 | --- | --- |
@@ -26,4 +26,4 @@ Climbing against cycling to the end, paired by seed (BLUE margin with the climb 
 - **The start time did not matter.** `start_remaining_s` 25 played exactly as 15 in all 12 seeds: the climb approach cannot start before the last 20 s of the 158 s match (seen in 0.174.0 with `inspect-behavior`).
 - **The noise is wide.** Without the climb, BLUE's margin ranged from −44 to +33 across the 12 seeds; the paired difference is what resolves.
 
-Per-match scores, B1 NOTES, latch times and ONSTAGE credits are in [results.json](results.json). The full match files stay in the ignored `artifacts/endgame-runs/`; rerun `run.sh` to reproduce them.
+Per-match scores, B1 NOTES, latch times and ONSTAGE credits are in [results.json](results.json). The full match files stay in the ignored `artifacts/endgame-runs/`.

@@ -161,13 +161,13 @@ def _normalize_graph_for_2024(compiled: CorridorGraph, field) -> CorridorGraph:
         ("red", -1.0, "west", {"w": ("g_3_2", "g_3_1", "g_3_3"), "ne": ("g_1_3", "g_2_4", "g_1_4"), "se": ("g_1_1", "g_2_0", "g_1_0")}),
     ):
         portals = {
-            "w": (f"stage_{side}_w", r(sgn * 1.95), 0.0),
-            "ne": (f"stage_{side}_ne", r(sgn * 4.22), 1.22),
-            "se": (f"stage_{side}_se", r(sgn * 4.22), -1.22),
+            "w": (f"stage_{side}_w", r(sgn * 1.98), 0.0),
+            "ne": (f"stage_{side}_ne", r(sgn * 4.28), 1.16),
+            "se": (f"stage_{side}_se", r(sgn * 4.28), -1.16),
         }
         tag = f"underpass-stage-{side}"
         for kind, (pid, px, py) in portals.items():
-            nodes[pid] = NavNode(pid, px, py, region=reg)
+            nodes[pid] = NavNode(pid, px, py, region="underpass")
             for nb in outer_links[kind]:
                 if nb in nodes and _edge_clear(
                     (px, py), (nodes[nb].x_m, nodes[nb].y_m),
@@ -177,13 +177,17 @@ def _normalize_graph_for_2024(compiled: CorridorGraph, field) -> CorridorGraph:
         p_ids = [portals["w"][0], portals["ne"][0], portals["se"][0]]
         for i in range(len(p_ids)):
             for j in range(i + 1, len(p_ids)):
-                add_edge(p_ids[i], p_ids[j], max_height_m=max_h, tag=tag)
+                pa, pb = portals[list(portals)[i]], portals[list(portals)[j]]
+                if _edge_clear((pa[1], pa[2]), (pb[1], pb[2]), ground_polys, (), (), boundary, 0.43):
+                    add_edge(p_ids[i], p_ids[j], max_height_m=max_h, tag=tag)
 
-    # Add outer Wing center transit nodes east/west of the center Wing Spike Marks (st-notes-wing-1/4)
-    # so bots approach (±5.375, 0.0) from the open Wing rather than across the Stage truss leg at (±4.892, 0.0).
+    # Add outer Wing center/south transit nodes so bots approach Spike Marks (±5.375, 0.0) and
+    # preload/wing stock near (±7.2, -1.76) from the open Wing rather than across the Subwoofer or Truss leg.
     for pid, px, py, reg, neighbors in (
-        ("wing_blue_c", 6.05, 0.0, "east", ("g_5_3", "g_5_1", "g_6_2", "g_6_3", "g_6_0")),
-        ("wing_red_c", -6.05, 0.0, "west", ("g_1_3", "g_1_1", "g_0_2", "g_0_3", "g_0_0")),
+        ("wing_blue_c", 6.05, 0.0, "east", ("g_5_3", "g_5_1", "g_6_2", "g_6_3")),
+        ("wing_red_c", -6.05, 0.0, "west", ("g_1_3", "g_1_1", "g_0_2", "g_0_3")),
+        ("wing_blue_s", 6.35, -2.65, "east", ("g_5_1", "g_5_0", "g_6_0", "wing_blue_c")),
+        ("wing_red_s", -6.35, -2.65, "west", ("g_1_1", "g_1_0", "g_0_0", "wing_red_c")),
     ):
         nodes[pid] = NavNode(pid, px, py, region=reg)
         for nb in neighbors:
@@ -201,9 +205,47 @@ def _normalize_graph_for_2024(compiled: CorridorGraph, field) -> CorridorGraph:
         ):
             add_edge(u, v)
 
+    # Tag high-clearance perimeter bypass corridors around each STAGE triangle so tall (>= 0.72 m)
+    # bots report explicit perimeter lane usage rather than falling back to "direct".
+    perim_blue = {
+        ("g_3_4", "g_4_4"), ("g_4_4", "g_5_4"), ("g_4_4", "g_5_3"), ("g_3_3", "g_4_4"),
+        ("g_3_0", "g_4_0"), ("g_4_0", "g_5_0"), ("g_4_0", "g_5_1"), ("g_3_1", "g_4_0"),
+    }
+    perim_red = {
+        ("g_1_4", "g_2_4"), ("g_2_4", "g_3_4"), ("g_1_3", "g_2_4"), ("g_2_4", "g_3_3"),
+        ("g_1_0", "g_2_0"), ("g_2_0", "g_3_0"), ("g_1_1", "g_2_0"), ("g_2_0", "g_3_1"),
+    }
+    tagged_edges: list[NavEdge] = []
+    for e in edges:
+        pair = (e.from_id, e.to_id) if e.from_id < e.to_id else (e.to_id, e.from_id)
+        if not e.tag and pair in perim_blue:
+            tagged_edges.append(NavEdge(
+                e.from_id, e.to_id, max_height_m=e.max_height_m, max_width_m=e.max_width_m,
+                min_clearance_m=e.min_clearance_m, grade_deg=e.grade_deg,
+                speed_factor=e.speed_factor, bidirectional=e.bidirectional, tag="perimeter-stage-blue",
+            ))
+        elif not e.tag and pair in perim_red:
+            tagged_edges.append(NavEdge(
+                e.from_id, e.to_id, max_height_m=e.max_height_m, max_width_m=e.max_width_m,
+                min_clearance_m=e.min_clearance_m, grade_deg=e.grade_deg,
+                speed_factor=e.speed_factor, bidirectional=e.bidirectional, tag="perimeter-stage-red",
+            ))
+        else:
+            tagged_edges.append(e)
+
+    # Split north/south wing nodes (|x| >= 4.9, |y| > 0.5) by region so direct_same_region
+    # shortcuts never flip back and forth across STAGE truss-leg polygons.
+    for nid, n in list(nodes.items()):
+        if n.region in ("west", "east") and abs(n.x_m) >= 4.9 and abs(n.y_m) > 0.5:
+            nodes[nid] = NavNode(
+                nid, n.x_m, n.y_m,
+                region=f"{n.region}-{'n' if n.y_m > 0.0 else 's'}",
+                min_clearance_m=n.min_clearance_m,
+            )
+
     return CorridorGraph(
         nodes,
-        edges,
+        tagged_edges,
         ceiling_zones=ceilings,
         solid_polygons=compiled.solid_polygons,
     )
@@ -239,7 +281,7 @@ def _chain_targets(field, alliance: str) -> list[dict]:
         mx, my = (ax + bx) / 2.0, (ay + by) / 2.0
         nx, ny = mx - cx, my - cy
         n = math.hypot(nx, ny) or 1.0
-        approach = [round(mx + nx / n * 0.55, 3), round(my + ny / n * 0.55, 3)]
+        approach = [round(mx + nx / n * 0.62, 3), round(my + ny / n * 0.62, 3)]
         out.append({
             "key": f"{key} {alliance} 1",
             "approachXY": approach,
@@ -265,11 +307,13 @@ def _staffed_supply_doc(sp, *, route_kind: str | None = None, count: int | None 
     # so human-player carry/return trajectories maintain minInwardFacingDot >= 0.85.
     top_xyz = list(sp.chute_top_xyz) if sp.chute_top_xyz is not None else [r(sgn_x * 7.513), 3.803, 1.417]
     if rk == "chute":
-        rack_xyz = [r(top_xyz[0] + sgn_x * 0.44), r(top_xyz[1] + 0.75), 0.06]
-        # Keep native dropXYZ (±7.143, 3.162) so ramp slope stays 1.75 (< 1.90 steep threshold),
-        # with a 0.85 m field-side pickup wait slot (<= 1.05 m near_uncollected -> single drops only).
-        drop_xyz = [r(c) for c in sp.drop_xyz]
-        chute_dir = [r(-sgn_x * 0.10), -0.173, -0.365]
+        rack_xyz = [r(top_xyz[0] + sgn_x * 0.71), r(top_xyz[1] + 1.00), 0.06]
+        if sp.drop_xyz is not None and sp.chute_dir_xyz is not None:
+            drop_xyz = [r(sp.drop_xyz[0]), r(sp.drop_xyz[1]), 0.12]
+            chute_dir = [r(c) for c in sp.chute_dir_xyz]
+        else:
+            drop_xyz = [r(sgn_x * 7.143), 3.162, 0.12]
+            chute_dir = [r(-sgn_x * 0.2597), -0.4501, -0.8544]
         area = sp.area
     else:
         rack_xyz = [r(sgn_x * 6.35), 4.45, 0.06]
@@ -300,13 +344,17 @@ def _staffed_supply_doc(sp, *, route_kind: str | None = None, count: int | None 
             doc["chuteWidthM"] = 0.84
             doc["chuteSlots"] = 1
             doc["slotDropsXY"] = [
-                [r(sgn_x * 7.133), 3.145],
+                [r(drop_xyz[0]), r(drop_xyz[1])],
             ]
         else:
-            doc["chuteWidthM"] = r(float(getattr(sp, "chute_width_m", 1.911)))
-            doc["chuteSlots"] = max(1, int(getattr(sp, "chute_slots", 3)))
-            if getattr(sp, "slot_drops_xy", None):
-                doc["slotDropsXY"] = [[r(xy[0]), r(xy[1])] for xy in sp.slot_drops_xy]
+            hn = math.hypot(chute_dir[0], chute_dir[1]) or 1.0
+            tx, ty = -chute_dir[1] / hn, chute_dir[0] / hn
+            doc["chuteWidthM"] = 1.20
+            doc["chuteSlots"] = 2
+            doc["slotDropsXY"] = [
+                [r(drop_xyz[0] + tx * lat), r(drop_xyz[1] + ty * lat)]
+                for lat in (-0.30, 0.30)
+            ]
     else:
         doc["rackXYZ"] = [r(sgn_x * 6.35), 4.45, 0.06]
         doc["routeId"] = ""
@@ -358,7 +406,7 @@ def build() -> None:
         {"id": s.piece_id, "kind": s.kind, "at": [r(c) for c in s.at_xyz], "area": s.area}
         for s in sup["stock"]
     ]
-    staffed = [_staffed_supply_doc(sp) for sp in sup["staffed_supplies"]]
+    staffed = [_staffed_supply_doc(sp, interval_s=min(1.2, float(sp.interval_s))) for sp in sup["staffed_supplies"]]
 
     discovered = discover_scoring_targets_from_field(season, field, graph=graph)
     by_key = {(t.alliance, t.opening_key.split(" ", 1)[0]): t for t in discovered if t.mode == "ranged"}
@@ -373,9 +421,17 @@ def build() -> None:
     def speaker_target(side: str, after_score: str | None = None) -> dict:
         al = side.upper()
         t_spec = by_key[(al, "thing.speaker-opening")]
-        sampled = sample_feasible_launch_poses(t_spec, ref_bot, field, graph, max_poses=5)
+        sampled = sample_feasible_launch_poses(t_spec, ref_bot, field, graph, max_poses=8)
         sub_pose = SUBWOOFER_POSE_BLUE if side == "blue" else mirror(SUBWOOFER_POSE_BLUE)
-        poses = [sub_pose] + [[r(p[0]), r(p[1])] for p in sampled if math.hypot(p[0] - sub_pose[0], p[1] - sub_pose[1]) > 0.35]
+        poses = [sub_pose] + [
+            [r(p[0]), r(p[1])]
+            for p in sampled
+            if math.hypot(p[0] - sub_pose[0], p[1] - sub_pose[1]) > 0.35
+            and abs(p[0]) <= 6.95
+            and abs(p[0]) >= 5.55
+            and p[1] <= -0.25
+            and math.hypot(abs(p[0]) - 4.895, p[1]) >= 1.15
+        ][:5]
         return {
             "id": f"speaker-{side}",
             "mode": "ranged",
@@ -383,6 +439,7 @@ def build() -> None:
             "centerXYZ": [r(c) for c in t_spec.center_xyz],
             "shootXY": poses[0],
             "shootPosesXY": poses,
+            "shootZoneMinXM": 5.30,
             "ferryXY": [5.0, 1.6] if side == "blue" else mirror([5.0, 1.6]),
             "pieceKinds": ["piece.note"],
             "afterScore": after_score or f"supply:notes-source-area-{side}",
@@ -393,7 +450,8 @@ def build() -> None:
         al = side.upper()
         t_spec = by_key[(al, "thing.amp-pocket")]
         front_pose = AMP_FRONT_POSE_BLUE if side == "blue" else mirror(AMP_FRONT_POSE_BLUE)
-        poses = [[front_pose[0], -2.65], [front_pose[0], -3.05]]
+        sgn = -1.0 if side == "blue" else 1.0
+        poses = [[front_pose[0], -2.96], [r(front_pose[0] + sgn * 0.35), -3.00]]
         return {
             "id": f"amp-{side}",
             "mode": "ranged",
@@ -424,16 +482,17 @@ def build() -> None:
             if t.alliance == side.upper() and t.mode == "place" and "trap" in t.support_key
         ]
 
-    starts_blue = [([7.55, 0.60], math.pi), ([6.90, -1.44], math.pi), ([7.55, -3.00], math.pi)]
+    starts_blue = [([7.05, 0.55], math.pi), ([6.86, -1.44], math.pi), ([7.45, -3.00], math.pi)]
     robots = []
     for side, sgn in (("BLUE", 1), ("RED", -1)):
         for slot, (xy, yaw) in enumerate(starts_blue, start=1):
+            beh = "../behaviors/secondary-lane-cycler.json" if slot == 3 else "../behaviors/project-cycler-climb.json"
             robots.append({
                 "id": f"{side[0]}{slot}",
                 "alliance": side,
                 "slot": slot,
                 "bot": "../bots/median-cycler.json",
-                "behavior": "../behaviors/project-cycler-climb.json",
+                "behavior": beh,
                 "driver": "veteran",
                 "startXY": xy if sgn > 0 else mirror(xy),
                 "startYawRad": yaw if sgn > 0 else 0.0,
@@ -468,6 +527,7 @@ def build() -> None:
         },
     }
 
+    blue_wing_stock = [s for s in stock if s["area"] in ("zone.wing blue 1", "zone.field none 1")]
     solo_staffed = [_staffed_supply_doc(sp, route_kind="chute", interval_s=2.0, solo=True)
                     for sp in sup["staffed_supplies"] if sp.alliance == "BLUE"]
     solo_scenario = {
@@ -479,6 +539,7 @@ def build() -> None:
             "STAGE 0.711 m underpass vs perimeter detour, SPEAKER/AMP/Amplify scoring, SOURCE chute feeds, and chain climb."
         ),
         "robots": [robots[0]],
+        "stock": blue_wing_stock,
         "staffedSupplies": solo_staffed,
         "scoringTargets": {
             "BLUE": [speaker_target("blue"), amp_target("blue", priority=0.4)],
@@ -516,7 +577,7 @@ def build() -> None:
         **solo_scenario,
         "id": "crescendo-2024-stage-solo",
         "title": "CRESCENDO 2024 opportunity: solo STAGE underpass, Chain climb & Trap",
-        "robots": [{**robots[0], "driver": "elite"}],
+        "robots": [robots[0]],
         "scoringTargets": {
             "BLUE": [speaker_target("blue"), amp_target("blue", priority=0.4), *trap_targets("blue")],
             "RED": [speaker_target("red"), amp_target("red", priority=0.4), *trap_targets("red")],
@@ -527,12 +588,12 @@ def build() -> None:
         "id": "crescendo-2024-stage-ensemble",
         "title": "CRESCENDO 2024 opportunity: alliance STAGE climb + Trap toward ENSEMBLE RP",
         "robots": [
-            {**robots[0], "driver": "elite"},
-            {**robots[1], "bot": "../concepts/under-stage-pivot.json", "behavior": "../behaviors/project-cycler-climb.json", "driver": "elite"},
-            {**robots[2], "bot": "../concepts/stage-trap-climber.json", "behavior": "../behaviors/trap-and-climb.json", "driver": "elite"},
+            robots[0],
+            {**robots[1], "bot": "../concepts/under-stage-pivot.json", "behavior": "../behaviors/project-cycler-climb.json"},
+            {**robots[2], "bot": "../concepts/stage-trap-climber.json", "behavior": "../behaviors/trap-and-climb.json"},
             robots[3],
-            {**robots[4], "behavior": "../behaviors/project-cycler.json"},
-            {**robots[5], "behavior": "../behaviors/project-cycler.json"},
+            robots[4],
+            robots[5],
         ],
         "scoringTargets": {
             "BLUE": [speaker_target("blue"), amp_target("blue"), *trap_targets("blue")],
@@ -546,7 +607,6 @@ def build() -> None:
         s for s in extract_season_human_routes(season, field, route_modes="all")[0]
         if s.alliance == "BLUE" and s.route_kind == "over_wall"
     )
-    blue_wing_stock = [s for s in stock if s["area"] in ("zone.wing blue 1", "zone.field none 1")]
     source_chute_solo = {
         **solo_scenario,
         "id": "crescendo-2024-source-chute",

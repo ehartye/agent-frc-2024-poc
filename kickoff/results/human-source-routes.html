@@ -230,48 +230,48 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <h1>Concept study results</h1>
 <p>Study <code>../study/human-source-routes.json</code> · 24 matches · focal side blue</p>
 
-<p>First by the ranking: <strong>reference</strong> — decided by mean margin. The ranking is a recommendation; the student selects the concept and records why.</p>
+<p>First by the ranking: <strong>turret-wing</strong> — decided by mean margin. The ranking is a recommendation; the student selects the concept and records why.</p>
 
 <h2>Ranking</h2>
 <div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
 <th>Mass max (lb)</th><th>Input ports</th><th>Output ports</th><th>Ranged</th><th>Turret</th><th>Adjustable elevation</th><th>Fires moving</th><th>Assumed</th><th>Features</th><th>Pareto</th><th>Limits</th></tr></thead>
-<tbody><tr><td class="n">1</td><th scope="row">reference</th><td>median-cycler</td>
-<td class="n">52.833</td><td class="n">52.333</td><td class="n">0</td><td class="n">2</td>
-<td class="n">115.468</td><td class="n">1</td><td class="n">1</td>
-<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
-<td class="n">100%</td><td class="n">5</td><td>yes</td><td><a href="#robot-limits-reference">714 open</a></td></tr>
-<tr><td class="n">2</td><th scope="row">turret-wing</th><td>turret-wing</td>
-<td class="n">51</td><td class="n">49</td><td class="n">3.333</td><td class="n">2.5</td>
+<tbody><tr><td class="n">1</td><th scope="row">turret-wing</th><td>turret-wing</td>
+<td class="n">50.833</td><td class="n">49</td><td class="n">0.333</td><td class="n">2.167</td>
 <td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>yes</td><td>yes</td><td>yes</td>
-<td class="n">97%</td><td class="n">5</td><td>no</td><td><a href="#robot-limits-turret-wing">714 open</a></td></tr>
-<tr><td class="n">3</td><th scope="row">low-turret</th><td>low-turret</td>
-<td class="n">50.333</td><td class="n">49.333</td><td class="n">3</td><td class="n">2</td>
+<td class="n">97%</td><td class="n">5</td><td>yes</td><td><a href="#robot-limits-turret-wing">714 open</a></td></tr>
+<tr><td class="n">2</td><th scope="row">low-turret</th><td>low-turret</td>
+<td class="n">50.667</td><td class="n">49.333</td><td class="n">0.667</td><td class="n">2</td>
 <td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>yes</td><td>yes</td><td>yes</td>
 <td class="n">97%</td><td class="n">5</td><td>no</td><td><a href="#robot-limits-low-turret">714 open</a></td></tr>
+<tr><td class="n">3</td><th scope="row">reference</th><td>median-cycler</td>
+<td class="n">48</td><td class="n">46.333</td><td class="n">3</td><td class="n">2</td>
+<td class="n">115.468</td><td class="n">1</td><td class="n">1</td>
+<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
+<td class="n">100%</td><td class="n">5</td><td>yes</td><td><a href="#robot-limits-reference">714 open</a></td></tr>
 <tr><td class="n">4</td><th scope="row">under-stage-pivot</th><td>under-stage-pivot</td>
-<td class="n">49</td><td class="n">48</td><td class="n">4.333</td><td class="n">2</td>
+<td class="n">47.333</td><td class="n">46.333</td><td class="n">4.333</td><td class="n">2</td>
 <td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>no</td><td>yes</td><td>no</td>
 <td class="n">96%</td><td class="n">3</td><td>yes</td><td><a href="#robot-limits-under-stage-pivot">714 open</a></td></tr></tbody></table></div>
 <p class="muted">Margins are alliance points minus opponent points in paid match points, averaged over the contexts. Regret is against the best base candidate in each context. Pareto: no other candidate has an equal or higher mean margin with an equal or lower maximum mass and feature count and is better in one of them.</p>
 <section id="scoring-opportunities"><h2>Scoring opportunities, Ranking Points &amp; routes</h2>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs (period:level)</th></tr></thead>
-<tbody><tr><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25.833<br><code>speaker-note-teleop</code>: 22<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">turret-wing</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 50%</span></div></td><td><code>leave</code>: 2<br><code>melody</code>: 0.5<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 24<br><code>win</code>: 2</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">low-turret</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 20.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 21.667<br><code>speaker-note-teleop</code>: 22.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">turret-wing</th><td class="n">2.167</td><td><div class="rp-pills"><span class="rp-pill">melody 17%</span></div></td><td><code>leave</code>: 2<br><code>melody</code>: 0.167<br><code>speaker-note-auto</code>: 25.833<br><code>speaker-note-teleop</code>: 23<br><code>win</code>: 2</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">low-turret</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 20.667<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 19.667<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 19<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
 <details style="margin-top:.75rem"><summary>Per-context opportunity breakdown (8 cells)</summary>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Context</th><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs</th></tr></thead>
-<tbody><tr><td>source-chute</td><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 26.667<br><code>speaker-note-teleop</code>: 20.667<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>source-chute</td><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 21.667<br><code>speaker-note-teleop</code>: 21.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tbody><tr><td>source-chute</td><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 18<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>source-chute</td><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 18<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
 <tr><td>source-chute</td><th scope="row">low-turret</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 19.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
 <tr><td>source-chute</td><th scope="row">turret-wing</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 22<br><code>win</code>: 2</td><td>—</td><td>—</td></tr>
-<tr><td>source-overwall</td><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 23.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>source-overwall</td><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 21.667<br><code>speaker-note-teleop</code>: 23.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>source-overwall</td><th scope="row">low-turret</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 21.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>source-overwall</td><th scope="row">turret-wing</th><td class="n">3</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>leave</code>: 2<br><code>melody</code>: 1<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 26<br><code>win</code>: 2</td><td>—</td><td>—</td></tr></tbody></table></div></details>
+<tr><td>source-overwall</td><th scope="row">reference</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 21.333<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>source-overwall</td><th scope="row">under-stage-pivot</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 23.333<br><code>speaker-note-teleop</code>: 20<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>source-overwall</td><th scope="row">low-turret</th><td class="n">2</td><td>—</td><td><code>leave</code>: 2<br><code>onstage</code>: 3<br><code>speaker-note-auto</code>: 25<br><code>speaker-note-teleop</code>: 22<br><code>win</code>: 2</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>source-overwall</td><th scope="row">turret-wing</th><td class="n">2.333</td><td><div class="rp-pills"><span class="rp-pill">melody 33%</span></div></td><td><code>leave</code>: 2<br><code>melody</code>: 0.333<br><code>speaker-note-auto</code>: 26.667<br><code>speaker-note-teleop</code>: 24<br><code>win</code>: 2</td><td>—</td><td>—</td></tr></tbody></table></div></details>
 </section>
 <section id="official-limits"><h2>Official robot-limit screening</h2>
 <p>Each candidate carries native findings and evidence coverage. The team reviews both when it records a choice.</p><details id="robot-limits-reference"><summary><strong>reference</strong> · 714 open</summary>
@@ -11725,83 +11725,80 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <section id="open-referee-tests"><h2>Open referee &amp; non-match-point observations</h2>
 <p class="muted">Paid match points are complete and decide the ranking above. The observations below were left undecided by the simulation or touch only non-match-point totals (such as ranking points).</p>
 
-<details><summary>71 grouped undecided referee tests</summary>
+<details><summary>68 grouped undecided referee tests</summary>
 <div class="scroll"><table><thead><tr><th>Rule / test</th><th>Fact</th><th>Missing observation</th><th>Trials</th><th>Ticks</th></tr></thead>
-<tbody><tr><td><code>ach.note-in-trap</code></td><td>conditions.1</td><td>ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">1102</td></tr>
-<tr><td><code>ach.robot-awarded-ensemble-because-of-g424</code></td><td>conditions.1</td><td>ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">551</td></tr>
-<tr><td><code>limit.drive-team-size</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g302-non-powered</code></td><td>measure</td><td>the POWER of thing.g302-non-powered</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g411-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g411-c</code></td><td>measure</td><td>a count of ach.frame-corner-exposed</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g411-d</code></td><td>measure</td><td>a count of ach.team-number-or-color-indeterminate</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g411-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g411-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g412-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g412-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.g413-b</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.r704-bandwidth</code></td><td>measure</td><td>the DATA_RATE of thing.robot</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.r704-ports</code></td><td>measure</td><td>the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.table-6-1-1</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.table-6-1-2</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>limit.table-6-1-3</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">503</td></tr>
+<tbody><tr><td><code>ach.note-in-trap</code></td><td>conditions.1</td><td>ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">1064</td></tr>
+<tr><td><code>ach.robot-awarded-ensemble-because-of-g424</code></td><td>conditions.1</td><td>ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">532</td></tr>
+<tr><td><code>limit.drive-team-size</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g302-non-powered</code></td><td>measure</td><td>the POWER of thing.g302-non-powered</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g411-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g411-c</code></td><td>measure</td><td>a count of ach.frame-corner-exposed</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g411-d</code></td><td>measure</td><td>a count of ach.team-number-or-color-indeterminate</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g411-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g411-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g412-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g412-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.g413-b</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.r704-bandwidth</code></td><td>measure</td><td>the DATA_RATE of thing.robot</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.r704-ports</code></td><td>measure</td><td>the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.table-6-1-1</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.table-6-1-2</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>limit.table-6-1-3</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">24</td><td class="n">484</td></tr>
 <tr><td><code>req.6.3.1-starting-line</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">24</td></tr>
 <tr><td><code>req.6.3.1-technician-area</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.team-member (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">551</td></tr>
+<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.team-member (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">532</td></tr>
 <tr><td><code>req.g104</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g211</code></td><td>demands.1</td><td>the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g212-robot</code></td><td>demands.1</td><td>ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">551</td></tr>
-<tr><td><code>req.g302-v</code></td><td>actor</td><td>facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
+<tr><td><code>req.g211</code></td><td>demands.1</td><td>the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g212-robot</code></td><td>demands.1</td><td>ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">532</td></tr>
+<tr><td><code>req.g302-v</code></td><td>actor</td><td>facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
 <tr><td><code>req.g303-e</code></td><td>actor</td><td>facts about thing.team-provided-item (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">24</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g401</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">140</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>a geometry item for zone zone.amp-inside</td><td class="n">24</td><td class="n">77</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-21 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-24 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g401</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">141</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>a geometry item for zone zone.amp-inside</td><td class="n">24</td><td class="n">86</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">7</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-30 is made</td><td class="n">4</td><td class="n">4</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-21 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-24 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">16</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">7</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-30 is made</td><td class="n">4</td><td class="n">4</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-21 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-24 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">16</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-22 is made</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-23 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-27 is made</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-28 is made</td><td class="n">7</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and over-wall-blue-30 is made</td><td class="n">4</td><td class="n">4</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">24</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g421</code></td><td>conditions.1</td><td>ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-a-alliance-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-a-source-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-c-alliance-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-c-source-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-d-coach-line</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-d-outside</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g425-e</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr>
-<tr><td><code>req.g427</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">503</td></tr></tbody></table></div></details></section>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">16</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g421</code></td><td>conditions.1</td><td>ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-a-alliance-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-a-source-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-c-alliance-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-c-source-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-d-coach-line</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-d-outside</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g425-e</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr>
+<tr><td><code>req.g427</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">24</td><td class="n">484</td></tr></tbody></table></div></details></section>
 <h2>Margin by context</h2>
-<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>reference</th><th>turret-wing</th><th>low-turret</th><th>under-stage-pivot</th><th>Basis</th></tr></thead>
-<tbody><tr><th scope="row">source-chute</th><td class="n">52.333</td><td class="n">49</td><td class="n">49.333</td><td class="n">48</td><td>Native SOURCE chute human-assisted Note feeds with BLUE-only inward-facing human QC.</td></tr>
-<tr><th scope="row">source-overwall</th><td class="n">53.333</td><td class="n">53</td><td class="n">51.333</td><td class="n">50</td><td>Over-wall human Note drop near the SOURCE zone.</td></tr></tbody></table></div>
+<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>turret-wing</th><th>low-turret</th><th>reference</th><th>under-stage-pivot</th><th>Basis</th></tr></thead>
+<tbody><tr><th scope="row">source-chute</th><td class="n">49</td><td class="n">49.333</td><td class="n">46.333</td><td class="n">46.333</td><td>Native SOURCE chute human-assisted Note feeds with BLUE-only inward-facing human QC.</td></tr>
+<tr><th scope="row">source-overwall</th><td class="n">52.667</td><td class="n">52</td><td class="n">49.667</td><td class="n">48.333</td><td>Over-wall human Note drop near the SOURCE zone.</td></tr></tbody></table></div>
 <h2>Swept assumptions</h2>
 <p class="muted">Each curve changes one quantity of one candidate; every other quantity is held at base. The shaded band is the competitive range around the base value (vertical line), the dashed line the runner-up's mean margin and red dashed lines the break-even values.</p>
 <div class="sweeps" id="sweeps"></div>

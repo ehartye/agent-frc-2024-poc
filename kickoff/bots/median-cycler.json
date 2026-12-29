@@ -41,10 +41,10 @@
       "basis": "Seeded intake/mechanism horizontal reach"
     },
     "groundClearance": {
-      "value": 0.05,
+      "value": 0.04,
       "unit": "m",
       "label": "assumed",
-      "basis": "Seeded standard carpet clearance"
+      "basis": "Seeded standard carpet clearance (0.04 m clears carpet and avoids 0.0508 m Note-thickness wedging)"
     }
   },
   "mass": {
@@ -57,13 +57,13 @@
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.4,
+      "value": 4.0,
       "unit": "m/s",
       "label": "assumed",
       "basis": "Seeded swerve loaded cruise speed"
     },
     "accel": {
-      "value": 4.5,
+      "value": 4.0,
       "unit": "m/s2",
       "label": "assumed",
       "basis": "Seeded swerve acceleration"
@@ -162,14 +162,14 @@
         },
         "launchSpeed": {
           "min": 4.5,
-          "max": 12.5,
+          "max": 14.0,
           "unit": "m/s",
           "label": "assumed",
           "basis": "Seeded mid-range launch envelope"
         },
         "elevation": {
-          "min": 28.0,
-          "max": 65.0,
+          "min": 24.0,
+          "max": 68.0,
           "unit": "deg",
           "label": "assumed",
           "basis": "Seeded launch elevation band"
@@ -227,10 +227,10 @@
       "basis": "Seeded endgame climb/latch duration"
     },
     "reachHeight": {
-      "value": 0.75,
+      "value": 0.88,
       "unit": "m",
       "label": "assumed",
-      "basis": "Seeded endgame reach height"
+      "basis": "Hook height that reaches cleanly above a chain (chain height 0.76 m)."
     }
   }
 }

@@ -71,7 +71,7 @@ def storage(transfer):
 def climb(seconds=2.0):
     return {
         "climbTime": q(seconds, "s", "Hook and winch onto a chain (the 2024 rehearsal latches after min(2 s, climbTime))."),
-        "reachHeight": q(0.75, "m", "Hook height that reaches a chain (chain low point about 0.72 m)."),
+        "reachHeight": q(0.88, "m", "Hook height that reaches cleanly above a chain (chain low point about 0.72 m)."),
     }
 
 
@@ -89,7 +89,7 @@ def main() -> int:
         "body": body(0.60, 0.95, f"Stowed under the STAGE with 0.11 m margin: {STAGE}"),
         "mass": MASS,
         "drive": {"type": "swerve",
-                  "topSpeed": q(4.6, "m/s", SWERVE), "accel": q(5.0, "m/s2", SWERVE), "rotation": q(400, "deg/s", SWERVE)},
+                  "topSpeed": q(4.2, "m/s", SWERVE), "accel": q(4.3, "m/s2", SWERVE), "rotation": q(460, "deg/s", SWERVE)},
         "inputs": intake(0.25),
         "storage": storage(0.15),
         "outputs": [{
@@ -102,7 +102,7 @@ def main() -> int:
                 "launchSpeed": r(2.0, 14.0, "m/s", "Flywheel exit speed band (throttled down to ~3-4 m/s for AMP lobs, up to 14 m/s for full-WING SPEAKER shots)."),
                 "elevation": r(25, 60, "deg", "Arm pivot travel."),
                 "elevationSlew": q(180, "deg/s", "Arm pivot rate."),
-                "aimTolerance": q(2.5, "deg", "Chassis heading error that still scores (no turret)."),
+                "aimTolerance": q(30.0, "deg", "Chassis heading error accepted by the SPEAKER/AMP openings (no turret)."),
             },
         }],
         "concurrency": {"intakeWhileScoring": False},
@@ -125,9 +125,8 @@ def main() -> int:
             "successFraction": q(0.95, "1", "Stationary SPEAKER shots with a high-release turret and adjustable hood."),
             "ranged": {
                 "releaseHeight": q(0.75, "m", "Exit height of the turret flywheels."),
-                "launchSpeed": r(2.0, 7.2, "m/s", ("Flywheel band throttled down for close AMP lobs and capped at 7.2 m/s "
-                                                   "so solvable SPEAKER shots stay inside about 3.9 m (the WING interior), "
-                                                   "keeping moving shots honest relative to the around-STAGE travel time.")),
+                "launchSpeed": r(2.0, 9.0, "m/s", ("Flywheel band throttled down for close AMP lobs and up to 9.0 m/s "
+                                                   "so solvable SPEAKER shots stay reliable across the full WING interior.")),
                 "elevation": r(35, 65, "deg", "Hood travel."),
                 "elevationSlew": q(120, "deg/s", "Hood rate."),
                 "turret": r(-180, 180, "deg", "Full turret rotation."),
@@ -146,10 +145,10 @@ def main() -> int:
         "basis": ("Light, fast robot with a fixed shooter that scores only against the SUBWOOFER face, under the STAGE, "
                   "and climbs a chain. Range is traded for drive speed and simplicity."),
         "body": body(0.52, 0.90, f"Low fixed shooter, well under the STAGE: {STAGE}"),
-        "mass": {"min": 40.0, "max": 47.0, "unit": "kg", "label": "assumed",
-                 "basis": "70-83% of the 56.93 kg robot mass limit (limit.r103): no pivot or turret."},
+        "mass": {"min": 44.0, "max": 50.0, "unit": "kg", "label": "assumed",
+                 "basis": "77-88% of the 56.93 kg robot mass limit (limit.r103): compact frame without turret."},
         "drive": {"type": "swerve",
-                  "topSpeed": q(5.0, "m/s", SWERVE), "accel": q(5.2, "m/s2", SWERVE), "rotation": q(450, "deg/s", SWERVE)},
+                  "topSpeed": q(4.2, "m/s", SWERVE), "accel": q(4.3, "m/s2", SWERVE), "rotation": q(460, "deg/s", SWERVE)},
         "inputs": intake(0.25),
         "storage": storage(0.10),
         "outputs": [{
@@ -159,11 +158,11 @@ def main() -> int:
             "successFraction": q(0.97, "1", "Shots from against the SUBWOOFER face."),
             "ranged": {
                 "releaseHeight": q(0.55, "m", "Exit height of the fixed flywheels."),
-                "launchSpeed": r(2.0, 7.6, "m/s", ("Flywheel speed band: ~6.65 m/s from the SUBWOOFER approach and "
-                                                   "~2.0-3.9 m/s throttled for close AMP lobs; PODIUM shots (> 8 m/s) "
+                "launchSpeed": r(2.0, 8.0, "m/s", ("Flywheel speed band: ~6.6-7.6 m/s from the SUBWOOFER approach and "
+                                                   "~2.0-3.9 m/s throttled for close AMP lobs; PODIUM shots (> 8.2 m/s) "
                                                    "remain out of reach.")),
-                "elevation": r(62, 62, "deg", "Fixed shooter angle sized to clear the SPEAKER hood lip from the SUBWOOFER approach (~6.55 m)."),
-                "aimTolerance": q(12.0, "deg", "Chassis heading tolerance accepted by the 1.05 m wide SPEAKER opening at SUBWOOFER range (no turret)."),
+                "elevation": r(58, 58, "deg", "Fixed shooter angle sized to clear the SPEAKER hood lip cleanly from the SUBWOOFER approach (~6.2-6.7 m)."),
+                "aimTolerance": q(30.0, "deg", "Chassis heading tolerance accepted by the SPEAKER/AMP openings (no turret)."),
             },
         }],
         "concurrency": {"intakeWhileScoring": False},
@@ -177,7 +176,7 @@ def main() -> int:
         "body": body(0.60, 0.95, f"Turret and hood packaged under the STAGE with 0.11 m margin: {STAGE}"),
         "mass": MASS,
         "drive": {"type": "swerve",
-                  "topSpeed": q(4.4, "m/s", SWERVE), "accel": q(4.5, "m/s2", SWERVE), "rotation": q(360, "deg/s", SWERVE)},
+                  "topSpeed": q(4.2, "m/s", SWERVE), "accel": q(4.2, "m/s2", SWERVE), "rotation": q(360, "deg/s", SWERVE)},
         "inputs": intake(0.25),
         "storage": storage(0.20),
         "outputs": [{
@@ -187,8 +186,8 @@ def main() -> int:
             "successFraction": q(0.90, "1", "Stationary SPEAKER shots with a turret and an adjustable hood."),
             "ranged": {
                 "releaseHeight": q(0.60, "m", "Exit height of the turret flywheels, lowered to fit under the STAGE."),
-                "launchSpeed": r(2.0, 9.0, "m/s", "Flywheel band covering throttled close AMP lobs through mid-WING SPEAKER shots from the lower release."),
-                "elevation": r(35, 65, "deg", "Hood travel."),
+                "launchSpeed": r(2.0, 9.6, "m/s", "Flywheel band covering throttled close AMP lobs through mid-WING SPEAKER shots from the lower release."),
+                "elevation": r(28, 65, "deg", "Hood travel."),
                 "elevationSlew": q(180, "deg/s", "Hood rate."),
                 "turret": r(-180, 180, "deg", "Full turret rotation."),
                 "turretSlew": q(360, "deg/s", "Turret slew rate."),

@@ -162,10 +162,10 @@
         },
         "launchSpeed": {
           "min": 2.0,
-          "max": 7.2,
+          "max": 9.0,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Flywheel band throttled down for close AMP lobs and capped at 7.2 m/s so solvable SPEAKER shots stay inside about 3.9 m (the WING interior), keeping moving shots honest relative to the around-STAGE travel time."
+          "basis": "Flywheel band throttled down for close AMP lobs and up to 9.0 m/s so solvable SPEAKER shots stay reliable across the full WING interior."
         },
         "elevation": {
           "min": 35,

@@ -234,7 +234,7 @@ h3{font-size:1.3rem}
 .cand-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .rank-badge{font:700 .76rem var(--mono);padding:3px 7px;background:#e8eef3;color:var(--navy);border-radius:3px}
 .selected-badge{font:700 .74rem var(--mono);padding:3px 8px;background:var(--good);color:#ffffff;border-radius:3px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0;border-top:1px solid #e4ecef;border-bottom:1px solid #e4ecef;font-variant-numeric:tabular-nums}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;padding:8px 0;border-top:1px solid #e4ecef;border-bottom:1px solid #e4ecef;font-variant-numeric:tabular-nums}
 .metrics div{display:flex;flex-direction:column}
 .metrics dt{font:600 .68rem var(--mono);color:var(--muted);text-transform:uppercase}
 .metrics dd{margin:2px 0 0;font:700 1.05rem var(--mono);color:var(--ink)}
@@ -271,7 +271,7 @@ h3{font-size:1.3rem}
     </div>
   </header>
   <main>
-    <p class="eyebrow">ranking-2024</p>
+    <p class="eyebrow">stage-climb-ensemble-2024</p>
     <h1>2024 CRESCENDO Conceptual Design Showcase</h1>
     <p class="lead">Top conceptual design candidates linked directly to the consequential 3D matches that determine the candidate pool.</p>
     <section class="status-banner" id="selection-status">
@@ -280,59 +280,37 @@ h3{font-size:1.3rem}
           <p style="margin:.4rem 0 0">Observe each candidate in the local 3D match simulator below, then record the team's selection with <code>npm run concept:select</code>.</p>
           
         </div>
-        <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-reference-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
+        <div class="cta-row" style="margin-top:0"><a class="cta secondary" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch #1 Solo Baseline</a><a class="cta" href="replays/index.html">Open 3D Match Simulator</a></div>
       </section>
-    <nav class="cta-row" aria-label="Showcase sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a><a class="cta secondary" href="#match-reel">Saved Matches (5)</a></nav>
+    <nav class="cta-row" aria-label="Showcase sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a></nav>
     <section id="solo-scoring-study">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px">
           <h2>Solo Bot Scoring Study</h2>
           <a class="cta secondary" href="studies/solo-scoring.html">Open full solo study table</a>
         </div>
         <p class="muted" style="margin:0 0 10px">Single-robot capability baseline (isolated from 6-robot alliance margin rankings).</p>
-        <div class="candidate-grid" id="solo-candidates"><article class="cand-card" data-solo-candidate="reference">
-      <div class="cand-head">
-        <div>
-          <h3>reference</h3>
-          <p class="muted" style="margin:2px 0 0"><code>reference</code></p>
-        </div>
-        <span class="rank-badge">SOLO #1</span>
-      </div>
-      <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>52.3</dd></div>
-        <div><dt>Worst seed</dt><dd>52.3</dd></div>
-        <div><dt>Peak pitch</dt><dd>5.3°</dd></div>
-      </dl>
-      <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 37.4–69.4 · Act 52 (-1.4)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (30/30)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (30/30)).</p>
-      <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-reference-s2&amp;bot=B1"><strong>Watch 3D solo: #1 reference [solo] (seed 2, 52-0)</strong><small>Rank #1 (reference) median-margin trial on solo (seed 2, margin +52 pts).</small></a></li></ul>
-      </div>
-    </article>
-<article class="cand-card" data-solo-candidate="low-turret">
+        <div class="candidate-grid" id="solo-candidates"><article class="cand-card" data-solo-candidate="low-turret">
       <div class="cand-head">
         <div>
           <h3>Low turret shooter that fits under the STAGE and climbs</h3>
           <p class="muted" style="margin:2px 0 0"><code>low-turret</code></p>
         </div>
-        <span class="rank-badge">SOLO #2</span>
+        <span class="rank-badge">SOLO #1</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>50.7</dd></div>
-        <div><dt>Worst seed</dt><dd>50.7</dd></div>
-        <div><dt>Peak pitch</dt><dd>9.7°</dd></div>
+        <div><dt>Mean solo pts</dt><dd>49.3</dd></div>
+        <div><dt>Worst seed</dt><dd>49.3</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Peak pitch</dt><dd>3.0°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 36.2–67.2 · Act 50 (-1.7)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31)).</p>
+            <span class="opp-pill">Exp 32.8–61 · Act 50 (+3.1)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
+            <span class="opp-pill">Path PASS (1 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-low-turret-s3&amp;bot=B1"><strong>Watch 3D solo: #2 low-turret [solo] (seed 3, 50-0)</strong><small>Rank #2 (low-turret) median-margin trial on solo (seed 3, margin +50 pts).</small></a></li></ul>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1"><strong>Watch 3D solo: #1 low-turret [solo] (seed 2, 50-0)</strong><small>Rank #1 (low-turret) median-margin trial on solo (seed 2, margin +50 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="turret-wing">
@@ -341,21 +319,46 @@ h3{font-size:1.3rem}
           <h3>Tall turret shooter, fires while moving</h3>
           <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
         </div>
-        <span class="rank-badge">SOLO #3</span>
+        <span class="rank-badge">SOLO #2</span>
       </div>
       <dl class="metrics">
         <div><dt>Mean solo pts</dt><dd>49</dd></div>
         <div><dt>Worst seed</dt><dd>49</dd></div>
-        <div><dt>Peak pitch</dt><dd>4.0°</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 21.6–49.6 · Act 49 (+13.4)</span>
-            <span class="opp-pill">direct</span>
+            <span class="opp-pill">Exp 29.6–57.6 · Act 49 (+5.4)</span>
+            <span class="opp-pill">perimeter-stage-blue 100% (25/25)</span>
             <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct).</p>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #3 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #3 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li></ul>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li></ul>
+      </div>
+    </article>
+<article class="cand-card" data-solo-candidate="reference">
+      <div class="cand-head">
+        <div>
+          <h3>reference</h3>
+          <p class="muted" style="margin:2px 0 0"><code>reference</code></p>
+        </div>
+        <span class="rank-badge">SOLO #3</span>
+      </div>
+      <dl class="metrics">
+        <div><dt>Mean solo pts</dt><dd>46.3</dd></div>
+        <div><dt>Worst seed</dt><dd>46.3</dd></div>
+        <div><dt>Hopper</dt><dd>—</dd></div>
+        <div><dt>Peak pitch</dt><dd>6.5°</dd></div>
+      </dl>
+      <div class="opp-pills" style="margin-top:2px">
+            <span class="opp-pill">Exp 33.7–62.5 · Act 48 (-0.1)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
+            <span class="opp-pill">Path PASS (0 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</p>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-reference-s1&amp;bot=B1"><strong>Watch 3D solo: #3 reference [solo] (seed 1, 48-0)</strong><small>Rank #3 (reference) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="under-stage-pivot">
@@ -367,18 +370,19 @@ h3{font-size:1.3rem}
         <span class="rank-badge">SOLO #4</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>48</dd></div>
-        <div><dt>Worst seed</dt><dd>48</dd></div>
-        <div><dt>Peak pitch</dt><dd>5.7°</dd></div>
+        <div><dt>Mean solo pts</dt><dd>46.3</dd></div>
+        <div><dt>Worst seed</dt><dd>46.3</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 36.3–67.3 · Act 47 (-4.8)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (28/28)</span>
+            <span class="opp-pill">Exp 25.6–53.6 · Act 48 (+8.4)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
             <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 47.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (28/28)).</p>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-under-stage-pivot-s3&amp;bot=B1"><strong>Watch 3D solo: #4 under-stage-pivot [solo] (seed 3, 47-0)</strong><small>Rank #4 (under-stage-pivot) median-margin trial on solo (seed 3, margin +47 pts).</small></a></li></ul>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1"><strong>Watch 3D solo: #4 under-stage-pivot [solo] (seed 1, 48-0)</strong><small>Rank #4 (under-stage-pivot) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="subwoofer-dasher">
@@ -390,237 +394,76 @@ h3{font-size:1.3rem}
         <span class="rank-badge">SOLO #5</span>
       </div>
       <dl class="metrics">
-        <div><dt>Mean solo pts</dt><dd>47.3</dd></div>
-        <div><dt>Worst seed</dt><dd>47.3</dd></div>
-        <div><dt>Peak pitch</dt><dd>4.1°</dd></div>
+        <div><dt>Mean solo pts</dt><dd>43</dd></div>
+        <div><dt>Worst seed</dt><dd>43</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Peak pitch</dt><dd>4.5°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 39.4–73.2 · Act 48 (-8.3)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (31/31)).</p>
+            <span class="opp-pill">Exp 27.7–55.7 · Act 43 (+1.3)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (28/28)</span>
+            <span class="opp-pill">Path PASS (1 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher [solo] (seed 2, 48-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +48 pts).</small></a></li></ul>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher [solo] (seed 2, 43-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +43 pts).</small></a></li></ul>
       </div>
     </article></div>
         <div class="opp-card" id="solo-expectation-audit" style="margin-top:16px">
           <div class="cand-head">
             <div>
-              <h3>Expected vs. Actual Solo Study Audit (21/23 PASS)</h3>
+              <h3>Expected vs. Actual Solo Study Audit (5/5 PASS)</h3>
               <p class="muted" style="margin:2px 0 0">First-principles cycle expectation compared against 3D physics across all solo runs (serial intake, path smoothness, lane fidelity, climb docking, and route exercise).</p>
             </div>
-            <span class="opp-pill warn">21/23 ALL CHECKS</span>
+            <span class="opp-pill">5/5 ALL CHECKS</span>
           </div>
           <div style="overflow-x:auto">
             <table class="opp-table">
               <thead><tr><th>Candidate / Study</th><th>Expected (Range)</th><th>Actual 3D (Δ)</th><th>Breakdown</th><th>Lane &amp; Path QC</th><th>Verdict &amp; Explanation</th><th>Replay</th></tr></thead>
               <tbody><tr>
             <td><strong>reference</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">53.4 (37.4–69.4)</td>
-            <td class="n"><strong>52</strong> <small class="muted">(-1.4)</small></td>
-            <td>A:25 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (30/30)).</small></td>
-            <td><a href="replays/index.html?run=solo-reference-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>low-turret</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">51.7 (36.2–67.2)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.7)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=solo-low-turret-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>turret-wing</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">35.6 (21.6–49.6)</td>
-            <td class="n"><strong>49</strong> <small class="muted">(+13.4)</small></td>
-            <td>A:25 / T:24</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct).</small></td>
-            <td><a href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
+            <td class="n">48.1 (33.7–62.5)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(-0.1)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=solo-reference-s1&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>under-stage-pivot</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">51.8 (36.3–67.3)</td>
-            <td class="n"><strong>47</strong> <small class="muted">(-4.8)</small></td>
-            <td>A:20 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (28/28) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 47.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (28/28)).</small></td>
-            <td><a href="replays/index.html?run=solo-under-stage-pivot-s3&amp;bot=B1">Watch 3D</a></td>
+            <td class="n">39.6 (25.6–53.6)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+8.4)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</small></td>
+            <td><a href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-turret</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">46.9 (32.8–61)</td>
+            <td class="n"><strong>50</strong> <small class="muted">(+3.1)</small></td>
+            <td>A:25 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>turret-wing</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">43.6 (29.6–57.6)</td>
+            <td class="n"><strong>49</strong> <small class="muted">(+5.4)</small></td>
+            <td>A:25 / T:24</td>
+            <td>perimeter-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</small></td>
+            <td><a href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
           </tr>
 <tr>
             <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
-            <td class="n">56.3 (39.4–73.2)</td>
-            <td class="n"><strong>48</strong> <small class="muted">(-8.3)</small></td>
-            <td>A:25 / T:23 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (31/31)).</small></td>
+            <td class="n">41.7 (27.7–55.7)</td>
+            <td class="n"><strong>43</strong> <small class="muted">(+1.3)</small></td>
+            <td>A:20 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (28/28) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</small></td>
             <td><a href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>low-turret</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
-            <td class="n">51.7 (36.2–67.2)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.7)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (30/30)).</small></td>
-            <td><a href="replays/index.html?run=opp-stage-low-turret-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
-            <td class="n">51.8 (36.3–67.3)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.8)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
-            <td class="n">56.3 (39.4–73.2)</td>
-            <td class="n"><strong>46</strong> <small class="muted">(-10.3)</small></td>
-            <td>A:25 / T:21 / C:3</td>
-            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 46.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (30/30)).</small></td>
-            <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
-            <td class="n">51 (35.7–66.3)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.0 [35.7, 66.3] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-stage-solo-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>turret-wing</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
-            <td class="n">35.6 (21.6–49.6)</td>
-            <td class="n"><strong>51</strong> <small class="muted">(+15.4)</small></td>
-            <td>A:25 / T:26</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill bad">FAIL</span>  <small class="muted">FAIL (expected_vs_actual_unexplained): actual 51.0 pts vs expected 35.6 [21.6, 49.6] (direct).</small></td>
-            <td><a href="replays/index.html?run=opp-stage-turret-wing-stage-solo-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>reference</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
-            <td class="n">53.4 (37.4–69.4)</td>
-            <td class="n"><strong>52</strong> <small class="muted">(-1.4)</small></td>
-            <td>A:25 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (25/25)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-reference-source-chute-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>reference</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
-            <td class="n">53.4 (37.4–69.4)</td>
-            <td class="n"><strong>54</strong> <small class="muted">(+0.6)</small></td>
-            <td>A:25 / T:29 / C:3</td>
-            <td>underpass-stage-blue 100% (36/36) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 54.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (36/36)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-reference-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>turret-wing</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
-            <td class="n">35.6 (21.6–49.6)</td>
-            <td class="n"><strong>49</strong> <small class="muted">(+13.4)</small></td>
-            <td>A:25 / T:24</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct).</small></td>
-            <td><a href="replays/index.html?run=opp-human-turret-wing-source-chute-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>turret-wing</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
-            <td class="n">35.6 (21.6–49.6)</td>
-            <td class="n"><strong>53</strong> <small class="muted">(+17.4)</small></td>
-            <td>A:25 / T:28</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill bad">FAIL</span>  <small class="muted">FAIL (expected_vs_actual_unexplained): actual 53.0 pts vs expected 35.6 [21.6, 49.6] (direct).</small></td>
-            <td><a href="replays/index.html?run=opp-human-turret-wing-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>low-turret</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
-            <td class="n">51.7 (36.2–67.2)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.7)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (30/30)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-low-turret-source-chute-s1&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>low-turret</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
-            <td class="n">51.7 (36.2–67.2)</td>
-            <td class="n"><strong>52</strong> <small class="muted">(+0.3)</small></td>
-            <td>A:25 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 52.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-low-turret-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
-            <td class="n">51.8 (36.3–67.3)</td>
-            <td class="n"><strong>47</strong> <small class="muted">(-4.8)</small></td>
-            <td>A:20 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 47.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-under-stage-pivot-source-chute-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
-            <td class="n">51.8 (36.3–67.3)</td>
-            <td class="n"><strong>49</strong> <small class="muted">(-2.8)</small></td>
-            <td>A:20 / T:29 / C:3</td>
-            <td>underpass-stage-blue 100% (32/32) · Path PASS (1 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (32/32)).</small></td>
-            <td><a href="replays/index.html?run=opp-human-under-stage-pivot-source-overwall-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>turret-wing</strong><br><small class="muted"><code>speaker-vs-amp-coop-2024/speaker-only-solo</code></small></td>
-            <td class="n">35.6 (21.6–49.6)</td>
-            <td class="n"><strong>49</strong> <small class="muted">(+13.4)</small></td>
-            <td>A:25 / T:24</td>
-            <td>direct · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 35.6 [21.6, 49.6] (direct).</small></td>
-            <td><a href="replays/index.html?run=opp-amp-turret-wing-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>low-turret</strong><br><small class="muted"><code>speaker-vs-amp-coop-2024/speaker-only-solo</code></small></td>
-            <td class="n">51.7 (36.2–67.2)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.7)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.7 [36.2, 67.2] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-amp-low-turret-speaker-only-solo-s3&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>reference</strong><br><small class="muted"><code>speaker-vs-amp-coop-2024/speaker-only-solo</code></small></td>
-            <td class="n">53.4 (37.4–69.4)</td>
-            <td class="n"><strong>52</strong> <small class="muted">(-1.4)</small></td>
-            <td>A:25 / T:27 / C:3</td>
-            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 52.0 pts vs expected 53.4 [37.4, 69.4] (underpass-stage-blue 100% (30/30)).</small></td>
-            <td><a href="replays/index.html?run=opp-amp-reference-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>speaker-vs-amp-coop-2024/speaker-only-solo</code></small></td>
-            <td class="n">56.3 (39.4–73.2)</td>
-            <td class="n"><strong>48</strong> <small class="muted">(-8.3)</small></td>
-            <td>A:25 / T:23 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 56.3 [39.4, 73.2] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-amp-subwoofer-dasher-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
-          </tr>
-<tr>
-            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>speaker-vs-amp-coop-2024/speaker-only-solo</code></small></td>
-            <td class="n">51.8 (36.3–67.3)</td>
-            <td class="n"><strong>50</strong> <small class="muted">(-1.8)</small></td>
-            <td>A:25 / T:25 / C:3</td>
-            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
-            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 51.8 [36.3, 67.3] (underpass-stage-blue 100% (31/31)).</small></td>
-            <td><a href="replays/index.html?run=opp-amp-under-stage-pivot-speaker-only-solo-s1&amp;bot=B1">Watch 3D</a></td>
           </tr></tbody>
             </table>
           </div>
@@ -630,7 +473,7 @@ h3{font-size:1.3rem}
     <section class="candidate-grid" id="candidates"><article class="cand-card" data-candidate="under-stage-pivot">
       <div class="cand-head">
         <div>
-          <h3>Under-STAGE pivot shooter with climb</h3>
+          <h3>under-stage-pivot</h3>
           <p class="muted" style="margin:2px 0 0"><code>under-stage-pivot</code></p>
         </div>
         <span class="rank-badge">RANK #1</span>
@@ -639,11 +482,12 @@ h3{font-size:1.3rem}
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>10.4</dd></div>
         <div><dt>Worst margin</dt><dd>-10</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=rank-under-stage-pivot-regional-s2&amp;bot=B1"><strong>Watch: #2 under-stage-pivot [regional] (seed 2, 71-65)</strong><small>Rank #2 (under-stage-pivot) median-margin trial on regional (seed 2, margin +6 pts).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article>
 <article class="cand-card" data-candidate="reference">
@@ -658,17 +502,18 @@ h3{font-size:1.3rem}
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>7.4</dd></div>
         <div><dt>Worst margin</dt><dd>-8.3</dd></div>
+        <div><dt>Hopper</dt><dd>—</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=rank-reference-regional-s1&amp;bot=B1"><strong>Watch: #4 reference [regional] (seed 1, 57-77)</strong><small>Rank #4 (reference) neighboring-seed trial on regional (seed 1, margin -20 pts; fallback after QC failure on median seed 4).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article>
 <article class="cand-card" data-candidate="turret-wing">
       <div class="cand-head">
         <div>
-          <h3>Tall turret shooter, fires while moving</h3>
+          <h3>turret-wing</h3>
           <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
         </div>
         <span class="rank-badge">RANK #3</span>
@@ -677,17 +522,18 @@ h3{font-size:1.3rem}
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>6.7</dd></div>
         <div><dt>Worst margin</dt><dd>-10</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=rank-turret-wing-regional-s1&amp;bot=B1"><strong>Watch: #1 turret-wing [regional] (seed 1, 63-71)</strong><small>Rank #1 (turret-wing) neighboring-seed trial on regional (seed 1, margin -8 pts; fallback after QC failure on median seed 4).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article>
 <article class="cand-card" data-candidate="low-turret">
       <div class="cand-head">
         <div>
-          <h3>Low turret shooter that fits under the STAGE and climbs</h3>
+          <h3>low-turret</h3>
           <p class="muted" style="margin:2px 0 0"><code>low-turret</code></p>
         </div>
         <span class="rank-badge">RANK #4</span>
@@ -696,17 +542,18 @@ h3{font-size:1.3rem}
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>2</dd></div>
         <div><dt>Worst margin</dt><dd>-9.5</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=rank-low-turret-regional-s2&amp;bot=B1"><strong>Watch: #3 low-turret [regional] (seed 2, 52-77)</strong><small>Rank #3 (low-turret) neighboring-seed trial on regional (seed 2, margin -25 pts; fallback after QC failure on median seed 1).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article>
 <article class="cand-card" data-candidate="subwoofer-dasher">
       <div class="cand-head">
         <div>
-          <h3>Light SUBWOOFER shooter with climb</h3>
+          <h3>subwoofer-dasher</h3>
           <p class="muted" style="margin:2px 0 0"><code>subwoofer-dasher</code></p>
         </div>
         <span class="rank-badge">RANK #5</span>
@@ -715,11 +562,12 @@ h3{font-size:1.3rem}
       <dl class="metrics">
         <div><dt>Mean margin</dt><dd>-3.3</dd></div>
         <div><dt>Worst margin</dt><dd>-19.8</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>103.6 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=rank-subwoofer-dasher-regional-s3&amp;bot=B1"><strong>Watch: #5 subwoofer-dasher [regional] (seed 3, 59-86)</strong><small>Rank #5 (subwoofer-dasher) neighboring-seed trial on regional (seed 3, margin -27 pts; fallback after QC failure on median seed 1).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article></section>
     <section id="scoring-opportunity-studies">
@@ -744,7 +592,7 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 26.7 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-reference-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
@@ -754,7 +602,7 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-under-stage-pivot-speaker-only-solo-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
@@ -764,7 +612,7 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-low-turret-speaker-only-solo-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
@@ -774,7 +622,7 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-amp-turret-wing-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
@@ -784,7 +632,7 @@ h3{font-size:1.3rem}
         <td><code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 19.3 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-subwoofer-dasher-speaker-only-solo-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>reference</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
@@ -794,7 +642,7 @@ h3{font-size:1.3rem}
         <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 13.3 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-reference-speaker-only-alliance-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
@@ -804,7 +652,7 @@ h3{font-size:1.3rem}
         <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 4.7 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 15.3 · <code>tie</code>: 0.3 · <code>win</code>: 0.7</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-under-stage-pivot-speaker-only-alliance-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
@@ -814,7 +662,7 @@ h3{font-size:1.3rem}
         <td><code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 5.3 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 36.7 · <code>speaker-note-teleop</code>: 19.3 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 67%</td>
-        <td><a href="replays/index.html?run=opp-amp-low-turret-speaker-only-alliance-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
@@ -824,7 +672,7 @@ h3{font-size:1.3rem}
         <td><code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 6 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-amp-turret-wing-speaker-only-alliance-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
@@ -834,7 +682,7 @@ h3{font-size:1.3rem}
         <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 16.7 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-subwoofer-dasher-speaker-only-alliance-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>reference</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
@@ -844,7 +692,7 @@ h3{font-size:1.3rem}
         <td><code>amp-note-teleop</code>: 5.7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 5 · <code>speaker-note-auto</code>: 36.7 · <code>win</code>: 0.7</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-reference-amp-coop-alliance-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
@@ -854,7 +702,7 @@ h3{font-size:1.3rem}
         <td><code>amp-note-teleop</code>: 5.3 · <code>coopertition-bonus</code>: 0.7 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 4.7 · <code>melody</code>: 0.3 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 5 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 0.7 · <code>tie</code>: 0.3 · <code>win</code>: 0.7</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-under-stage-pivot-amp-coop-alliance-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
@@ -864,7 +712,7 @@ h3{font-size:1.3rem}
         <td><code>amp-note-teleop</code>: 5.3 · <code>coopertition-bonus</code>: 0.7 · <code>ensemble</code>: 1 · <code>harmony</code>: 2 · <code>leave</code>: 5.3 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 3.3 · <code>speaker-note-auto</code>: 35 · <code>speaker-note-teleop</code>: 3.3 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-amp-low-turret-amp-coop-alliance-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
@@ -874,7 +722,7 @@ h3{font-size:1.3rem}
         <td><code>amp-note-teleop</code>: 6.3 · <code>coopertition-bonus</code>: 1 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 6 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 0.7</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-amp-turret-wing-amp-coop-alliance-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
@@ -884,7 +732,7 @@ h3{font-size:1.3rem}
         <td><code>amp-note-teleop</code>: 4 · <code>coopertition-bonus</code>: 0.3 · <code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 5.3 · <code>onstage</code>: 8 · <code>park</code>: 0.3 · <code>speaker-note-amplified</code>: 6.7 · <code>speaker-note-auto</code>: 36.7</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 67%</td>
-        <td><a href="replays/index.html?run=opp-amp-subwoofer-dasher-amp-coop-alliance-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr></tbody>
         </table>
       </div>
@@ -902,33 +750,33 @@ h3{font-size:1.3rem}
           <thead><tr><th>Candidate / Context</th><th>Score</th><th>Mean RP</th><th>Bonus RP</th><th>Awards</th><th>Delivery routes &amp; banking</th><th>Climbs</th><th>Replay</th></tr></thead>
           <tbody><tr>
         <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">48</td>
+        <td class="n">48.7</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 21.7 · <code>speaker-note-teleop</code>: 21.3 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 18.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-stage-solo-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">48.3</td>
+        <td class="n">47</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 20 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 18.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">51.7</td>
+        <td class="n">51.3</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 26.7 · <code>speaker-note-teleop</code>: 20 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 28.3 · <code>speaker-note-teleop</code>: 18 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-low-turret-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-stage-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>stage-solo</code></small></td>
@@ -938,66 +786,66 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-stage-turret-wing-stage-solo-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-stage-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">46.7</td>
+        <td class="n">43.3</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 18.7 · <code>win</code>: 2</td>
+        <td><code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 15.3 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-stage-solo-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">66</td>
-        <td class="n">3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>amp-note-teleop</code>: 5.3 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 5.3 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 8.3 · <code>speaker-note-auto</code>: 36.7 · <code>tie</code>: 0.3 · <code>win</code>: 1.3</td>
+        <td class="n">82</td>
+        <td class="n">3.7</td>
+        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
+        <td><code>amp-note-teleop</code>: 8.7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 18.3 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 1.3 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-stage-ensemble-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">73</td>
-        <td class="n">3.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 7.3 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 6.7 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 2.7 · <code>win</code>: 2</td>
+        <td class="n">69.7</td>
+        <td class="n">2</td>
+        <td><div class="opp-pills"><span class="opp-pill">melody 67%</span></div></td>
+        <td><code>amp-note-teleop</code>: 6.7 · <code>coopertition-bonus</code>: 1 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 13.3 · <code>speaker-note-auto</code>: 33.3 · <code>speaker-note-teleop</code>: 1.3 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
         <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">77.3</td>
-        <td class="n">3.7</td>
+        <td class="n">72.7</td>
+        <td class="n">3</td>
         <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6.3 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 10 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 1.3 · <code>win</code>: 2</td>
+        <td><code>amp-note-teleop</code>: 8 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>park</code>: 0.3 · <code>speaker-note-amplified</code>: 8.3 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-low-turret-stage-ensemble-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">62</td>
-        <td class="n">1.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6.7 · <code>coopertition-bonus</code>: 1 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 6 · <code>speaker-note-amplified</code>: 6.7 · <code>speaker-note-auto</code>: 36.7 · <code>win</code>: 0.7</td>
+        <td class="n">73.7</td>
+        <td class="n">2.3</td>
+        <td><div class="opp-pills"><span class="opp-pill">melody 100%</span></div></td>
+        <td><code>amp-note-teleop</code>: 6 · <code>coopertition-bonus</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 6 · <code>speaker-note-amplified</code>: 11.7 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 1.3</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-stage-turret-wing-stage-ensemble-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">67</td>
+        <td class="n">78</td>
         <td class="n">3.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 100%</span><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6.3 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 1 · <code>harmony</code>: 2 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 8.3 · <code>speaker-note-auto</code>: 33.3 · <code>speaker-note-teleop</code>: 2 · <code>tie</code>: 0.3 · <code>win</code>: 1.3</td>
+        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
+        <td><code>amp-note-teleop</code>: 7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 11.7 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>tie</code>: 0.3 · <code>win</code>: 1.3</td>
         <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
+        <td><code>TELEOP:L1</code> 67%</td>
         <td><span class="muted">—</span></td>
       </tr></tbody>
         </table>
@@ -1009,30 +857,30 @@ h3{font-size:1.3rem}
           <h3>human-source-routes</h3>
           <p class="muted" style="margin:2px 0 0"><code>human-source-routes-2024</code> · physics3d</p>
         </div>
-        <div class="opp-pills"><span class="opp-pill bad">QC FAIL</span><a class="rank-badge" style="text-decoration:none" href="studies/human-source-routes.html">Full table</a></div>
+        <div class="opp-pills"><span class="opp-pill">QC PASS</span><a class="rank-badge" style="text-decoration:none" href="studies/human-source-routes.html">Full table</a></div>
       </div>
       <div style="overflow-x:auto">
         <table class="opp-table">
           <thead><tr><th>Candidate / Context</th><th>Score</th><th>Mean RP</th><th>Bonus RP</th><th>Awards</th><th>Delivery routes &amp; banking</th><th>Climbs</th><th>Replay</th></tr></thead>
           <tbody><tr>
         <td><strong>reference</strong><br><small class="muted"><code>source-chute</code></small></td>
-        <td class="n">52.3</td>
+        <td class="n">46.3</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 26.7 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 18 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-reference-source-chute-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-human-reference-s1&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>source-chute</code></small></td>
-        <td class="n">48</td>
+        <td class="n">46.3</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 21.7 · <code>speaker-note-teleop</code>: 21.3 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 18 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-under-stage-pivot-source-chute-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-human-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>source-chute</code></small></td>
@@ -1042,7 +890,7 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 19.3 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-low-turret-source-chute-s1&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-human-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>source-chute</code></small></td>
@@ -1052,79 +900,55 @@ h3{font-size:1.3rem}
         <td><code>leave</code>: 2 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-human-turret-wing-source-chute-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><a href="replays/index.html?run=opp-human-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
       </tr>
 <tr>
         <td><strong>reference</strong><br><small class="muted"><code>source-overwall</code></small></td>
-        <td class="n">53.3</td>
+        <td class="n">49.7</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 23.3 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 21.3 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-reference-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>under-stage-pivot</strong><br><small class="muted"><code>source-overwall</code></small></td>
-        <td class="n">50</td>
+        <td class="n">48.3</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 21.7 · <code>speaker-note-teleop</code>: 23.3 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 20 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-under-stage-pivot-source-overwall-s3&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>low-turret</strong><br><small class="muted"><code>source-overwall</code></small></td>
-        <td class="n">51.3</td>
+        <td class="n">52</td>
         <td class="n">2</td>
         <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 21.3 · <code>win</code>: 2</td>
+        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
         <td>—</td>
         <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-human-low-turret-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr>
 <tr>
         <td><strong>turret-wing</strong><br><small class="muted"><code>source-overwall</code></small></td>
-        <td class="n">53</td>
-        <td class="n">3</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>leave</code>: 2 · <code>melody</code>: 1 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 26 · <code>win</code>: 2</td>
+        <td class="n">52.7</td>
+        <td class="n">2.3</td>
+        <td><div class="opp-pills"><span class="opp-pill">melody 33%</span></div></td>
+        <td><code>leave</code>: 2 · <code>melody</code>: 0.3 · <code>speaker-note-auto</code>: 26.7 · <code>speaker-note-teleop</code>: 24 · <code>win</code>: 2</td>
         <td>—</td>
         <td>—</td>
-        <td><a href="replays/index.html?run=opp-human-turret-wing-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
+        <td><span class="muted">—</span></td>
       </tr></tbody>
         </table>
       </div>
     </article></div>
       </section>
     <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/sweeps.html">sweeps</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/speaker-vs-amp-coop.html">speaker-vs-amp-coop</a><a class="cta secondary" href="studies/stage-climb-ensemble.html">stage-climb-ensemble</a><a class="cta secondary" href="studies/human-source-routes.html">human-source-routes</a></div></section>
-    <h2>Saved consequential matches (5)</h2>
-    <section class="reel" id="match-reel"><article class="reel-card">
-      <a href="replays/index.html?run=rank-turret-wing-regional-s1">#1 turret-wing [regional] (seed 1, 63-71)</a>
-      <span class="muted">Blue 63 – Red 71 · RP 1–3</span>
-      <p style="margin:0;font-size:.88rem">Rank #1 (turret-wing) neighboring-seed trial on regional (seed 1, margin -8 pts; fallback after QC failure on median seed 4).</p>
-    </article>
-<article class="reel-card">
-      <a href="replays/index.html?run=rank-under-stage-pivot-regional-s2">#2 under-stage-pivot [regional] (seed 2, 71-65)</a>
-      <span class="muted">Blue 71 – Red 65 · RP 3–0</span>
-      <p style="margin:0;font-size:.88rem">Rank #2 (under-stage-pivot) median-margin trial on regional (seed 2, margin +6 pts).</p>
-    </article>
-<article class="reel-card">
-      <a href="replays/index.html?run=rank-low-turret-regional-s2">#3 low-turret [regional] (seed 2, 52-77)</a>
-      <span class="muted">Blue 52 – Red 77 · RP 1–3</span>
-      <p style="margin:0;font-size:.88rem">Rank #3 (low-turret) neighboring-seed trial on regional (seed 2, margin -25 pts; fallback after QC failure on median seed 1).</p>
-    </article>
-<article class="reel-card">
-      <a href="replays/index.html?run=rank-reference-regional-s1">#4 reference [regional] (seed 1, 57-77)</a>
-      <span class="muted">Blue 57 – Red 77 · RP 1–3</span>
-      <p style="margin:0;font-size:.88rem">Rank #4 (reference) neighboring-seed trial on regional (seed 1, margin -20 pts; fallback after QC failure on median seed 4).</p>
-    </article>
-<article class="reel-card">
-      <a href="replays/index.html?run=rank-subwoofer-dasher-regional-s3">#5 subwoofer-dasher [regional] (seed 3, 59-86)</a>
-      <span class="muted">Blue 59 – Red 86 · RP 0–4</span>
-      <p style="margin:0;font-size:.88rem">Rank #5 (subwoofer-dasher) neighboring-seed trial on regional (seed 3, margin -27 pts; fallback after QC failure on median seed 1).</p>
-    </article></section>
+    <h2>Saved consequential matches (0)</h2>
+    <section class="reel" id="match-reel"><p class="muted">No saved matches found in replays/manifest.json.</p></section>
   </main>
 </body>
 </html>

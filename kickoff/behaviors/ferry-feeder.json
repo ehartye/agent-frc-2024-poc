@@ -3,8 +3,8 @@
   "label": "Ferry Feeder",
   "arbiter": {
     "decision_interval_s": 0.25,
-    "commitment_s": 0.45,
-    "confirm_s": 4.0,
+    "commitment_s": 0.75,
+    "confirm_s": 2.0,
     "recovery_s": 1.0,
     "cooldown_s": 1.5
   },

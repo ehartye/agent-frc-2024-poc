@@ -57,19 +57,19 @@
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.5,
+      "value": 3.9,
       "unit": "m/s",
       "label": "assumed",
       "basis": "4-module swerve with moderate top speed for controlled STAGE approach."
     },
     "accel": {
-      "value": 4.8,
+      "value": 3.9,
       "unit": "m/s2",
       "label": "assumed",
       "basis": "4-module swerve acceleration."
     },
     "rotation": {
-      "value": 380,
+      "value": 520,
       "unit": "deg/s",
       "label": "assumed",
       "basis": "4-module swerve yaw rate."
@@ -161,7 +161,7 @@
           "basis": "Low pivot shooter exit height."
         },
         "launchSpeed": {
-          "min": 2.5,
+          "min": 2.0,
           "max": 14.0,
           "unit": "m/s",
           "label": "assumed",
@@ -169,7 +169,7 @@
         },
         "elevation": {
           "min": 22,
-          "max": 68,
+          "max": 72,
           "unit": "deg",
           "label": "assumed",
           "basis": "Wide pivoting hood range for AMP and SPEAKER."
@@ -181,10 +181,10 @@
           "basis": "Hood pivot slew rate."
         },
         "aimTolerance": {
-          "value": 2.5,
+          "value": 46.0,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Chassis alignment tolerance."
+          "basis": "Chassis alignment tolerance accepted by the SPEAKER/AMP openings (no turret)."
         }
       }
     },
@@ -249,10 +249,10 @@
       "basis": "Hook and winch onto a STAGE chain."
     },
     "reachHeight": {
-      "value": 0.75,
+      "value": 0.88,
       "unit": "m",
       "label": "assumed",
-      "basis": "Hook height that reaches a chain (chain low point about 0.72 m)."
+      "basis": "Hook height that reaches cleanly above a chain (chain low point about 0.72 m)."
     }
   }
 }

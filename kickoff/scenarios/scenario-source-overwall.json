@@ -48,8 +48,8 @@
       "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran",
       "startXY": [
-        7.55,
-        0.6
+        7.05,
+        0.55
       ],
       "startYawRad": 3.141592653589793
     }
@@ -207,14 +207,11 @@
             -2.816
           ],
           [
-            5.292,
-            -1.441
-          ],
-          [
-            7.167,
-            0.075
+            6.352,
+            -0.988
           ]
         ],
+        "shootZoneMinXM": 5.3,
         "ferryXY": [
           5.0,
           1.6
@@ -236,16 +233,16 @@
         ],
         "shootXY": [
           6.429,
-          -2.65
+          -2.96
         ],
         "shootPosesXY": [
           [
             6.429,
-            -2.65
+            -2.96
           ],
           [
-            6.429,
-            -3.05
+            6.079,
+            -3.0
           ]
         ],
         "pieceKinds": [
@@ -287,14 +284,15 @@
             -2.819
           ],
           [
-            -5.292,
-            -1.444
-          ],
-          [
             -6.805,
             -2.681
+          ],
+          [
+            -6.352,
+            -0.991
           ]
         ],
+        "shootZoneMinXM": 5.3,
         "ferryXY": [
           -5.0,
           1.6
@@ -316,16 +314,16 @@
         ],
         "shootXY": [
           -6.429,
-          -2.65
+          -2.96
         ],
         "shootPosesXY": [
           [
             -6.429,
-            -2.65
+            -2.96
           ],
           [
-            -6.429,
-            -3.05
+            -6.079,
+            -3.0
           ]
         ],
         "pieceKinds": [
@@ -341,7 +339,7 @@
       {
         "key": "thing.chain-center blue 1",
         "approachXY": [
-          2.108,
+          2.038,
           -0.0
         ],
         "targetXYZ": [
@@ -378,8 +376,8 @@
       {
         "key": "thing.chain-left blue 1",
         "approachXY": [
-          4.05,
-          -1.121
+          4.085,
+          -1.182
         ],
         "targetXYZ": [
           3.775,
@@ -415,8 +413,8 @@
       {
         "key": "thing.chain-right blue 1",
         "approachXY": [
-          4.05,
-          1.121
+          4.085,
+          1.182
         ],
         "targetXYZ": [
           3.775,
@@ -454,7 +452,7 @@
       {
         "key": "thing.chain-center red 1",
         "approachXY": [
-          -2.108,
+          -2.038,
           0.0
         ],
         "targetXYZ": [
@@ -491,8 +489,8 @@
       {
         "key": "thing.chain-left red 1",
         "approachXY": [
-          -4.05,
-          1.121
+          -4.085,
+          1.182
         ],
         "targetXYZ": [
           -3.775,
@@ -528,8 +526,8 @@
       {
         "key": "thing.chain-right red 1",
         "approachXY": [
-          -4.05,
-          -1.121
+          -4.085,
+          -1.182
         ],
         "targetXYZ": [
           -3.775,

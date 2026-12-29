@@ -4,7 +4,7 @@
       "id": "g_0_0",
       "x_m": -7.651,
       "y_m": -3.486,
-      "region": "west"
+      "region": "west-s"
     },
     {
       "id": "g_0_2",
@@ -16,31 +16,31 @@
       "id": "g_0_3",
       "x_m": -7.651,
       "y_m": 1.743,
-      "region": "west"
+      "region": "west-n"
     },
     {
       "id": "g_1_0",
       "x_m": -5.1,
       "y_m": -3.486,
-      "region": "west"
+      "region": "west-s"
     },
     {
       "id": "g_1_1",
       "x_m": -5.1,
       "y_m": -1.743,
-      "region": "west"
+      "region": "west-s"
     },
     {
       "id": "g_1_3",
       "x_m": -5.1,
       "y_m": 1.743,
-      "region": "west"
+      "region": "west-n"
     },
     {
       "id": "g_1_4",
       "x_m": -5.1,
       "y_m": 3.486,
-      "region": "west"
+      "region": "west-n"
     },
     {
       "id": "g_2_0",
@@ -100,31 +100,31 @@
       "id": "g_5_0",
       "x_m": 5.1,
       "y_m": -3.486,
-      "region": "east"
+      "region": "east-s"
     },
     {
       "id": "g_5_1",
       "x_m": 5.1,
       "y_m": -1.743,
-      "region": "east"
+      "region": "east-s"
     },
     {
       "id": "g_5_3",
       "x_m": 5.1,
       "y_m": 1.743,
-      "region": "east"
+      "region": "east-n"
     },
     {
       "id": "g_5_4",
       "x_m": 5.1,
       "y_m": 3.486,
-      "region": "east"
+      "region": "east-n"
     },
     {
       "id": "g_6_0",
       "x_m": 7.651,
       "y_m": -3.486,
-      "region": "east"
+      "region": "east-s"
     },
     {
       "id": "g_6_2",
@@ -136,7 +136,7 @@
       "id": "g_6_3",
       "x_m": 7.651,
       "y_m": 1.743,
-      "region": "east"
+      "region": "east-n"
     },
     {
       "id": "supply_1",
@@ -152,39 +152,39 @@
     },
     {
       "id": "stage_blue_w",
-      "x_m": 1.95,
+      "x_m": 1.98,
       "y_m": 0.0,
-      "region": "east"
+      "region": "underpass"
     },
     {
       "id": "stage_blue_ne",
-      "x_m": 4.22,
-      "y_m": 1.22,
-      "region": "east"
+      "x_m": 4.28,
+      "y_m": 1.16,
+      "region": "underpass"
     },
     {
       "id": "stage_blue_se",
-      "x_m": 4.22,
-      "y_m": -1.22,
-      "region": "east"
+      "x_m": 4.28,
+      "y_m": -1.16,
+      "region": "underpass"
     },
     {
       "id": "stage_red_w",
-      "x_m": -1.95,
+      "x_m": -1.98,
       "y_m": 0.0,
-      "region": "west"
+      "region": "underpass"
     },
     {
       "id": "stage_red_ne",
-      "x_m": -4.22,
-      "y_m": 1.22,
-      "region": "west"
+      "x_m": -4.28,
+      "y_m": 1.16,
+      "region": "underpass"
     },
     {
       "id": "stage_red_se",
-      "x_m": -4.22,
-      "y_m": -1.22,
-      "region": "west"
+      "x_m": -4.28,
+      "y_m": -1.16,
+      "region": "underpass"
     },
     {
       "id": "wing_blue_c",
@@ -197,6 +197,18 @@
       "x_m": -6.05,
       "y_m": 0.0,
       "region": "west"
+    },
+    {
+      "id": "wing_blue_s",
+      "x_m": 6.35,
+      "y_m": -2.65,
+      "region": "east-s"
+    },
+    {
+      "id": "wing_red_s",
+      "x_m": -6.35,
+      "y_m": -2.65,
+      "region": "west-s"
     }
   ],
   "edges": [
@@ -230,7 +242,8 @@
     },
     {
       "from": "g_1_0",
-      "to": "g_2_0"
+      "to": "g_2_0",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_1_0",
@@ -238,7 +251,8 @@
     },
     {
       "from": "g_1_1",
-      "to": "g_2_0"
+      "to": "g_2_0",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_1_3",
@@ -246,31 +260,38 @@
     },
     {
       "from": "g_1_3",
-      "to": "g_2_4"
+      "to": "g_2_4",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_1_4",
-      "to": "g_2_4"
+      "to": "g_2_4",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_2_0",
-      "to": "g_3_0"
+      "to": "g_3_0",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_2_0",
-      "to": "g_3_1"
+      "to": "g_3_1",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_2_4",
-      "to": "g_3_4"
+      "to": "g_3_4",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_2_4",
-      "to": "g_3_3"
+      "to": "g_3_3",
+      "tag": "perimeter-stage-red"
     },
     {
       "from": "g_3_0",
-      "to": "g_4_0"
+      "to": "g_4_0",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_3_0",
@@ -282,7 +303,8 @@
     },
     {
       "from": "g_3_1",
-      "to": "g_4_0"
+      "to": "g_4_0",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_3_2",
@@ -294,27 +316,33 @@
     },
     {
       "from": "g_3_3",
-      "to": "g_4_4"
+      "to": "g_4_4",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_3_4",
-      "to": "g_4_4"
+      "to": "g_4_4",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_4_0",
-      "to": "g_5_0"
+      "to": "g_5_0",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_4_0",
-      "to": "g_5_1"
+      "to": "g_5_1",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_4_4",
-      "to": "g_5_4"
+      "to": "g_5_4",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_4_4",
-      "to": "g_5_3"
+      "to": "g_5_3",
+      "tag": "perimeter-stage-blue"
     },
     {
       "from": "g_5_0",
@@ -437,12 +465,6 @@
       "tag": "underpass-stage-blue"
     },
     {
-      "from": "stage_blue_ne",
-      "to": "stage_blue_se",
-      "max_height_m": 0.7109,
-      "tag": "underpass-stage-blue"
-    },
-    {
       "from": "stage_red_w",
       "to": "g_3_2"
     },
@@ -491,12 +513,6 @@
       "tag": "underpass-stage-red"
     },
     {
-      "from": "stage_red_ne",
-      "to": "stage_red_se",
-      "max_height_m": 0.7109,
-      "tag": "underpass-stage-red"
-    },
-    {
       "from": "wing_blue_c",
       "to": "g_5_3"
     },
@@ -511,10 +527,6 @@
     {
       "from": "wing_blue_c",
       "to": "g_6_3"
-    },
-    {
-      "from": "wing_blue_c",
-      "to": "g_6_0"
     },
     {
       "from": "wing_red_c",
@@ -533,8 +545,36 @@
       "to": "g_0_3"
     },
     {
-      "from": "wing_red_c",
+      "from": "wing_blue_s",
+      "to": "g_5_1"
+    },
+    {
+      "from": "wing_blue_s",
+      "to": "g_5_0"
+    },
+    {
+      "from": "wing_blue_s",
+      "to": "g_6_0"
+    },
+    {
+      "from": "wing_blue_s",
+      "to": "wing_blue_c"
+    },
+    {
+      "from": "wing_red_s",
+      "to": "g_1_1"
+    },
+    {
+      "from": "wing_red_s",
+      "to": "g_1_0"
+    },
+    {
+      "from": "wing_red_s",
       "to": "g_0_0"
+    },
+    {
+      "from": "wing_red_s",
+      "to": "wing_red_c"
     },
     {
       "from": "supply_1",

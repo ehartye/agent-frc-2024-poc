@@ -42,7 +42,7 @@
                   "achievement": "ach.speaker-note",
                   "period": "period.auto",
                   "robot": null,
-                  "count": 5
+                  "count": 4
                 },
                 {
                   "achievement": "ach.speaker-note",
@@ -121,8 +121,8 @@
             "BLUE": {
               "match_points": {
                 "q": "Points",
-                "si": 48.0,
-                "num": 48,
+                "si": 43.0,
+                "num": 43,
                 "den": 1,
                 "base": "match points",
                 "shown": "match points"
@@ -177,8 +177,8 @@
                   "label": "SPEAKER NOTE (not AMPLIFIED, AUTO)",
                   "amount": {
                     "q": "Points",
-                    "si": 25.0,
-                    "num": 25,
+                    "si": 20.0,
+                    "num": 20,
                     "den": 1,
                     "base": "match points",
                     "shown": "match points"
@@ -258,7 +258,7 @@
             "alliance": "BLUE",
             "robot": null,
             "period": "period.auto",
-            "count": 5,
+            "count": 4,
             "asserted": true,
             "officials_call": false
           },
@@ -277,19 +277,25 @@
             "state": "ach.leave",
             "holder": "B1",
             "change": "BEGIN",
+            "at": 15.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 19.8
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
             "at": 63.0
           },
           {
             "state": "ach.leave",
             "holder": "B1",
             "change": "END",
-            "at": 64.1
-          },
-          {
-            "state": "ach.bumpers-in-opponent-stage-zone",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 133.0
+            "at": 66.4
           },
           {
             "state": "ach.leave",
@@ -298,16 +304,10 @@
             "at": 133.0
           },
           {
-            "state": "ach.bumpers-in-opponent-stage-zone",
-            "holder": "B1",
-            "change": "END",
-            "at": 137.7
-          },
-          {
             "state": "ach.leave",
             "holder": "B1",
             "change": "END",
-            "at": 137.7
+            "at": 135.8
           },
           {
             "state": "ach.bumpers-in-stage-zone-off-carpet",
@@ -361,7 +361,7 @@
             "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "ach.note-in-trap",
@@ -370,7 +370,7 @@
             "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "ach.robot-awarded-ensemble-because-of-g424",
@@ -379,7 +379,7 @@
             "missing": "ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "limit.drive-team-size",
@@ -387,8 +387,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.drive-team as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g302-non-powered",
@@ -396,8 +396,8 @@
             "fact": "measure",
             "missing": "the POWER of thing.g302-non-powered",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-b",
@@ -405,8 +405,8 @@
             "fact": "measure",
             "missing": "a count of ach.bumper-segment-detached",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-c",
@@ -414,8 +414,8 @@
             "fact": "measure",
             "missing": "a count of ach.frame-corner-exposed",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-d",
@@ -423,8 +423,8 @@
             "fact": "measure",
             "missing": "a count of ach.team-number-or-color-indeterminate",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-e-bottom",
@@ -432,8 +432,8 @@
             "fact": "measure",
             "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-e-top",
@@ -441,8 +441,8 @@
             "fact": "measure",
             "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g412-bottom",
@@ -450,8 +450,8 @@
             "fact": "measure",
             "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g412-top",
@@ -459,8 +459,8 @@
             "fact": "measure",
             "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g413-b",
@@ -468,8 +468,8 @@
             "fact": "measure",
             "missing": "the EXTENSION of thing.robot",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.r704-bandwidth",
@@ -477,8 +477,8 @@
             "fact": "measure",
             "missing": "the DATA_RATE of thing.robot",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.r704-ports",
@@ -486,8 +486,8 @@
             "fact": "measure",
             "missing": "the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-1",
@@ -495,8 +495,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.coach as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-2",
@@ -504,8 +504,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.technician as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-3",
@@ -513,8 +513,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.6.3.1-starting-line",
@@ -541,7 +541,7 @@
             "missing": "facts about thing.team-member (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "req.g104",
@@ -558,8 +558,8 @@
             "fact": "demands.1",
             "missing": "the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g212-robot",
@@ -568,7 +568,7 @@
             "missing": "ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "req.g302-v",
@@ -576,8 +576,8 @@
             "fact": "actor",
             "missing": "facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g303-e",
@@ -603,7 +603,7 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 8.1,
+            "last": 7.7,
             "ticks": 5
           },
           {
@@ -613,7 +613,7 @@
             "missing": "a geometry item for zone zone.amp-inside",
             "first": 0.0,
             "last": 133.0,
-            "ticks": 3
+            "ticks": 5
           },
           {
             "test": "req.g411-a",
@@ -628,19 +628,19 @@
             "test": "req.g411-a",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a",
@@ -648,8 +648,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g411-a-amp",
@@ -664,19 +664,19 @@
             "test": "req.g411-a-amp",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-amp",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-amp",
@@ -684,8 +684,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g411-a-chute",
@@ -700,19 +700,19 @@
             "test": "req.g411-a-chute",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-chute",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-chute",
@@ -720,8 +720,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g415-e",
@@ -729,8 +729,8 @@
             "fact": "demands.1",
             "missing": "whether B1 hangs from what it touches (a support from above)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g421",
@@ -738,8 +738,8 @@
             "fact": "conditions.1",
             "missing": "ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-a-alliance-area",
@@ -747,8 +747,8 @@
             "fact": "actor",
             "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-a-source-area",
@@ -756,8 +756,8 @@
             "fact": "actor",
             "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-c-alliance-area",
@@ -765,8 +765,8 @@
             "fact": "actor",
             "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-c-source-area",
@@ -774,8 +774,8 @@
             "fact": "actor",
             "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-d-coach-line",
@@ -783,8 +783,8 @@
             "fact": "actor",
             "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-d-outside",
@@ -792,8 +792,8 @@
             "fact": "actor",
             "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-e",
@@ -801,8 +801,8 @@
             "fact": "actor",
             "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g427",
@@ -810,13 +810,13 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           }
         ],
         "events": [
           {
-            "at": 1.716,
+            "at": 1.5,
             "key": "thing.speaker-opening blue 1",
             "piece": "preload-b1-1",
             "robot": "B1",
@@ -826,27 +826,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 3.804,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-wing-2",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 5.856,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-wing-3",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 8.028,
+            "at": 3.556,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-wing-1",
             "robot": "B1",
@@ -856,7 +836,27 @@
             "direction": "FORWARD"
           },
           {
-            "at": 15.116,
+            "at": 5.268,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 7.66,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 19.752,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-3",
             "robot": "B1",
@@ -866,7 +866,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 23.64,
+            "at": 25.444,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-5",
             "robot": "B1",
@@ -876,7 +876,17 @@
             "direction": "FORWARD"
           },
           {
-            "at": 31.732,
+            "at": 33.996,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 41.104,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-4",
             "robot": "B1",
@@ -886,7 +896,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 39.46,
+            "at": 48.88,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -896,9 +906,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 48.476,
+            "at": 66.34,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
@@ -906,7 +916,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 64.028,
+            "at": 82.924,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -916,9 +926,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 78.436,
+            "at": 99.948,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
@@ -926,7 +936,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 92.632,
+            "at": 116.94,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -936,29 +946,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 107.344,
+            "at": 135.748,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 123.124,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-2",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 137.644,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
@@ -999,7 +989,7 @@
                   "achievement": "ach.speaker-note",
                   "period": "period.auto",
                   "robot": null,
-                  "count": 5
+                  "count": 4
                 },
                 {
                   "achievement": "ach.speaker-note",
@@ -1078,8 +1068,8 @@
             "BLUE": {
               "match_points": {
                 "q": "Points",
-                "si": 48.0,
-                "num": 48,
+                "si": 43.0,
+                "num": 43,
                 "den": 1,
                 "base": "match points",
                 "shown": "match points"
@@ -1134,8 +1124,8 @@
                   "label": "SPEAKER NOTE (not AMPLIFIED, AUTO)",
                   "amount": {
                     "q": "Points",
-                    "si": 25.0,
-                    "num": 25,
+                    "si": 20.0,
+                    "num": 20,
                     "den": 1,
                     "base": "match points",
                     "shown": "match points"
@@ -1215,7 +1205,7 @@
             "alliance": "BLUE",
             "robot": null,
             "period": "period.auto",
-            "count": 5,
+            "count": 4,
             "asserted": true,
             "officials_call": false
           },
@@ -1234,19 +1224,25 @@
             "state": "ach.leave",
             "holder": "B1",
             "change": "BEGIN",
+            "at": 15.0
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "END",
+            "at": 19.8
+          },
+          {
+            "state": "ach.leave",
+            "holder": "B1",
+            "change": "BEGIN",
             "at": 63.0
           },
           {
             "state": "ach.leave",
             "holder": "B1",
             "change": "END",
-            "at": 64.1
-          },
-          {
-            "state": "ach.bumpers-in-opponent-stage-zone",
-            "holder": "B1",
-            "change": "BEGIN",
-            "at": 133.0
+            "at": 66.4
           },
           {
             "state": "ach.leave",
@@ -1255,16 +1251,10 @@
             "at": 133.0
           },
           {
-            "state": "ach.bumpers-in-opponent-stage-zone",
-            "holder": "B1",
-            "change": "END",
-            "at": 137.7
-          },
-          {
             "state": "ach.leave",
             "holder": "B1",
             "change": "END",
-            "at": 137.7
+            "at": 135.8
           },
           {
             "state": "ach.bumpers-in-stage-zone-off-carpet",
@@ -1318,7 +1308,7 @@
             "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "ach.note-in-trap",
@@ -1327,7 +1317,7 @@
             "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "ach.robot-awarded-ensemble-because-of-g424",
@@ -1336,7 +1326,7 @@
             "missing": "ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "limit.drive-team-size",
@@ -1344,8 +1334,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.drive-team as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g302-non-powered",
@@ -1353,8 +1343,8 @@
             "fact": "measure",
             "missing": "the POWER of thing.g302-non-powered",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-b",
@@ -1362,8 +1352,8 @@
             "fact": "measure",
             "missing": "a count of ach.bumper-segment-detached",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-c",
@@ -1371,8 +1361,8 @@
             "fact": "measure",
             "missing": "a count of ach.frame-corner-exposed",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-d",
@@ -1380,8 +1370,8 @@
             "fact": "measure",
             "missing": "a count of ach.team-number-or-color-indeterminate",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-e-bottom",
@@ -1389,8 +1379,8 @@
             "fact": "measure",
             "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g411-e-top",
@@ -1398,8 +1388,8 @@
             "fact": "measure",
             "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g412-bottom",
@@ -1407,8 +1397,8 @@
             "fact": "measure",
             "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g412-top",
@@ -1416,8 +1406,8 @@
             "fact": "measure",
             "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.g413-b",
@@ -1425,8 +1415,8 @@
             "fact": "measure",
             "missing": "the EXTENSION of thing.robot",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.r704-bandwidth",
@@ -1434,8 +1424,8 @@
             "fact": "measure",
             "missing": "the DATA_RATE of thing.robot",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.r704-ports",
@@ -1443,8 +1433,8 @@
             "fact": "measure",
             "missing": "the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-1",
@@ -1452,8 +1442,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.coach as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-2",
@@ -1461,8 +1451,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.technician as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "limit.table-6-1-3",
@@ -1470,8 +1460,8 @@
             "fact": "measure",
             "missing": "the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.6.3.1-starting-line",
@@ -1498,7 +1488,7 @@
             "missing": "facts about thing.team-member (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "req.g104",
@@ -1515,8 +1505,8 @@
             "fact": "demands.1",
             "missing": "the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g212-robot",
@@ -1525,7 +1515,7 @@
             "missing": "ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
             "last": 158.0,
-            "ticks": 22
+            "ticks": 21
           },
           {
             "test": "req.g302-v",
@@ -1533,8 +1523,8 @@
             "fact": "actor",
             "missing": "facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g303-e",
@@ -1560,7 +1550,7 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 8.1,
+            "last": 7.7,
             "ticks": 5
           },
           {
@@ -1570,7 +1560,7 @@
             "missing": "a geometry item for zone zone.amp-inside",
             "first": 0.0,
             "last": 133.0,
-            "ticks": 3
+            "ticks": 5
           },
           {
             "test": "req.g411-a",
@@ -1585,19 +1575,19 @@
             "test": "req.g411-a",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a",
@@ -1605,8 +1595,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g411-a-amp",
@@ -1621,19 +1611,19 @@
             "test": "req.g411-a-amp",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-amp",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-amp",
@@ -1641,8 +1631,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g411-a-chute",
@@ -1657,19 +1647,19 @@
             "test": "req.g411-a-chute",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-1 is made",
-            "first": 133.0,
-            "last": 133.0,
-            "ticks": 1
+            "missing": "where the touch of B1 and st-notes-center-3 is made",
+            "first": 15.0,
+            "last": 18.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-chute",
             "holder": "B1",
             "fact": "demands.1",
-            "missing": "where the touch of B1 and st-notes-center-2 is made",
+            "missing": "where the touch of B1 and st-notes-center-4 is made",
             "first": 63.0,
-            "last": 63.0,
-            "ticks": 1
+            "last": 133.0,
+            "ticks": 2
           },
           {
             "test": "req.g411-a-chute",
@@ -1677,8 +1667,8 @@
             "fact": "demands.1",
             "missing": "where the touch of B1 and thing.carpet none 1 is made",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g415-e",
@@ -1686,8 +1676,8 @@
             "fact": "demands.1",
             "missing": "whether B1 hangs from what it touches (a support from above)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g421",
@@ -1695,8 +1685,8 @@
             "fact": "conditions.1",
             "missing": "ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-a-alliance-area",
@@ -1704,8 +1694,8 @@
             "fact": "actor",
             "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-a-source-area",
@@ -1713,8 +1703,8 @@
             "fact": "actor",
             "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-c-alliance-area",
@@ -1722,8 +1712,8 @@
             "fact": "actor",
             "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-c-source-area",
@@ -1731,8 +1721,8 @@
             "fact": "actor",
             "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-d-coach-line",
@@ -1740,8 +1730,8 @@
             "fact": "actor",
             "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-d-outside",
@@ -1749,8 +1739,8 @@
             "fact": "actor",
             "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g425-e",
@@ -1758,8 +1748,8 @@
             "fact": "actor",
             "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           },
           {
             "test": "req.g427",
@@ -1767,13 +1757,13 @@
             "fact": "actor",
             "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
             "first": 0.0,
-            "last": 137.7,
-            "ticks": 20
+            "last": 135.8,
+            "ticks": 19
           }
         ],
         "events": [
           {
-            "at": 1.716,
+            "at": 1.5,
             "key": "thing.speaker-opening blue 1",
             "piece": "preload-b1-1",
             "robot": "B1",
@@ -1783,27 +1773,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 3.804,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-wing-2",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 5.856,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-wing-3",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 8.028,
+            "at": 3.556,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-wing-1",
             "robot": "B1",
@@ -1813,7 +1783,27 @@
             "direction": "FORWARD"
           },
           {
-            "at": 15.116,
+            "at": 5.268,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-2",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 7.66,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-wing-3",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 19.752,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-3",
             "robot": "B1",
@@ -1823,7 +1813,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 23.64,
+            "at": 25.444,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-5",
             "robot": "B1",
@@ -1833,7 +1823,17 @@
             "direction": "FORWARD"
           },
           {
-            "at": 31.732,
+            "at": 33.996,
+            "key": "thing.speaker-opening blue 1",
+            "piece": "st-notes-center-1",
+            "robot": "B1",
+            "credited": [
+              "ach.speaker-note"
+            ],
+            "direction": "FORWARD"
+          },
+          {
+            "at": 41.104,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-4",
             "robot": "B1",
@@ -1843,7 +1843,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 39.46,
+            "at": 48.88,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -1853,9 +1853,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 48.476,
+            "at": 66.34,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
@@ -1863,7 +1863,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 64.028,
+            "at": 82.924,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -1873,9 +1873,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 78.436,
+            "at": 99.948,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
@@ -1883,7 +1883,7 @@
             "direction": "FORWARD"
           },
           {
-            "at": 92.632,
+            "at": 116.94,
             "key": "thing.speaker-opening blue 1",
             "piece": "st-notes-center-2",
             "robot": "B1",
@@ -1893,29 +1893,9 @@
             "direction": "FORWARD"
           },
           {
-            "at": 107.344,
+            "at": 135.748,
             "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 123.124,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-2",
-            "robot": "B1",
-            "credited": [
-              "ach.speaker-note"
-            ],
-            "direction": "FORWARD"
-          },
-          {
-            "at": 137.644,
-            "key": "thing.speaker-opening blue 1",
-            "piece": "st-notes-center-1",
+            "piece": "st-notes-center-4",
             "robot": "B1",
             "credited": [
               "ach.speaker-note"
