@@ -3077,6 +3077,155 @@
         "UNRESOLVED": {},
         "VIOLATION": {}
       }
+    },
+    {
+      "id": "cp3a-split-lane-offense-vs-baseline-cyclers",
+      "title": "CP3a Meta: split-lane-offense (BLUE) vs baseline-cyclers (RED)",
+      "mode": "physics3d",
+      "trace": "cp3a-split-lane-offense-vs-baseline-cyclers.trace.json.gz",
+      "native": "cp3a-split-lane-offense-vs-baseline-cyclers.native.json",
+      "score": {
+        "blue": 74.0,
+        "red": 99.0
+      },
+      "candidates": [
+        {
+          "id": "strong-cycler",
+          "name": "Strong Championship Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "phase": "cp3a",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 5.85,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1.0,
+        "red": 3.0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 145.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 142.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 141.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     }
   ],
   "fieldCadSha256": "42c91b3efb9521d059c13cf25e2d7dda6315bdd6b7eb1202847bfe84ffb43c1a"

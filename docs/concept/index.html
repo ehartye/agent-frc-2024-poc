@@ -426,8 +426,15 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
 .cp-tbar-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
 .cp-archetype-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:.8rem}
 .cp-archetype-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:14px 15px;display:flex;flex-direction:column;gap:9px}
-.cp-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin:.8rem 0 1.2rem}
-.cp-meta-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:13px 15px}
+.cp-meta-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:.8rem 0 1.2rem}
+.cp-meta-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:13px 15px;min-width:0}
+.cp-diag-chips{display:flex;flex-wrap:wrap;gap:4px;font-variant-numeric:tabular-nums}
+.cp-diag-chips .cp-tag{font-size:.69rem;padding:1px 6px;white-space:nowrap}
+.cp-meta-replays{margin-top:10px;padding-top:10px;border-top:1px solid #d5e0e6;display:grid;gap:8px}
+.cp-meta-replay-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:9px 11px;border:1px solid #c9d8e2;border-radius:4px;background:#f4f8fb;font-variant-numeric:tabular-nums}
+.cp-meta-replay-meta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 260px}
+.cp-meta-replay-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cp-meta-replay-note{font:600 .8rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .cp-role-card{background:#eef7f2;border:1px solid #96ccb4;border-left:5px solid var(--good);padding:14px 16px;margin:1rem 0 1.3rem}
 .cp-role-card.exploratory{background:#fdf3e9;border-color:#d79b68;border-left-color:#c96d27}
 .cp-role-card.stale{background:#fff5f4;border-color:#d98b7c;border-left-color:#b3261e}
@@ -1624,7 +1631,7 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
 <a class="cp-step" href="#cp3-role-candidates" role="tab" id="cp-tab-cp3" aria-controls="cp3-role-candidates" aria-selected="false" data-checkpoint="cp3" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num"><i class="cp-step-dot" aria-hidden="true"></i>CP3</span>
-        <span class="cp-step-hashes"><span class="cp-step-hash">3a:c22d98ab</span><span class="cp-step-hash">3b:f46e9594</span></span>
+        <span class="cp-step-hashes"><span class="cp-step-hash">3a:2c49dff6</span><span class="cp-step-hash">3b:f4a0c9c9</span></span>
       </div>
       <div class="cp-step-title" title="3. Meta, Role &amp; Candidate Pool">3. Meta &amp; Pool</div>
       <div class="cp-step-meta">
@@ -2355,44 +2362,75 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
       <h3 style="margin-bottom:6px">default</h3>
       <div style="overflow-x:auto">
         <table class="opp-table">
-          <thead><tr><th>Rank</th><th>Archetype</th><th class="n">Mean (±SE)</th><th>Status</th><th>Class</th></tr></thead>
+          <thead><tr><th>Rank</th><th>Alliance</th><th class="n">W-L-T</th><th class="n">Mean (±SE)</th><th class="n">Nash%</th><th>Best Counter</th><th>Bottlenecks</th><th>Status</th><th>Class</th></tr></thead>
           <tbody><tr>
         <td>#1</td>
-        <td><strong>Split-Lane Offense</strong></td>
-        <td class="n">18.8 ± 1.8</td>
-        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
-        <td><span class="cp-tag">unsettled-leader</span></td>
+        <td><strong>Split-Lane Offense</strong><br><small class="muted"><code>split-lane-offense</code></small></td>
+        <td class="n">8-0-0</td>
+        <td class="n">20.4 ± 2</td>
+        <td class="n">100%</td>
+        <td><code>baseline-cyclers</code> (+9)</td>
+        <td><div class="cp-diag-chips"><span class="cp-tag">Wait 0s</span><span class="cp-tag">Def 0s</span><span class="cp-tag">Dbl 4.57</span><span class="cp-tag">Blk 0</span></div></td>
+        <td><span class="cp-pill cp-pill--approved">SETTLED</span></td>
+        <td><span class="cp-tag">meta-staple</span></td>
       </tr>
 <tr>
         <td>#2</td>
-        <td><strong>Baseline Independent Cyclers</strong></td>
-        <td class="n">14.9 ± 2.1</td>
-        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
-        <td><span class="cp-tag">unsettled</span></td>
-      </tr>
-<tr>
-        <td>#3</td>
-        <td><strong>Scorer + Corridor Warden</strong></td>
-        <td class="n">-8.7 ± 2.8</td>
+        <td><strong>Baseline Independent Cyclers</strong><br><small class="muted"><code>baseline-cyclers</code></small></td>
+        <td class="n">6-2-0</td>
+        <td class="n">15.6 ± 4</td>
+        <td class="n">0%</td>
+        <td><code>split-lane-offense</code> (-9)</td>
+        <td><div class="cp-diag-chips"><span class="cp-tag">Wait 0s</span><span class="cp-tag">Def 0s</span><span class="cp-tag">Dbl 5.41</span><span class="cp-tag">Blk 0</span></div></td>
         <td><span class="cp-pill cp-pill--approved">SETTLED</span></td>
         <td><span class="cp-tag">dominated</span></td>
       </tr>
 <tr>
+        <td>#3</td>
+        <td><strong>Scorer + Corridor Warden</strong><br><small class="muted"><code>choke-control</code></small></td>
+        <td class="n">1-6-1</td>
+        <td class="n">-11.1 ± 3.9</td>
+        <td class="n">0%</td>
+        <td><code>split-lane-offense</code> (-21)</td>
+        <td><div class="cp-diag-chips"><span class="cp-tag">Wait 0s</span><span class="cp-tag">Def 43s</span><span class="cp-tag">Dbl 1.75</span><span class="cp-tag">Blk 430</span></div></td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled</span></td>
+      </tr>
+<tr>
         <td>#4</td>
-        <td><strong>Scorer + Pin-and-Release Defender</strong></td>
-        <td class="n">-9.6 ± 2.6</td>
+        <td><strong>Scorer + Pin-and-Release Defender</strong><br><small class="muted"><code>pin-pressure</code></small></td>
+        <td class="n">2-6-0</td>
+        <td class="n">-11.8 ± 2.4</td>
+        <td class="n">0%</td>
+        <td><code>baseline-cyclers</code> (-23.3)</td>
+        <td><div class="cp-diag-chips"><span class="cp-tag">Wait 0s</span><span class="cp-tag">Def 44.9s</span><span class="cp-tag">Dbl 2.27</span><span class="cp-tag">Blk 0</span></div></td>
         <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
         <td><span class="cp-tag">unsettled</span></td>
       </tr>
 <tr>
         <td>#5</td>
-        <td><strong>Scorer + Ferry Feeder</strong></td>
-        <td class="n">-15.4 ± 2.2</td>
+        <td><strong>Scorer + Ferry Feeder</strong><br><small class="muted"><code>feeder-synergy</code></small></td>
+        <td class="n">2-5-1</td>
+        <td class="n">-13 ± 2.8</td>
+        <td class="n">0%</td>
+        <td><code>split-lane-offense</code> (-30.5)</td>
+        <td><div class="cp-diag-chips"><span class="cp-tag">Wait 0s</span><span class="cp-tag">Def 0s</span><span class="cp-tag">Dbl 4.92</span><span class="cp-tag">Blk 0</span></div></td>
         <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
         <td><span class="cp-tag">unsettled</span></td>
       </tr></tbody>
         </table>
       </div>
+      <div class="cp-meta-replays"><div class="cp-meta-replay-row" data-replay-run="cp3a-split-lane-offense-vs-baseline-cyclers">
+            <div class="cp-meta-replay-meta">
+              <div class="cp-meta-replay-head">
+                <strong>CP3a Meta: split-lane-offense (BLUE) vs baseline-cyclers (RED)</strong>
+                <span class="cp-engine-pill cp-engine-pill--physics3d" data-engine="physics3d" title="250 Hz 3D rigid-body &amp; contact dynamics; omits battery sag, thermal derating, and worn-carpet calibration unless coupled">3D Physics · MuJoCo</span>
+              </div>
+              <span class="cp-meta-replay-note">Confirmation seed: BLUE 74 – RED 99 · Tier-2 confirmation replay (distinct from Tier-1 Mean ±SE above)</span>
+              
+            </div>
+            <a class="cta cp-watch-btn" href="replays/index.html?run=cp3a-split-lane-offense-vs-baseline-cyclers" data-motion-title="CP3a Meta: split-lane-offense (BLUE) vs baseline-cyclers (RED)">▶ Watch 3D Match</a>
+          </div></div>
     </article></div>
     <article class="cp-role-card" id="cp3a-role" data-cp-subnav="Match Role (CP3a)" data-checkpoint="cp3a" data-param="speaker-cycler">
         <div class="cp-card-top">
@@ -2402,7 +2440,7 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
-            <span class="cp-hash">sha256:c22d98ab</span>
+            <span class="cp-hash">sha256:2c49dff6</span>
           </div>
         </div>
         
@@ -2418,7 +2456,7 @@ a.cp-step:focus-visible{outline:2px solid var(--accent,#ff8c42);outline-offset:-
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
-            <span class="cp-hash">sha256:f46e9594</span>
+            <span class="cp-hash">sha256:f4a0c9c9</span>
           </div>
         </div>
         

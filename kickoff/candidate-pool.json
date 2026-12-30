@@ -8,7 +8,7 @@
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "c22d98ab6dfee2e8034d46688bb6f4ac4bb224654bde202185324568fbf98010"
+    "sha256": "2c49dff6fe786af25510aa5d0a316cf61cfc2c17b60f86e5a36da57c806636a4"
   },
   "rationale": "Lock all 5 feasible CRESCENDO candidate concepts with pinned behavior contracts plus the median-cycler seeded reference baseline (baselineControl: true; 6/6 valid and feasible) for CP4 comparative selection on kernel bbce5459102dc6cf79b5e49f4d473e533c2f412c.",
   "candidates": [
