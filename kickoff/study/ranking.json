@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "physics3d",
-  "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+  "kernelRevision": "bbce5459102dc6cf79b5e49f4d473e533c2f412c",
   "id": "ranking-2024",
   "seeds": [
     1,
@@ -77,7 +77,11 @@
       "id": "regional",
       "scenario": "../scenarios/regional.json",
       "slot": "B1",
-      "basis": "Regional qualification: B1 is the focal candidate; partners and opponents are climbing median cyclers."
+      "ecosystem": {
+        "file": "../ecosystems/emergent-champion-mirror.json",
+        "sha256": "047538d320345443ae703054c4104134d6c10a17b1839b91f3b86913bdc87d2f"
+      },
+      "basis": "Regional qualification inside emergent CP3a champion mirror (split-lane-offense): B1 is the focal candidate alongside CP2 archetype partners and opponents."
     }
   ],
   "conceptSweeps": {

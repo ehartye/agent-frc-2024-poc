@@ -9,20 +9,23 @@
   "members": [
     {
       "slot": 1,
+      "archetype": "speaker-amp-cycler-climber",
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/independent-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran"
     },
     {
       "slot": 2,
+      "baselineControl": true,
       "bot": "../bots/kit-workhorse.json",
       "behavior": "../behaviors/pin-defender.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
+      "archetype": "speaker-amp-cycler-climber",
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/independent-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran"
     }
   ]

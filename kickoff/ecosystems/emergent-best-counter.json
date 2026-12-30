@@ -1,0 +1,38 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "emergent-best-counter",
+  "name": "Emergent Best Counter (split-lane-offense vs baseline-cyclers)",
+  "basis": "Tests B1 inside split-lane-offense's partner structure against its strongest empirical counter (baseline-cyclers).",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "speaker-only-cycler-climber",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "archetypeId": "no-climb-pure-cycler",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "baselineControl": true,
+      "driver": "veteran"
+    },
+    "R2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "baselineControl": true,
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/independent-cycler.json",
+      "baselineControl": true,
+      "driver": "veteran"
+    }
+  }
+}

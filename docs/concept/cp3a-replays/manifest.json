@@ -9,15 +9,21 @@
       "trace": "split-lane-offense-vs-baseline-cyclers.trace.json",
       "native": "split-lane-offense-vs-baseline-cyclers.native.json",
       "score": {
-        "blue": 87.0,
-        "red": 69.0
+        "blue": 77.0,
+        "red": 72.0
       },
       "candidates": [
+        {
+          "id": "strong-cycler",
+          "name": "Strong Championship Cycler (Seeded Reference)",
+          "slots": [
+            "B1"
+          ]
+        },
         {
           "id": "median-cycler",
           "name": "Median Regional Cycler (Seeded Reference)",
           "slots": [
-            "B1",
             "B2",
             "B3",
             "R1",
@@ -30,28 +36,28 @@
       "peakPitchDeg": 0.0,
       "missedShots": {
         "B1": {
-          "total": 1,
-          "accuracyRollMiss": 1,
+          "total": 2,
+          "accuracyRollMiss": 2,
           "rimOrWallCollision": 0
         },
         "B2": {
-          "total": 3,
-          "accuracyRollMiss": 3,
+          "total": 1,
+          "accuracyRollMiss": 1,
           "rimOrWallCollision": 0
         },
         "B3": {
-          "total": 0,
-          "accuracyRollMiss": 0,
+          "total": 1,
+          "accuracyRollMiss": 1,
           "rimOrWallCollision": 0
         },
         "R1": {
-          "total": 3,
-          "accuracyRollMiss": 3,
+          "total": 5,
+          "accuracyRollMiss": 5,
           "rimOrWallCollision": 0
         },
         "R2": {
-          "total": 1,
-          "accuracyRollMiss": 1,
+          "total": 2,
+          "accuracyRollMiss": 2,
           "rimOrWallCollision": 0
         },
         "R3": {
@@ -62,23 +68,24 @@
       },
       "rankingPoints": {
         "blue": 3.0,
-        "red": 1.0
+        "red": 2.0
       },
       "bonusRankingPoints": {
         "BLUE": [
           "award.melody"
         ],
         "RED": [
-          "award.melody"
+          "award.melody",
+          "award.ensemble"
         ]
       },
       "climbs": {
         "B1": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.chain-center blue 1",
+            "targetKey": "thing.chain-left blue 1",
             "levelRank": 1,
-            "latchedAtS": 146.1,
+            "latchedAtS": 142.6,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -88,27 +95,18 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-right blue 1",
             "levelRank": 1,
-            "latchedAtS": 148.8,
+            "latchedAtS": 150.9,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
         ],
-        "B3": [
-          {
-            "period": "TELEOP",
-            "targetKey": "thing.chain-left blue 1",
-            "levelRank": 1,
-            "latchedAtS": 148.8,
-            "unlatchedAtS": null,
-            "awardId": "award.onstage"
-          }
-        ],
+        "B3": [],
         "R1": [
           {
             "period": "TELEOP",
             "targetKey": "thing.chain-center red 1",
             "levelRank": 1,
-            "latchedAtS": 144.9,
+            "latchedAtS": 144.6,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -116,9 +114,9 @@
         "R2": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.chain-right red 1",
+            "targetKey": "thing.chain-center red 1",
             "levelRank": 1,
-            "latchedAtS": 142.3,
+            "latchedAtS": 146.4,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -126,9 +124,9 @@
         "R3": [
           {
             "period": "TELEOP",
-            "targetKey": "thing.chain-left red 1",
+            "targetKey": "thing.chain-right red 1",
             "levelRank": 1,
-            "latchedAtS": 142.7,
+            "latchedAtS": 142.6,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }

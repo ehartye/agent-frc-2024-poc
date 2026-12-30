@@ -5,24 +5,27 @@
   "authors": [
     "Seeded Baseline"
   ],
-  "basis": "Divides collection areas between partners to test whether lane separation reduces double-commits and waits.",
+  "basis": "Composes high-speed-strong-cycler, speaker-only-cycler-climber, and no-climb-pure-cycler CP2 archetypes to test mixed-capability scoring offense.",
   "members": [
     {
       "slot": 1,
-      "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/primary-lane-cycler.json",
-      "driver": "veteran"
+      "archetype": "high-speed-strong-cycler",
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "elite"
     },
     {
       "slot": 2,
+      "archetype": "speaker-only-cycler-climber",
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/secondary-lane-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
       "driver": "veteran"
     },
     {
       "slot": 3,
+      "archetype": "no-climb-pure-cycler",
       "bot": "../bots/median-cycler.json",
-      "behavior": "../behaviors/independent-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
       "driver": "veteran"
     }
   ]

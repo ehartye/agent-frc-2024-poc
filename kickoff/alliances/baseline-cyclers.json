@@ -6,6 +6,7 @@
     "Seeded Baseline"
   ],
   "basis": "Symmetric control alliance where every robot runs the same independent scoring cycle.",
+  "baselineControl": true,
   "members": [
     {
       "slot": 1,

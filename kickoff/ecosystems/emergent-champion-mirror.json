@@ -1,0 +1,38 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "emergent-champion-mirror",
+  "name": "Emergent Champion Mirror (split-lane-offense)",
+  "basis": "Places B1 into the #1 emergent alliance (split-lane-offense) against a full mirror of split-lane-offense to prevent 1-vs-5 roster imbalance.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "speaker-only-cycler-climber",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "archetypeId": "no-climb-pure-cycler",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "high-speed-strong-cycler",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "speaker-only-cycler-climber",
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "archetypeId": "no-climb-pure-cycler",
+      "driver": "veteran"
+    }
+  }
+}

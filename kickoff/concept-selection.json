@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-selection@1",
   "selected": "under-stage-pivot",
-  "basis": "Selected under-stage-pivot across overlapping 4-seed 3D ranking 95% CIs (-4.75 [-20.09, +10.59], 2.00 RP, 0 focal QC flags, 15/15 solo-scoring physics3d --strict-qc PASS at +48.00 with 100% under-STAGE & ONSTAGE chain climb): leads all candidates in partner versatility (+11.70, 3.00 RP, +23.0 same-role) and kinematic parameter sweeps (+22.0, 3.50 RP; break-evens >= 4.46 m/s drive and >= 0.848 shot accuracy), #2 in stage-climb-ensemble (+30.00, 2.833 RP), and avoids the 5-feature under-STAGE turret+hood+climber packaging risk of low-turret with a 3-feature pivoting shooter.",
+  "basis": "Retained under-stage-pivot on the CP2-archetype-propagated 4-seed 3D ranking inside emergent-champion-mirror (split-lane-offense, kernel bbce5459): all 5 concepts have overlapping 95% CIs (subwoofer-dasher +13.00 [-1.76, +27.76], turret-wing +9.50 [-10.18, +29.18], reference +6.25 [-11.25, +23.75], under-stage-pivot +3.25 [-19.71, +26.21], low-turret -1.50 [-17.44, +14.44]; 0 rule violations, checkpointStatus approved, 0 warnings; 5/20 matches flagged pre-existing robot_path_oscillation in 3D traffic). under-stage-pivot preserves 100% focal ONSTAGE climb, 3-feature pivoting-arm packaging simplicity (avoiding 5-feature low-turret/turret-wing risk), and prior partner-versatility/sweep leadership.",
   "actor": {
     "kind": "students",
     "who": "2024 Strategy Subteam"
   },
   "results": {
     "file": "kickoff/results/ranking.json",
-    "sha256": "83615d87336534b37cca12300bcb6622daa32bec646d9f932aa36609cbee928f"
+    "sha256": "73324f9775fe951b8cbefd8b658cf174d232a994bbc4d15582f8858394f54ad7"
   },
   "concept": {
     "id": "under-stage-pivot",
@@ -17,7 +17,7 @@
   },
   "scenarioId": "ranking-2024",
   "wasFirst": false,
-  "leader": "reference",
+  "leader": "subwoofer-dasher",
   "leaderDecidedBy": "meanMargin",
   "pareto": false,
   "fragile": false,
@@ -27,178 +27,35 @@
   "ranking": [
     {
       "rank": 1,
-      "id": "reference",
-      "concept": "median-cycler",
-      "meanMargin": 8,
-      "worstMargin": 8,
-      "pairedSE": 7.692,
+      "id": "subwoofer-dasher",
+      "concept": "subwoofer-dasher",
+      "meanMargin": 13,
+      "worstMargin": 13,
+      "pairedSE": 4.637,
       "marginCI95": [
-        -16.476,
-        32.476
+        -1.755,
+        27.755
       ],
       "maximumRegret": 0,
       "margins": {
-        "regional": 8
+        "regional": 13
       },
-      "meanRp": 2.5,
+      "meanRp": 2.75,
       "bonusRpRates": {
-        "award.ensemble": 0.5,
         "award.melody": 1
       },
       "awardMeans": {
-        "award.amp-note-teleop": 8,
+        "award.amp-note-teleop": 7.75,
         "award.coopertition-bonus": 1,
-        "award.ensemble": 0.5,
-        "award.harmony": 1,
+        "award.harmony": 1.5,
         "award.leave": 6,
         "award.melody": 1,
-        "award.onstage": 8.25,
-        "award.speaker-note-amplified": 18.75,
-        "award.speaker-note-auto": 42.5,
-        "award.win": 1
-      },
-      "climbMeans": {
-        "focalRate": 0.75,
-        "focalLevels": {
-          "TELEOP:L1": 0.75
-        },
-        "allLevels": {
-          "TELEOP:L1": 5.75
-        }
-      },
-      "costSignals": {
-        "massLbMax": 115.468432593,
-        "inputPorts": 1,
-        "outputPorts": 1,
-        "ranged": true,
-        "turret": true,
-        "adjustableElevation": true,
-        "firesWhileMoving": true,
-        "assumedShare": 1
-      },
-      "featureCount": 5,
-      "pareto": true,
-      "massLb": {
-        "min": 102.917516,
-        "max": 115.468433,
-        "minKg": 46.6826,
-        "maxKg": 52.3756,
-        "authoredUnit": "kg",
-        "authoredMin": 46.6826,
-        "authoredMax": 52.3756,
-        "label": "assumed",
-        "basis": "82-92% assumed budget of 56.93 kg robot mass limit (limit.r103)",
-        "default": false
-      },
-      "seedSpread": {
-        "meanRange": 34,
-        "maxRange": 34
-      }
-    },
-    {
-      "rank": 2,
-      "id": "low-turret",
-      "concept": "low-turret",
-      "meanMargin": 2.25,
-      "worstMargin": 2.25,
-      "pairedSE": 3.637,
-      "marginCI95": [
-        -9.323,
-        13.823
-      ],
-      "maximumRegret": 5.75,
-      "margins": {
-        "regional": 2.25
-      },
-      "meanRp": 2.5,
-      "bonusRpRates": {
-        "award.ensemble": 0.5,
-        "award.melody": 1
-      },
-      "awardMeans": {
-        "award.amp-note-teleop": 8.25,
-        "award.coopertition-bonus": 0.75,
-        "award.ensemble": 0.5,
-        "award.harmony": 1,
-        "award.leave": 6,
-        "award.melody": 1,
-        "award.onstage": 8.25,
-        "award.speaker-note-amplified": 18.75,
-        "award.speaker-note-auto": 37.5,
-        "award.speaker-note-teleop": 1,
-        "award.win": 1
-      },
-      "climbMeans": {
-        "focalRate": 1,
-        "focalLevels": {
-          "TELEOP:L1": 1
-        },
-        "allLevels": {
-          "TELEOP:L1": 5.5
-        }
-      },
-      "costSignals": {
-        "massLbMax": 115.522225385,
-        "inputPorts": 1,
-        "outputPorts": 1,
-        "ranged": true,
-        "turret": true,
-        "adjustableElevation": true,
-        "firesWhileMoving": true,
-        "assumedShare": 0.967741935483871
-      },
-      "featureCount": 5,
-      "pareto": false,
-      "massLb": {
-        "min": 102.955876,
-        "max": 115.522225,
-        "minKg": 46.7,
-        "maxKg": 52.4,
-        "authoredUnit": "kg",
-        "authoredMin": 46.7,
-        "authoredMax": 52.4,
-        "label": "assumed",
-        "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules.",
-        "default": false
-      },
-      "seedSpread": {
-        "meanRange": 14,
-        "maxRange": 14
-      }
-    },
-    {
-      "rank": 3,
-      "id": "subwoofer-dasher",
-      "concept": "subwoofer-dasher",
-      "meanMargin": -2.25,
-      "worstMargin": -2.25,
-      "pairedSE": 4.768,
-      "marginCI95": [
-        -17.422,
-        12.922
-      ],
-      "maximumRegret": 10.25,
-      "margins": {
-        "regional": -2.25
-      },
-      "meanRp": 2,
-      "bonusRpRates": {
-        "award.ensemble": 0.25,
-        "award.melody": 1
-      },
-      "awardMeans": {
-        "award.amp-note-teleop": 8.25,
-        "award.coopertition-bonus": 0.75,
-        "award.ensemble": 0.25,
-        "award.harmony": 0.5,
-        "award.leave": 6,
-        "award.melody": 1,
-        "award.onstage": 9,
-        "award.speaker-note-amplified": 11.25,
-        "award.speaker-note-auto": 38.75,
-        "award.speaker-note-teleop": 0.5,
+        "award.onstage": 6,
+        "award.speaker-note-amplified": 16.25,
+        "award.speaker-note-auto": 41.25,
+        "award.speaker-note-teleop": 1.5,
         "award.tie": 0.25,
-        "award.win": 0.5
+        "award.win": 1.5
       },
       "climbMeans": {
         "focalRate": 1,
@@ -206,10 +63,11 @@
           "TELEOP:L1": 1
         },
         "allLevels": {
-          "TELEOP:L1": 6
+          "TELEOP:L1": 3.75
         }
       },
       "costSignals": {
+        "driveType": "swerve",
         "massLbMax": 110.231131092,
         "inputPorts": 1,
         "outputPorts": 1,
@@ -234,49 +92,50 @@
         "default": false
       },
       "seedSpread": {
-        "meanRange": 23,
-        "maxRange": 23
+        "meanRange": 21,
+        "maxRange": 21
       }
     },
     {
-      "rank": 4,
+      "rank": 2,
       "id": "turret-wing",
       "concept": "turret-wing",
-      "meanMargin": -3,
-      "worstMargin": -3,
-      "pairedSE": 6.351,
+      "meanMargin": 9.5,
+      "worstMargin": 9.5,
+      "pairedSE": 6.185,
       "marginCI95": [
-        -23.209,
-        17.209
+        -10.181,
+        29.181
       ],
-      "maximumRegret": 11,
+      "maximumRegret": 3.5,
       "margins": {
-        "regional": -3
+        "regional": 9.5
       },
-      "meanRp": 1.5,
+      "meanRp": 2.5,
       "bonusRpRates": {
         "award.melody": 1
       },
       "awardMeans": {
-        "award.amp-note-teleop": 7.75,
-        "award.coopertition-bonus": 1,
-        "award.harmony": 0.5,
+        "award.amp-note-teleop": 8.5,
+        "award.coopertition-bonus": 0.75,
         "award.leave": 6,
         "award.melody": 1,
-        "award.onstage": 6,
-        "award.speaker-note-amplified": 12.5,
-        "award.speaker-note-auto": 42.5,
-        "award.speaker-note-teleop": 0.5,
-        "award.win": 0.5
+        "award.onstage": 3,
+        "award.speaker-note-amplified": 20,
+        "award.speaker-note-auto": 40,
+        "award.speaker-note-teleop": 1.5,
+        "award.tie": 0.5,
+        "award.win": 1
       },
       "climbMeans": {
         "focalRate": 0,
         "focalLevels": {},
         "allLevels": {
-          "TELEOP:L1": 4.75
+          "TELEOP:L1": 3
         }
       },
       "costSignals": {
+        "driveType": "swerve",
         "massLbMax": 115.522225385,
         "inputPorts": 1,
         "outputPorts": 1,
@@ -301,43 +160,39 @@
         "default": false
       },
       "seedSpread": {
-        "meanRange": 30,
-        "maxRange": 30
+        "meanRange": 26,
+        "maxRange": 26
       }
     },
     {
-      "rank": 5,
-      "id": "under-stage-pivot",
-      "concept": "under-stage-pivot",
-      "meanMargin": -4.75,
-      "worstMargin": -4.75,
-      "pairedSE": 4.82,
+      "rank": 3,
+      "id": "reference",
+      "concept": "median-cycler",
+      "meanMargin": 6.25,
+      "worstMargin": 6.25,
+      "pairedSE": 5.498,
       "marginCI95": [
-        -20.087,
-        10.587
+        -11.245,
+        23.745
       ],
-      "maximumRegret": 12.75,
+      "maximumRegret": 6.75,
       "margins": {
-        "regional": -4.75
+        "regional": 6.25
       },
-      "meanRp": 2,
+      "meanRp": 2.5,
       "bonusRpRates": {
-        "award.ensemble": 0.75,
-        "award.melody": 0.75
+        "award.melody": 1
       },
       "awardMeans": {
-        "award.amp-note-teleop": 7.5,
-        "award.coopertition-bonus": 0.75,
-        "award.ensemble": 0.75,
-        "award.harmony": 1.5,
+        "award.amp-note-teleop": 9,
+        "award.coopertition-bonus": 1,
         "award.leave": 6,
-        "award.melody": 0.75,
-        "award.onstage": 8.25,
-        "award.park": 0.25,
-        "award.speaker-note-amplified": 13.75,
-        "award.speaker-note-auto": 37.5,
-        "award.speaker-note-teleop": 0.5,
-        "award.win": 0.5
+        "award.melody": 1,
+        "award.onstage": 5.25,
+        "award.speaker-note-amplified": 17.5,
+        "award.speaker-note-auto": 36.25,
+        "award.speaker-note-teleop": 1,
+        "award.win": 1.5
       },
       "climbMeans": {
         "focalRate": 1,
@@ -345,10 +200,81 @@
           "TELEOP:L1": 1
         },
         "allLevels": {
-          "TELEOP:L1": 5.75
+          "TELEOP:L1": 3.25
         }
       },
       "costSignals": {
+        "driveType": "swerve",
+        "massLbMax": 115.468432593,
+        "inputPorts": 1,
+        "outputPorts": 1,
+        "ranged": true,
+        "turret": true,
+        "adjustableElevation": true,
+        "firesWhileMoving": true,
+        "assumedShare": 1
+      },
+      "featureCount": 5,
+      "pareto": false,
+      "massLb": {
+        "min": 102.917516,
+        "max": 115.468433,
+        "minKg": 46.6826,
+        "maxKg": 52.3756,
+        "authoredUnit": "kg",
+        "authoredMin": 46.6826,
+        "authoredMax": 52.3756,
+        "label": "assumed",
+        "basis": "82-92% assumed budget of 56.93 kg robot mass limit (limit.r103)",
+        "default": false
+      },
+      "seedSpread": {
+        "meanRange": 26,
+        "maxRange": 26
+      }
+    },
+    {
+      "rank": 4,
+      "id": "under-stage-pivot",
+      "concept": "under-stage-pivot",
+      "meanMargin": 3.25,
+      "worstMargin": 3.25,
+      "pairedSE": 7.215,
+      "marginCI95": [
+        -19.708,
+        26.208
+      ],
+      "maximumRegret": 9.75,
+      "margins": {
+        "regional": 3.25
+      },
+      "meanRp": 2.25,
+      "bonusRpRates": {
+        "award.melody": 1
+      },
+      "awardMeans": {
+        "award.amp-note-teleop": 8,
+        "award.coopertition-bonus": 1,
+        "award.leave": 6,
+        "award.melody": 1,
+        "award.onstage": 6,
+        "award.speaker-note-amplified": 15,
+        "award.speaker-note-auto": 37.5,
+        "award.speaker-note-teleop": 2,
+        "award.tie": 0.25,
+        "award.win": 1
+      },
+      "climbMeans": {
+        "focalRate": 1,
+        "focalLevels": {
+          "TELEOP:L1": 1
+        },
+        "allLevels": {
+          "TELEOP:L1": 3.75
+        }
+      },
+      "costSignals": {
+        "driveType": "swerve",
         "massLbMax": 115.522225385,
         "inputPorts": 1,
         "outputPorts": 1,
@@ -359,6 +285,75 @@
         "assumedShare": 0.9629629629629629
       },
       "featureCount": 3,
+      "pareto": false,
+      "massLb": {
+        "min": 102.955876,
+        "max": 115.522225,
+        "minKg": 46.7,
+        "maxKg": 52.4,
+        "authoredUnit": "kg",
+        "authoredMin": 46.7,
+        "authoredMax": 52.4,
+        "label": "assumed",
+        "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules.",
+        "default": false
+      },
+      "seedSpread": {
+        "meanRange": 34,
+        "maxRange": 34
+      }
+    },
+    {
+      "rank": 5,
+      "id": "low-turret",
+      "concept": "low-turret",
+      "meanMargin": -1.5,
+      "worstMargin": -1.5,
+      "pairedSE": 5.008,
+      "marginCI95": [
+        -17.435,
+        14.435
+      ],
+      "maximumRegret": 14.5,
+      "margins": {
+        "regional": -1.5
+      },
+      "meanRp": 2.5,
+      "bonusRpRates": {
+        "award.melody": 1
+      },
+      "awardMeans": {
+        "award.amp-note-teleop": 8,
+        "award.coopertition-bonus": 1,
+        "award.leave": 6,
+        "award.melody": 1,
+        "award.onstage": 5.25,
+        "award.speaker-note-amplified": 7.5,
+        "award.speaker-note-auto": 38.75,
+        "award.speaker-note-teleop": 1.5,
+        "award.win": 1.5
+      },
+      "climbMeans": {
+        "focalRate": 1,
+        "focalLevels": {
+          "TELEOP:L1": 1
+        },
+        "allLevels": {
+          "TELEOP:L1": 3.75
+        }
+      },
+      "costSignals": {
+        "driveType": "swerve",
+        "massLbMax": 115.522225385,
+        "inputPorts": 1,
+        "outputPorts": 1,
+        "ranged": true,
+        "turret": true,
+        "adjustableElevation": true,
+        "firesWhileMoving": true,
+        "assumedShare": 0.967741935483871
+      },
+      "featureCount": 5,
       "pareto": false,
       "massLb": {
         "min": 102.955876,
@@ -459,7 +454,7 @@
       },
       "reading": null,
       "modelVersion": 33,
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289"
+      "kernelRevision": "bbce5459102dc6cf79b5e49f4d473e533c2f412c"
     },
     "mode": "physics3d",
     "seeds": [
@@ -476,119 +471,119 @@
         "fact": "conditions.1",
         "missing": "ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
         "trials": 20,
-        "ticks": 1934
+        "ticks": 1834
       },
       {
         "test": "ach.robot-awarded-ensemble-because-of-g424",
         "fact": "conditions.1",
         "missing": "ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
         "trials": 20,
-        "ticks": 5802
+        "ticks": 5502
       },
       {
         "test": "limit.drive-team-size",
         "fact": "measure",
         "missing": "the COUNT of thing.drive-team as measured, per EACH_TEAM",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g302-non-powered",
         "fact": "measure",
         "missing": "the POWER of thing.g302-non-powered",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g411-b",
         "fact": "measure",
         "missing": "a count of ach.bumper-segment-detached",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g411-c",
         "fact": "measure",
         "missing": "a count of ach.frame-corner-exposed",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g411-d",
         "fact": "measure",
         "missing": "a count of ach.team-number-or-color-indeterminate",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g411-e-bottom",
         "fact": "measure",
         "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g411-e-top",
         "fact": "measure",
         "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g412-bottom",
         "fact": "measure",
         "missing": "the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g412-top",
         "fact": "measure",
         "missing": "the TOP_ABOVE of thing.bumpers from FLAT_FLOOR",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.g413-b",
         "fact": "measure",
         "missing": "the EXTENSION of thing.robot",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.r704-bandwidth",
         "fact": "measure",
         "missing": "the DATA_RATE of thing.robot",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.r704-ports",
         "fact": "measure",
         "missing": "the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.table-6-1-1",
         "fact": "measure",
         "missing": "the COUNT of thing.coach as measured, per EACH_TEAM",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.table-6-1-2",
         "fact": "measure",
         "missing": "the COUNT of thing.technician as measured, per EACH_TEAM",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "limit.table-6-1-3",
         "fact": "measure",
         "missing": "the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "req.6.3.1-starting-line",
@@ -609,7 +604,7 @@
         "fact": "actor",
         "missing": "facts about thing.team-member (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 967
+        "ticks": 917
       },
       {
         "test": "req.g104",
@@ -623,21 +618,21 @@
         "fact": "demands.1",
         "missing": "the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "req.g212-robot",
         "fact": "demands.1",
         "missing": "ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
         "trials": 20,
-        "ticks": 5802
+        "ticks": 5502
       },
       {
         "test": "req.g302-v",
         "fact": "actor",
         "missing": "facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g303-e",
@@ -693,19 +688,33 @@
         "fact": "actor",
         "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 298
+        "ticks": 266
       },
       {
         "test": "req.g405-note",
         "fact": "demands.1",
         "missing": "ach.note-still-staged: its definition holds no typed condition (its judge decides; the engine may assert it: `explain StateFact`)",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g405-note",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-4 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g405-note",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and st-notes-center-1 is made",
+        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g405-note",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-3 is made",
         "trials": 1,
         "ticks": 1
       },
@@ -714,91 +723,84 @@
         "fact": "demands.1",
         "missing": "a geometry item for zone zone.amp-inside",
         "trials": 20,
-        "ticks": 1519
+        "ticks": 1382
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and preload-b1-1 is made",
         "trials": 20,
-        "ticks": 38
+        "ticks": 30
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b2-1 is made",
+        "missing": "where the touch of B1 and preload-b3-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b3-1 is made",
-        "trials": 2,
-        "ticks": 4
+        "missing": "where the touch of B1 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 37
+        "trials": 13,
+        "ticks": 43
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-2 is made",
-        "trials": 8,
-        "ticks": 22
+        "trials": 12,
+        "ticks": 31
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-3 is made",
-        "trials": 15,
-        "ticks": 63
+        "trials": 12,
+        "ticks": 38
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 17
+        "trials": 8,
+        "ticks": 19
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 13
+        "trials": 10,
+        "ticks": 27
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-1 is made",
         "trials": 18,
-        "ticks": 38
+        "ticks": 34
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-2 is made",
-        "trials": 11,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B1 and st-notes-wing-3 is made",
-        "trials": 2,
-        "ticks": 5
+        "trials": 8,
+        "ticks": 14
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a",
@@ -811,22 +813,22 @@
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-6 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 6
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
+        "ticks": 858
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-center blue 1 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a",
@@ -839,211 +841,232 @@
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-right blue 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and preload-b1-1 is made",
-        "trials": 2,
-        "ticks": 9
+        "trials": 5,
+        "ticks": 8
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b2-1 is made",
         "trials": 20,
-        "ticks": 69
+        "ticks": 53
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b3-1 is made",
-        "trials": 3,
-        "ticks": 8
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-1 is made",
-        "trials": 11,
-        "ticks": 34
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-2 is made",
-        "trials": 9,
-        "ticks": 13
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-3 is made",
-        "trials": 10,
-        "ticks": 41
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-4 is made",
-        "trials": 4,
-        "ticks": 12
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-1 is made",
-        "trials": 3,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-2 is made",
-        "trials": 13,
-        "ticks": 30
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-3 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-5 is made",
-        "trials": 2,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 917
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
-        "trials": 6,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b1-1 is made",
         "trials": 1,
         "ticks": 6
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b3-1 is made",
-        "trials": 20,
-        "ticks": 20
+        "missing": "where the touch of B2 and preload-r2-1 is made",
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-1 is made",
-        "trials": 3,
-        "ticks": 9
+        "missing": "where the touch of B2 and st-notes-center-1 is made",
+        "trials": 12,
+        "ticks": 35
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 17
+        "missing": "where the touch of B2 and st-notes-center-2 is made",
+        "trials": 14,
+        "ticks": 62
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-3 is made",
-        "trials": 9,
-        "ticks": 25
+        "missing": "where the touch of B2 and st-notes-center-3 is made",
+        "trials": 8,
+        "ticks": 18
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "missing": "where the touch of B2 and st-notes-center-4 is made",
         "trials": 5,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-5 is made",
-        "trials": 13,
-        "ticks": 43
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-1 is made",
-        "trials": 4,
         "ticks": 11
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "missing": "where the touch of B2 and st-notes-center-5 is made",
         "trials": 7,
-        "ticks": 27
+        "ticks": 19
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-3 is made",
-        "trials": 13,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 922
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-left blue 1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-right blue 1 is made",
-        "trials": 3,
+        "missing": "where the touch of B2 and st-notes-wing-2 is made",
+        "trials": 14,
+        "ticks": 29
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-3 is made",
+        "trials": 2,
+        "ticks": 7
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-4 is made",
+        "trials": 2,
         "ticks": 3
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-b3-1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-5 is made",
         "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-6 is made",
+        "trials": 4,
+        "ticks": 9
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 850
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
+        "trials": 10,
+        "ticks": 17
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
+        "trials": 3,
         "ticks": 5
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-right blue 1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-b3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 15
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-3 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "trials": 6,
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-5 is made",
+        "trials": 16,
+        "ticks": 59
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-1 is made",
+        "trials": 2,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-3 is made",
+        "trials": 17,
+        "ticks": 39
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-4 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-5 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-6 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 876
       },
       {
         "test": "req.g411-a",
@@ -1055,44 +1078,44 @@
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-r3-1 is made",
-        "trials": 1,
-        "ticks": 3
+        "missing": "where the touch of R1 and preload-r2-1 is made",
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
+        "trials": 11,
+        "ticks": 45
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 27
+        "trials": 5,
+        "ticks": 10
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-3 is made",
-        "trials": 7,
-        "ticks": 20
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-4 is made",
-        "trials": 11,
-        "ticks": 41
+        "trials": 6,
+        "ticks": 13
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-5 is made",
-        "trials": 8,
-        "ticks": 19
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a",
@@ -1112,344 +1135,330 @@
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-4 is made",
-        "trials": 20,
-        "ticks": 50
+        "trials": 16,
+        "ticks": 23
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-5 is made",
-        "trials": 7,
-        "ticks": 24
+        "trials": 10,
+        "ticks": 30
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 10
+        "trials": 8,
+        "ticks": 13
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 915
+        "ticks": 855
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 4
+        "trials": 5,
+        "ticks": 9
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-left red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
         "trials": 3,
         "ticks": 4
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R2 and preload-b3-1 is made",
+        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
+        "trials": 4,
+        "ticks": 8
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and notes-source-area-red-45 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r2-1 is made",
         "trials": 20,
-        "ticks": 75
+        "ticks": 74
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r3-1 is made",
         "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-2 is made",
-        "trials": 14,
-        "ticks": 45
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-3 is made",
-        "trials": 2,
-        "ticks": 9
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-5 is made",
-        "trials": 4,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-1 is made",
-        "trials": 2,
-        "ticks": 6
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-5 is made",
-        "trials": 12,
-        "ticks": 40
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 918
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
-        "trials": 3,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r2-1 is made",
-        "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r3-1 is made",
-        "trials": 20,
-        "ticks": 21
+        "missing": "where the touch of R2 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 14
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-1 is made",
-        "trials": 6,
-        "ticks": 20
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "missing": "where the touch of R2 and st-notes-center-2 is made",
         "trials": 7,
         "ticks": 18
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "missing": "where the touch of R2 and st-notes-center-3 is made",
+        "trials": 13,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-4 is made",
+        "trials": 3,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-5 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-4 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-5 is made",
+        "trials": 11,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-6 is made",
+        "trials": 10,
+        "ticks": 23
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 851
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
         "trials": 9,
-        "ticks": 31
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
+        "trials": 1,
+        "ticks": 2
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
+        "trials": 3,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r1-1 is made",
+        "trials": 1,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r2-1 is made",
+        "trials": 4,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "trials": 3,
+        "ticks": 11
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-4 is made",
-        "trials": 15,
-        "ticks": 74
+        "trials": 17,
+        "ticks": 62
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-5 is made",
-        "trials": 6,
-        "ticks": 14
+        "trials": 1,
+        "ticks": 6
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-2 is made",
+        "trials": 1,
+        "ticks": 3
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-4 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-5 is made",
-        "trials": 5,
-        "ticks": 21
+        "trials": 10,
+        "ticks": 37
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-6 is made",
         "trials": 20,
-        "ticks": 68
+        "ticks": 88
       },
       {
         "test": "req.g411-a",
         "fact": "demands.1",
         "missing": "where the touch of R3 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
+        "ticks": 876
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and preload-b1-1 is made",
         "trials": 20,
-        "ticks": 38
+        "ticks": 30
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b2-1 is made",
+        "missing": "where the touch of B1 and preload-b3-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b3-1 is made",
-        "trials": 2,
-        "ticks": 4
+        "missing": "where the touch of B1 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 37
+        "trials": 13,
+        "ticks": 43
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-2 is made",
-        "trials": 8,
-        "ticks": 22
+        "trials": 12,
+        "ticks": 31
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-3 is made",
-        "trials": 15,
-        "ticks": 63
+        "trials": 12,
+        "ticks": 38
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 17
+        "trials": 8,
+        "ticks": 19
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 13
+        "trials": 10,
+        "ticks": 27
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-1 is made",
         "trials": 18,
-        "ticks": 38
+        "ticks": 34
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-2 is made",
-        "trials": 11,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B1 and st-notes-wing-3 is made",
-        "trials": 2,
-        "ticks": 5
+        "trials": 8,
+        "ticks": 14
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
@@ -1462,22 +1471,22 @@
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-6 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 6
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
+        "ticks": 858
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-center blue 1 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a-amp",
@@ -1490,211 +1499,232 @@
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-right blue 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and preload-b1-1 is made",
-        "trials": 2,
-        "ticks": 9
+        "trials": 5,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b2-1 is made",
         "trials": 20,
-        "ticks": 69
+        "ticks": 53
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b3-1 is made",
-        "trials": 3,
-        "ticks": 8
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-1 is made",
-        "trials": 11,
-        "ticks": 34
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-2 is made",
-        "trials": 9,
-        "ticks": 13
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-3 is made",
-        "trials": 10,
-        "ticks": 41
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-4 is made",
-        "trials": 4,
-        "ticks": 12
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-1 is made",
-        "trials": 3,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-2 is made",
-        "trials": 13,
-        "ticks": 30
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-3 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-5 is made",
-        "trials": 2,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 917
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
-        "trials": 6,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b1-1 is made",
         "trials": 1,
         "ticks": 6
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b3-1 is made",
-        "trials": 20,
-        "ticks": 20
+        "missing": "where the touch of B2 and preload-r2-1 is made",
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-1 is made",
-        "trials": 3,
-        "ticks": 9
+        "missing": "where the touch of B2 and st-notes-center-1 is made",
+        "trials": 12,
+        "ticks": 35
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 17
+        "missing": "where the touch of B2 and st-notes-center-2 is made",
+        "trials": 14,
+        "ticks": 62
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-3 is made",
-        "trials": 9,
-        "ticks": 25
+        "missing": "where the touch of B2 and st-notes-center-3 is made",
+        "trials": 8,
+        "ticks": 18
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "missing": "where the touch of B2 and st-notes-center-4 is made",
         "trials": 5,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-5 is made",
-        "trials": 13,
-        "ticks": 43
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-1 is made",
-        "trials": 4,
         "ticks": 11
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "missing": "where the touch of B2 and st-notes-center-5 is made",
         "trials": 7,
-        "ticks": 27
+        "ticks": 19
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-3 is made",
-        "trials": 13,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 922
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-left blue 1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-right blue 1 is made",
-        "trials": 3,
+        "missing": "where the touch of B2 and st-notes-wing-2 is made",
+        "trials": 14,
+        "ticks": 29
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-3 is made",
+        "trials": 2,
+        "ticks": 7
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-4 is made",
+        "trials": 2,
         "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-b3-1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-5 is made",
         "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-6 is made",
+        "trials": 4,
+        "ticks": 9
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 850
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
+        "trials": 10,
+        "ticks": 17
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
+        "trials": 3,
         "ticks": 5
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-right blue 1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-b3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 15
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-3 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "trials": 6,
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-5 is made",
+        "trials": 16,
+        "ticks": 59
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-1 is made",
+        "trials": 2,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-3 is made",
+        "trials": 17,
+        "ticks": 39
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-4 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-5 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-6 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 876
       },
       {
         "test": "req.g411-a-amp",
@@ -1706,44 +1736,44 @@
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-r3-1 is made",
-        "trials": 1,
-        "ticks": 3
+        "missing": "where the touch of R1 and preload-r2-1 is made",
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
+        "trials": 11,
+        "ticks": 45
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 27
+        "trials": 5,
+        "ticks": 10
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-3 is made",
-        "trials": 7,
-        "ticks": 20
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-4 is made",
-        "trials": 11,
-        "ticks": 41
+        "trials": 6,
+        "ticks": 13
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-5 is made",
-        "trials": 8,
-        "ticks": 19
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-amp",
@@ -1763,344 +1793,330 @@
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-4 is made",
-        "trials": 20,
-        "ticks": 50
+        "trials": 16,
+        "ticks": 23
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-5 is made",
-        "trials": 7,
-        "ticks": 24
+        "trials": 10,
+        "ticks": 30
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 10
+        "trials": 8,
+        "ticks": 13
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 915
+        "ticks": 855
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 4
+        "trials": 5,
+        "ticks": 9
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-left red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
         "trials": 3,
         "ticks": 4
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R2 and preload-b3-1 is made",
+        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
+        "trials": 4,
+        "ticks": 8
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and notes-source-area-red-45 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r2-1 is made",
         "trials": 20,
-        "ticks": 75
+        "ticks": 74
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r3-1 is made",
         "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-2 is made",
-        "trials": 14,
-        "ticks": 45
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-3 is made",
-        "trials": 2,
-        "ticks": 9
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-5 is made",
-        "trials": 4,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-1 is made",
-        "trials": 2,
-        "ticks": 6
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-5 is made",
-        "trials": 12,
-        "ticks": 40
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 918
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
-        "trials": 3,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r2-1 is made",
-        "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r3-1 is made",
-        "trials": 20,
-        "ticks": 21
+        "missing": "where the touch of R2 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 14
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-1 is made",
-        "trials": 6,
-        "ticks": 20
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "missing": "where the touch of R2 and st-notes-center-2 is made",
         "trials": 7,
         "ticks": 18
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "missing": "where the touch of R2 and st-notes-center-3 is made",
+        "trials": 13,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-4 is made",
+        "trials": 3,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-5 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-4 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-5 is made",
+        "trials": 11,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-6 is made",
+        "trials": 10,
+        "ticks": 23
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 851
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
         "trials": 9,
-        "ticks": 31
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
+        "trials": 1,
+        "ticks": 2
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
+        "trials": 3,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r1-1 is made",
+        "trials": 1,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r2-1 is made",
+        "trials": 4,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "trials": 3,
+        "ticks": 11
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-4 is made",
-        "trials": 15,
-        "ticks": 74
+        "trials": 17,
+        "ticks": 62
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-5 is made",
-        "trials": 6,
-        "ticks": 14
+        "trials": 1,
+        "ticks": 6
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-amp",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-2 is made",
+        "trials": 1,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-4 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-5 is made",
-        "trials": 5,
-        "ticks": 21
+        "trials": 10,
+        "ticks": 37
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-6 is made",
         "trials": 20,
-        "ticks": 68
+        "ticks": 88
       },
       {
         "test": "req.g411-a-amp",
         "fact": "demands.1",
         "missing": "where the touch of R3 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a-amp",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
+        "ticks": 876
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and preload-b1-1 is made",
         "trials": 20,
-        "ticks": 38
+        "ticks": 30
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b2-1 is made",
+        "missing": "where the touch of B1 and preload-b3-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B1 and preload-b3-1 is made",
-        "trials": 2,
-        "ticks": 4
+        "missing": "where the touch of B1 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 37
+        "trials": 13,
+        "ticks": 43
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-2 is made",
-        "trials": 8,
-        "ticks": 22
+        "trials": 12,
+        "ticks": 31
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-3 is made",
-        "trials": 15,
-        "ticks": 63
+        "trials": 12,
+        "ticks": 38
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 17
+        "trials": 8,
+        "ticks": 19
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 13
+        "trials": 10,
+        "ticks": 27
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-1 is made",
         "trials": 18,
-        "ticks": 38
+        "ticks": 34
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-2 is made",
-        "trials": 11,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B1 and st-notes-wing-3 is made",
-        "trials": 2,
-        "ticks": 5
+        "trials": 8,
+        "ticks": 14
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
@@ -2113,22 +2129,22 @@
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and st-notes-wing-6 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 6
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
+        "ticks": 858
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-center blue 1 is made",
-        "trials": 1,
-        "ticks": 1
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a-chute",
@@ -2141,211 +2157,232 @@
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B1 and thing.chain-right blue 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and preload-b1-1 is made",
-        "trials": 2,
-        "ticks": 9
+        "trials": 5,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b2-1 is made",
         "trials": 20,
-        "ticks": 69
+        "ticks": 53
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of B2 and preload-b3-1 is made",
-        "trials": 3,
-        "ticks": 8
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-1 is made",
-        "trials": 11,
-        "ticks": 34
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-2 is made",
-        "trials": 9,
-        "ticks": 13
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-3 is made",
-        "trials": 10,
-        "ticks": 41
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-4 is made",
-        "trials": 4,
-        "ticks": 12
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-center-5 is made",
-        "trials": 7,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-1 is made",
-        "trials": 3,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-2 is made",
-        "trials": 13,
-        "ticks": 30
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-3 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and st-notes-wing-5 is made",
-        "trials": 2,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 917
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
-        "trials": 6,
-        "ticks": 7
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b1-1 is made",
         "trials": 1,
         "ticks": 6
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and preload-b3-1 is made",
-        "trials": 20,
-        "ticks": 20
+        "missing": "where the touch of B2 and preload-r2-1 is made",
+        "trials": 2,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-1 is made",
-        "trials": 3,
-        "ticks": 9
+        "missing": "where the touch of B2 and st-notes-center-1 is made",
+        "trials": 12,
+        "ticks": 35
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 17
+        "missing": "where the touch of B2 and st-notes-center-2 is made",
+        "trials": 14,
+        "ticks": 62
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-3 is made",
-        "trials": 9,
-        "ticks": 25
+        "missing": "where the touch of B2 and st-notes-center-3 is made",
+        "trials": 8,
+        "ticks": 18
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "missing": "where the touch of B2 and st-notes-center-4 is made",
         "trials": 5,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-center-5 is made",
-        "trials": 13,
-        "ticks": 43
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-1 is made",
-        "trials": 4,
         "ticks": 11
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "missing": "where the touch of B2 and st-notes-center-5 is made",
         "trials": 7,
-        "ticks": 27
+        "ticks": 19
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and st-notes-wing-3 is made",
-        "trials": 13,
-        "ticks": 31
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 922
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-left blue 1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-1 is made",
         "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of B3 and thing.chain-right blue 1 is made",
-        "trials": 3,
+        "missing": "where the touch of B2 and st-notes-wing-2 is made",
+        "trials": 14,
+        "ticks": 29
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-3 is made",
+        "trials": 2,
+        "ticks": 7
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-4 is made",
+        "trials": 2,
         "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-b3-1 is made",
+        "missing": "where the touch of B2 and st-notes-wing-5 is made",
         "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and st-notes-wing-6 is made",
+        "trials": 4,
+        "ticks": 9
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 850
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-center blue 1 is made",
+        "trials": 10,
+        "ticks": 17
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-left blue 1 is made",
+        "trials": 3,
         "ticks": 5
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B2 and thing.chain-right blue 1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-b3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and preload-r2-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 15
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-3 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-4 is made",
+        "trials": 6,
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-center-5 is made",
+        "trials": 16,
+        "ticks": 59
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-1 is made",
+        "trials": 2,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-2 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-3 is made",
+        "trials": 17,
+        "ticks": 39
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-4 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-5 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and st-notes-wing-6 is made",
+        "trials": 1,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of B3 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 876
       },
       {
         "test": "req.g411-a-chute",
@@ -2357,44 +2394,44 @@
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R1 and preload-r3-1 is made",
-        "trials": 1,
-        "ticks": 3
+        "missing": "where the touch of R1 and preload-r2-1 is made",
+        "trials": 3,
+        "ticks": 7
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
+        "trials": 11,
+        "ticks": 45
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-2 is made",
-        "trials": 7,
-        "ticks": 27
+        "trials": 5,
+        "ticks": 10
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-3 is made",
-        "trials": 7,
-        "ticks": 20
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-4 is made",
-        "trials": 11,
-        "ticks": 41
+        "trials": 6,
+        "ticks": 13
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-center-5 is made",
-        "trials": 8,
-        "ticks": 19
+        "trials": 3,
+        "ticks": 8
       },
       {
         "test": "req.g411-a-chute",
@@ -2414,372 +2451,365 @@
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-4 is made",
-        "trials": 20,
-        "ticks": 50
+        "trials": 16,
+        "ticks": 23
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-5 is made",
-        "trials": 7,
-        "ticks": 24
+        "trials": 10,
+        "ticks": 30
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 10
+        "trials": 8,
+        "ticks": 13
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 915
+        "ticks": 855
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 4
+        "trials": 5,
+        "ticks": 9
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R1 and thing.chain-left red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
         "trials": 3,
         "ticks": 4
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R2 and preload-b3-1 is made",
+        "missing": "where the touch of R1 and thing.chain-right red 1 is made",
+        "trials": 4,
+        "ticks": 8
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and notes-source-area-red-45 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r2-1 is made",
         "trials": 20,
-        "ticks": 75
+        "ticks": 74
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R2 and preload-r3-1 is made",
         "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-1 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-2 is made",
-        "trials": 14,
-        "ticks": 45
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-3 is made",
-        "trials": 2,
-        "ticks": 9
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-4 is made",
-        "trials": 7,
-        "ticks": 25
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-center-5 is made",
-        "trials": 4,
-        "ticks": 21
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-1 is made",
-        "trials": 2,
-        "ticks": 6
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-4 is made",
-        "trials": 1,
-        "ticks": 5
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-5 is made",
-        "trials": 12,
-        "ticks": 40
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and st-notes-wing-6 is made",
-        "trials": 3,
-        "ticks": 16
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.carpet none 1 is made",
-        "trials": 20,
-        "ticks": 918
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
-        "trials": 3,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 3
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r2-1 is made",
-        "trials": 1,
         "ticks": 1
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and preload-r3-1 is made",
-        "trials": 20,
-        "ticks": 21
+        "missing": "where the touch of R2 and st-notes-center-1 is made",
+        "trials": 5,
+        "ticks": 14
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-1 is made",
-        "trials": 6,
-        "ticks": 20
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "missing": "where the touch of R2 and st-notes-center-2 is made",
         "trials": 7,
         "ticks": 18
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
-        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "missing": "where the touch of R2 and st-notes-center-3 is made",
+        "trials": 13,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-4 is made",
+        "trials": 3,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-center-5 is made",
+        "trials": 4,
+        "ticks": 14
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-4 is made",
+        "trials": 5,
+        "ticks": 16
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-5 is made",
+        "trials": 11,
+        "ticks": 32
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and st-notes-wing-6 is made",
+        "trials": 10,
+        "ticks": 23
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.carpet none 1 is made",
+        "trials": 20,
+        "ticks": 851
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-center red 1 is made",
         "trials": 9,
-        "ticks": 31
+        "ticks": 18
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-left red 1 is made",
+        "trials": 1,
+        "ticks": 2
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R2 and thing.chain-right red 1 is made",
+        "trials": 3,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r1-1 is made",
+        "trials": 1,
+        "ticks": 4
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r2-1 is made",
+        "trials": 4,
+        "ticks": 5
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and preload-r3-1 is made",
+        "trials": 20,
+        "ticks": 22
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-1 is made",
+        "trials": 2,
+        "ticks": 3
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-2 is made",
+        "trials": 5,
+        "ticks": 11
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-center-3 is made",
+        "trials": 3,
+        "ticks": 11
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-4 is made",
-        "trials": 15,
-        "ticks": 74
+        "trials": 17,
+        "ticks": 62
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-center-5 is made",
-        "trials": 6,
-        "ticks": 14
+        "trials": 1,
+        "ticks": 6
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-1 is made",
+        "trials": 1,
+        "ticks": 1
+      },
+      {
+        "test": "req.g411-a-chute",
+        "fact": "demands.1",
+        "missing": "where the touch of R3 and st-notes-wing-2 is made",
+        "trials": 1,
+        "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-4 is made",
         "trials": 1,
-        "ticks": 1
+        "ticks": 3
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-5 is made",
-        "trials": 5,
-        "ticks": 21
+        "trials": 10,
+        "ticks": 37
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and st-notes-wing-6 is made",
         "trials": 20,
-        "ticks": 68
+        "ticks": 88
       },
       {
         "test": "req.g411-a-chute",
         "fact": "demands.1",
         "missing": "where the touch of R3 and thing.carpet none 1 is made",
         "trials": 20,
-        "ticks": 921
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-center red 1 is made",
-        "trials": 2,
-        "ticks": 2
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-left red 1 is made",
-        "trials": 1,
-        "ticks": 1
-      },
-      {
-        "test": "req.g411-a-chute",
-        "fact": "demands.1",
-        "missing": "where the touch of R3 and thing.chain-right red 1 is made",
-        "trials": 2,
-        "ticks": 2
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether B1 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether B2 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether B3 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether R1 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether R2 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g415-e",
         "fact": "demands.1",
         "missing": "whether R3 hangs from what it touches (a support from above)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g421",
         "fact": "conditions.1",
         "missing": "ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)",
         "trials": 20,
-        "ticks": 5556
+        "ticks": 5256
       },
       {
         "test": "req.g425-a-alliance-area",
         "fact": "actor",
         "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-a-source-area",
         "fact": "actor",
         "missing": "facts about thing.driver (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-c-alliance-area",
         "fact": "actor",
         "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-c-source-area",
         "fact": "actor",
         "missing": "facts about thing.human-player (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-d-coach-line",
         "fact": "actor",
         "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-d-outside",
         "fact": "actor",
         "missing": "facts about thing.coach (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g425-e",
         "fact": "actor",
         "missing": "facts about thing.technician (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       },
       {
         "test": "req.g427",
         "fact": "actor",
         "missing": "facts about thing.drive-team (a snapshot holds facts about robots and pieces)",
         "trials": 20,
-        "ticks": 926
+        "ticks": 876
       }
     ],
     "incompleteScoreNotes": []
   },
   "officialLimits": {
     "basis": {
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+      "kernelRevision": "bbce5459102dc6cf79b5e49f4d473e533c2f412c",
       "season": "2024",
       "edition": [
         {
@@ -13964,6 +13994,7 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
       "min": 102.955876,
       "max": 115.522225,
