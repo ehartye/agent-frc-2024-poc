@@ -6,7 +6,7 @@
       "id": "solo-low-turret-s2",
       "title": "#1 low-turret [solo] (seed 2, 50-0)",
       "mode": "physics3d",
-      "trace": "solo-low-turret-s2.trace.json",
+      "trace": "solo-low-turret-s2.trace.json.gz",
       "native": "solo-low-turret-s2.native.json",
       "score": {
         "blue": 50,
@@ -109,7 +109,7 @@
       "id": "solo-turret-wing-s2",
       "title": "#2 turret-wing [solo] (seed 2, 49-0)",
       "mode": "physics3d",
-      "trace": "solo-turret-wing-s2.trace.json",
+      "trace": "solo-turret-wing-s2.trace.json.gz",
       "native": "solo-turret-wing-s2.native.json",
       "score": {
         "blue": 49,
@@ -203,7 +203,7 @@
       "id": "solo-reference-s1",
       "title": "#3 reference [solo] (seed 1, 48-0)",
       "mode": "physics3d",
-      "trace": "solo-reference-s1.trace.json",
+      "trace": "solo-reference-s1.trace.json.gz",
       "native": "solo-reference-s1.native.json",
       "score": {
         "blue": 48,
@@ -306,7 +306,7 @@
       "id": "solo-under-stage-pivot-s1",
       "title": "#4 under-stage-pivot [solo] (seed 1, 48-0)",
       "mode": "physics3d",
-      "trace": "solo-under-stage-pivot-s1.trace.json",
+      "trace": "solo-under-stage-pivot-s1.trace.json.gz",
       "native": "solo-under-stage-pivot-s1.native.json",
       "score": {
         "blue": 48,
@@ -409,7 +409,7 @@
       "id": "solo-subwoofer-dasher-s2",
       "title": "#5 subwoofer-dasher [solo] (seed 2, 43-0)",
       "mode": "physics3d",
-      "trace": "solo-subwoofer-dasher-s2.trace.json",
+      "trace": "solo-subwoofer-dasher-s2.trace.json.gz",
       "native": "solo-subwoofer-dasher-s2.native.json",
       "score": {
         "blue": 43,
@@ -512,7 +512,7 @@
       "id": "opp-human-turret-wing-s2",
       "title": "#1 turret-wing (seed 2, 49-0)",
       "mode": "physics3d",
-      "trace": "opp-human-turret-wing-s2.trace.json",
+      "trace": "opp-human-turret-wing-s2.trace.json.gz",
       "native": "opp-human-turret-wing-s2.native.json",
       "score": {
         "blue": 49,
@@ -606,7 +606,7 @@
       "id": "opp-human-low-turret-s2",
       "title": "#2 low-turret (seed 2, 50-0)",
       "mode": "physics3d",
-      "trace": "opp-human-low-turret-s2.trace.json",
+      "trace": "opp-human-low-turret-s2.trace.json.gz",
       "native": "opp-human-low-turret-s2.native.json",
       "score": {
         "blue": 50,
@@ -709,7 +709,7 @@
       "id": "opp-human-reference-s1",
       "title": "#3 reference (seed 1, 48-0)",
       "mode": "physics3d",
-      "trace": "opp-human-reference-s1.trace.json",
+      "trace": "opp-human-reference-s1.trace.json.gz",
       "native": "opp-human-reference-s1.native.json",
       "score": {
         "blue": 48,
@@ -812,7 +812,7 @@
       "id": "opp-human-under-stage-pivot-s1",
       "title": "#4 under-stage-pivot (seed 1, 48-0)",
       "mode": "physics3d",
-      "trace": "opp-human-under-stage-pivot-s1.trace.json",
+      "trace": "opp-human-under-stage-pivot-s1.trace.json.gz",
       "native": "opp-human-under-stage-pivot-s1.native.json",
       "score": {
         "blue": 48,
@@ -915,7 +915,7 @@
       "id": "opp-stage-under-stage-pivot-s1",
       "title": "#2 under-stage-pivot (seed 1, 42-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-under-stage-pivot-s1.trace.json",
+      "trace": "opp-stage-under-stage-pivot-s1.trace.json.gz",
       "native": "opp-stage-under-stage-pivot-s1.native.json",
       "score": {
         "blue": 42,
@@ -1018,7 +1018,7 @@
       "id": "opp-stage-low-turret-s2",
       "title": "#3 low-turret (seed 2, 53-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-low-turret-s2.trace.json",
+      "trace": "opp-stage-low-turret-s2.trace.json.gz",
       "native": "opp-stage-low-turret-s2.native.json",
       "score": {
         "blue": 53,
@@ -1121,7 +1121,7 @@
       "id": "opp-stage-stage-trap-climber-s2",
       "title": "#3 stage-trap-climber (seed 2, 48-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-stage-trap-climber-s2.trace.json",
+      "trace": "opp-stage-stage-trap-climber-s2.trace.json.gz",
       "native": "opp-stage-stage-trap-climber-s2.native.json",
       "score": {
         "blue": 48,
@@ -1224,7 +1224,7 @@
       "id": "opp-stage-turret-wing-s2",
       "title": "#2 turret-wing (seed 2, 49-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-turret-wing-s2.trace.json",
+      "trace": "opp-stage-turret-wing-s2.trace.json.gz",
       "native": "opp-stage-turret-wing-s2.native.json",
       "score": {
         "blue": 49,
@@ -1318,7 +1318,7 @@
       "id": "opp-stage-subwoofer-dasher-s2",
       "title": "#5 subwoofer-dasher (seed 2, 43-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-subwoofer-dasher-s2.trace.json",
+      "trace": "opp-stage-subwoofer-dasher-s2.trace.json.gz",
       "native": "opp-stage-subwoofer-dasher-s2.native.json",
       "score": {
         "blue": 43,
@@ -1421,7 +1421,7 @@
       "id": "opp-stage-stage-trap-climber-s3",
       "title": "#1 stage-trap-climber (seed 3, 48-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-stage-trap-climber-s3.trace.json",
+      "trace": "opp-stage-stage-trap-climber-s3.trace.json.gz",
       "native": "opp-stage-stage-trap-climber-s3.native.json",
       "score": {
         "blue": 48,
@@ -1524,7 +1524,7 @@
       "id": "opp-stage-subwoofer-dasher-s1",
       "title": "#4 subwoofer-dasher (seed 1, 46-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-subwoofer-dasher-s1.trace.json",
+      "trace": "opp-stage-subwoofer-dasher-s1.trace.json.gz",
       "native": "opp-stage-subwoofer-dasher-s1.native.json",
       "score": {
         "blue": 46,
@@ -1627,7 +1627,7 @@
       "id": "opp-stage-under-stage-pivot-s3",
       "title": "#5 under-stage-pivot (seed 3, 48-0)",
       "mode": "physics3d",
-      "trace": "opp-stage-under-stage-pivot-s3.trace.json",
+      "trace": "opp-stage-under-stage-pivot-s3.trace.json.gz",
       "native": "opp-stage-under-stage-pivot-s3.native.json",
       "score": {
         "blue": 48,
@@ -1730,7 +1730,7 @@
       "id": "cp1-score-amp-note-source-area",
       "title": "AMP NOTE (SOURCE AREA <-> AMP)",
       "mode": "sketch",
-      "trace": "cp1-score-amp-note-source-area.trace.json",
+      "trace": "cp1-score-amp-note-source-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1741,7 +1741,7 @@
       "id": "cp1-score-speaker-note-source-area",
       "title": "SPEAKER NOTE (SOURCE AREA <-> SPEAKER)",
       "mode": "sketch",
-      "trace": "cp1-score-speaker-note-source-area.trace.json",
+      "trace": "cp1-score-speaker-note-source-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1752,7 +1752,7 @@
       "id": "cp1-endgame-harmony",
       "title": "HARMONY",
       "mode": "sketch",
-      "trace": "cp1-endgame-harmony.trace.json",
+      "trace": "cp1-endgame-harmony.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1763,7 +1763,7 @@
       "id": "cp1-score-note-in-trap-source-area",
       "title": "NOTE in TRAP (SOURCE AREA <-> TRAP)",
       "mode": "sketch",
-      "trace": "cp1-score-note-in-trap-source-area.trace.json",
+      "trace": "cp1-score-note-in-trap-source-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1774,7 +1774,7 @@
       "id": "cp1-endgame-leave",
       "title": "LEAVE",
       "mode": "sketch",
-      "trace": "cp1-endgame-leave.trace.json",
+      "trace": "cp1-endgame-leave.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1785,7 +1785,7 @@
       "id": "cp1-endgame-onstage-not-spotlit",
       "title": "ONSTAGE (not SPOTLIT)",
       "mode": "sketch",
-      "trace": "cp1-endgame-onstage-not-spotlit.trace.json",
+      "trace": "cp1-endgame-onstage-not-spotlit.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1796,7 +1796,7 @@
       "id": "cp1-endgame-park",
       "title": "PARK",
       "mode": "sketch",
-      "trace": "cp1-endgame-park.trace.json",
+      "trace": "cp1-endgame-park.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1807,7 +1807,7 @@
       "id": "cp1-score-onstage-spotlit-alliance-area",
       "title": "ONSTAGE (SPOTLIT) (ALLIANCE AREA <-> STAGE)",
       "mode": "sketch",
-      "trace": "cp1-score-onstage-spotlit-alliance-area.trace.json",
+      "trace": "cp1-score-onstage-spotlit-alliance-area.trace.json.gz",
       "solo": true,
       "score": {
         "blue": null,
@@ -1818,7 +1818,7 @@
       "id": "cp2-combo-speaker-amp-climb",
       "title": "CP2 Combo: Speaker/Amp + Stage Climb",
       "mode": "kinematic",
-      "trace": "cp2-combo-speaker-amp-climb.trace.json",
+      "trace": "cp2-combo-speaker-amp-climb.trace.json.gz",
       "native": "cp2-combo-speaker-amp-climb.native.json",
       "score": {
         "blue": 45,
@@ -1919,7 +1919,7 @@
       "id": "cp2-combo-speaker-only-climb",
       "title": "CP2 Combo: Speaker-Only + Stage Climb",
       "mode": "kinematic",
-      "trace": "cp2-combo-speaker-only-climb.trace.json",
+      "trace": "cp2-combo-speaker-only-climb.trace.json.gz",
       "native": "cp2-combo-speaker-only-climb.native.json",
       "score": {
         "blue": 45,
@@ -2020,7 +2020,7 @@
       "id": "cp2-combo-no-climb-cycler",
       "title": "CP2 Combo: Speaker/Amp No Climb",
       "mode": "kinematic",
-      "trace": "cp2-combo-no-climb-cycler.trace.json",
+      "trace": "cp2-combo-no-climb-cycler.trace.json.gz",
       "native": "cp2-combo-no-climb-cycler.native.json",
       "score": {
         "blue": 44,
@@ -2112,7 +2112,7 @@
       "id": "cp2-combo-strong-cycler-climb",
       "title": "CP2 Combo: Strong Cycler (5.1 m/s) + Climb",
       "mode": "kinematic",
-      "trace": "cp2-combo-strong-cycler-climb.trace.json",
+      "trace": "cp2-combo-strong-cycler-climb.trace.json.gz",
       "native": "cp2-combo-strong-cycler-climb.native.json",
       "score": {
         "blue": 48,
@@ -2213,7 +2213,7 @@
       "id": "cp2-combo-ferry-wing",
       "title": "CP2 Combo: Wing Ferry Feeder",
       "mode": "kinematic",
-      "trace": "cp2-combo-ferry-wing.trace.json",
+      "trace": "cp2-combo-ferry-wing.trace.json.gz",
       "native": "cp2-combo-ferry-wing.native.json",
       "score": {
         "blue": 2,
@@ -2305,7 +2305,7 @@
       "id": "reference-s4",
       "title": "#1 reference (seed 4, 83-68)",
       "mode": "physics3d",
-      "trace": "reference-s4.trace.json",
+      "trace": "reference-s4.trace.json.gz",
       "native": "reference-s4.native.json",
       "score": {
         "blue": 83.0,
@@ -2457,7 +2457,7 @@
       "id": "low-turret-s2",
       "title": "#2 low-turret (seed 2, 88-79)",
       "mode": "physics3d",
-      "trace": "low-turret-s2.trace.json",
+      "trace": "low-turret-s2.trace.json.gz",
       "native": "low-turret-s2.native.json",
       "score": {
         "blue": 88.0,
@@ -2616,7 +2616,7 @@
       "id": "subwoofer-dasher-s1",
       "title": "#3 subwoofer-dasher (seed 1, 76-68)",
       "mode": "physics3d",
-      "trace": "subwoofer-dasher-s1.trace.json",
+      "trace": "subwoofer-dasher-s1.trace.json.gz",
       "native": "subwoofer-dasher-s1.native.json",
       "score": {
         "blue": 76.0,
@@ -2774,7 +2774,7 @@
       "id": "turret-wing-s1",
       "title": "#4 turret-wing (seed 1, 74-76)",
       "mode": "physics3d",
-      "trace": "turret-wing-s1.trace.json",
+      "trace": "turret-wing-s1.trace.json.gz",
       "native": "turret-wing-s1.native.json",
       "score": {
         "blue": 74.0,
@@ -2923,7 +2923,7 @@
       "id": "under-stage-pivot-s1",
       "title": "#5 under-stage-pivot (seed 1, 80-72)",
       "mode": "physics3d",
-      "trace": "under-stage-pivot-s1.trace.json",
+      "trace": "under-stage-pivot-s1.trace.json.gz",
       "native": "under-stage-pivot-s1.native.json",
       "score": {
         "blue": 80.0,
