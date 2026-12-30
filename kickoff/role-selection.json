@@ -20,7 +20,7 @@
   "evidence": [
     {
       "file": "meta-matrix.json",
-      "sha256": "080383cd0191eac05aa2639d8510e5ce5cf3ff2caddce4527e890b49f9e0e5af"
+      "sha256": "95187a7901c764f6497eed9248efd2e96cec2d31929837194f0fd692f1bfccf9"
     },
     {
       "file": "meta/meta-matrix.json",
