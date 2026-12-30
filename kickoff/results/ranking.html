@@ -231,6 +231,14 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 .range{fill:var(--band)}.even{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:2 2}.base{stroke:var(--ink);stroke-width:1}
 .dot-in{fill:var(--good)}.dot-out{fill:var(--bad)}code{font:500 .88em var(--mono)}
 .badge{display:inline-block;border-radius:4px;padding:0 6px;font-size:.85rem;white-space:nowrap}.badge.warn{background:var(--warn-bg);border:1px solid var(--warn-edge)}
+.cp-engine-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:3px;font:700 .72rem var(--mono);letter-spacing:.03em;white-space:nowrap;border:1px solid transparent;cursor:help;vertical-align:middle}
+.cp-engine-pill--kinematic{background:#eaf2fb;color:#14407a;border-color:#9fc0e6}
+.cp-engine-pill--physics3d{background:#e7f6ee;color:#0f5132;border-color:#8bc7a8}
+.drive-label{color:var(--muted);font:500 .86rem var(--mono);white-space:nowrap}
+.drive-pill{display:inline-block;padding:1px 6px;border-radius:3px;font:700 .74rem var(--mono);letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.drive-pill--differential,.drive-pill--tank{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-edge)}
+.drive-pill--mecanum{background:var(--blue-bg);color:var(--blue);border-color:#9fc0e6}
+.drive-pill--other{background:#f1eef7;color:#4f357a;border-color:#c6b6df}
 .rp-pills{display:flex;flex-wrap:wrap;gap:4px}.rp-pill{display:inline-block;padding:1px 6px;border-radius:3px;font:600 .78rem var(--mono);background:var(--good-bg);color:var(--good);border:1px solid #96ccb4}
 .verdict-allowed{color:var(--good);font-weight:600}.verdict-unresolved{color:var(--warn);font-weight:600}.verdict-violation{color:var(--bad);font-weight:600}
 .limits-link{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:4px;font:700 .76rem var(--mono);text-decoration:none;white-space:nowrap;border:1px solid var(--line)}
@@ -254,53 +262,53 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <p class="eyebrow">CONCEPTUAL DESIGN · STUDY REPORT</p>
 <h1>Ranking</h1>
 
-<p>Study <code>../study/ranking.json</code> · 20 matches · focal side blue</p>
+<p>Study <code>../study/ranking.json</code> · 20 matches · focal side blue · <span class="cp-engine-pill cp-engine-pill--physics3d" data-engine="physics3d" title="250 Hz 3D rigid-body &amp; contact dynamics; omits battery sag, thermal derating, and worn-carpet calibration unless coupled">3D Physics · MuJoCo</span></p>
 
-<p>First by the ranking: <strong>reference</strong> — decided by mean margin. The ranking is a recommendation; the student selects the concept and records why.</p>
+<p>First by the ranking: <strong>subwoofer-dasher</strong> — decided by mean margin. The ranking is a recommendation; the student selects the concept and records why.</p>
 
 <h2>Ranking</h2>
-<div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
+<div class="scroll"><table id="ranking"><thead><tr><th>Rank</th><th>Candidate</th><th>Concept</th><th>Drive</th><th>Mean margin</th><th>Worst margin</th><th>Max regret</th><th>Mean RP</th>
 <th>Mass max (lb)</th><th>Input ports</th><th>Output ports</th><th>Ranged</th><th>Turret</th><th>Adjustable elevation</th><th>Fires moving</th><th>Assumed</th><th>Features</th><th>Pareto</th><th>Limits</th></tr></thead>
-<tbody><tr><td class="n">1</td><th scope="row">reference</th><td>median-cycler</td>
-<td class="n">8</td><td class="n">8</td><td class="n">0</td><td class="n">2.5</td>
-<td class="n">115.468</td><td class="n">1</td><td class="n">1</td>
-<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
-<td class="n">100%</td><td class="n">5</td><td>yes</td><td><a class="limits-link is-open" href="#robot-limits-reference">714 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">2</td><th scope="row">low-turret</th><td>low-turret</td>
-<td class="n">2.25</td><td class="n">2.25</td><td class="n">5.75</td><td class="n">2.5</td>
-<td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
-<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
-<td class="n">97%</td><td class="n">5</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-low-turret">714 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">3</td><th scope="row">subwoofer-dasher</th><td>subwoofer-dasher</td>
-<td class="n">-2.25</td><td class="n">-2.25</td><td class="n">10.25</td><td class="n">2</td>
+<tbody><tr><td class="n">1</td><th scope="row">subwoofer-dasher</th><td>subwoofer-dasher</td><td><span class="drive-label">swerve</span></td>
+<td class="n">13</td><td class="n">13</td><td class="n">0</td><td class="n">2.75</td>
 <td class="n">110.231</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>no</td><td>no</td><td>no</td>
 <td class="n">96%</td><td class="n">2</td><td>yes</td><td><a class="limits-link is-open" href="#robot-limits-subwoofer-dasher">714 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">4</td><th scope="row">turret-wing</th><td>turret-wing</td>
-<td class="n">-3</td><td class="n">-3</td><td class="n">11</td><td class="n">1.5</td>
+<tr><td class="n">2</td><th scope="row">turret-wing</th><td>turret-wing</td><td><span class="drive-label">swerve</span></td>
+<td class="n">9.5</td><td class="n">9.5</td><td class="n">3.5</td><td class="n">2.5</td>
 <td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>yes</td><td>yes</td><td>yes</td>
 <td class="n">97%</td><td class="n">5</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-turret-wing">714 open<span aria-hidden="true">↓</span></a></td></tr>
-<tr><td class="n">5</td><th scope="row">under-stage-pivot</th><td>under-stage-pivot</td>
-<td class="n">-4.75</td><td class="n">-4.75</td><td class="n">12.75</td><td class="n">2</td>
+<tr><td class="n">3</td><th scope="row">reference</th><td>median-cycler</td><td><span class="drive-label">swerve</span></td>
+<td class="n">6.25</td><td class="n">6.25</td><td class="n">6.75</td><td class="n">2.5</td>
+<td class="n">115.468</td><td class="n">1</td><td class="n">1</td>
+<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
+<td class="n">100%</td><td class="n">5</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-reference">714 open<span aria-hidden="true">↓</span></a></td></tr>
+<tr><td class="n">4</td><th scope="row">under-stage-pivot</th><td>under-stage-pivot</td><td><span class="drive-label">swerve</span></td>
+<td class="n">3.25</td><td class="n">3.25</td><td class="n">9.75</td><td class="n">2.25</td>
 <td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
 <td>yes</td><td>no</td><td>yes</td><td>no</td>
-<td class="n">96%</td><td class="n">3</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-under-stage-pivot">714 open<span aria-hidden="true">↓</span></a></td></tr></tbody></table></div>
+<td class="n">96%</td><td class="n">3</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-under-stage-pivot">714 open<span aria-hidden="true">↓</span></a></td></tr>
+<tr><td class="n">5</td><th scope="row">low-turret</th><td>low-turret</td><td><span class="drive-label">swerve</span></td>
+<td class="n">-1.5</td><td class="n">-1.5</td><td class="n">14.5</td><td class="n">2.5</td>
+<td class="n">115.522</td><td class="n">1</td><td class="n">1</td>
+<td>yes</td><td>yes</td><td>yes</td><td>yes</td>
+<td class="n">97%</td><td class="n">5</td><td>no</td><td><a class="limits-link is-open" href="#robot-limits-low-turret">714 open<span aria-hidden="true">↓</span></a></td></tr></tbody></table></div>
 <p class="muted">Margins are alliance points minus opponent points in paid match points, averaged over the contexts. Regret is against the best base candidate in each context. Pareto: no other candidate has an equal or higher mean margin with an equal or lower maximum mass and feature count and is better in one of them.</p>
 <section id="scoring-opportunities"><h2>Scoring opportunities, Ranking Points &amp; routes</h2>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs (period:level)</th></tr></thead>
-<tbody><tr><th scope="row">reference</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">ensemble 50%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>ensemble</code>: 0.5<br><code>harmony</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 8.25<br><code>speaker-note-amplified</code>: 18.75<br><code>speaker-note-auto</code>: 42.5<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 75%</td></tr>
-<tr><th scope="row">low-turret</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">ensemble 50%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.25<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.5<br><code>harmony</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 8.25<br><code>speaker-note-amplified</code>: 18.75<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 1<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">subwoofer-dasher</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">ensemble 25%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.25<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.25<br><code>harmony</code>: 0.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 9<br><code>speaker-note-amplified</code>: 11.25<br><code>speaker-note-auto</code>: 38.75<br><code>speaker-note-teleop</code>: 0.5<br><code>tie</code>: 0.25<br><code>win</code>: 0.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><th scope="row">turret-wing</th><td class="n">1.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 7.75<br><code>coopertition-bonus</code>: 1<br><code>harmony</code>: 0.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 12.5<br><code>speaker-note-auto</code>: 42.5<br><code>speaker-note-teleop</code>: 0.5<br><code>win</code>: 0.5</td><td>—</td><td>—</td></tr>
-<tr><th scope="row">under-stage-pivot</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">ensemble 75%</span><span class="rp-pill">melody 75%</span></div></td><td><code>amp-note-teleop</code>: 7.5<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.75<br><code>harmony</code>: 1.5<br><code>leave</code>: 6<br><code>melody</code>: 0.75<br><code>onstage</code>: 8.25<br><code>park</code>: 0.25<br><code>speaker-note-amplified</code>: 13.75<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 0.5<br><code>win</code>: 0.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">subwoofer-dasher</th><td class="n">2.75</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 7.75<br><code>coopertition-bonus</code>: 1<br><code>harmony</code>: 1.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 16.25<br><code>speaker-note-auto</code>: 41.25<br><code>speaker-note-teleop</code>: 1.5<br><code>tie</code>: 0.25<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">turret-wing</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.5<br><code>coopertition-bonus</code>: 0.75<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 3<br><code>speaker-note-amplified</code>: 20<br><code>speaker-note-auto</code>: 40<br><code>speaker-note-teleop</code>: 1.5<br><code>tie</code>: 0.5<br><code>win</code>: 1</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">reference</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 9<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 5.25<br><code>speaker-note-amplified</code>: 17.5<br><code>speaker-note-auto</code>: 36.25<br><code>speaker-note-teleop</code>: 1<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">under-stage-pivot</th><td class="n">2.25</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 15<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 2<br><code>tie</code>: 0.25<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><th scope="row">low-turret</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 5.25<br><code>speaker-note-amplified</code>: 7.5<br><code>speaker-note-auto</code>: 38.75<br><code>speaker-note-teleop</code>: 1.5<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div>
 <details style="margin-top:.75rem"><summary>Per-context opportunity breakdown (5 cells)</summary>
 <div class="scroll"><table class="opp-table"><thead><tr><th>Context</th><th>Candidate</th><th>Mean RP</th><th>Bonus RP attainment</th><th>Awards (mean)</th><th>Delivery routes &amp; banking</th><th>Climbs</th></tr></thead>
-<tbody><tr><td>regional</td><th scope="row">reference</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">ensemble 50%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>ensemble</code>: 0.5<br><code>harmony</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 8.25<br><code>speaker-note-amplified</code>: 18.75<br><code>speaker-note-auto</code>: 42.5<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 75%</td></tr>
-<tr><td>regional</td><th scope="row">under-stage-pivot</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">ensemble 75%</span><span class="rp-pill">melody 75%</span></div></td><td><code>amp-note-teleop</code>: 7.5<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.75<br><code>harmony</code>: 1.5<br><code>leave</code>: 6<br><code>melody</code>: 0.75<br><code>onstage</code>: 8.25<br><code>park</code>: 0.25<br><code>speaker-note-amplified</code>: 13.75<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 0.5<br><code>win</code>: 0.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>regional</td><th scope="row">low-turret</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">ensemble 50%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.25<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.5<br><code>harmony</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 8.25<br><code>speaker-note-amplified</code>: 18.75<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 1<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
-<tr><td>regional</td><th scope="row">turret-wing</th><td class="n">1.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 7.75<br><code>coopertition-bonus</code>: 1<br><code>harmony</code>: 0.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 12.5<br><code>speaker-note-auto</code>: 42.5<br><code>speaker-note-teleop</code>: 0.5<br><code>win</code>: 0.5</td><td>—</td><td>—</td></tr>
-<tr><td>regional</td><th scope="row">subwoofer-dasher</th><td class="n">2</td><td><div class="rp-pills"><span class="rp-pill">ensemble 25%</span><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.25<br><code>coopertition-bonus</code>: 0.75<br><code>ensemble</code>: 0.25<br><code>harmony</code>: 0.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 9<br><code>speaker-note-amplified</code>: 11.25<br><code>speaker-note-auto</code>: 38.75<br><code>speaker-note-teleop</code>: 0.5<br><code>tie</code>: 0.25<br><code>win</code>: 0.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div></details>
+<tbody><tr><td>regional</td><th scope="row">reference</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 9<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 5.25<br><code>speaker-note-amplified</code>: 17.5<br><code>speaker-note-auto</code>: 36.25<br><code>speaker-note-teleop</code>: 1<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>regional</td><th scope="row">under-stage-pivot</th><td class="n">2.25</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 15<br><code>speaker-note-auto</code>: 37.5<br><code>speaker-note-teleop</code>: 2<br><code>tie</code>: 0.25<br><code>win</code>: 1</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>regional</td><th scope="row">low-turret</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8<br><code>coopertition-bonus</code>: 1<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 5.25<br><code>speaker-note-amplified</code>: 7.5<br><code>speaker-note-auto</code>: 38.75<br><code>speaker-note-teleop</code>: 1.5<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr>
+<tr><td>regional</td><th scope="row">turret-wing</th><td class="n">2.5</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 8.5<br><code>coopertition-bonus</code>: 0.75<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 3<br><code>speaker-note-amplified</code>: 20<br><code>speaker-note-auto</code>: 40<br><code>speaker-note-teleop</code>: 1.5<br><code>tie</code>: 0.5<br><code>win</code>: 1</td><td>—</td><td>—</td></tr>
+<tr><td>regional</td><th scope="row">subwoofer-dasher</th><td class="n">2.75</td><td><div class="rp-pills"><span class="rp-pill">melody 100%</span></div></td><td><code>amp-note-teleop</code>: 7.75<br><code>coopertition-bonus</code>: 1<br><code>harmony</code>: 1.5<br><code>leave</code>: 6<br><code>melody</code>: 1<br><code>onstage</code>: 6<br><code>speaker-note-amplified</code>: 16.25<br><code>speaker-note-auto</code>: 41.25<br><code>speaker-note-teleop</code>: 1.5<br><code>tie</code>: 0.25<br><code>win</code>: 1.5</td><td>—</td><td><code>TELEOP:L1</code>: 100%</td></tr></tbody></table></div></details>
 </section>
 <section id="official-limits"><h2>Official robot-limit screening</h2>
 <p>Each candidate carries native findings and evidence coverage. The team reviews both when it records a choice.</p><details id="robot-limits-reference"><summary><span><strong>reference</strong> · 714 open</span></summary>
@@ -14616,32 +14624,32 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <section id="open-referee-tests"><h2>Open referee &amp; non-match-point observations</h2>
 <p class="muted">Paid match points are complete and decide the ranking above. The observations below were left undecided by the simulation or touch only non-match-point totals (such as ranking points).</p>
 
-<details><summary>329 grouped undecided referee tests</summary>
+<details><summary>334 grouped undecided referee tests</summary>
 <div class="scroll"><table><thead><tr><th>Rule / test</th><th>Fact</th><th>Missing observation</th><th>Trials</th><th>Ticks</th></tr></thead>
-<tbody><tr><td><code>ach.note-in-trap</code></td><td>conditions.1</td><td>ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">1934</td></tr>
-<tr><td><code>ach.robot-awarded-ensemble-because-of-g424</code></td><td>conditions.1</td><td>ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5802</td></tr>
-<tr><td><code>limit.drive-team-size</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g302-non-powered</code></td><td>measure</td><td>the POWER of thing.g302-non-powered</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g411-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g411-c</code></td><td>measure</td><td>a count of ach.frame-corner-exposed</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g411-d</code></td><td>measure</td><td>a count of ach.team-number-or-color-indeterminate</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g411-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g411-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g412-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g412-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.g413-b</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.r704-bandwidth</code></td><td>measure</td><td>the DATA_RATE of thing.robot</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.r704-ports</code></td><td>measure</td><td>the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.table-6-1-1</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.table-6-1-2</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>limit.table-6-1-3</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5556</td></tr>
+<tbody><tr><td><code>ach.note-in-trap</code></td><td>conditions.1</td><td>ach.trap-holding-note: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">1834</td></tr>
+<tr><td><code>ach.robot-awarded-ensemble-because-of-g424</code></td><td>conditions.1</td><td>ach.awarded-ensemble-because-of-g424: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5502</td></tr>
+<tr><td><code>limit.drive-team-size</code></td><td>measure</td><td>the COUNT of thing.drive-team as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g302-non-powered</code></td><td>measure</td><td>the POWER of thing.g302-non-powered</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g411-b</code></td><td>measure</td><td>a count of ach.bumper-segment-detached</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g411-c</code></td><td>measure</td><td>a count of ach.frame-corner-exposed</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g411-d</code></td><td>measure</td><td>a count of ach.team-number-or-color-indeterminate</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g411-e-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g411-e-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g412-bottom</code></td><td>measure</td><td>the BOTTOM_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g412-top</code></td><td>measure</td><td>the TOP_ABOVE of thing.bumpers from FLAT_FLOOR</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.g413-b</code></td><td>measure</td><td>the EXTENSION of thing.robot</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.r704-bandwidth</code></td><td>measure</td><td>the DATA_RATE of thing.robot</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.r704-ports</code></td><td>measure</td><td>the ID_NUMBER of thing.network-ports as setting, per EACH_ITEM</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.table-6-1-1</code></td><td>measure</td><td>the COUNT of thing.coach as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.table-6-1-2</code></td><td>measure</td><td>the COUNT of thing.technician as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>limit.table-6-1-3</code></td><td>measure</td><td>the COUNT of thing.drivers-and-human-players as measured, per EACH_TEAM</td><td class="n">20</td><td class="n">5256</td></tr>
 <tr><td><code>req.6.3.1-starting-line</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">20</td></tr>
 <tr><td><code>req.6.3.1-technician-area</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.team-member (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">967</td></tr>
+<tr><td><code>req.g103-b</code></td><td>actor</td><td>facts about thing.team-member (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">917</td></tr>
 <tr><td><code>req.g104</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g211</code></td><td>demands.1</td><td>the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>req.g212-robot</code></td><td>demands.1</td><td>ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5802</td></tr>
-<tr><td><code>req.g302-v</code></td><td>actor</td><td>facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
+<tr><td><code>req.g211</code></td><td>demands.1</td><td>the other robot of a state or rule between two robots (OTHER_ROBOT is not refereed in version 1)</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>req.g212-robot</code></td><td>demands.1</td><td>ach.egregious-behavior: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5502</td></tr>
+<tr><td><code>req.g302-v</code></td><td>actor</td><td>facts about thing.g302-b-g (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
 <tr><td><code>req.g303-e</code></td><td>actor</td><td>facts about thing.team-provided-item (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">20</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">20</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">20</td></tr>
@@ -14649,307 +14657,312 @@ svg{display:block;width:100%;height:auto}svg text{fill:var(--muted);font:11px va
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">20</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">20</td></tr>
 <tr><td><code>req.g303-f-suspended</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g401</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">298</td></tr>
-<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>ach.note-still-staged: its definition holds no typed condition (its judge decides; the engine may assert it: `explain StateFact`)</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>a geometry item for zone zone.amp-inside</td><td class="n">20</td><td class="n">1519</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">37</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">8</td><td class="n">22</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">15</td><td class="n">63</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">11</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g401</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">266</td></tr>
+<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>ach.note-still-staged: its definition holds no typed condition (its judge decides; the engine may assert it: `explain StateFact`)</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g405-note</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>a geometry item for zone zone.amp-inside</td><td class="n">20</td><td class="n">1382</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">13</td><td class="n">43</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">12</td><td class="n">31</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">12</td><td class="n">38</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">27</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">34</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">8</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">858</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">3</td><td class="n">7</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b1-1 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">69</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">3</td><td class="n">8</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">34</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">9</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">10</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">4</td><td class="n">12</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">13</td><td class="n">30</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">917</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-b1-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">3</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">13</td><td class="n">43</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">4</td><td class="n">11</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">13</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">922</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-left blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-right blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">5</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">53</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and preload-r2-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">12</td><td class="n">35</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">8</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">14</td><td class="n">29</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-6 is made</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">850</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">10</td><td class="n">17</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-right blue 1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">15</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">16</td><td class="n">59</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">17</td><td class="n">39</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and preload-r1-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and preload-r3-1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">7</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">11</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and preload-r2-1 is made</td><td class="n">3</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">45</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">10</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">8</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">20</td><td class="n">50</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">7</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">10</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">915</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">75</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">45</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">12</td><td class="n">40</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">918</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">15</td><td class="n">74</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">6</td><td class="n">14</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">5</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">68</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">37</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">8</td><td class="n">22</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">15</td><td class="n">63</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">11</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">16</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">8</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">855</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">5</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and notes-source-area-red-45 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">74</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">13</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">11</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">10</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">851</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">9</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r1-1 is made</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">17</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">37</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">88</td></tr>
+<tr><td><code>req.g411-a</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">13</td><td class="n">43</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">12</td><td class="n">31</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">12</td><td class="n">38</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">27</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">34</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">8</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">858</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">3</td><td class="n">7</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-b1-1 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">69</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">3</td><td class="n">8</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">34</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">9</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">10</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">4</td><td class="n">12</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">13</td><td class="n">30</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">917</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and preload-b1-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">3</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">13</td><td class="n">43</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">4</td><td class="n">11</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">13</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">922</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-left blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-right blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">5</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">53</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and preload-r2-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">12</td><td class="n">35</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">8</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">14</td><td class="n">29</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-6 is made</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">850</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">10</td><td class="n">17</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-right blue 1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">15</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">16</td><td class="n">59</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">17</td><td class="n">39</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and preload-r1-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and preload-r3-1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">7</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">11</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and preload-r2-1 is made</td><td class="n">3</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">45</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">10</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">8</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">20</td><td class="n">50</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">7</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">10</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">915</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">75</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">45</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">12</td><td class="n">40</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">918</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">15</td><td class="n">74</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">6</td><td class="n">14</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">5</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">68</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">37</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">8</td><td class="n">22</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">15</td><td class="n">63</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">38</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">11</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">16</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">8</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">855</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">5</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and notes-source-area-red-45 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">74</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">13</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">11</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">10</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">851</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">9</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and preload-r1-1 is made</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">17</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">37</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">88</td></tr>
+<tr><td><code>req.g411-a-amp</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b1-1 is made</td><td class="n">20</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-1 is made</td><td class="n">13</td><td class="n">43</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-2 is made</td><td class="n">12</td><td class="n">31</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-3 is made</td><td class="n">12</td><td class="n">38</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-4 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-center-5 is made</td><td class="n">10</td><td class="n">27</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-1 is made</td><td class="n">18</td><td class="n">34</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-2 is made</td><td class="n">8</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">858</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-center blue 1 is made</td><td class="n">3</td><td class="n">7</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b1-1 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">69</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">3</td><td class="n">8</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">34</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">9</td><td class="n">13</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">10</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">4</td><td class="n">12</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">3</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">13</td><td class="n">30</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">917</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">6</td><td class="n">7</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-b1-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">3</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">17</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">13</td><td class="n">43</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">4</td><td class="n">11</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">13</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">922</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-left blue 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.chain-right blue 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and preload-b3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B1 and thing.chain-right blue 1 is made</td><td class="n">5</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b2-1 is made</td><td class="n">20</td><td class="n">53</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and preload-r2-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-1 is made</td><td class="n">12</td><td class="n">35</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-3 is made</td><td class="n">8</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-4 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-center-5 is made</td><td class="n">7</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-2 is made</td><td class="n">14</td><td class="n">29</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-3 is made</td><td class="n">2</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-4 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-5 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and st-notes-wing-6 is made</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">850</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-center blue 1 is made</td><td class="n">10</td><td class="n">17</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-left blue 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B2 and thing.chain-right blue 1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-b3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">15</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-3 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-center-5 is made</td><td class="n">16</td><td class="n">59</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-2 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-3 is made</td><td class="n">17</td><td class="n">39</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-5 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and st-notes-wing-6 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of B3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and preload-r1-1 is made</td><td class="n">20</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and preload-r3-1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">27</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">7</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">11</td><td class="n">41</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">8</td><td class="n">19</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and preload-r2-1 is made</td><td class="n">3</td><td class="n">7</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-1 is made</td><td class="n">11</td><td class="n">45</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">10</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-4 is made</td><td class="n">6</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-center-5 is made</td><td class="n">3</td><td class="n">8</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
 <tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">20</td><td class="n">50</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">7</td><td class="n">24</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">10</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">915</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-b3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">75</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">14</td><td class="n">45</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">2</td><td class="n">9</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">7</td><td class="n">25</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-1 is made</td><td class="n">2</td><td class="n">6</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">5</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">12</td><td class="n">40</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">3</td><td class="n">16</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">918</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">3</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">3</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">6</td><td class="n">20</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">9</td><td class="n">31</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">15</td><td class="n">74</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">6</td><td class="n">14</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">5</td><td class="n">21</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">68</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">921</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-center red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">1</td></tr>
-<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.chain-right red 1 is made</td><td class="n">2</td><td class="n">2</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B3 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g421</code></td><td>conditions.1</td><td>ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5556</td></tr>
-<tr><td><code>req.g425-a-alliance-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-a-source-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-c-alliance-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-c-source-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-d-coach-line</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-d-outside</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g425-e</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr>
-<tr><td><code>req.g427</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">926</td></tr></tbody></table></div></details></section>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-4 is made</td><td class="n">16</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">30</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and st-notes-wing-6 is made</td><td class="n">8</td><td class="n">13</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">855</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-center red 1 is made</td><td class="n">5</td><td class="n">9</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-left red 1 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R1 and thing.chain-right red 1 is made</td><td class="n">4</td><td class="n">8</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and notes-source-area-red-45 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-r2-1 is made</td><td class="n">20</td><td class="n">74</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and preload-r3-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-1 is made</td><td class="n">5</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-2 is made</td><td class="n">7</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-3 is made</td><td class="n">13</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-4 is made</td><td class="n">3</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-center-5 is made</td><td class="n">4</td><td class="n">14</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-4 is made</td><td class="n">5</td><td class="n">16</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-5 is made</td><td class="n">11</td><td class="n">32</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and st-notes-wing-6 is made</td><td class="n">10</td><td class="n">23</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">851</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-center red 1 is made</td><td class="n">9</td><td class="n">18</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-left red 1 is made</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R2 and thing.chain-right red 1 is made</td><td class="n">3</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r1-1 is made</td><td class="n">1</td><td class="n">4</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r2-1 is made</td><td class="n">4</td><td class="n">5</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and preload-r3-1 is made</td><td class="n">20</td><td class="n">22</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-1 is made</td><td class="n">2</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-2 is made</td><td class="n">5</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-3 is made</td><td class="n">3</td><td class="n">11</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-4 is made</td><td class="n">17</td><td class="n">62</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-center-5 is made</td><td class="n">1</td><td class="n">6</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-1 is made</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-2 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-4 is made</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-5 is made</td><td class="n">10</td><td class="n">37</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and st-notes-wing-6 is made</td><td class="n">20</td><td class="n">88</td></tr>
+<tr><td><code>req.g411-a-chute</code></td><td>demands.1</td><td>where the touch of R3 and thing.carpet none 1 is made</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether B3 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R1 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R2 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g415-e</code></td><td>demands.1</td><td>whether R3 hangs from what it touches (a support from above)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g421</code></td><td>conditions.1</td><td>ach.isolating-major-element: its definition holds no typed condition (its judge decides; the engine may assert it for the field system or the officials: `explain StateFact`)</td><td class="n">20</td><td class="n">5256</td></tr>
+<tr><td><code>req.g425-a-alliance-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-a-source-area</code></td><td>actor</td><td>facts about thing.driver (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-c-alliance-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-c-source-area</code></td><td>actor</td><td>facts about thing.human-player (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-d-coach-line</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-d-outside</code></td><td>actor</td><td>facts about thing.coach (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g425-e</code></td><td>actor</td><td>facts about thing.technician (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr>
+<tr><td><code>req.g427</code></td><td>actor</td><td>facts about thing.drive-team (a snapshot holds facts about robots and pieces)</td><td class="n">20</td><td class="n">876</td></tr></tbody></table></div></details></section>
 <h2>Margin by context</h2>
-<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>reference</th><th>low-turret</th><th>subwoofer-dasher</th><th>turret-wing</th><th>under-stage-pivot</th><th>Basis</th></tr></thead>
-<tbody><tr><th scope="row">regional</th><td class="n">8</td><td class="n">2.25</td><td class="n">-2.25</td><td class="n">-3</td><td class="n">-4.75</td><td>Regional qualification: B1 is the focal candidate; partners and opponents are climbing median cyclers.</td></tr></tbody></table></div>
+<div class="scroll"><table id="contexts"><thead><tr><th>Context</th><th>subwoofer-dasher</th><th>turret-wing</th><th>reference</th><th>under-stage-pivot</th><th>low-turret</th><th>Basis</th></tr></thead>
+<tbody><tr><th scope="row">regional</th><td class="n">13</td><td class="n">9.5</td><td class="n">6.25</td><td class="n">3.25</td><td class="n">-1.5</td><td>Regional qualification inside emergent CP3a champion mirror (split-lane-offense): B1 is the focal candidate alongside CP2 archetype partners and opponents.</td></tr></tbody></table></div>
 <h2>Swept assumptions</h2>
 <p class="muted">Each curve changes one quantity of one candidate; every other quantity is held at base. The shaded band is the competitive range around the base value (vertical line), the dashed line the runner-up's mean margin and red dashed lines the break-even values.</p>
 <div class="sweeps" id="sweeps"></div>

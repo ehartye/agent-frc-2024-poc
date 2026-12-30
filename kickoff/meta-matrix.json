@@ -1,6 +1,6 @@
 {
   "schema": "agent-frc/meta-discovery-report@1",
-  "scenario": "kickoff/scenarios/regional-ferry.json",
+  "scenario": "kickoff\\scenarios\\regional-ferry.json",
   "seeds": 2,
   "pressures": [
     {
@@ -15,74 +15,74 @@
       "payoffMatrix": [
         [
           0,
-          20,
-          11.75,
-          16,
-          -8.75
+          23.75,
+          18.25,
+          19,
+          -1.5
         ],
         [
-          -20,
-          0,
-          -4.5,
-          -5.75,
-          -21.75
-        ],
-        [
-          -11.75,
-          4.5,
+          -23.75,
           0,
           2.5,
-          -12
+          1.25,
+          -14.75
         ],
         [
-          -16,
-          5.75,
+          -18.25,
           -2.5,
           0,
-          -13.5
+          -6,
+          -35
         ],
         [
-          8.75,
-          21.75,
-          12,
-          13.5,
+          -19,
+          -1.25,
+          6,
+          0,
+          -24
+        ],
+        [
+          1.5,
+          14.75,
+          35,
+          24,
           0
         ]
       ],
       "cellSeMatrix": [
         [
           0,
-          12,
+          4.75,
+          5.75,
+          3.5,
+          1
+        ],
+        [
+          4.75,
+          0,
+          1,
           7.25,
-          0.5,
-          7.25
+          6.75
         ],
         [
-          12,
+          5.75,
+          1,
           0,
-          7,
-          2.25,
-          10.25
-        ],
-        [
-          7.25,
-          7,
-          0,
-          3,
-          8.5
-        ],
-        [
-          0.5,
-          2.25,
-          3,
-          0,
+          6.5,
           2
         ],
         [
+          3.5,
           7.25,
-          10.25,
-          8.5,
+          6.5,
+          0,
+          0.5
+        ],
+        [
+          1,
+          6.75,
           2,
+          0.5,
           0
         ]
       ],
@@ -93,30 +93,30 @@
           "authors": [
             "Seeded Baseline"
           ],
-          "basis": "Divides collection areas between partners to test whether lane separation reduces double-commits and waits.",
-          "nashWeight": 0.9993,
-          "meanMargin": 14,
-          "meanSe": 3.82,
-          "headToHeadSe": 7.25,
+          "basis": "Composes high-speed-strong-cycler, speaker-only-cycler-climber, and no-climb-pure-cycler CP2 archetypes to test mixed-capability scoring offense.",
+          "nashWeight": 0.9962,
+          "meanMargin": 18.81,
+          "meanSe": 1.78,
+          "headToHeadSe": 1,
           "settled": false,
-          "worstMargin": 8.75,
-          "maxRegret": 2.5,
+          "worstMargin": 1.5,
+          "maxRegret": 9,
           "wins": 8,
           "losses": 0,
           "ties": 0,
           "roleClass": "unsettled-leader",
           "bestCounter": {
             "id": "baseline-cyclers",
-            "margin": 8.75
+            "margin": 1.5
           },
           "bestPrey": {
-            "id": "choke-control",
-            "margin": 21.75
+            "id": "feeder-synergy",
+            "margin": 35
           },
           "diagnostics": {
             "meanWindowWaitS": 0,
             "meanDefendS": 0,
-            "meanDoubleCommits": 4.25,
+            "meanDoubleCommits": 5.67,
             "meanCorridorBlocks": 0
           },
           "rank": 1,
@@ -129,103 +129,33 @@
             "Seeded Baseline"
           ],
           "basis": "Symmetric control alliance where every robot runs the same independent scoring cycle.",
-          "nashWeight": 0.0007,
-          "meanMargin": 9.75,
-          "meanSe": 3.95,
-          "headToHeadSe": 7.25,
+          "nashWeight": 0.0038,
+          "meanMargin": 14.88,
+          "meanSe": 2.07,
+          "headToHeadSe": 1,
           "settled": false,
-          "worstMargin": -8.75,
-          "maxRegret": 8.75,
+          "worstMargin": -1.5,
+          "maxRegret": 16.75,
           "wins": 6,
           "losses": 2,
           "ties": 0,
           "roleClass": "unsettled",
           "bestCounter": {
             "id": "split-lane-offense",
-            "margin": -8.75
+            "margin": -1.5
           },
           "bestPrey": {
             "id": "choke-control",
-            "margin": 20
+            "margin": 23.75
           },
           "diagnostics": {
             "meanWindowWaitS": 0,
             "meanDefendS": 0,
-            "meanDoubleCommits": 4.37,
+            "meanDoubleCommits": 4,
             "meanCorridorBlocks": 0
           },
           "rank": 2,
           "recordRank": 2
-        },
-        {
-          "id": "feeder-synergy",
-          "name": "Scorer + Ferry Feeder",
-          "authors": [
-            "Seeded Baseline"
-          ],
-          "basis": "Assigns one partner to ferry stock toward the scoring side while the remaining slot(s) cycle rapidly.",
-          "nashWeight": 0,
-          "meanMargin": -4.19,
-          "meanSe": 3.38,
-          "headToHeadSe": 7.25,
-          "settled": false,
-          "worstMargin": -12,
-          "maxRegret": 20.5,
-          "wins": 2,
-          "losses": 6,
-          "ties": 0,
-          "roleClass": "unsettled",
-          "bestCounter": {
-            "id": "split-lane-offense",
-            "margin": -12
-          },
-          "bestPrey": {
-            "id": "choke-control",
-            "margin": 4.5
-          },
-          "diagnostics": {
-            "meanWindowWaitS": 0,
-            "meanDefendS": 0,
-            "meanDoubleCommits": 2.8,
-            "meanCorridorBlocks": 0
-          },
-          "rank": 3,
-          "recordRank": 4
-        },
-        {
-          "id": "pin-pressure",
-          "name": "Scorer + Pin-and-Release Defender",
-          "authors": [
-            "Seeded Baseline"
-          ],
-          "basis": "Dedicates one slot to legal pin-clock pressure cycling against opposing scorers.",
-          "nashWeight": 0,
-          "meanMargin": -6.56,
-          "meanSe": 1.07,
-          "headToHeadSe": 3,
-          "settled": false,
-          "worstMargin": -16,
-          "maxRegret": 24.75,
-          "wins": 3,
-          "losses": 5,
-          "ties": 0,
-          "roleClass": "unsettled",
-          "bestCounter": {
-            "id": "baseline-cyclers",
-            "margin": -16
-          },
-          "bestPrey": {
-            "id": "choke-control",
-            "margin": 5.75
-          },
-          "diagnostics": {
-            "meanWindowWaitS": 0,
-            "meanDefendS": 44.9,
-            "meanDoubleCommits": 0.94,
-            "meanCorridorBlocks": 0
-          },
-          "rank": 4,
-          "recordRank": 3
         },
         {
           "id": "choke-control",
@@ -235,29 +165,99 @@
           ],
           "basis": "Dedicates one slot to anchoring the primary narrow passage against opponent transit.",
           "nashWeight": 0,
-          "meanMargin": -13,
-          "meanSe": 4.35,
-          "headToHeadSe": 2.25,
+          "meanMargin": -8.69,
+          "meanSe": 2.76,
+          "headToHeadSe": 4.75,
           "settled": true,
-          "worstMargin": -21.75,
-          "maxRegret": 28.75,
-          "wins": 1,
-          "losses": 7,
+          "worstMargin": -23.75,
+          "maxRegret": 32.5,
+          "wins": 3,
+          "losses": 5,
           "ties": 0,
           "roleClass": "dominated",
           "bestCounter": {
-            "id": "split-lane-offense",
-            "margin": -21.75
+            "id": "baseline-cyclers",
+            "margin": -23.75
           },
           "bestPrey": {
             "id": "feeder-synergy",
-            "margin": -4.5
+            "margin": 2.5
           },
           "diagnostics": {
             "meanWindowWaitS": 0,
-            "meanDefendS": 43.3,
-            "meanDoubleCommits": 1.45,
-            "meanCorridorBlocks": 432.51
+            "meanDefendS": 43,
+            "meanDoubleCommits": 1.76,
+            "meanCorridorBlocks": 430.49
+          },
+          "rank": 3,
+          "recordRank": 3
+        },
+        {
+          "id": "pin-pressure",
+          "name": "Scorer + Pin-and-Release Defender",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Dedicates one slot to legal pin-clock pressure cycling against opposing scorers.",
+          "nashWeight": 0,
+          "meanMargin": -9.56,
+          "meanSe": 2.59,
+          "headToHeadSe": 7.25,
+          "settled": false,
+          "worstMargin": -24,
+          "maxRegret": 29,
+          "wins": 2,
+          "losses": 6,
+          "ties": 0,
+          "roleClass": "unsettled",
+          "bestCounter": {
+            "id": "split-lane-offense",
+            "margin": -24
+          },
+          "bestPrey": {
+            "id": "feeder-synergy",
+            "margin": 6
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0,
+            "meanDefendS": 44.9,
+            "meanDoubleCommits": 1.24,
+            "meanCorridorBlocks": 0
+          },
+          "rank": 4,
+          "recordRank": 4
+        },
+        {
+          "id": "feeder-synergy",
+          "name": "Scorer + Ferry Feeder",
+          "authors": [
+            "Seeded Baseline"
+          ],
+          "basis": "Assigns one partner to ferry stock toward the scoring side while the remaining slot(s) cycle rapidly.",
+          "nashWeight": 0,
+          "meanMargin": -15.44,
+          "meanSe": 2.24,
+          "headToHeadSe": 6.5,
+          "settled": false,
+          "worstMargin": -35,
+          "maxRegret": 35,
+          "wins": 1,
+          "losses": 7,
+          "ties": 0,
+          "roleClass": "unsettled",
+          "bestCounter": {
+            "id": "split-lane-offense",
+            "margin": -35
+          },
+          "bestPrey": {
+            "id": "choke-control",
+            "margin": -2.5
+          },
+          "diagnostics": {
+            "meanWindowWaitS": 0,
+            "meanDefendS": 0,
+            "meanDoubleCommits": 4.18,
+            "meanCorridorBlocks": 0
           },
           "rank": 5,
           "recordRank": 5
@@ -268,7 +268,17 @@
       "topCounterId": "baseline-cyclers"
     }
   ],
-  "exportedEcosystems": [],
-  "packedReplayDir": "docs/concept/cp3a-replays",
+  "exportedEcosystems": [
+    "emergent-champion-mirror.json",
+    "emergent-best-counter.json",
+    "quals-rookie-pressure.json"
+  ],
+  "packedReplayDir": "docs\\concept\\cp3a-replays",
+  "archetypeCoverage": {
+    "approvedArchetypeSlots": 10,
+    "baselineControlSlots": 5,
+    "unmatchedSlots": [],
+    "appliedOverrides": []
+  },
   "checkpointStatus": "approved"
 }

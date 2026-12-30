@@ -3,7 +3,7 @@
   "role": "speaker-cycler",
   "title": "Independent SPEAKER cycler with Coop/Amp switching & Stage climb",
   "status": "selected",
-  "recordedAt": "2026-12-29T12:44:09.040Z",
+  "recordedAt": "2026-12-30T05:23:48.164Z",
   "recordedBy": "2024 Strategy Subteam",
   "actor": {
     "kind": "students",
@@ -16,11 +16,11 @@
   "fallbackRole": "ferry-feeder",
   "patternNarrative": "Split-lane independent cyclers dominate the empirical meta by minimizing double-commits and corridor blocks while staying immune to pin-and-release defense.",
   "season": "2024",
-  "rationale": "In the checkpoint-gated CP3a meta matrix on regional-ferry.json (2 seeds, 45 matches), split-lane-offense (+14.00 mean margin, 8-0 W-L, nashWeight 0.9993) and baseline-cyclers (+9.75, 6-2 W-L) swept feeder-synergy (-4.19), pin-pressure (-6.56), and choke-control (-13.00, dominated). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.",
+  "rationale": "In the checkpoint-gated CP3a meta matrix on regional-ferry.json with all 5 CP2 archetypes bound (2 seeds, 45 matches, 10 approved archetype slots, 5 baselineControl slots, 0 unmatched), split-lane-offense (+18.81 mean margin, 8-0 W-L, nashWeight 0.9962) and baseline-cyclers (+14.88, 6-2 W-L) swept choke-control (-8.69, dominated), pin-pressure (-9.56), and feeder-synergy (-15.44). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.",
   "evidence": [
     {
       "file": "meta-matrix.json",
-      "sha256": "0fad3d19a562bab6d31f36751960483d1bd32f0bcfe9f36571ba1c10184ecbb6"
+      "sha256": "080383cd0191eac05aa2639d8510e5ce5cf3ff2caddce4527e890b49f9e0e5af"
     },
     {
       "file": "meta/meta-matrix.json",

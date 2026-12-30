@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#142f63">
   <link rel="icon" href="data:,">
-  <title>Conceptual Design Showcase · Agent FRC</title>
+  <title>2024 CRESCENDO Conceptual Design · Agent FRC</title>
   <style>/* Theme fonts embedded from Agent FRC. Latin subsets as distributed by Fontsource 5.2.5.
 
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
@@ -284,6 +284,10 @@ a.cp-step:hover{border-color:var(--blue)}
 .cp-pill--next{background:#fff0e0;color:#8a4018;border-color:#e8a870}
 .cp-pill--upcoming{background:#edf2f5;color:var(--muted);border-color:#d0dce2}
 .cp-pill--tweak{background:#eaf2fb;color:var(--blue);border-color:#9fc0e6}
+.cp-pill--flat{background:#edf2f5;color:#3d5163;border-color:#c2d0da}
+.cp-engine-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:3px;font:700 .68rem var(--mono);letter-spacing:.03em;white-space:nowrap;border:1px solid transparent;cursor:help}
+.cp-engine-pill--kinematic{background:#eaf2fb;color:#14407a;border-color:#9fc0e6}
+.cp-engine-pill--physics3d{background:#e7f6ee;color:#0f5132;border-color:#8bc7a8}
 .cp-supply-box{background:#f3f7fa;border:1px solid #cddbe3;border-left:4px solid var(--blue);padding:11px 14px;border-radius:4px;margin:.7rem 0 1.2rem}
 .cp-supply-box h3{font-size:1.02rem;margin:0 0 6px}
 .cp-supply-list{margin:0;padding-left:1.15rem;display:grid;gap:4px;font-size:.88rem}
@@ -463,7 +467,7 @@ a.cp-step:hover{border-color:var(--blue)}
   </header>
   <main>
     <p class="eyebrow">ranking-2024</p>
-    <h1>Conceptual Design Showcase</h1>
+    <h1>2024 CRESCENDO Conceptual Design</h1>
     <p class="lead">Selected conceptual design and candidate pool linked directly to the consequential 3D matches that decided the study.</p>
     <section class="status-banner selected" id="selection-status">
         <div>
@@ -486,7 +490,7 @@ a.cp-step:hover{border-color:var(--blue)}
     ['stowedHeightM', 'Stowed height (m)', '0.02'],
     ['massMaxKg', 'Max mass (kg)', '0.5'],
   ];
-  var DRIVER_TIERS = ['novice', 'standard', 'experienced', 'veteran'];
+  var DRIVER_TIERS = ['erratic', 'rookie', 'veteran', 'elite'];
   var live = null;
   var actorDraft = {kind: 'students', who: ''};
   var toastState = {msg: 'Ready — changes write directly to kickoff/*.json', tone: ''};
@@ -1057,6 +1061,9 @@ a.cp-step:hover{border-color:var(--blue)}
 
   function leafParamKey(pointer) {
     var parts = String(pointer || '').split(/[./]/).filter(Boolean);
+    while (parts.length > 1 && (parts[parts.length - 1] === 'value' || parts[parts.length - 1] === 'min' || parts[parts.length - 1] === 'max')) {
+      parts.pop();
+    }
     return parts.length ? parts[parts.length - 1] : String(pointer || '');
   }
 
@@ -1075,7 +1082,7 @@ a.cp-step:hover{border-color:var(--blue)}
         id: a.id,
         name: a.name || a.id,
         roleSummary: a.roleSummary || '',
-        driverTier: a.driverTier || 'standard',
+        driverTier: a.driverTier || 'veteran',
         headline: Object.assign({}, a.headline || {}),
         origHeadline: Object.assign({}, a.headline || {}),
         studentTweaks: Array.isArray(a.studentTweaks) ? a.studentTweaks.slice() : [],
@@ -1122,20 +1129,28 @@ a.cp-step:hover{border-color:var(--blue)}
 
       var kneeCitations = Array.isArray(base.kneeCitations) ? base.kneeCitations : [];
       var snapChips = kneeCitations.filter(function (kc) {
-        return kc && typeof kc === 'object' && Number.isFinite(Number(kc.value));
+        if (!kc || typeof kc !== 'object') return false;
+        var rawKv = kc.value != null ? kc.value : kc.thresholdValue;
+        return rawKv != null && rawKv !== '' && Number.isFinite(Number(rawKv));
       }).map(function (kc) {
+        var rawKv = kc.value != null ? kc.value : kc.thresholdValue;
+        var snapVal = Number(rawKv);
         var leaf = leafParamKey(kc.pointer || kc.curveId);
+        var leafLow = leaf.toLowerCase();
         var matchKey = Object.keys(draft.headline).find(function (hk) {
-          return hk.toLowerCase() === leaf.toLowerCase() || (kc.pointer && kc.pointer.toLowerCase().indexOf(hk.toLowerCase()) >= 0);
+          var hkLow = hk.toLowerCase();
+          return hkLow === leafLow
+            || (leafLow.length >= 4 && hkLow.indexOf(leafLow) >= 0)
+            || (kc.pointer && kc.pointer.toLowerCase().indexOf(hkLow) >= 0);
         }) || leaf;
         return el('button', {
           type: 'button',
           className: 'cp-wb-snap-btn',
-          textContent: 'Snap to Knee: ' + matchKey + '=' + fmt(kc.value, 2),
+          textContent: 'Snap to Knee: ' + matchKey + '=' + fmt(snapVal, 2),
           onclick: function () {
-            draft.headline[matchKey] = Number(kc.value);
+            draft.headline[matchKey] = snapVal;
             renderHeadlineInputs();
-            setToast('Snapped ' + id + '.' + matchKey + ' to ' + fmt(kc.value, 2) + ' (save CP2 to commit)', '');
+            setToast('Snapped ' + id + '.' + matchKey + ' to ' + fmt(snapVal, 2) + ' (save CP2 to commit)', '');
           },
         });
       });
@@ -1189,6 +1204,7 @@ a.cp-step:hover{border-color:var(--blue)}
           rationaleEl.focus();
           return;
         }
+        var cp2Tweaks = [];
         var payloadArchs = baseList.map(function (a) {
           var d = drafts[a.id];
           var tweaks = d.studentTweaks.slice();
@@ -1196,8 +1212,12 @@ a.cp-step:hover{border-color:var(--blue)}
             if (String(d.headline[k]) !== String(d.origHeadline[k])) {
               var stamp = k + '=' + d.headline[k];
               if (tweaks.indexOf(stamp) === -1) tweaks.push(stamp);
+              cp2Tweaks.push(d.id + ':' + stamp);
             }
           });
+          if (d.driverTier !== (a.driverTier || 'veteran')) {
+            cp2Tweaks.push(d.id + ':driverTier=' + d.driverTier);
+          }
           return {
             id: d.id,
             name: d.name,
@@ -1212,6 +1232,7 @@ a.cp-step:hover{border-color:var(--blue)}
           who: actor.who,
           rationale: rationale,
           archetypes: payloadArchs,
+          tweaks: cp2Tweaks,
         }, saveBtn);
       },
     });
@@ -1516,7 +1537,7 @@ a.cp-step:hover{border-color:var(--blue)}
 <a class="cp-step" href="#cp3-role-candidates" data-checkpoint="cp3" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 3</span>
-        <span class="cp-hash">3a:0e76d5e6</span><span class="cp-hash">3b:7b6644fb</span>
+        <span class="cp-hash">3a:c22d98ab</span><span class="cp-hash">3b:f46e9594</span>
       </div>
       <div class="cp-step-title">3. Meta, Role &amp; Candidate Pool</div>
       <div class="cp-step-meta">
@@ -1527,7 +1548,7 @@ a.cp-step:hover{border-color:var(--blue)}
 <a class="cp-step" href="#candidates" data-checkpoint="cp4" data-status="approved">
       <div class="cp-step-head">
         <span class="cp-step-num">Checkpoint 4</span>
-        <span class="cp-hash">20029de6</span>
+        <span class="cp-hash">257041ba</span>
       </div>
       <div class="cp-step-title">4. Tournament &amp; Selection</div>
       <div class="cp-step-meta">
@@ -1536,7 +1557,7 @@ a.cp-step:hover{border-color:var(--blue)}
       
     </a>
   </nav><!--/agent-frc:cp-stepper-->
-    <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (5)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (3)</a><a class="cta secondary" href="#match-reel">Saved Matches (5)</a></nav>
+    <nav class="cta-row" aria-label="Page sections" style="margin:0 0 1.2rem"><a class="cta secondary" href="#cp1-motions">CP1 Motions</a><a class="cta secondary" href="#cp2-archetypes">CP2 Curves &amp; Archetypes</a><a class="cta secondary" href="#cp3-role-candidates">CP3 Meta &amp; Pool</a><a class="cta secondary" href="#solo-scoring-study">Solo Bot Baseline (5)</a><a class="cta secondary" href="#candidates">Alliance Candidate Pool (6)</a><a class="cta secondary" href="#scoring-opportunity-studies">Opportunity Studies (1)</a><a class="cta secondary" href="#match-reel">Saved Matches (5)</a></nav>
     <!--agent-frc:cp-sections--><section class="cp-section" id="cp1-motions" data-checkpoint="cp1">
     <div class="cp-section-head">
       <div>
@@ -1791,10 +1812,13 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-speaker-note-source-area">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">Across the solo SOURCE AREA &lt;-&gt; SPEAKER loop, top speed reaches its diminishing-returns knee at 3.2 m/s (42.5 -&gt; 44.5 pts, flat through 5.5 m/s) because accel-limited segments and turn transitions dominate travel time. Moving-shot accuracy is the steepest lever: climbing from 0.60 (38.5 pts) to the 0.75 knee (44.5 pts) adds +6 pts, and reaching 0.92 adds another +4 pts (48.5 pts).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;speaker:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SPEAKER Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:drive.topSpeed" data-param="/drive/topSpeed/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;speaker:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SPEAKER Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Loop Top Speed</strong>
-      <code class="cp-hash">/drive/topSpeed/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/drive/topSpeed/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SPEAKER Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
       <title>SPEAKER Loop Top Speed</title>
@@ -1818,15 +1842,19 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+2 pts to knee</strong></span>
       <span>Marginal: <strong>+0 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:movingAccuracy" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value" data-curve-points="{&quot;id&quot;:&quot;speaker:movingAccuracy&quot;,&quot;pointer&quot;:&quot;/outputs/0/ranged/firesWhileMoving/successFraction/value&quot;,&quot;label&quot;:&quot;SPEAKER Moving Shot Accuracy&quot;,&quot;unit&quot;:&quot;1&quot;,&quot;kneeValue&quot;:0.75,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.6,&quot;xMax&quot;:0.97,&quot;yMin&quot;:37.1,&quot;yMax&quot;:49.9},&quot;points&quot;:[{&quot;value&quot;:0.6,&quot;meanPts&quot;:38.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.75,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.85,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.92,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.97,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="speaker:movingAccuracy" data-param="/outputs/0/ranged/firesWhileMoving/successFraction/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;speaker:movingAccuracy&quot;,&quot;pointer&quot;:&quot;/outputs/0/ranged/firesWhileMoving/successFraction/value&quot;,&quot;label&quot;:&quot;SPEAKER Moving Shot Accuracy&quot;,&quot;unit&quot;:&quot;1&quot;,&quot;kneeValue&quot;:0.75,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.6,&quot;xMax&quot;:0.97,&quot;yMin&quot;:37.1,&quot;yMax&quot;:49.9},&quot;points&quot;:[{&quot;value&quot;:0.6,&quot;meanPts&quot;:38.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.75,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.85,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.92,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.97,&quot;meanPts&quot;:48.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">SPEAKER Moving Shot Accuracy</strong>
-      <code class="cp-hash">/outputs/0/ranged/firesWhileMoving/successFraction/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/outputs/0/ranged/firesWhileMoving/successFraction/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SPEAKER Moving Shot Accuracy. Knee at 0.75 1. +4 pts beyond knee. Bottleneck at knee: travelLoadedS (42%)">
       <title>SPEAKER Moving Shot Accuracy</title>
@@ -1850,6 +1878,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+6 pts to knee</strong></span>
       <span>Marginal: <strong>+4 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelLoadedS (42%)</strong></span>
@@ -1868,10 +1897,13 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-score-amp-note-source-area">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">On the combined SOURCE AREA &lt;-&gt; SPEAKER/AMP loop, drive speed again plateaus at 3.2 m/s (44.5 pts). Intake acquisition cadence hits diminishing returns at 0.6 s/NOTE (41.5 pts at 1.6 s -&gt; 43.5 pts at 0.6 s -&gt; 44.5 pts at 0.3 s and 0.15 s), so sub-0.3 s pickups yield &lt;1 pt solo.</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;amp:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SOURCE/AMP Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:drive.topSpeed" data-param="/drive/topSpeed/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;amp:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;SOURCE/AMP Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">SOURCE/AMP Loop Top Speed</strong>
-      <code class="cp-hash">/drive/topSpeed/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/drive/topSpeed/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="SOURCE/AMP Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
       <title>SOURCE/AMP Loop Top Speed</title>
@@ -1895,15 +1927,19 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+2 pts to knee</strong></span>
       <span>Marginal: <strong>+0 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:intakeCadence" data-param="/inputs/0/secondsPerPiece/value" data-curve-points="{&quot;id&quot;:&quot;amp:intakeCadence&quot;,&quot;pointer&quot;:&quot;/inputs/0/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;Intake Acquisition Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:0.6,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.15,&quot;xMax&quot;:1.6,&quot;yMin&quot;:40.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:0.15,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.3,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.6,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:1,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:1.6,&quot;meanPts&quot;:41.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="amp:intakeCadence" data-param="/inputs/0/secondsPerPiece/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;amp:intakeCadence&quot;,&quot;pointer&quot;:&quot;/inputs/0/secondsPerPiece/value&quot;,&quot;label&quot;:&quot;Intake Acquisition Cadence&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:0.6,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:0.15,&quot;xMax&quot;:1.6,&quot;yMin&quot;:40.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:0.15,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.3,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:0.6,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:1,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:1.6,&quot;meanPts&quot;:41.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">Intake Acquisition Cadence</strong>
-      <code class="cp-hash">/inputs/0/secondsPerPiece/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/inputs/0/secondsPerPiece/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="Intake Acquisition Cadence. Knee at 0.6 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (39%)">
       <title>Intake Acquisition Cadence</title>
@@ -1927,6 +1963,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+2 pts to knee</strong></span>
       <span>Marginal: <strong>+1 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelLoadedS (39%)</strong></span>
@@ -1945,10 +1982,13 @@ a.cp-step:hover{border-color:var(--blue)}
         <a class="cta secondary" href="replays/index.html?run=cp1-endgame-onstage-not-spotlit">Watch Motion Replay</a>
       </div>
       <p style="margin:.5rem 0 .7rem">With endgame climb triggered at 16 s remaining, ONSTAGE chain climb duration is remarkably insensitive across 2-18 s (43.5 pts at 14-18 s vs 44.5 pts at 2-10 s — a 1 pt spread). Drive speed similarly plateaus at 3.2 m/s (44.5 pts).</p>
-      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:climbTime" data-param="/endgame/climbTime/value" data-curve-points="{&quot;id&quot;:&quot;stage:climbTime&quot;,&quot;pointer&quot;:&quot;/endgame/climbTime/value&quot;,&quot;label&quot;:&quot;STAGE Chain Climb Time&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:18,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2,&quot;xMax&quot;:18,&quot;yMin&quot;:42.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:6,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:10,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:14,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:18,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <div class="cp-curve-grid"><figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:climbTime" data-param="/endgame/climbTime/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;stage:climbTime&quot;,&quot;pointer&quot;:&quot;/endgame/climbTime/value&quot;,&quot;label&quot;:&quot;STAGE Chain Climb Time&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;kneeValue&quot;:18,&quot;betterDirection&quot;:&quot;lower&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2,&quot;xMax&quot;:18,&quot;yMin&quot;:42.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:6,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:10,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:14,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0},{&quot;value&quot;:18,&quot;meanPts&quot;:43.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">STAGE Chain Climb Time</strong>
-      <code class="cp-hash">/endgame/climbTime/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/endgame/climbTime/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="STAGE Chain Climb Time. Knee at 18 s. +1 pts beyond knee. Bottleneck at knee: travelLoadedS (46%)">
       <title>STAGE Chain Climb Time</title>
@@ -1972,15 +2012,19 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+0 pts to knee</strong></span>
       <span>Marginal: <strong>+1 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelLoadedS (46%)</strong></span>
     </figcaption>
   </figure>
-<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:drive.topSpeed" data-param="/drive/topSpeed/value" data-curve-points="{&quot;id&quot;:&quot;stage:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;STAGE/Cycle Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<figure class="cp-curve-card" style="margin:0" data-checkpoint="cp2" data-curve-id="stage:drive.topSpeed" data-param="/drive/topSpeed/value" data-engine="kinematic" data-knee-status="resolved" data-curve-points="{&quot;id&quot;:&quot;stage:drive.topSpeed&quot;,&quot;pointer&quot;:&quot;/drive/topSpeed/value&quot;,&quot;label&quot;:&quot;STAGE/Cycle Loop Top Speed&quot;,&quot;unit&quot;:&quot;m/s&quot;,&quot;kneeValue&quot;:3.2,&quot;betterDirection&quot;:&quot;higher&quot;,&quot;plot&quot;:{&quot;W&quot;:440,&quot;H&quot;:205,&quot;padL&quot;:48,&quot;padR&quot;:20,&quot;padT&quot;:30,&quot;padB&quot;:34,&quot;xMin&quot;:2.5,&quot;xMax&quot;:5.5,&quot;yMin&quot;:41.5,&quot;yMax&quot;:45.5},&quot;points&quot;:[{&quot;value&quot;:2.5,&quot;meanPts&quot;:42.5,&quot;sePts&quot;:0},{&quot;value&quot;:3.2,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:4.8,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0},{&quot;value&quot;:5.5,&quot;meanPts&quot;:44.5,&quot;sePts&quot;:0}]}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <strong style="font-size:.95rem;color:var(--navy)">STAGE/Cycle Loop Top Speed</strong>
-      <code class="cp-hash">/drive/topSpeed/value</code>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        <span class="cp-engine-pill cp-engine-pill--kinematic" data-engine="kinematic" title="Cycle-clock screen (10 Hz 2D solid-OBB + piece conservation + native Referee); omits wheel slip, inertia, ramp pitch, and pushing — confirm cliffs in 3D">Kinematic · Solid-OBB</span>
+        <code class="cp-hash">/drive/topSpeed/value</code>
+      </div>
     </div>
     <svg class="cp-curve-svg" viewBox="0 0 440 205" role="img" aria-label="STAGE/Cycle Loop Top Speed. Knee at 3.2 m/s. +0 pts beyond knee. Bottleneck at knee: travelEmptyS (42%)">
       <title>STAGE/Cycle Loop Top Speed</title>
@@ -2004,6 +2048,7 @@ a.cp-step:hover{border-color:var(--blue)}
       <text x="13" y="100.5" text-anchor="middle" fill="#182e49" font-size="10.5" font-weight="600" font-family="Source Sans 3,Segoe UI,sans-serif" transform="rotate(-90 13 100.5)">Mean pts (±SE)</text>
     </svg>
     <figcaption class="cp-curve-caption">
+      
       <span><strong>+2 pts to knee</strong></span>
       <span>Marginal: <strong>+0 pts beyond knee</strong></span>
       <span><strong>Bottleneck at knee: travelEmptyS (42%)</strong></span>
@@ -2156,37 +2201,37 @@ a.cp-step:hover{border-color:var(--blue)}
           <tbody><tr>
         <td>#1</td>
         <td><strong>Split-Lane Offense</strong></td>
-        <td class="n">14 ± 3.8</td>
+        <td class="n">18.8 ± 1.8</td>
         <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
         <td><span class="cp-tag">unsettled-leader</span></td>
       </tr>
 <tr>
         <td>#2</td>
         <td><strong>Baseline Independent Cyclers</strong></td>
-        <td class="n">9.8 ± 4</td>
+        <td class="n">14.9 ± 2.1</td>
         <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
         <td><span class="cp-tag">unsettled</span></td>
       </tr>
 <tr>
         <td>#3</td>
-        <td><strong>Scorer + Ferry Feeder</strong></td>
-        <td class="n">-4.2 ± 3.4</td>
-        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
-        <td><span class="cp-tag">unsettled</span></td>
+        <td><strong>Scorer + Corridor Warden</strong></td>
+        <td class="n">-8.7 ± 2.8</td>
+        <td><span class="cp-pill cp-pill--approved">SETTLED</span></td>
+        <td><span class="cp-tag">dominated</span></td>
       </tr>
 <tr>
         <td>#4</td>
         <td><strong>Scorer + Pin-and-Release Defender</strong></td>
-        <td class="n">-6.6 ± 1.1</td>
+        <td class="n">-9.6 ± 2.6</td>
         <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
         <td><span class="cp-tag">unsettled</span></td>
       </tr>
 <tr>
         <td>#5</td>
-        <td><strong>Scorer + Corridor Warden</strong></td>
-        <td class="n">-13 ± 4.3</td>
-        <td><span class="cp-pill cp-pill--approved">SETTLED</span></td>
-        <td><span class="cp-tag">dominated</span></td>
+        <td><strong>Scorer + Ferry Feeder</strong></td>
+        <td class="n">-15.4 ± 2.2</td>
+        <td><span class="cp-pill cp-pill--exploratory">UNSETTLED</span></td>
+        <td><span class="cp-tag">unsettled</span></td>
       </tr></tbody>
         </table>
       </div>
@@ -2199,13 +2244,13 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
-            <span class="cp-hash">sha256:0e76d5e6</span>
+            <span class="cp-hash">sha256:c22d98ab</span>
           </div>
         </div>
         
         <p style="margin:.45rem 0 0"><strong>Fallback role:</strong> <code>ferry-feeder</code></p>
         <p style="margin:.45rem 0 0"><strong>Meta pattern narrative:</strong> Split-lane independent cyclers dominate the empirical meta by minimizing double-commits and corridor blocks while staying immune to pin-and-release defense.</p>
-        <p style="margin:.45rem 0 0"><strong>Rationale:</strong> In the checkpoint-gated CP3a meta matrix on regional-ferry.json (2 seeds, 45 matches), split-lane-offense (+14.00 mean margin, 8-0 W-L, nashWeight 0.9993) and baseline-cyclers (+9.75, 6-2 W-L) swept feeder-synergy (-4.19), pin-pressure (-6.56), and choke-control (-13.00, dominated). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.</p>
+        <p style="margin:.45rem 0 0"><strong>Rationale:</strong> In the checkpoint-gated CP3a meta matrix on regional-ferry.json with all 5 CP2 archetypes bound (2 seeds, 45 matches, 10 approved archetype slots, 5 baselineControl slots, 0 unmatched), split-lane-offense (+18.81 mean margin, 8-0 W-L, nashWeight 0.9962) and baseline-cyclers (+14.88, 6-2 W-L) swept choke-control (-8.69, dominated), pin-pressure (-9.56), and feeder-synergy (-15.44). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.</p>
       </article>
     <div data-checkpoint="cp3b" style="margin-top:1.2rem">
         <div class="cp-section-head" style="margin-bottom:.4rem">
@@ -2215,11 +2260,11 @@ a.cp-step:hover{border-color:var(--blue)}
           </div>
           <div class="cp-tags" style="align-items:center">
             <span class="cp-pill cp-pill--approved">APPROVED · 2024 Strategy Subteam</span>
-            <span class="cp-hash">sha256:7b6644fb</span>
+            <span class="cp-hash">sha256:f46e9594</span>
           </div>
         </div>
         
-        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 4b41457e06850392f27f1fe10c00f76ce4ba7289) for CP4 comparative selection.</div>
+        <div class="cp-rationale"><strong>Candidate pool rationale:</strong> Lock all 5 feasible CRESCENDO candidate concepts with pinned behavior contracts plus the median-cycler seeded reference baseline (baselineControl: true; 6/6 valid and feasible) for CP4 comparative selection on kernel bbce5459102dc6cf79b5e49f4d473e533c2f412c.</div>
         <div class="cp-pool-grid"><article class="cp-pool-card" data-checkpoint="cp3b" data-param="under-stage-pivot">
       <div class="cp-card-top">
         <div>
@@ -2670,13 +2715,14 @@ a.cp-step:hover{border-color:var(--blue)}
         <div><dt>Peak pitch</dt><dd>3.0°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 33.4–62 · Act 51 (+3.3)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (33/33)</span>
-            <span class="opp-pill">Path PASS (0 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 51.0 pts vs expected 47.7 [33.4, 62.0] (underpass-stage-blue 100% (33/33)).</p>
+            <span class="opp-pill">Exp 32.8–61 · Act 50 (+3.1)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
+            <span class="opp-pill">Path PASS (1 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</p>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1"><strong>Watch 3D solo: #1 low-turret [solo] (seed 2, 50-0)</strong><small>Rank #1 (low-turret) median-margin trial on solo (seed 2, margin +50 pts).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (2)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1"><strong>Watch 3D solo: #1 low-turret [solo] (seed 2, 50-0)</strong><small>Rank #1 (low-turret) median-margin trial on solo (seed 2, margin +50 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-low-turret-s2&amp;bot=B1"><strong>Watch 3D solo: #3 low-turret (seed 2, 53-0)</strong><small>Rank #3 (low-turret) median-margin trial on stage-solo (seed 2, margin +53 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="reference">
@@ -2694,10 +2740,10 @@ a.cp-step:hover{border-color:var(--blue)}
         <div><dt>Peak pitch</dt><dd>6.5°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 34.2–63.6 · Act 51 (+2.1)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
-            <span class="opp-pill">Path PASS (1 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 51.0 pts vs expected 48.9 [34.2, 63.6] (underpass-stage-blue 100% (31/31)).</p>
+            <span class="opp-pill">Exp 33.7–62.5 · Act 48 (-0.1)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (32/32)</span>
+            <span class="opp-pill">Path PASS (0 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</p>
       <div>
         <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-reference-s1&amp;bot=B1"><strong>Watch 3D solo: #3 reference [solo] (seed 1, 48-0)</strong><small>Rank #3 (reference) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
@@ -2718,13 +2764,14 @@ a.cp-step:hover{border-color:var(--blue)}
         <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 27.9–55.9 · Act 49 (+7.1)</span>
-            <span class="opp-pill">perimeter-stage-blue 100% (22/22)</span>
-            <span class="opp-pill">Path PASS (1 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 41.9 [27.9, 55.9] (perimeter-stage-blue 100% (22/22)).</p>
+            <span class="opp-pill">Exp 29.6–57.6 · Act 49 (+5.4)</span>
+            <span class="opp-pill">perimeter-stage-blue 100% (25/25)</span>
+            <span class="opp-pill">Path PASS (0 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</p>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (2)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing [solo] (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on solo (seed 2, margin +49 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-turret-wing-s2&amp;bot=B1"><strong>Watch 3D solo: #2 turret-wing (seed 2, 49-0)</strong><small>Rank #2 (turret-wing) median-margin trial on stage-solo (seed 2, margin +49 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="under-stage-pivot">
@@ -2742,13 +2789,15 @@ a.cp-step:hover{border-color:var(--blue)}
         <div><dt>Peak pitch</dt><dd>3.1°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 28.1–56.1 · Act 48 (+5.9)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (34/34)</span>
-            <span class="opp-pill">Path PASS (2 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 42.1 [28.1, 56.1] (underpass-stage-blue 100% (34/34)).</p>
+            <span class="opp-pill">Exp 25.6–53.6 · Act 48 (+8.4)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (31/31)</span>
+            <span class="opp-pill">Path PASS (0 rev)</span>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</p>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1"><strong>Watch 3D solo: #4 under-stage-pivot [solo] (seed 1, 48-0)</strong><small>Rank #4 (under-stage-pivot) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (3)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1"><strong>Watch 3D solo: #4 under-stage-pivot [solo] (seed 1, 48-0)</strong><small>Rank #4 (under-stage-pivot) median-margin trial on solo (seed 1, margin +48 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-under-stage-pivot-s1&amp;bot=B1"><strong>Watch 3D solo: #2 under-stage-pivot (seed 1, 42-0)</strong><small>Rank #2 (under-stage-pivot) median-margin trial on stage-solo (seed 1, margin +42 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-under-stage-pivot-s3&amp;bot=B1"><strong>Watch 3D solo: #5 under-stage-pivot (seed 3, 48-0)</strong><small>Rank #5 (under-stage-pivot) median-margin trial on stage-solo (seed 3, margin +48 pts).</small></a></li></ul>
       </div>
     </article>
 <article class="cand-card" data-solo-candidate="subwoofer-dasher">
@@ -2766,27 +2815,227 @@ a.cp-step:hover{border-color:var(--blue)}
         <div><dt>Peak pitch</dt><dd>4.5°</dd></div>
       </dl>
       <div class="opp-pills" style="margin-top:2px">
-            <span class="opp-pill">Exp 30.3–58.3 · Act 46 (+1.7)</span>
-            <span class="opp-pill">underpass-stage-blue 100% (29/29)</span>
+            <span class="opp-pill">Exp 27.7–55.7 · Act 43 (+1.3)</span>
+            <span class="opp-pill">underpass-stage-blue 100% (28/28)</span>
             <span class="opp-pill">Path PASS (1 rev)</span>
-          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 46.0 pts vs expected 44.3 [30.3, 58.3] (underpass-stage-blue 100% (29/29)).</p>
+          </div><p class="muted" style="margin:2px 0 0;font-size:.82rem">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</p>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher [solo] (seed 2, 43-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +43 pts).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">3D Solo Replays (3)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher [solo] (seed 2, 43-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on solo (seed 2, margin +43 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-subwoofer-dasher-s2&amp;bot=B1"><strong>Watch 3D solo: #5 subwoofer-dasher (seed 2, 43-0)</strong><small>Rank #5 (subwoofer-dasher) median-margin trial on stage-solo (seed 2, margin +43 pts).</small></a></li>
+<li><a class="match-link" href="replays/index.html?run=opp-stage-subwoofer-dasher-s1&amp;bot=B1"><strong>Watch 3D solo: #4 subwoofer-dasher (seed 1, 46-0)</strong><small>Rank #4 (subwoofer-dasher) median-margin trial on stage-solo (seed 1, margin +46 pts).</small></a></li></ul>
       </div>
     </article></div>
         <div class="opp-card" id="solo-expectation-audit" style="margin-top:16px">
           <div class="cand-head">
             <div>
-              <h3>Expected vs. Actual Solo Study Audit (5/5 PASS)</h3>
+              <h3>Expected vs. Actual Solo Study Audit (31/31 PASS)</h3>
               <p class="muted" style="margin:2px 0 0">First-principles cycle expectation compared against 3D physics across all solo runs (serial intake, path smoothness, lane fidelity, climb docking, and route exercise).</p>
             </div>
-            <span class="opp-pill">5/5 ALL CHECKS</span>
+            <span class="opp-pill">31/31 ALL CHECKS</span>
           </div>
           <div style="overflow-x:auto">
             <table class="opp-table">
               <thead><tr><th>Candidate / Study</th><th>Expected (Range)</th><th>Actual 3D (Δ)</th><th>Breakdown</th><th>Lane &amp; Path QC</th><th>Verdict &amp; Explanation</th><th>Replay</th></tr></thead>
               <tbody><tr>
+            <td><strong>low-turret</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">46.9 (32.8–61)</td>
+            <td class="n"><strong>50</strong> <small class="muted">(+3.1)</small></td>
+            <td>A:25 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=solo-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>turret-wing</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">43.6 (29.6–57.6)</td>
+            <td class="n"><strong>49</strong> <small class="muted">(+5.4)</small></td>
+            <td>A:25 / T:24</td>
+            <td>perimeter-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</small></td>
+            <td><a href="replays/index.html?run=solo-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reference</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">48.1 (33.7–62.5)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(-0.1)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=solo-reference-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">39.6 (25.6–53.6)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+8.4)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</small></td>
+            <td><a href="replays/index.html?run=solo-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
+            <td class="n">41.7 (27.7–55.7)</td>
+            <td class="n"><strong>43</strong> <small class="muted">(+1.3)</small></td>
+            <td>A:20 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (28/28) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</small></td>
+            <td><a href="replays/index.html?run=solo-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>turret-wing</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
+            <td class="n">43.6 (29.6–57.6)</td>
+            <td class="n"><strong>49</strong> <small class="muted">(+5.4)</small></td>
+            <td>A:25 / T:24</td>
+            <td>perimeter-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (25/25)).</small></td>
+            <td><a href="replays/index.html?run=opp-human-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-turret</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
+            <td class="n">46.9 (32.8–61)</td>
+            <td class="n"><strong>50</strong> <small class="muted">(+3.1)</small></td>
+            <td>A:25 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=opp-human-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reference</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
+            <td class="n">48.1 (33.7–62.5)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(-0.1)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (32/32) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (32/32)).</small></td>
+            <td><a href="replays/index.html?run=opp-human-reference-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>human-source-routes-2024/source-chute</code></small></td>
+            <td class="n">39.6 (25.6–53.6)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+8.4)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (31/31) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 39.6 [25.6, 53.6] (underpass-stage-blue 100% (31/31)).</small></td>
+            <td><a href="replays/index.html?run=opp-human-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">38.2 (24.2–52.2)</td>
+            <td class="n"><strong>42</strong> <small class="muted">(+3.8)</small></td>
+            <td>A:25 / T:17 / C:3</td>
+            <td>underpass-stage-blue 100% (25/25) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 42.0 pts vs expected 38.2 [24.2, 52.2] (underpass-stage-blue 100% (25/25)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-turret</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">46.9 (32.8–61)</td>
+            <td class="n"><strong>53</strong> <small class="muted">(+6.1)</small></td>
+            <td>A:30 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (34/34) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 53.0 pts vs expected 46.9 [32.8, 61.0] (underpass-stage-blue 100% (34/34)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">38.1 (24.1–52.1)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+9.9)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (30/30) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 38.1 [24.1, 52.1] (underpass-stage-blue 100% (30/30)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>turret-wing</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">43.6 (29.6–57.6)</td>
+            <td class="n"><strong>49</strong> <small class="muted">(+5.4)</small></td>
+            <td>A:25 / T:24</td>
+            <td>perimeter-stage-blue 100% (23/23) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 49.0 pts vs expected 43.6 [29.6, 57.6] (perimeter-stage-blue 100% (23/23)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">41.7 (27.7–55.7)</td>
+            <td class="n"><strong>43</strong> <small class="muted">(+1.3)</small></td>
+            <td>A:20 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (28/28) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 43.0 pts vs expected 41.7 [27.7, 55.7] (underpass-stage-blue 100% (28/28)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">36.9 (22.9–50.9)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+11.1)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (33/33) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 36.9 [22.9, 50.9] (underpass-stage-blue 100% (33/33)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">40.4 (26.4–54.4)</td>
+            <td class="n"><strong>46</strong> <small class="muted">(+5.6)</small></td>
+            <td>A:25 / T:21 / C:3</td>
+            <td>underpass-stage-blue 100% (33/33) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 46.0 pts vs expected 40.4 [26.4, 54.4] (underpass-stage-blue 100% (33/33)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-climb-ensemble-2024/stage-solo</code></small></td>
+            <td class="n">38.3 (24.3–52.3)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(+9.7)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (34/34) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 38.3 [24.3, 52.3] (underpass-stage-blue 100% (34/34)).</small></td>
+            <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-s3&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-cycler</strong><br><small class="muted"><code>cp2-combinations</code></small></td>
+            <td class="n">48.1 (33.7–62.5)</td>
+            <td class="n"><strong>45</strong> <small class="muted">(-3.1)</small></td>
+            <td>A:20 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (37/37) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 45.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (37/37)).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-speaker-amp-climb&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-cycler</strong><br><small class="muted"><code>cp2-combinations</code></small></td>
+            <td class="n">48.1 (33.7–62.5)</td>
+            <td class="n"><strong>45</strong> <small class="muted">(-3.1)</small></td>
+            <td>A:20 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (37/37) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 45.0 pts vs expected 48.1 [33.7, 62.5] (underpass-stage-blue 100% (37/37)).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-speaker-only-climb&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-cycler</strong><br><small class="muted"><code>cp2-combinations</code></small></td>
+            <td class="n">47.1 (33–61.2)</td>
+            <td class="n"><strong>44</strong> <small class="muted">(-3.1)</small></td>
+            <td>A:20 / T:24</td>
+            <td>underpass-stage-blue 100% (41/41) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 44.0 pts vs expected 47.1 [33.0, 61.2] (underpass-stage-blue 100% (41/41)).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-no-climb-cycler&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>strong-cycler</strong><br><small class="muted"><code>cp2-combinations</code></small></td>
+            <td class="n">52.8 (37–68.6)</td>
+            <td class="n"><strong>48</strong> <small class="muted">(-4.8)</small></td>
+            <td>A:25 / T:23 / C:3</td>
+            <td>underpass-stage-blue 100% (41/41) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 48.0 pts vs expected 52.8 [37.0, 68.6] (underpass-stage-blue 100% (41/41)).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-strong-cycler-climb&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>median-cycler</strong><br><small class="muted"><code>cp2-combinations</code></small></td>
+            <td class="n">47.1 (33–61.2)</td>
+            <td class="n"><strong>2</strong> <small class="muted">(-45.1)</small></td>
+            <td>A:0 / T:2</td>
+            <td>underpass-stage-blue · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 2.0 pts vs expected 47.1 [33.0, 61.2] (underpass-stage-blue).</small></td>
+            <td><a href="replays/index.html?run=cp2-combo-ferry-wing&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
             <td><strong>reference</strong><br><small class="muted"><code>solo-scoring-2024/solo</code></small></td>
             <td class="n">48.9 (34.2–63.6)</td>
             <td class="n"><strong>51</strong> <small class="muted">(+2.1)</small></td>
@@ -2830,6 +3079,42 @@ a.cp-step:hover{border-color:var(--blue)}
             <td>underpass-stage-blue 100% (29/29) · Path PASS (1 rev)</td>
             <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 46.0 pts vs expected 44.3 [30.3, 58.3] (underpass-stage-blue 100% (29/29)).</small></td>
             <td><a href="replays/index.html?run=solo-subwoofer-dasher-solo-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>reference</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
+            <td class="n">48 (33.6–62.4)</td>
+            <td class="n"><strong>50</strong> <small class="muted">(+2)</small></td>
+            <td>A:25 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (37/37) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 48.0 [33.6, 62.4] (underpass-stage-blue 100% (37/37)).</small></td>
+            <td><a href="replays/index.html?run=solo-reference-source-overwall-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>under-stage-pivot</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
+            <td class="n">39.5 (25.5–53.5)</td>
+            <td class="n"><strong>50</strong> <small class="muted">(+10.5)</small></td>
+            <td>A:25 / T:25 / C:3</td>
+            <td>underpass-stage-blue 100% (35/35) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 50.0 pts vs expected 39.5 [25.5, 53.5] (underpass-stage-blue 100% (35/35)).</small></td>
+            <td><a href="replays/index.html?run=solo-under-stage-pivot-source-overwall-s1&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>low-turret</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
+            <td class="n">46.8 (32.8–60.8)</td>
+            <td class="n"><strong>52</strong> <small class="muted">(+5.2)</small></td>
+            <td>A:25 / T:27 / C:3</td>
+            <td>underpass-stage-blue 100% (35/35) · Path PASS (0 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 52.0 pts vs expected 46.8 [32.8, 60.8] (underpass-stage-blue 100% (35/35)).</small></td>
+            <td><a href="replays/index.html?run=solo-low-turret-source-overwall-s2&amp;bot=B1">Watch 3D</a></td>
+          </tr>
+<tr>
+            <td><strong>turret-wing</strong><br><small class="muted"><code>human-source-routes-2024/source-overwall</code></small></td>
+            <td class="n">43.5 (29.5–57.5)</td>
+            <td class="n"><strong>53</strong> <small class="muted">(+9.5)</small></td>
+            <td>A:25 / T:28</td>
+            <td>perimeter-stage-blue 100% (27/27) · Path PASS (1 rev)</td>
+            <td><span class="opp-pill">PASS</span>  <small class="muted">PASS: actual 53.0 pts vs expected 43.5 [29.5, 57.5] (perimeter-stage-blue 100% (27/27)).</small></td>
+            <td><a href="replays/index.html?run=solo-turret-wing-source-overwall-s3&amp;bot=B1">Watch 3D</a></td>
           </tr></tbody>
             </table>
           </div>
@@ -2846,8 +3131,8 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>-4.8</dd></div>
-        <div><dt>Worst margin</dt><dd>-4.8</dd></div>
+        <div><dt>Mean margin</dt><dd>14.2</dd></div>
+        <div><dt>Worst margin</dt><dd>-10</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
@@ -2856,64 +3141,24 @@ a.cp-step:hover{border-color:var(--blue)}
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=under-stage-pivot-s1&amp;bot=B1"><strong>Watch: #5 under-stage-pivot (seed 1, 80-72)</strong><small>Rank #5 (under-stage-pivot) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 3).</small></a></li></ul>
       </div>
     </article>
-<article class="cand-card" data-candidate="reference">
+<article class="cand-card" data-candidate="stage-trap-climber">
       <div class="cand-head">
         <div>
-          <h3>reference</h3>
-          <p class="muted" style="margin:2px 0 0"><code>reference</code> · median-cycler</p>
+          <h3>stage-trap-climber</h3>
+          <p class="muted" style="margin:2px 0 0"><code>stage-trap-climber</code></p>
         </div>
         <span class="rank-badge">RANK #1</span>
       </div>
-      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
+      
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>8</dd></div>
-        <div><dt>Worst margin</dt><dd>8</dd></div>
-        <div><dt>Hopper</dt><dd>—</dd></div>
-        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
-      </dl>
-      <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=reference-s4&amp;bot=B1"><strong>Watch: #1 reference (seed 4, 83-68)</strong><small>Rank #1 (reference) median-margin trial on regional (seed 4, margin +15 pts).</small></a></li></ul>
-      </div>
-    </article>
-<article class="cand-card" data-candidate="low-turret">
-      <div class="cand-head">
-        <div>
-          <h3>Low turret shooter that fits under the STAGE and climbs</h3>
-          <p class="muted" style="margin:2px 0 0"><code>low-turret</code></p>
-        </div>
-        <span class="rank-badge">RANK #2</span>
-      </div>
-      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
-      <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>2.3</dd></div>
-        <div><dt>Worst margin</dt><dd>2.3</dd></div>
+        <div><dt>Mean margin</dt><dd>29.8</dd></div>
+        <div><dt>Worst margin</dt><dd>11</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
-        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
+        <div><dt>Mass max</dt><dd>120.2 lb</dd></div>
       </dl>
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=low-turret-s2&amp;bot=B1"><strong>Watch: #2 low-turret (seed 2, 88-79)</strong><small>Rank #2 (low-turret) neighboring-seed trial on regional (seed 2, margin +9 pts; fallback after QC failure on median seed 1).</small></a></li></ul>
-      </div>
-    </article>
-<article class="cand-card" data-candidate="subwoofer-dasher">
-      <div class="cand-head">
-        <div>
-          <h3>Light SUBWOOFER shooter with climb</h3>
-          <p class="muted" style="margin:2px 0 0"><code>subwoofer-dasher</code></p>
-        </div>
-        <span class="rank-badge">RANK #3</span>
-      </div>
-      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
-      <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>-2.3</dd></div>
-        <div><dt>Worst margin</dt><dd>-2.3</dd></div>
-        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
-        <div><dt>Mass max</dt><dd>110.2 lb</dd></div>
-      </dl>
-      <div>
-        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
-        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=subwoofer-dasher-s1&amp;bot=B1"><strong>Watch: #3 subwoofer-dasher (seed 1, 76-68)</strong><small>Rank #3 (subwoofer-dasher) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 2).</small></a></li></ul>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (0)</p>
+        <p class="muted">No saved replays linked to this candidate yet.</p>
       </div>
     </article>
 <article class="cand-card" data-candidate="turret-wing">
@@ -2922,12 +3167,12 @@ a.cp-step:hover{border-color:var(--blue)}
           <h3>Tall turret shooter, fires while moving</h3>
           <p class="muted" style="margin:2px 0 0"><code>turret-wing</code></p>
         </div>
-        <span class="rank-badge">RANK #4</span>
+        <span class="rank-badge">RANK #2</span>
       </div>
       <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
       <dl class="metrics">
-        <div><dt>Mean margin</dt><dd>-3</dd></div>
-        <div><dt>Worst margin</dt><dd>-3</dd></div>
+        <div><dt>Mean margin</dt><dd>15.8</dd></div>
+        <div><dt>Worst margin</dt><dd>-10</dd></div>
         <div><dt>Hopper</dt><dd>1 pcs</dd></div>
         <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
       </dl>
@@ -2935,289 +3180,71 @@ a.cp-step:hover{border-color:var(--blue)}
         <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
         <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=turret-wing-s1&amp;bot=B1"><strong>Watch: #4 turret-wing (seed 1, 74-76)</strong><small>Rank #4 (turret-wing) median-margin trial on regional (seed 1, margin -2 pts).</small></a></li></ul>
       </div>
+    </article>
+<article class="cand-card" data-candidate="reference">
+      <div class="cand-head">
+        <div>
+          <h3>reference</h3>
+          <p class="muted" style="margin:2px 0 0"><code>reference</code> · median-cycler</p>
+        </div>
+        <span class="rank-badge">RANK #4</span>
+      </div>
+      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
+      <dl class="metrics">
+        <div><dt>Mean margin</dt><dd>12.5</dd></div>
+        <div><dt>Worst margin</dt><dd>-8.7</dd></div>
+        <div><dt>Hopper</dt><dd>—</dd></div>
+        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
+      </dl>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=reference-s4&amp;bot=B1"><strong>Watch: #1 reference (seed 4, 83-68)</strong><small>Rank #1 (reference) median-margin trial on regional (seed 4, margin +15 pts).</small></a></li></ul>
+      </div>
+    </article>
+<article class="cand-card" data-candidate="subwoofer-dasher">
+      <div class="cand-head">
+        <div>
+          <h3>Light SUBWOOFER shooter with climb</h3>
+          <p class="muted" style="margin:2px 0 0"><code>subwoofer-dasher</code></p>
+        </div>
+        <span class="rank-badge">RANK #5</span>
+      </div>
+      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
+      <dl class="metrics">
+        <div><dt>Mean margin</dt><dd>12.1</dd></div>
+        <div><dt>Worst margin</dt><dd>-13</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Mass max</dt><dd>110.2 lb</dd></div>
+      </dl>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=subwoofer-dasher-s1&amp;bot=B1"><strong>Watch: #3 subwoofer-dasher (seed 1, 76-68)</strong><small>Rank #3 (subwoofer-dasher) neighboring-seed trial on regional (seed 1, margin +8 pts; fallback after QC failure on median seed 2).</small></a></li></ul>
+      </div>
+    </article>
+<article class="cand-card" data-candidate="low-turret">
+      <div class="cand-head">
+        <div>
+          <h3>Low turret shooter that fits under the STAGE and climbs</h3>
+          <p class="muted" style="margin:2px 0 0"><code>low-turret</code></p>
+        </div>
+        <span class="rank-badge">RANK #6</span>
+      </div>
+      <div class="opp-pills"><span class="opp-pill">Solo foundation PASS</span></div>
+      <dl class="metrics">
+        <div><dt>Mean margin</dt><dd>10.4</dd></div>
+        <div><dt>Worst margin</dt><dd>-9.5</dd></div>
+        <div><dt>Hopper</dt><dd>1 pcs</dd></div>
+        <div><dt>Mass max</dt><dd>115.5 lb</dd></div>
+      </dl>
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Consequential matches (1)</p>
+        <ul class="match-links"><li><a class="match-link" href="replays/index.html?run=low-turret-s2&amp;bot=B1"><strong>Watch: #2 low-turret (seed 2, 88-79)</strong><small>Rank #2 (low-turret) neighboring-seed trial on regional (seed 2, margin +9 pts; fallback after QC failure on median seed 1).</small></a></li></ul>
+      </div>
     </article></section>
     <section id="scoring-opportunity-studies">
-        <h2>Scoring-Opportunity Studies (3)</h2>
+        <h2>Scoring-Opportunity Studies (1)</h2>
         <p class="muted" style="margin:0 0 12px">Targeted capability studies covering Ranking Point thresholds, staged climbs, and human/robot delivery routes.</p>
-        <div class="opp-grid"><article class="opp-card" data-opportunity-study="speaker-vs-amp-coop-2024">
-      <div class="cand-head">
-        <div>
-          <h3>speaker-vs-amp-coop</h3>
-          <p class="muted" style="margin:2px 0 0"><code>speaker-vs-amp-coop-2024</code> · physics3d</p>
-        </div>
-        <div class="opp-pills"><span class="opp-pill bad">QC FAIL</span><a class="rank-badge" style="text-decoration:none" href="studies/speaker-vs-amp-coop.html">Full table</a></div>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="opp-table">
-          <thead><tr><th>Candidate / Context</th><th>Score</th><th>Mean RP</th><th>Bonus RP</th><th>Awards</th><th>Delivery routes &amp; banking</th><th>Climbs</th><th>Replay</th></tr></thead>
-          <tbody><tr>
-        <td><strong>reference</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
-        <td class="n">52.3</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 26.7 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>under-stage-pivot</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
-        <td class="n">49</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>low-turret</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
-        <td class="n">50.7</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>turret-wing</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
-        <td class="n">49</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td>—</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>speaker-only-solo</code></small></td>
-        <td class="n">47.3</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 19.3 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>reference</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
-        <td class="n">69</td>
-        <td class="n">1.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 33%</span></div></td>
-        <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 13.3 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>under-stage-pivot</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
-        <td class="n">68</td>
-        <td class="n">1.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 33%</span></div></td>
-        <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 4.7 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 15.3 · <code>tie</code>: 0.3 · <code>win</code>: 0.7</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>low-turret</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
-        <td class="n">71.7</td>
-        <td class="n">2.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 5.3 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 36.7 · <code>speaker-note-teleop</code>: 19.3 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 67%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>turret-wing</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
-        <td class="n">78</td>
-        <td class="n">2.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 6 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 22 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td>—</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>speaker-only-alliance</code></small></td>
-        <td class="n">72.3</td>
-        <td class="n">2</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 33%</span><span class="opp-pill">melody 33%</span></div></td>
-        <td><code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 16.7 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>reference</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
-        <td class="n">63.7</td>
-        <td class="n">1.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 33%</span></div></td>
-        <td><code>amp-note-teleop</code>: 5.7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 5 · <code>speaker-note-auto</code>: 36.7 · <code>win</code>: 0.7</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>under-stage-pivot</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
-        <td class="n">63.3</td>
-        <td class="n">2</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 33%</span></div></td>
-        <td><code>amp-note-teleop</code>: 5.3 · <code>coopertition-bonus</code>: 0.7 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 4.7 · <code>melody</code>: 0.3 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 5 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 0.7 · <code>tie</code>: 0.3 · <code>win</code>: 0.7</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>low-turret</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
-        <td class="n">63.3</td>
-        <td class="n">2.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 100%</span><span class="opp-pill">melody 33%</span></div></td>
-        <td><code>amp-note-teleop</code>: 5.3 · <code>coopertition-bonus</code>: 0.7 · <code>ensemble</code>: 1 · <code>harmony</code>: 2 · <code>leave</code>: 5.3 · <code>melody</code>: 0.3 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 3.3 · <code>speaker-note-auto</code>: 35 · <code>speaker-note-teleop</code>: 3.3 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>turret-wing</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
-        <td class="n">62.3</td>
-        <td class="n">1.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6.3 · <code>coopertition-bonus</code>: 1 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 6 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 0.7</td>
-        <td>—</td>
-        <td>—</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>amp-coop-alliance</code></small></td>
-        <td class="n">61.7</td>
-        <td class="n">0.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 33%</span></div></td>
-        <td><code>amp-note-teleop</code>: 4 · <code>coopertition-bonus</code>: 0.3 · <code>ensemble</code>: 0.3 · <code>harmony</code>: 0.7 · <code>leave</code>: 5.3 · <code>onstage</code>: 8 · <code>park</code>: 0.3 · <code>speaker-note-amplified</code>: 6.7 · <code>speaker-note-auto</code>: 36.7</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 67%</td>
-        <td><span class="muted">—</span></td>
-      </tr></tbody>
-        </table>
-      </div>
-    </article>
-<article class="opp-card" data-opportunity-study="stage-climb-ensemble-2024">
-      <div class="cand-head">
-        <div>
-          <h3>stage-climb-ensemble</h3>
-          <p class="muted" style="margin:2px 0 0"><code>stage-climb-ensemble-2024</code> · physics3d</p>
-        </div>
-        <div class="opp-pills"><span class="opp-pill bad">QC FAIL</span><a class="rank-badge" style="text-decoration:none" href="studies/stage-climb-ensemble.html">Full table</a></div>
-      </div>
-      <div style="overflow-x:auto">
-        <table class="opp-table">
-          <thead><tr><th>Candidate / Context</th><th>Score</th><th>Mean RP</th><th>Bonus RP</th><th>Awards</th><th>Delivery routes &amp; banking</th><th>Climbs</th><th>Replay</th></tr></thead>
-          <tbody><tr>
-        <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">48.7</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 18.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-stage-trap-climber-s2&amp;bot=B1">Watch 3D</a></td>
-      </tr>
-<tr>
-        <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">47</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 23.3 · <code>speaker-note-teleop</code>: 18.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-under-stage-pivot-s1&amp;bot=B1">Watch 3D</a></td>
-      </tr>
-<tr>
-        <td><strong>low-turret</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">51.3</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>onstage</code>: 3 · <code>speaker-note-auto</code>: 28.3 · <code>speaker-note-teleop</code>: 18 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-low-turret-s2&amp;bot=B1">Watch 3D</a></td>
-      </tr>
-<tr>
-        <td><strong>turret-wing</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">47.7</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>leave</code>: 2 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 20.7 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td>—</td>
-        <td><a href="replays/index.html?run=opp-stage-turret-wing-s2&amp;bot=B1">Watch 3D</a></td>
-      </tr>
-<tr>
-        <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-solo</code></small></td>
-        <td class="n">43.3</td>
-        <td class="n">2</td>
-        <td><span class="muted">—</span></td>
-        <td><code>onstage</code>: 3 · <code>speaker-note-auto</code>: 25 · <code>speaker-note-teleop</code>: 15.3 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><a href="replays/index.html?run=opp-stage-subwoofer-dasher-s2&amp;bot=B1">Watch 3D</a></td>
-      </tr>
-<tr>
-        <td><strong>stage-trap-climber</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">82</td>
-        <td class="n">3.7</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 8.7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 18.3 · <code>speaker-note-auto</code>: 38.3 · <code>speaker-note-teleop</code>: 1.3 · <code>win</code>: 2</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>under-stage-pivot</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">69.7</td>
-        <td class="n">2</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 67%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6.7 · <code>coopertition-bonus</code>: 1 · <code>leave</code>: 6 · <code>melody</code>: 0.7 · <code>onstage</code>: 9 · <code>speaker-note-amplified</code>: 13.3 · <code>speaker-note-auto</code>: 33.3 · <code>speaker-note-teleop</code>: 1.3 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>low-turret</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">72.7</td>
-        <td class="n">3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 8 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>park</code>: 0.3 · <code>speaker-note-amplified</code>: 8.3 · <code>speaker-note-auto</code>: 40 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 100%</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>turret-wing</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">73.7</td>
-        <td class="n">2.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 6 · <code>coopertition-bonus</code>: 0.7 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 6 · <code>speaker-note-amplified</code>: 11.7 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td>—</td>
-        <td><span class="muted">—</span></td>
-      </tr>
-<tr>
-        <td><strong>subwoofer-dasher</strong><br><small class="muted"><code>stage-ensemble</code></small></td>
-        <td class="n">78</td>
-        <td class="n">3.3</td>
-        <td><div class="opp-pills"><span class="opp-pill">ensemble 67%</span><span class="opp-pill">melody 100%</span></div></td>
-        <td><code>amp-note-teleop</code>: 7 · <code>coopertition-bonus</code>: 1 · <code>ensemble</code>: 0.7 · <code>harmony</code>: 1.3 · <code>leave</code>: 6 · <code>melody</code>: 1 · <code>onstage</code>: 8 · <code>speaker-note-amplified</code>: 11.7 · <code>speaker-note-auto</code>: 43.3 · <code>speaker-note-teleop</code>: 0.7 · <code>tie</code>: 0.3 · <code>win</code>: 1.3</td>
-        <td>—</td>
-        <td><code>TELEOP:L1</code> 67%</td>
-        <td><span class="muted">—</span></td>
-      </tr></tbody>
-        </table>
-      </div>
-    </article>
-<article class="opp-card" data-opportunity-study="human-source-routes-2024">
+        <div class="opp-grid"><article class="opp-card" data-opportunity-study="human-source-routes-2024">
       <div class="cand-head">
         <div>
           <h3>human-source-routes</h3>
@@ -3312,7 +3339,7 @@ a.cp-step:hover{border-color:var(--blue)}
       </div>
     </article></div>
       </section>
-    <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/sweeps.html">sweeps</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/speaker-vs-amp-coop.html">speaker-vs-amp-coop</a><a class="cta secondary" href="studies/stage-climb-ensemble.html">stage-climb-ensemble</a><a class="cta secondary" href="studies/human-source-routes.html">human-source-routes</a></div></section>
+    <section><h2>Concept study reports</h2><div class="cta-row"><a class="cta secondary" href="studies/ranking.html">ranking</a><a class="cta secondary" href="studies/partners.html">partners</a><a class="cta secondary" href="studies/sweeps.html">sweeps</a><a class="cta secondary" href="studies/speaker-vs-amp-coop.html">speaker-vs-amp-coop</a><a class="cta secondary" href="studies/stage-climb-ensemble.html">stage-climb-ensemble</a><a class="cta secondary" href="studies/solo-scoring.html">solo-scoring</a><a class="cta secondary" href="studies/human-source-routes.html">human-source-routes</a></div></section>
     <h2>Saved consequential matches (5)</h2>
     <section class="reel" id="match-reel"><article class="reel-card">
       <a href="replays/index.html?run=reference-s4">#1 reference (seed 4, 83-68)</a>

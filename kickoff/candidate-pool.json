@@ -1,16 +1,16 @@
 {
   "schema": "agent-frc/kickoff-candidate-pool@1",
   "status": "approved",
-  "recordedAt": "2026-12-29T18:00:35.374Z",
+  "recordedAt": "2026-12-30T05:23:53.211Z",
   "actor": {
     "kind": "students",
     "who": "2024 Strategy Subteam"
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "0e76d5e6a14ceb002c7d6ca402e986a46ae451462a49db294e9fab1367b90fc4"
+    "sha256": "c22d98ab6dfee2e8034d46688bb6f4ac4bb224654bde202185324568fbf98010"
   },
-  "rationale": "Lock all 5 feasible CRESCENDO candidate concepts plus the median-cycler seeded reference baseline (6/6 valid and feasible at kernel revision 4b41457e06850392f27f1fe10c00f76ce4ba7289) for CP4 comparative selection.",
+  "rationale": "Lock all 5 feasible CRESCENDO candidate concepts with pinned behavior contracts plus the median-cycler seeded reference baseline (baselineControl: true; 6/6 valid and feasible) for CP4 comparative selection on kernel bbce5459102dc6cf79b5e49f4d473e533c2f412c.",
   "candidates": [
     {
       "id": "under-stage-pivot",
@@ -18,6 +18,10 @@
       "concept": {
         "file": "concepts/under-stage-pivot.json",
         "sha256": "f930b942a2cc98ffcd31817bab5fcd3cbe32ce07b98f5b1f20fefbccccdaa8df"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
       },
       "checkReceipt": {
         "file": "checks/under-stage-pivot.json",
@@ -45,6 +49,10 @@
       "concept": {
         "file": "concepts/low-turret.json",
         "sha256": "f5ecb3e9c13fc239dcab5e9755b3b54eb22187c3f3dcb4601865cbce577217ba"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
       },
       "checkReceipt": {
         "file": "checks/low-turret.json",
@@ -78,6 +86,10 @@
         "file": "concepts/turret-wing.json",
         "sha256": "560482818b2ae3ccd19a047ab6482c6088db4cf32e31a7f11e17bd2d5ceefc6e"
       },
+      "behavior": {
+        "file": "behaviors/project-cycler.json",
+        "sha256": "bfd946edfecbc37f91ad2e9eac6c9ee41900abe775905d05488fa95ed8a1ecc3"
+      },
       "checkReceipt": {
         "file": "checks/turret-wing.json",
         "sha256": "6f8571c973ec959f4957b55daa1e110976699cfe94cb6f5b4811aae6e3b75656",
@@ -104,6 +116,10 @@
       "concept": {
         "file": "concepts/subwoofer-dasher.json",
         "sha256": "f6b2ac07ad352ed4539e1c3a81db3b4e10f6528e65893374347193c930f3bfbd"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
       },
       "checkReceipt": {
         "file": "checks/subwoofer-dasher.json",
@@ -132,6 +148,10 @@
         "file": "concepts/stage-trap-climber.json",
         "sha256": "1638c1422f9cdba02e7646a0532c5e0d038182c8e22f4464ec213e8fb2b1b539"
       },
+      "behavior": {
+        "file": "behaviors/trap-and-climb.json",
+        "sha256": "3d1aa140110a5a19c30685e48705b6b04bab634cc995445f17e2d81f7688152c"
+      },
       "checkReceipt": {
         "file": "checks/stage-trap-climber.json",
         "sha256": "e551eaeb19be85e6c459f6afebf6fa5e722745b27e58f96da7bdc34a3538291e",
@@ -154,6 +174,11 @@
         "file": "bots/median-cycler.json",
         "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
       },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "baselineControl": true,
       "checkReceipt": {
         "file": "checks/median-cycler.json",
         "sha256": "38fbc865560aff3374a93c9af2e9e0e7b963fdde04a548001dec5a7b11f06b0c",
