@@ -2,7 +2,7 @@
   "valid": true,
   "feasible": true,
   "concept": "low-turret",
-  "digest": "908996ded61305d1ae8249a6fa75110240c21864a64da8ce81d12b50d4535f30",
+  "digest": "c799579c2569e7d99189ee203da14cada65a357706a85fc8f62dec8b4d52fb4c",
   "labels": {
     "required": 1,
     "assumed": 30,
@@ -11,7 +11,7 @@
   "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
+      "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
       "season": "2024",
       "edition": [
         {

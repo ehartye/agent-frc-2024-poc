@@ -255,6 +255,84 @@
         ],
         "afterScore": "supply:notes-source-area-blue",
         "priority": 0.4
+      },
+      {
+        "id": "trap-blue-1",
+        "mode": "place",
+        "supportKey": "thing.trap blue 1",
+        "centerXYZ": [
+          3.603,
+          -0.347,
+          1.734
+        ],
+        "shootXY": [
+          3.928,
+          -0.91
+        ],
+        "shootPosesXY": [
+          [
+            3.928,
+            -0.91
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
+      },
+      {
+        "id": "trap-blue-2",
+        "mode": "place",
+        "supportKey": "thing.trap blue 2",
+        "centerXYZ": [
+          3.603,
+          0.347,
+          1.734
+        ],
+        "shootXY": [
+          3.928,
+          0.91
+        ],
+        "shootPosesXY": [
+          [
+            3.928,
+            0.91
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
+      },
+      {
+        "id": "trap-blue-3",
+        "mode": "place",
+        "supportKey": "thing.trap blue 3",
+        "centerXYZ": [
+          3.002,
+          0.0,
+          1.734
+        ],
+        "shootXY": [
+          2.352,
+          0.0
+        ],
+        "shootPosesXY": [
+          [
+            2.352,
+            0.0
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
       }
     ],
     "RED": [
@@ -336,6 +414,84 @@
         ],
         "afterScore": "supply:notes-source-area-red",
         "priority": 0.4
+      },
+      {
+        "id": "trap-red-1",
+        "mode": "place",
+        "supportKey": "thing.trap red 1",
+        "centerXYZ": [
+          -3.603,
+          0.347,
+          1.734
+        ],
+        "shootXY": [
+          -3.928,
+          0.91
+        ],
+        "shootPosesXY": [
+          [
+            -3.928,
+            0.91
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
+      },
+      {
+        "id": "trap-red-2",
+        "mode": "place",
+        "supportKey": "thing.trap red 2",
+        "centerXYZ": [
+          -3.603,
+          -0.347,
+          1.734
+        ],
+        "shootXY": [
+          -3.928,
+          -0.91
+        ],
+        "shootPosesXY": [
+          [
+            -3.928,
+            -0.91
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
+      },
+      {
+        "id": "trap-red-3",
+        "mode": "place",
+        "supportKey": "thing.trap red 3",
+        "centerXYZ": [
+          -3.002,
+          0.0,
+          1.734
+        ],
+        "shootXY": [
+          -2.352,
+          0.0
+        ],
+        "shootPosesXY": [
+          [
+            -2.352,
+            0.0
+          ]
+        ],
+        "pieceKinds": [
+          "note"
+        ],
+        "afterScore": "rest",
+        "maxPieces": 1,
+        "priority": 1.6
       }
     ]
   },

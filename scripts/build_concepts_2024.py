@@ -181,7 +181,11 @@ def main() -> int:
             "pieces": ["note"],
             "secondsPerPiece": q(0.30, "s", "Feed into spun-up turret flywheels."),
             "requiresStop": False,
-            "successFraction": q(0.91, "1", "Stationary SPEAKER shots with +-180 deg turret and adjustable hood."),
+            "successFraction": q(
+                0.94,
+                "1",
+                "Stationary SPEAKER shots with +-180 deg turret and adjustable hood (calibrated to pre-2024 compendium turret bands; 0.01 below tall turret-wing for lower release angle).",
+            ),
             "ranged": {
                 "releaseHeight": q(0.60, "m", "Exit height of the turret flywheels, lowered to fit under the STAGE."),
                 "launchSpeed": r(2.0, 12.5, "m/s", "Flywheel band covering close AMP lobs, wing ferries, and SPEAKER shots."),
@@ -192,7 +196,11 @@ def main() -> int:
                 "aimTolerance": q(2.5, "deg", "Azimuth error that still scores."),
                 "firesWhileMoving": {
                     "maxRobotSpeed": q(2.5, "m/s", "Speed cap for moving shots."),
-                    "successFraction": q(0.82, "1", "Share of moving shots that score."),
+                    "successFraction": q(
+                        0.87,
+                        "1",
+                        "Share of moving shots that score (calibrated to pre-2024 compendium turret bands; 0.01 below tall turret-wing for compact hood packaging).",
+                    ),
                 },
             },
         }],

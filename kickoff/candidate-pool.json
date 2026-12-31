@@ -8,9 +8,9 @@
   },
   "upstreamRoleSelection": {
     "file": "role-selection.json",
-    "sha256": "ac26100f4dad5db1196e8866efa640ae300b55fd2f706821f4a04b6b4c8ce483"
+    "sha256": "7ca1996a5ba13d90e2c2e465dbd2bdc23e2ce7fa72ba2a8f445b2f6957420ba2"
   },
-  "rationale": "Lock 6 Championship-tier zero-extension under-bumper CRESCENDO candidates (calibrated to pre-2024 compendium bands) plus the seeded median-cycler control baseline (7/7 feasible on kernel 41c9d3dc) for CP4 5-context, 6-seed comparative selection.",
+  "rationale": "Lock 6 Championship-tier zero-extension under-bumper CRESCENDO candidates (calibrated to pre-2024 compendium bands; low-turret flywheel accuracy parity at 0.94 stationary / 0.87 moving) plus the seeded median-cycler control baseline (7/7 feasible on kernel f9e87f9) for CP4 5-context, 6-seed comparative selection with exact thing.trap placement targets.",
   "candidates": [
     {
       "id": "under-stage-pivot",
@@ -25,7 +25,7 @@
       },
       "checkReceipt": {
         "file": "checks/under-stage-pivot.json",
-        "sha256": "a49eb1588faf9e5b5127e079fe372874209b44b295a4de94f3fdfa18159d3295",
+        "sha256": "019c6cccb7d6c7da6cc6b7378f7c97e98513d7863bf34b3e15b0a97769b08619",
         "feasible": true
       },
       "betsOn": "Low-profile (0.60 m) under-STAGE transit, zero-extension under-bumper intake (0.45 s), 5.0 m/s swerve, variable pivot (25-62 deg) handling SPEAKER/AMP/ferry plus high-arc shot-blocker re-solves, and 2.5 s chain climb.",
@@ -48,7 +48,7 @@
       "name": "Low turret shooter that fits under the STAGE and climbs",
       "concept": {
         "file": "concepts/low-turret.json",
-        "sha256": "8cffc49140125726cde635925effbd5c0c414b60d28a0a4dbafeb7bb5b72765d"
+        "sha256": "844cbce7a28770306f48a465b545fbd88893b3260962bd4560d526f0673fe09c"
       },
       "behavior": {
         "file": "behaviors/project-cycler-climb.json",
@@ -56,7 +56,7 @@
       },
       "checkReceipt": {
         "file": "checks/low-turret.json",
-        "sha256": "c059037284889cf697e48874a115f06b1b297e383f6163d134154c4c881735bc",
+        "sha256": "4258980ef73225827c0acc9f93a3058e56414e21f7c00cc3eb683ebff72c0b89",
         "feasible": true
       },
       "betsOn": "Under-STAGE (0.62 m) zero-extension under-bumper intake, 4.9 m/s swerve, +-180 deg moving-shot turret (0.35x perturbation attenuation), and 2.8 s chain climb.",
@@ -92,7 +92,7 @@
       },
       "checkReceipt": {
         "file": "checks/turret-wing.json",
-        "sha256": "9dc3bfc870280b98d4bce315eac4db128bf017031acb066aa7e581cf7e0d1057",
+        "sha256": "db9b3fa99ee5d6a2098a5a78c28425ff873616563d377faf9ca1f85dfdb894a8",
         "feasible": true
       },
       "betsOn": "High-release (0.75 m) +-180 deg moving-shot turret (0.95/0.88 accuracy) with zero-extension under-bumper intake and 5.0 m/s swerve, omitting climber mass.",
@@ -123,7 +123,7 @@
       },
       "checkReceipt": {
         "file": "checks/subwoofer-dasher.json",
-        "sha256": "20e49dcfd48b17bdab758085aabd2aa9550e4cf08c487b4ab81932658b43b5b8",
+        "sha256": "b1659da26732fb491bf5f891e8d01b64f5d68a211da4cd8ecdc917997f6a1020",
         "feasible": true
       },
       "betsOn": "Lightest (42.5-48.0 kg) and fastest (5.2 m/s, 6.4 m/s2) robot with 0.40 s under-bumper intake, fixed 58 deg close-range shooter, and 2.2 s chain climb.",
@@ -154,7 +154,7 @@
       },
       "checkReceipt": {
         "file": "checks/stage-trap-climber.json",
-        "sha256": "17b56d5d2958a54bcfff07fb7fe6e26eec9ce3b10dfedd972081f7d7daeef5f6",
+        "sha256": "fa4157525710839aa3eb63a6b2c255732e95d2fccb36568ba3dbe13cc590e5e8",
         "feasible": true
       },
       "betsOn": "Adds optional 5 pt TRAP placement on top of under-STAGE transit (0.60 m), variable-angle pivot shooter, and 2.8 s chain climb.",
@@ -180,7 +180,7 @@
       },
       "checkReceipt": {
         "file": "checks/amp-specialist.json",
-        "sha256": "6c3c713d1c3cede4eb7cfe5a65f513e7c77fa0a02cb395f0cda6effe6eb0e4aa",
+        "sha256": "d30ef0b53e806a9d7ce23196be522b21c8060cfc93c463d8ee7dced17b253f8b",
         "feasible": true
       },
       "betsOn": "Compact (0.58 m) 5.1 m/s swerve with 0.40 s zero-extension under-bumper intake specializing in AMP cycles, wing ferry stockpiling, and 2.3 s chain climb.",
@@ -211,7 +211,7 @@
       },
       "checkReceipt": {
         "file": "checks/median-cycler.json",
-        "sha256": "5a107995e32d6d2f0eee248a3cec055dc61ab10e26027cf03bd1c43147ce746d",
+        "sha256": "96fc85eedba02fbb8520fda5cfc73af351dae36e284a0a322662c2348b7a5bc8",
         "feasible": true
       },
       "betsOn": "Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) held constant from CP2.",

@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-turret-wing-a9c47e0c5c",
-  "createdAt": "2026-12-31T20:00:47.158Z",
+  "createdAt": "2026-12-31T22:45:04.635Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
     "studyId": "ranking-2024",
     "candidateId": "turret-wing",
     "architectureName": "Tall turret shooter, fires while moving",
-    "basis": "Empirical #1 Pareto winner across 5 Championship contexts x 6 seeds (210 matches, kernel 41c9d3dc, agent-frc v0.227.0, 0 warnings, checkpointStatus approved; 7/7 physics3d --strict-qc solo-scoring passed): turret-wing leads mean margin at +10.97+-3.58 (95% CI [+3.6, +18.3], tied-best worst margin -6.00, 2.37 mean RP, regional +7.2, wing-ferry-amp-cycle +7.8, emergent-champion-mirror +5.5, choke-and-shot-block +40.3, strong-opponents -6.0) ahead of stage-trap-climber (+9.67+-3.33, worst -8.83, 2.47 RP), low-turret (+8.67+-3.81, worst -6.83), reference (+8.43+-4.46, worst -13.50), subwoofer-dasher (+7.50+-3.77, worst -9.00), under-stage-pivot (+6.40+-3.66, worst -12.50), and amp-specialist (+6.13+-3.93, worst -6.00). Zero-extension under-bumper intake (mount: under-bumper, extension: 0, 0.45 s/NOTE) + high-release (0.75 m) moving-shot turret overcomes fixed-angle and stop-to-shoot trade-offs while omitting climb and routing around STAGE. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
+    "basis": "Empirical #1 Pareto winner across 5 Championship contexts x 6 seeds (210 matches, kernel f9e87f9, agent-frc v0.228.1, checkpointStatus approved; totalViolations 0; soloFoundation verified true across 7/7 candidates; 7/7 physics3d --strict-qc solo-scoring passed): turret-wing leads mean margin at +11.27 (worst -1.33, 2.367 mean RP, regional +3.7, wing-ferry-amp-cycle +6.8, emergent-champion-mirror +5.7, choke-and-shot-block +41.5, strong-opponents -1.3) ahead of amp-specialist (+9.87, worst -5.17, 2.200 RP, pareto), stage-trap-climber (+9.07, worst -3.67, 3.033 RP, award.note-in-trap 13.83 pts mean), low-turret (+7.07, worst -8.17, 2.267 RP; solo-scoring 51.33 with 0.94/0.87 flywheel parity), subwoofer-dasher (+6.53, worst -5.67, 2.200 RP, pareto), reference (+5.97, worst -8.50, 2.133 RP), and under-stage-pivot (+5.67, worst -6.83, 2.100 RP). Note: 39 focal strict-QC motion/progress findings (0 rule violations) stem from kernel f9e87f9 tightened match_qc_motion.py on collect_stock/score_target/ferry_stock/source_staging_loop and ferry-only B2/R2 partners in wing-ferry-amp-cycle, logged for upstream Wave 4 backlog. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
     "actor": {
       "kind": "students",
       "who": "2024 Strategy Subteam"

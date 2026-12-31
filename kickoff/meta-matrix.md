@@ -2,11 +2,11 @@ Empirical Meta & Alliance Tournament (kickoff\scenarios\regional-ferry.json, see
 
 === Pressure: default ===
 Rank | Alliance | Authors | W-L-T | Mean (±SE) | Worst | Nash% | Class | Best Counter
-  #1 | split-lane-offense | Seeded Baseline | 25-5-0 | +21.9±2.0 | +0.5 |   99% | unsettled-leader | baseline-cyclers (+0.5)
-  #2 | baseline-cyclers | Seeded Baseline | 26-4-0 | +16.1±2.0 | -0.5 |    1% | unsettled | split-lane-offense (-0.5)
-  #3 | choke-control | Seeded Baseline | 14-15-1 | +0.8±1.7 | -15.8 |    0% | dominated | split-lane-offense (-15.8)
-  #4 | feeder-synergy | Seeded Baseline | 13-16-1 | -0.7±1.6 | -22.7 |    0% | unsettled | split-lane-offense (-22.7)
-  #5 | pin-pressure | Seeded Baseline | 11-19-0 | -2.7±1.4 | -26.2 |    0% | dominated | split-lane-offense (-26.2)
-  #6 | shot-block-defense | Seeded Baseline | 0-30-0 | -35.6±1.4 | -44.4 |    0% | dominated | split-lane-offense (-44.4)
+  #1 | split-lane-offense | Seeded Baseline | 29-1-0 | +20.9±1.4 | +1.7 |  100% | unsettled-leader | baseline-cyclers (+1.7)
+  #2 | baseline-cyclers | Seeded Baseline | 25-5-0 | +18.3±1.4 | -1.7 |    0% | unsettled | split-lane-offense (-1.7)
+  #3 | choke-control | Seeded Baseline | 12-18-0 | +1.8±1.3 | -14.1 |    0% | dominated | split-lane-offense (-14.1)
+  #4 | pin-pressure | Seeded Baseline | 12-17-1 | -0.7±1.3 | -19.2 |    0% | unsettled | split-lane-offense (-19.2)
+  #5 | feeder-synergy | Seeded Baseline | 11-18-1 | -4.1±1.7 | -22.8 |    0% | unsettled | baseline-cyclers (-22.8)
+  #6 | shot-block-defense | Seeded Baseline | 0-30-0 | -36.3±1.1 | -47.6 |    0% | dominated | split-lane-offense (-47.6)
 
 Exported balanced ecosystems: emergent-champion-mirror.json, emergent-best-counter.json, quals-rookie-pressure.json
