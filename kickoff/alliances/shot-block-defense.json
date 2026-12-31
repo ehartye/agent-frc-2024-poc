@@ -1,0 +1,32 @@
+{
+  "schema": "agent-frc/concept-alliance@1",
+  "id": "shot-block-defense",
+  "name": "Scorer + Corridor Warden + Shot Blocker",
+  "authors": [
+    "Seeded Baseline"
+  ],
+  "basis": "Playoff counter-meta lineup pairing a primary cycler with a STAGE corridor warden and a ranged shot blocker.",
+  "members": [
+    {
+      "slot": 1,
+      "archetype": "speaker-amp-cycler-climber",
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 2,
+      "baselineControl": true,
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/corridor-warden.json",
+      "driver": "veteran"
+    },
+    {
+      "slot": 3,
+      "baselineControl": true,
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/shot-blocker.json",
+      "driver": "veteran"
+    }
+  ]
+}

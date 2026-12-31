@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.turret-wing.envelope.stowedHeight",
+  "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope stowed height 0.84 m (840 mm), labelled assumed: Turret and hood stowed above the STAGE clearance on purpose: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom).",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      840
+    ]
+  },
+  "observes": "envelope.stowedHeightMm",
+  "betterDirection": "lower",
+  "base": 840,
+  "authored": {
+    "value": 0.84,
+    "unit": "m"
+  }
+}

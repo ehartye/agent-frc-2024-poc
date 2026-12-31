@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.turret-wing.envelope.maxReach",
+  "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max horizontal reach 0.2 m (200 mm), labelled assumed: Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      200
+    ]
+  },
+  "observes": "envelope.maxReachMm",
+  "betterDirection": "lower",
+  "base": 200,
+  "authored": {
+    "value": 0.2,
+    "unit": "m"
+  }
+}

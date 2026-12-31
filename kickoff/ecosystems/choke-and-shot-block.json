@@ -1,0 +1,38 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "choke-and-shot-block",
+  "name": "Playoff Choke Warden + Shot Blocker Defense",
+  "basis": "Opponent pairs an elite cycler with a corridor_warden contesting the STAGE underpass and a shot_blocker contesting the BLUE SPEAKER/SUBWOOFER face, punishing fixed-angle point-blank shooters while testing variable-angle hood re-solves and turret perturbation resilience.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "speaker-only-cycler-climber",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "archetypeId": "no-climb-pure-cycler",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "high-speed-strong-cycler",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/corridor-warden.json",
+      "baselineControl": true,
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/kit-workhorse.json",
+      "behavior": "../behaviors/shot-blocker-speaker.json",
+      "baselineControl": true,
+      "driver": "veteran"
+    }
+  }
+}

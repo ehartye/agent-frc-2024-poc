@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "physics3d",
-  "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
   "id": "solo-scoring-2024",
   "seeds": [
     1,
@@ -11,23 +11,11 @@
   ],
   "roles": [
     {
-      "id": "reference",
-      "basis": "Seeded median cycler with chain climb: baseline the candidate concepts must beat.",
-      "concept": {
-        "file": "../bots/median-cycler.json",
-        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
-      },
-      "behavior": {
-        "file": "../behaviors/project-cycler-climb.json",
-        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
-      }
-    },
-    {
       "id": "under-stage-pivot",
-      "basis": "Low-profile (0.60 m) pivoting-arm shooter; routes under the 0.711 m STAGE and climbs a chain.",
+      "basis": "Low-profile (0.60 m) under-STAGE transit, zero-extension under-bumper intake (0.45 s), 5.0 m/s swerve, variable pivot (25-62 deg) handling SPEAKER/AMP/ferry plus high-arc shot-blocker re-solves, and 2.5 s chain climb.",
       "concept": {
         "file": "../concepts/under-stage-pivot.json",
-        "sha256": "f930b942a2cc98ffcd31817bab5fcd3cbe32ce07b98f5b1f20fefbccccdaa8df"
+        "sha256": "4daa9a5f15316fbb68bbee2462f446c1a862696d0eb17c1b4de98386294e1dc2"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
@@ -36,10 +24,10 @@
     },
     {
       "id": "low-turret",
-      "basis": "Turreted, hooded shooter packaged to 0.60 m under the STAGE with fire-on-the-move and chain climb.",
+      "basis": "Under-STAGE (0.62 m) zero-extension under-bumper intake, 4.9 m/s swerve, +-180 deg moving-shot turret (0.35x perturbation attenuation), and 2.8 s chain climb.",
       "concept": {
         "file": "../concepts/low-turret.json",
-        "sha256": "f5ecb3e9c13fc239dcab5e9755b3b54eb22187c3f3dcb4601865cbce577217ba"
+        "sha256": "8cffc49140125726cde635925effbd5c0c414b60d28a0a4dbafeb7bb5b72765d"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
@@ -48,10 +36,10 @@
     },
     {
       "id": "turret-wing",
-      "basis": "Tall (0.84 m) turret shooter firing while moving from the WING; routes around STAGE and does not climb.",
+      "basis": "High-release (0.75 m) +-180 deg moving-shot turret (0.95/0.88 accuracy) with zero-extension under-bumper intake and 5.0 m/s swerve, omitting climber mass.",
       "concept": {
         "file": "../concepts/turret-wing.json",
-        "sha256": "560482818b2ae3ccd19a047ab6482c6088db4cf32e31a7f11e17bd2d5ceefc6e"
+        "sha256": "a637042bb57fa3b6dbc45b0dc7e543b8a8b162a7a13b46b7ddbedfc5af2f6d8f"
       },
       "behavior": {
         "file": "../behaviors/project-cycler.json",
@@ -60,10 +48,46 @@
     },
     {
       "id": "subwoofer-dasher",
-      "basis": "Light, fast (5.0 m/s) fixed-angle (64 deg) close-range shooter under the STAGE with chain climb.",
+      "basis": "Lightest (42.5-48.0 kg) and fastest (5.2 m/s, 6.4 m/s2) robot with 0.40 s under-bumper intake, fixed 58 deg close-range shooter, and 2.2 s chain climb.",
       "concept": {
         "file": "../concepts/subwoofer-dasher.json",
-        "sha256": "f6b2ac07ad352ed4539e1c3a81db3b4e10f6528e65893374347193c930f3bfbd"
+        "sha256": "da1d90fda9d922ea89174c1e332c7f11b7f0e467741f3aedf5eebd15be382640"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "stage-trap-climber",
+      "basis": "Adds optional 5 pt TRAP placement on top of under-STAGE transit (0.60 m), variable-angle pivot shooter, and 2.8 s chain climb.",
+      "concept": {
+        "file": "../concepts/stage-trap-climber.json",
+        "sha256": "65c02fe52840d17485af6e8e48c8447079e1403bc2ae7c118644a7f192ad51b3"
+      },
+      "behavior": {
+        "file": "../behaviors/trap-and-climb.json",
+        "sha256": "3d1aa140110a5a19c30685e48705b6b04bab634cc995445f17e2d81f7688152c"
+      }
+    },
+    {
+      "id": "amp-specialist",
+      "basis": "Compact (0.58 m) 5.1 m/s swerve with 0.40 s zero-extension under-bumper intake specializing in AMP cycles, wing ferry stockpiling, and 2.3 s chain climb.",
+      "concept": {
+        "file": "../concepts/amp-specialist.json",
+        "sha256": "373e106476ffb693a406de352ab103795b987027bdabe3bff98e9dd7fe8ad15d"
+      },
+      "behavior": {
+        "file": "../behaviors/amp-ferry-climb.json",
+        "sha256": "496c4ae87d7089609971e2c055f1026f91ddfe70323bfca6456e9b377543ed6d"
+      }
+    },
+    {
+      "id": "reference",
+      "basis": "Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) held constant from CP2.",
+      "concept": {
+        "file": "../bots/median-cycler.json",
+        "sha256": "9f6b7113113efa46d2c4d675f4ce57bc94ee15714927d8c4538296ea57561772"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
@@ -76,7 +100,7 @@
       "id": "solo",
       "scenario": "../scenarios/solo-scenario.json",
       "slot": "B1",
-      "basis": "Solo B1 capability evaluation on the full native 2024 CRESCENDO field."
+      "basis": "Solo B1 capability evaluation on the full native 2024 CRESCENDO field (kernel 41c9d3dc)."
     }
   ],
   "conceptSweeps": {

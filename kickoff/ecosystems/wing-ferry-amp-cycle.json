@@ -1,0 +1,38 @@
+{
+  "schema": "agent-frc/concept-ecosystem@1",
+  "id": "wing-ferry-amp-cycle",
+  "name": "Wing Ferry + AMP Cycle Meta",
+  "basis": "Activates ferry_stock with ferryXY stockpiling across midline so a wing ferry partner feeds B1 and B3 against contested center-line travel and strong opposition.",
+  "slots": {
+    "B2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/ferry-feeder.json",
+      "archetypeId": "wing-ferry-feeder",
+      "driver": "veteran"
+    },
+    "B3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "speaker-amp-cycler-climber",
+      "driver": "veteran"
+    },
+    "R1": {
+      "bot": "../bots/strong-cycler.json",
+      "behavior": "../behaviors/project-cycler-climb.json",
+      "archetypeId": "high-speed-strong-cycler",
+      "driver": "elite"
+    },
+    "R2": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/ferry-feeder.json",
+      "archetypeId": "wing-ferry-feeder",
+      "driver": "veteran"
+    },
+    "R3": {
+      "bot": "../bots/median-cycler.json",
+      "behavior": "../behaviors/project-cycler.json",
+      "archetypeId": "no-climb-pure-cycler",
+      "driver": "veteran"
+    }
+  }
+}

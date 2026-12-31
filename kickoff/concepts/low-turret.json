@@ -2,7 +2,7 @@
   "schema": "frc-design-kernel/concept@1",
   "id": "low-turret",
   "name": "Low turret shooter that fits under the STAGE and climbs",
-  "basis": "The turret-wing shooter packaged low enough to drive under the STAGE, with a chain climb: a hybrid of turret-wing's moving shots and under-stage-pivot's routes and endgame. The lower release height and tighter packaging are the price.",
+  "basis": "Hybrid turret-wing shooter packaged at 0.62 m under the STAGE with zero-extension under-bumper intake, moving shots (+-180 deg turret), and chain climb. Trades packaging mass and tight turret volume for shot-blocker perturbation attenuation and under-STAGE routing.",
   "body": {
     "frameLength": {
       "value": 0.7,
@@ -23,13 +23,13 @@
       "basis": "Bumper depth: backing plus pool noodle plus cover."
     },
     "stowedHeight": {
-      "value": 0.6,
+      "value": 0.62,
       "unit": "m",
       "label": "assumed",
-      "basis": "Turret and hood packaged under the STAGE with 0.11 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
+      "basis": "Turret and hood packaged under the STAGE with 0.09 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
     },
     "maxHeight": {
-      "value": 0.95,
+      "value": 0.98,
       "unit": "m",
       "label": "assumed",
       "basis": "Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit."
@@ -38,7 +38,7 @@
       "value": 0.2,
       "unit": "m",
       "label": "assumed",
-      "basis": "Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit."
+      "basis": "Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit."
     },
     "groundClearance": {
       "value": 0.04,
@@ -48,37 +48,38 @@
     }
   },
   "mass": {
-    "min": 46.7,
-    "max": 52.4,
+    "min": 48.0,
+    "max": 53.5,
     "unit": "kg",
     "label": "assumed",
-    "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+    "basis": "84-94% of the 56.93 kg robot mass limit (limit.r103): compact turret ring + climb packaging."
   },
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.2,
+      "value": 4.9,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     },
     "accel": {
-      "value": 4.2,
+      "value": 5.7,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     },
     "rotation": {
-      "value": 360,
+      "value": 420,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     }
   },
   "inputs": [
     {
       "id": "under-bumper",
       "face": "front",
+      "mount": "under-bumper",
       "pieces": [
         "note"
       ],
@@ -86,25 +87,25 @@
         "value": 0.6,
         "unit": "m",
         "label": "assumed",
-        "basis": "Full-width under-bumper roller intake ('touch it, own it')."
+        "basis": "Full-width zero-extension under-bumper roller intake."
       },
       "extension": {
-        "value": 0.16,
+        "value": 0.0,
         "unit": "m",
         "label": "assumed",
-        "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
+        "basis": "Flush inside bumper perimeter (mount: under-bumper, zero frame protrusion)."
       },
       "headingTolerance": {
         "value": 35,
         "unit": "deg",
         "label": "assumed",
-        "basis": "A NOTE is a ring and centres in a wide roller mouth."
+        "basis": "A NOTE is a compliant ring that centers in a wide roller throat."
       },
       "secondsPerPiece": {
-        "value": 0.25,
+        "value": 0.45,
         "unit": "s",
         "label": "assumed",
-        "basis": "Touch-to-held time of a full-width roller intake."
+        "basis": "Touch-to-held time calibrated to pre-2024 playback deploy band (median 0.47 s, p25-p75 0.27-0.59 s)."
       },
       "requiresStop": false,
       "acquireHeight": {
@@ -129,7 +130,7 @@
       "value": 0.2,
       "unit": "s",
       "label": "assumed",
-      "basis": "Index from the intake to the shooter."
+      "basis": "Index path from under-bumper intake to launcher."
     }
   },
   "outputs": [
@@ -144,14 +145,14 @@
         "value": 0.3,
         "unit": "s",
         "label": "assumed",
-        "basis": "Feed into spun-up flywheels."
+        "basis": "Feed into spun-up turret flywheels."
       },
       "requiresStop": false,
       "successFraction": {
-        "value": 0.9,
+        "value": 0.91,
         "unit": "1",
         "label": "assumed",
-        "basis": "Stationary SPEAKER shots with a turret and an adjustable hood."
+        "basis": "Stationary SPEAKER shots with +-180 deg turret and adjustable hood."
       },
       "ranged": {
         "releaseHeight": {
@@ -162,17 +163,17 @@
         },
         "launchSpeed": {
           "min": 2.0,
-          "max": 9.6,
+          "max": 12.5,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Flywheel band covering throttled close AMP lobs through mid-WING SPEAKER shots from the lower release."
+          "basis": "Flywheel band covering close AMP lobs, wing ferries, and SPEAKER shots."
         },
         "elevation": {
           "min": 28,
-          "max": 65,
+          "max": 66,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Hood travel."
+          "basis": "Adjustable hood travel for arc re-solves over shot blockers."
         },
         "elevationSlew": {
           "value": 180,
@@ -185,7 +186,7 @@
           "max": 180,
           "unit": "deg",
           "label": "assumed",
-          "basis": "Full turret rotation."
+          "basis": "Full turret rotation (0.35x contact perturbation attenuation)."
         },
         "turretSlew": {
           "value": 360,
@@ -207,10 +208,10 @@
             "basis": "Speed cap for moving shots."
           },
           "successFraction": {
-            "value": 0.8,
+            "value": 0.82,
             "unit": "1",
             "label": "assumed",
-            "basis": "Share of moving shots that score (same premise as turret-wing)."
+            "basis": "Share of moving shots that score."
           }
         }
       }
@@ -221,16 +222,16 @@
   },
   "endgame": {
     "climbTime": {
-      "value": 2.0,
+      "value": 2.8,
       "unit": "s",
       "label": "assumed",
-      "basis": "Hook and winch onto a chain (the 2024 rehearsal latches after min(2 s, climbTime))."
+      "basis": "Hook-and-winch chain climb calibrated to pre-2024 playback climb band (median 1.77 s, p75 3.20 s; team-reported p25 2.88 s)."
     },
     "reachHeight": {
       "value": 0.88,
       "unit": "m",
       "label": "assumed",
-      "basis": "Hook height that reaches cleanly above a chain (chain low point about 0.72 m)."
+      "basis": "Hook height clearing a chain low point (~0.72 m)."
     }
   }
 }
