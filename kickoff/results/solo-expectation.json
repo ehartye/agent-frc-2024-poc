@@ -50,25 +50,25 @@
       "contextId": "solo",
       "candidateId": "low-turret",
       "botId": "B1",
-      "expectedTotalPts": 50.5,
+      "expectedTotalPts": 52.7,
       "expectedRangePts": [
-        35.4,
-        65.6
+        36.9,
+        68.5
       ],
-      "actualTotalPts": 51,
-      "deltaPts": 0.5,
+      "actualTotalPts": 53,
+      "deltaPts": 0.3,
       "autoPts": 30,
-      "teleopPts": 21,
+      "teleopPts": 23,
       "climbPts": 3,
       "humanPts": 0,
       "captured": 14,
-      "shots": 14,
+      "shots": 15,
       "placed": 0,
       "banked": 0,
       "primaryLane": "underpass-stage-blue",
-      "laneSummary": "underpass-stage-blue 100% (30/30)",
+      "laneSummary": "underpass-stage-blue 100% (32/32)",
       "sharpReversals": 9,
-      "uncommandedReversals": 3,
+      "uncommandedReversals": 1,
       "minInwardFacingDot": 0.978,
       "mannequinAlliances": [
         "BLUE"
@@ -82,7 +82,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 51.0 pts vs expected 50.5 [35.4, 65.6] (underpass-stage-blue 100% (30/30))."
+      "explanation": "PASS: actual 53.0 pts vs expected 52.7 [36.9, 68.5] (underpass-stage-blue 100% (32/32))."
     },
     {
       "runId": "solo-turret-wing-s1",

@@ -149,10 +149,10 @@
       },
       "requiresStop": false,
       "successFraction": {
-        "value": 0.91,
+        "value": 0.94,
         "unit": "1",
         "label": "assumed",
-        "basis": "Stationary SPEAKER shots with +-180 deg turret and adjustable hood."
+        "basis": "Stationary SPEAKER shots with +-180 deg turret and adjustable hood (calibrated to pre-2024 compendium turret bands; 0.01 below tall turret-wing for lower release angle)."
       },
       "ranged": {
         "releaseHeight": {
@@ -208,10 +208,10 @@
             "basis": "Speed cap for moving shots."
           },
           "successFraction": {
-            "value": 0.82,
+            "value": 0.87,
             "unit": "1",
             "label": "assumed",
-            "basis": "Share of moving shots that score."
+            "basis": "Share of moving shots that score (calibrated to pre-2024 compendium turret bands; 0.01 below tall turret-wing for compact hood packaging)."
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "schema": "agent-frc/project-phases@1",
-  "title": "Robot Engineering Hub",
+  "title": "Robot Engineering Hub · Agent FRC",
   "subtitle": "Unified Pit Control Deck linking published Conceptual, Preliminary, and Detailed design phases.",
   "standalone": false,
   "contracts": {

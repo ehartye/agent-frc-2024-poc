@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "kinematic",
-  "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
+  "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
   "id": "ranking-2024",
   "seeds": [
     1,
@@ -27,10 +27,10 @@
     },
     {
       "id": "low-turret",
-      "basis": "Under-STAGE (0.62 m) zero-extension under-bumper intake, 4.9 m/s swerve, +-180 deg moving-shot turret (0.35x perturbation attenuation), and 2.8 s chain climb.",
+      "basis": "Under-STAGE (0.62 m) zero-extension under-bumper intake, 4.9 m/s swerve, +-180 deg moving-shot turret (0.94/0.87 accuracy, 0.35x perturbation attenuation), and 2.8 s chain climb.",
       "concept": {
         "file": "../concepts/low-turret.json",
-        "sha256": "8cffc49140125726cde635925effbd5c0c414b60d28a0a4dbafeb7bb5b72765d"
+        "sha256": "844cbce7a28770306f48a465b545fbd88893b3260962bd4560d526f0673fe09c"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",
