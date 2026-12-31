@@ -1,0 +1,12 @@
+{
+  "schema": "agent-frc/stage-gate@1",
+  "phase": "preliminary-design",
+  "design": "1.0",
+  "verdict": "pass",
+  "date": "2026-12-31",
+  "commit": "fe13b05fe2da0a6c20923a28461fc9ddc02203dd",
+  "elapsedSeconds": 12,
+  "planSha256": "4e1942e1f0932c6ddabfd2d8a2908a27fad4cc53d9560068423a27e0cbe1900a",
+  "physics": "ae9e4d629188206957be605a5c2fea30090b707349536516d3184b8f74b95f92",
+  "readinessReport": "Effective-readiness report for Under-STAGE Pivot 1.0 (under-stage-pivot-1.0)\nThe stage gate marks a design effective only when every criterion is met.\n[met]     1. Whole mission cycle checked for clearance, weight and bus voltage\n            · retain: not applicable, Enclosed indexer bay walls and floor retain the single staged NOTE passively during transit.\n[met]     2. Every deciding interaction meets the bar its screen verdict sets, and every mission case is backed by a passing trial\n            · floor_note_acquire: planar is enough; trial floor_note_acquire (planar): covered by adjustment; leans most on drives.intake_roller_drive.inertiaKgM2\n            · speaker_note_launch: needs 3D; trial speaker_note_launch (mujoco): covered by adjustment; leans most on drives.shooter_flywheel_drive.inertiaKgM2\n[met]     3. Every open risk closed by a design change or carried as a bench test with numbers\n            · floor-note-nip-over-bumper: closed by Trial floor_note_acquire (covered by mechanical adjustment intake_roller_slot +/-3 mm across parameter brackets with half-step agreement and unpowered control rejection).\n            · speaker-3d-torus-launch: closed by 3D MuJoCo trial speaker_note_launch (passed across parameter brackets with half-step agreement and low-speed 2.5 m/s control rejection).\n            · stage-chain-latch-bench: bench test, Successful single-pass chain latch and 5 s suspension hold rate — pass 0.9, fail 0.7 ratio\nBench tests to carry as verification items (results are not required to mark the design effective): stage-chain-latch-bench\nResult: 3 of 3 criteria met.\n"
+}
