@@ -1,0 +1,684 @@
+{
+  "schema": "agent-frc/preliminary-handoff@1",
+  "handoffId": "ph-1-0-157462d9c4",
+  "createdAt": "2026-12-31T08:44:04.078Z",
+  "origin": {
+    "mode": "promoted",
+    "preliminaryRelease": "1.0",
+    "architectureName": "Under-STAGE Pivot",
+    "issue": "under-stage-pivot-1.0",
+    "gateVerdict": "layout-checked",
+    "upstreamConceptHandoffId": "ch-under-stage-pivot-d53926e63b"
+  },
+  "frameAndDatums": {
+    "datum": null,
+    "mounts": [
+      {
+        "group": "intake",
+        "member": "intake_arm_l",
+        "on": "intake_pivot_bracket_l",
+        "atMm": [
+          330,
+          224,
+          175
+        ],
+        "note": "Left over-bumper intake pivot shaft on front-left pivot bracket."
+      },
+      {
+        "group": "intake",
+        "member": "intake_arm_r",
+        "on": "intake_pivot_bracket_r",
+        "atMm": [
+          330,
+          -224,
+          175
+        ],
+        "note": "Right over-bumper intake pivot shaft on front-right pivot bracket."
+      },
+      {
+        "group": "shooter_arm",
+        "member": "shooter_plate_l",
+        "on": "shooter_tower_l",
+        "atMm": [
+          -180,
+          232,
+          375
+        ],
+        "note": "Left shooter arm pivot bearing on left shooter tower."
+      },
+      {
+        "group": "shooter_arm",
+        "member": "shooter_plate_r",
+        "on": "shooter_tower_r",
+        "atMm": [
+          -180,
+          -232,
+          375
+        ],
+        "note": "Right shooter arm pivot bearing on right shooter tower."
+      },
+      {
+        "group": "climber",
+        "member": "climber_carriage_l",
+        "on": "climber_mast_l",
+        "atMm": [
+          -296,
+          167.5,
+          400
+        ],
+        "note": "Left climber linear bearing slide on rear-left climber mast."
+      },
+      {
+        "group": "climber",
+        "member": "climber_carriage_r",
+        "on": "climber_mast_r",
+        "atMm": [
+          -296,
+          -167.5,
+          400
+        ],
+        "note": "Right climber linear bearing slide on rear-right climber mast."
+      }
+    ],
+    "pose": "stowed",
+    "posesChecked": [
+      "stowed",
+      "intake_deployed",
+      "aimed_speaker",
+      "aimed_subwoofer",
+      "endgame_climb"
+    ],
+    "stowedHeightMm": 593.23,
+    "maxHeightMm": 885,
+    "frameLengthMm": 700,
+    "frameWidthMm": 700,
+    "bumperLengthMm": 860,
+    "bumperWidthMm": 860,
+    "maxReachMm": 155.996,
+    "stowedBoundsMm": [
+      -430,
+      -430,
+      0,
+      430,
+      430,
+      593.23
+    ],
+    "maxBoundsMm": [
+      -430,
+      -430,
+      0,
+      505.996,
+      430,
+      885
+    ]
+  },
+  "envelopesMm": {
+    "pose": "stowed",
+    "posesChecked": [
+      "stowed",
+      "intake_deployed",
+      "aimed_speaker",
+      "aimed_subwoofer",
+      "endgame_climb"
+    ],
+    "stowedHeightMm": 593.23,
+    "maxHeightMm": 885,
+    "frameLengthMm": 700,
+    "frameWidthMm": 700,
+    "bumperLengthMm": 860,
+    "bumperWidthMm": 860,
+    "maxReachMm": 155.996,
+    "stowedBoundsMm": [
+      -430,
+      -430,
+      0,
+      430,
+      430,
+      593.23
+    ],
+    "maxBoundsMm": [
+      -430,
+      -430,
+      0,
+      505.996,
+      430,
+      885
+    ]
+  },
+  "budgets": {
+    "minBusV": 9,
+    "massRangeKg": [
+      46.1796,
+      51.291
+    ],
+    "massLimits": [
+      {
+        "name": "ROBOT weight at most 125.5 lbs",
+        "rule": "limit.r103",
+        "reading": "dispute.onstage-item-g as 6.5.2 says",
+        "status": "pass",
+        "nativeStatus": "PASS",
+        "detail": "when INSPECTION; if always",
+        "coverage": "accounted",
+        "reason": "when INSPECTION; if always",
+        "limitKg": 56.925842435,
+        "rangeKg": [
+          37.7,
+          42.1
+        ],
+        "excludesGroups": [
+          "bumper",
+          "battery"
+        ],
+        "countedGroups": [
+          "climber",
+          "drive",
+          "intake",
+          "shooter_arm",
+          "storage",
+          "structure"
+        ],
+        "accounting": {
+          "thing.bumpers": {
+            "groups": [
+              "bumper"
+            ],
+            "basis": "The bumper group models all six mitered rear-chamfered bumper segments.",
+            "binding": "BUMPERS"
+          },
+          "thing.battery": {
+            "groups": [
+              "battery"
+            ],
+            "basis": "The battery group models the complete 12 V 18 Ah SLA pack and hold-down assembly.",
+            "binding": "BATTERY"
+          },
+          "thing.location-tag": {
+            "groups": [],
+            "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure.",
+            "binding": "LOCATION_TAG"
+          }
+        },
+        "margin": {
+          "q": "Mass",
+          "si": 14.825842435,
+          "num": 2965168487,
+          "den": 200000000,
+          "base": "kg",
+          "shown": "lb"
+        },
+        "marginKg": 14.825842435,
+        "basis": "Drawn mass range at inspection from the layout's measured mass record",
+        "source": {
+          "rows": [
+            "limit.r103"
+          ],
+          "labels": [
+            "ROBOT weight at most 125.5 lbs"
+          ],
+          "sources": [
+            "R103"
+          ]
+        }
+      },
+      {
+        "name": "ROBOT weight at most 125.5 lbs",
+        "rule": "limit.r103",
+        "reading": "dispute.onstage-item-g as Glossary ONSTAGE says",
+        "status": "pass",
+        "nativeStatus": "PASS",
+        "detail": "when INSPECTION; if always",
+        "coverage": "accounted",
+        "reason": "when INSPECTION; if always",
+        "limitKg": 56.925842435,
+        "rangeKg": [
+          37.7,
+          42.1
+        ],
+        "excludesGroups": [
+          "bumper",
+          "battery"
+        ],
+        "countedGroups": [
+          "climber",
+          "drive",
+          "intake",
+          "shooter_arm",
+          "storage",
+          "structure"
+        ],
+        "accounting": {
+          "thing.bumpers": {
+            "groups": [
+              "bumper"
+            ],
+            "basis": "The bumper group models all six mitered rear-chamfered bumper segments.",
+            "binding": "BUMPERS"
+          },
+          "thing.battery": {
+            "groups": [
+              "battery"
+            ],
+            "basis": "The battery group models the complete 12 V 18 Ah SLA pack and hold-down assembly.",
+            "binding": "BATTERY"
+          },
+          "thing.location-tag": {
+            "groups": [],
+            "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure.",
+            "binding": "LOCATION_TAG"
+          }
+        },
+        "margin": {
+          "q": "Mass",
+          "si": 14.825842435,
+          "num": 2965168487,
+          "den": 200000000,
+          "base": "kg",
+          "shown": "lb"
+        },
+        "marginKg": 14.825842435,
+        "basis": "Drawn mass range at inspection from the layout's measured mass record",
+        "source": {
+          "rows": [
+            "limit.r103"
+          ],
+          "labels": [
+            "ROBOT weight at most 125.5 lbs"
+          ],
+          "sources": [
+            "R103"
+          ]
+        }
+      }
+    ],
+    "massAccounting": {
+      "BATTERY": {
+        "groups": [
+          "battery"
+        ],
+        "basis": "The battery group models the complete 12 V 18 Ah SLA pack and hold-down assembly."
+      },
+      "BUMPERS": {
+        "groups": [
+          "bumper"
+        ],
+        "basis": "The bumper group models all six mitered rear-chamfered bumper segments."
+      },
+      "LOCATION_TAG": {
+        "groups": [],
+        "basis": "Preliminary blockout models no separate event location tag solid; small mounting allowance sits in structure."
+      }
+    }
+  },
+  "reservations": {
+    "groups": {
+      "structure": {
+        "role": "structure",
+        "massKg": {
+          "value": 12,
+          "assumed": [
+            11.5,
+            12.5
+          ]
+        },
+        "note": "Rear-chamfered 700 x 700 mm 6061-T6 frame, belly pan with lowered battery pocket, shooter pivot towers, and climber masts."
+      },
+      "storage": {
+        "role": "structure",
+        "massKg": {
+          "value": 2.5,
+          "assumed": [
+            2.3,
+            2.7
+          ]
+        },
+        "note": "Enclosed single-NOTE indexer bay floor and perimeter containment walls."
+      },
+      "bumper": {
+        "role": "bumper",
+        "massKg": {
+          "value": 2.8,
+          "assumed": [
+            2.65,
+            2.95
+          ]
+        },
+        "note": "Six mitered rear-chamfered alliance-blue bumper segments (80 mm deep, Z = 40-167 mm)."
+      },
+      "drive": {
+        "role": "drive",
+        "massKg": {
+          "value": 10.2,
+          "assumed": [
+            9.7,
+            10.7
+          ]
+        },
+        "note": "Four corner swerve modules with eight brushless drive/steer motors."
+      },
+      "battery": {
+        "role": "battery",
+        "massKg": {
+          "value": 5.8,
+          "assumed": [
+            5.6,
+            6
+          ]
+        },
+        "note": "12 V 18 Ah SLA battery pack nested in lowered belly-pan pocket."
+      },
+      "intake": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 4.2,
+          "assumed": [
+            3.9,
+            4.5
+          ]
+        },
+        "note": "Full-width over-bumper pivoting roller intake (560 mm active width, +/-3 mm slotted bearing adjustment)."
+      },
+      "shooter_arm": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 6.4,
+          "assumed": [
+            6,
+            6.8
+          ]
+        },
+        "note": "Under-STAGE pivoting twin-flywheel NOTE shooter arm (25-60 deg elevation, <= 600 mm stowed)."
+      },
+      "climber": {
+        "role": "mechanism",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 4.6,
+          "assumed": [
+            4.3,
+            4.9
+          ]
+        },
+        "note": "Rear telescoping twin-hook STAGE chain climber (575 mm stowed, 885 mm extended)."
+      },
+      "note_payload": {
+        "role": "payload",
+        "carriedBy": "structure",
+        "massKg": {
+          "value": 0.2353,
+          "assumed": [
+            0.2296,
+            0.241
+          ]
+        },
+        "note": "One staged 2024 CRESCENDO NOTE ring (355.6 mm OD, 254.0 mm ID, 50.8 mm thickness) inside enclosed indexer bay."
+      },
+      "fixtures": {
+        "role": "fixture",
+        "note": "2024 CRESCENDO field fixtures: carpet, STAGE overhead beam (711 mm), STAGE chain (720 mm), and SPEAKER hood (1984-2110 mm)."
+      }
+    },
+    "solidsCount": 53
+  },
+  "motionContract": {
+    "cycle": [
+      {
+        "phase": "acquire",
+        "motions": [
+          "acquire"
+        ]
+      },
+      {
+        "phase": "retain",
+        "notApplicable": "Enclosed indexer bay walls and floor retain the single staged NOTE passively during transit."
+      },
+      {
+        "phase": "transfer",
+        "motions": [
+          "transfer"
+        ]
+      },
+      {
+        "phase": "deliver",
+        "motions": [
+          "deliver_speaker"
+        ]
+      },
+      {
+        "phase": "reset",
+        "motions": [
+          "reset_arm"
+        ]
+      },
+      {
+        "phase": "endgame",
+        "motions": [
+          "endgame_climb"
+        ]
+      },
+      {
+        "phase": "park",
+        "motions": [
+          "park"
+        ]
+      },
+      {
+        "phase": "service",
+        "motions": [
+          "service_intake"
+        ]
+      }
+    ],
+    "motions": {
+      "acquire": {
+        "from": "stowed",
+        "drive": {
+          "intake_deploy": {
+            "to": "=intake_deploy_deg"
+          }
+        },
+        "alsoRunning": [
+          {
+            "drive": "intake_roller_drive",
+            "currentA": {
+              "value": 14,
+              "assumed": [
+                9,
+                20
+              ]
+            }
+          }
+        ],
+        "durationS": {
+          "value": 0.72,
+          "assumed": [
+            0.62,
+            0.85
+          ]
+        },
+        "note": "Deploy over-bumper roller intake forward over bumper_front to acquire floor NOTE."
+      },
+      "transfer": {
+        "from": {
+          "after": "acquire"
+        },
+        "drive": {
+          "intake_deploy": {
+            "to": 0
+          },
+          "shooter_pitch": {
+            "to": "=shooter_pitch_deg"
+          }
+        },
+        "durationS": {
+          "value": 0.72,
+          "assumed": [
+            0.62,
+            0.85
+          ]
+        },
+        "note": "Retract intake under 600 mm STAGE envelope and elevate pivoting shooter arm to 45 deg SPEAKER aim."
+      },
+      "deliver_speaker": {
+        "from": {
+          "after": "transfer"
+        },
+        "drive": {
+          "shooter_pitch": {
+            "to": "=shooter_max_pitch_deg"
+          }
+        },
+        "alsoRunning": [
+          {
+            "drive": "shooter_flywheel_drive",
+            "currentA": {
+              "value": 24,
+              "assumed": [
+                16,
+                32
+              ]
+            }
+          },
+          {
+            "drive": "shooter_feeder_drive",
+            "currentA": {
+              "value": 8,
+              "assumed": [
+                5,
+                12
+              ]
+            }
+          }
+        ],
+        "durationS": {
+          "value": 0.55,
+          "assumed": [
+            0.46,
+            0.65
+          ]
+        },
+        "note": "Sweep pivoting shooter arm across 45-60 deg SPEAKER/SUBWOOFER firing band with twin flywheels spun up."
+      },
+      "reset_arm": {
+        "from": {
+          "after": "deliver_speaker"
+        },
+        "drive": {
+          "shooter_pitch": {
+            "to": 0
+          }
+        },
+        "durationS": {
+          "value": 0.65,
+          "assumed": [
+            0.55,
+            0.78
+          ]
+        },
+        "note": "Lower pivoting shooter arm back to 25 deg stowed height (<= 594 mm) for under-STAGE transit."
+      },
+      "endgame_climb": {
+        "from": {
+          "after": "reset_arm"
+        },
+        "drive": {
+          "climber_winch": {
+            "to": "=climber_extend_mm"
+          }
+        },
+        "durationS": {
+          "value": 1.2,
+          "assumed": [
+            1,
+            1.5
+          ]
+        },
+        "note": "Extend rear twin-hook climber to 885 mm above the 720 mm STAGE chain for ONSTAGE climb."
+      },
+      "park": {
+        "from": {
+          "after": "endgame_climb"
+        },
+        "drive": {
+          "climber_winch": {
+            "to": 0
+          }
+        },
+        "durationS": {
+          "value": 1,
+          "assumed": [
+            0.85,
+            1.2
+          ]
+        },
+        "note": "Retract climber hooks back inside the <= 600 mm stowed under-STAGE envelope."
+      },
+      "service_intake": {
+        "from": "stowed",
+        "by": "hand",
+        "moves": {
+          "intake": [
+            {
+              "kind": "translation",
+              "travelMm": [
+                280,
+                0,
+                480
+              ]
+            }
+          ]
+        },
+        "note": "Unpin and lift over-bumper intake subassembly forward-and-up for pit roller service."
+      }
+    },
+    "control": {
+      "motion": "acquire",
+      "displaced": "bumper_front",
+      "moving": "intake_arm_l",
+      "offsetMm": [
+        0,
+        0,
+        150
+      ],
+      "basis": "Raise fixed bumper_front 150 mm into the sweeping path of intake_arm_l during acquire to prove collision rejection."
+    },
+    "missionCases": [
+      {
+        "name": "floor-note-acquire",
+        "trial": "floor_note_acquire",
+        "accomplishes": "acquired",
+        "objective": "Acquire 50.8 mm foam NOTE rings from the floor over a continuous front bumper within <= 200 mm reach"
+      },
+      {
+        "name": "speaker-note-launch-3d",
+        "trial": "speaker_note_launch",
+        "accomplishes": "scored",
+        "objective": "Score NOTES into SPEAKER and AMP across 25-60 deg elevation without turret complexity"
+      }
+    ]
+  },
+  "blockout": {
+    "designFile": "cad/preliminary-design/releases/1.0/design.json",
+    "judgementFile": "cad/preliminary-design/releases/1.0/judgement.json",
+    "verdictFile": "cad/preliminary-design/releases/1.0/records/layout-hgrvurz3/layout-verdict.json"
+  },
+  "benchTests": [
+    {
+      "id": "stage-chain-latch-bench",
+      "risk": "Rear twin-hook climber latch reliability on a swinging STAGE chain under endgame cycle pressure.",
+      "measure": "Successful single-pass chain latch and 5 s suspension hold rate",
+      "pass": 0.9,
+      "fail": 0.7,
+      "unit": "ratio"
+    }
+  ],
+  "firstWorkItems": [
+    {
+      "id": "bench-stage-chain-latch-bench",
+      "title": "Plan and run bench test: stage-chain-latch-bench",
+      "basis": "Successful single-pass chain latch and 5 s suspension hold rate (pass 0.9, fail 0.7 ratio)"
+    }
+  ]
+}

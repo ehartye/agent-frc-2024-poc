@@ -1,0 +1,393 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "clearance.motion.acquire",
+ "job": {
+  "kind": "clearance",
+  "motion": "acquire",
+  "minGapMm": 1.0,
+  "depth": 9,
+  "includeStill": true,
+  "nearMm": 0.0,
+  "contacts": "declared",
+  "absent": [],
+  "displace": {}
+ },
+ "counts": {
+  "pairs": 1596,
+  "declaredContacts": 87,
+  "bothStill": 0,
+  "farApart": 166,
+  "fixedFarApart": 1148,
+  "measured": 195,
+  "notInFocus": 0
+ },
+ "result": {
+  "motion": "acquire",
+  "minGapMm": 1.0,
+  "depthLimit": 9,
+  "declaredContacts": [
+   [
+    "battery_holddown",
+    "battery_pack"
+   ],
+   [
+    "battery_holddown",
+    "frame_belly_pan"
+   ],
+   [
+    "battery_pack",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_chamfer_rl",
+    "bumper_left"
+   ],
+   [
+    "bumper_chamfer_rl",
+    "bumper_rear"
+   ],
+   [
+    "bumper_chamfer_rl",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_chamfer_rl",
+    "frame_perimeter_ring"
+   ],
+   [
+    "bumper_chamfer_rr",
+    "bumper_rear"
+   ],
+   [
+    "bumper_chamfer_rr",
+    "bumper_right"
+   ],
+   [
+    "bumper_chamfer_rr",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_chamfer_rr",
+    "frame_perimeter_ring"
+   ],
+   [
+    "bumper_front",
+    "bumper_left"
+   ],
+   [
+    "bumper_front",
+    "bumper_right"
+   ],
+   [
+    "bumper_front",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_front",
+    "frame_perimeter_ring"
+   ],
+   [
+    "bumper_left",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_left",
+    "frame_perimeter_ring"
+   ],
+   [
+    "bumper_rear",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_rear",
+    "frame_perimeter_ring"
+   ],
+   [
+    "bumper_right",
+    "frame_belly_pan"
+   ],
+   [
+    "bumper_right",
+    "frame_perimeter_ring"
+   ],
+   [
+    "climber_carriage_l",
+    "climber_crossbar"
+   ],
+   [
+    "climber_carriage_l",
+    "climber_hook_l"
+   ],
+   [
+    "climber_carriage_l",
+    "climber_mast_l"
+   ],
+   [
+    "climber_carriage_r",
+    "climber_crossbar"
+   ],
+   [
+    "climber_carriage_r",
+    "climber_hook_r"
+   ],
+   [
+    "climber_carriage_r",
+    "climber_mast_r"
+   ],
+   [
+    "climber_mast_l",
+    "climber_winch_motor"
+   ],
+   [
+    "climber_mast_l",
+    "frame_perimeter_ring"
+   ],
+   [
+    "climber_mast_r",
+    "frame_perimeter_ring"
+   ],
+   [
+    "field_carpet",
+    "speaker_hood"
+   ],
+   [
+    "frame_belly_pan",
+    "frame_cross_mid"
+   ],
+   [
+    "frame_belly_pan",
+    "frame_perimeter_ring"
+   ],
+   [
+    "frame_belly_pan",
+    "module_bl"
+   ],
+   [
+    "frame_belly_pan",
+    "module_br"
+   ],
+   [
+    "frame_belly_pan",
+    "module_fl"
+   ],
+   [
+    "frame_belly_pan",
+    "module_fr"
+   ],
+   [
+    "frame_belly_pan",
+    "swerve_motor_bl"
+   ],
+   [
+    "frame_belly_pan",
+    "swerve_motor_br"
+   ],
+   [
+    "frame_belly_pan",
+    "swerve_motor_fl"
+   ],
+   [
+    "frame_belly_pan",
+    "swerve_motor_fr"
+   ],
+   [
+    "frame_cross_mid",
+    "frame_perimeter_ring"
+   ],
+   [
+    "frame_cross_mid",
+    "indexer_wall_l"
+   ],
+   [
+    "frame_cross_mid",
+    "indexer_wall_r"
+   ],
+   [
+    "frame_perimeter_ring",
+    "indexer_wall_front"
+   ],
+   [
+    "frame_perimeter_ring",
+    "indexer_wall_l"
+   ],
+   [
+    "frame_perimeter_ring",
+    "indexer_wall_r"
+   ],
+   [
+    "frame_perimeter_ring",
+    "indexer_wall_rear"
+   ],
+   [
+    "frame_perimeter_ring",
+    "intake_pivot_bracket_l"
+   ],
+   [
+    "frame_perimeter_ring",
+    "intake_pivot_bracket_r"
+   ],
+   [
+    "frame_perimeter_ring",
+    "shooter_tower_l"
+   ],
+   [
+    "frame_perimeter_ring",
+    "shooter_tower_r"
+   ],
+   [
+    "indexer_floor",
+    "indexer_wall_front"
+   ],
+   [
+    "indexer_floor",
+    "indexer_wall_l"
+   ],
+   [
+    "indexer_floor",
+    "indexer_wall_r"
+   ],
+   [
+    "indexer_floor",
+    "indexer_wall_rear"
+   ],
+   [
+    "indexer_floor",
+    "note_staged"
+   ],
+   [
+    "indexer_wall_front",
+    "indexer_wall_l"
+   ],
+   [
+    "indexer_wall_front",
+    "indexer_wall_r"
+   ],
+   [
+    "indexer_wall_l",
+    "indexer_wall_rear"
+   ],
+   [
+    "indexer_wall_l",
+    "shooter_tower_l"
+   ],
+   [
+    "indexer_wall_r",
+    "indexer_wall_rear"
+   ],
+   [
+    "indexer_wall_r",
+    "shooter_tower_r"
+   ],
+   [
+    "intake_arm_l",
+    "intake_pivot_bracket_l"
+   ],
+   [
+    "intake_arm_l",
+    "intake_ramp"
+   ],
+   [
+    "intake_arm_l",
+    "intake_roller"
+   ],
+   [
+    "intake_arm_l",
+    "intake_roller_motor"
+   ],
+   [
+    "intake_arm_l",
+    "intake_scoop"
+   ],
+   [
+    "intake_arm_l",
+    "intake_upper_roller"
+   ],
+   [
+    "intake_arm_r",
+    "intake_pivot_bracket_r"
+   ],
+   [
+    "intake_arm_r",
+    "intake_ramp"
+   ],
+   [
+    "intake_arm_r",
+    "intake_roller"
+   ],
+   [
+    "intake_arm_r",
+    "intake_scoop"
+   ],
+   [
+    "intake_arm_r",
+    "intake_upper_roller"
+   ],
+   [
+    "intake_deploy_motor",
+    "intake_pivot_bracket_l"
+   ],
+   [
+    "shooter_bed",
+    "shooter_plate_l"
+   ],
+   [
+    "shooter_bed",
+    "shooter_plate_r"
+   ],
+   [
+    "shooter_bottom_flywheel",
+    "shooter_plate_l"
+   ],
+   [
+    "shooter_bottom_flywheel",
+    "shooter_plate_r"
+   ],
+   [
+    "shooter_feeder_roller",
+    "shooter_plate_l"
+   ],
+   [
+    "shooter_feeder_roller",
+    "shooter_plate_r"
+   ],
+   [
+    "shooter_flywheel_motor",
+    "shooter_plate_l"
+   ],
+   [
+    "shooter_pitch_motor",
+    "shooter_tower_l"
+   ],
+   [
+    "shooter_plate_l",
+    "shooter_top_flywheel"
+   ],
+   [
+    "shooter_plate_l",
+    "shooter_tower_l"
+   ],
+   [
+    "shooter_plate_r",
+    "shooter_top_flywheel"
+   ],
+   [
+    "shooter_plate_r",
+    "shooter_tower_r"
+   ]
+  ],
+  "absent": [],
+  "includeStill": true,
+  "displaced": {},
+  "proven": true,
+  "closer": [],
+  "unresolved": [],
+  "closest": null,
+  "pairs": [],
+  "nearMm": 0.0
+ }
+}

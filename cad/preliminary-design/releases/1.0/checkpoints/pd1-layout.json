@@ -1,0 +1,24 @@
+{
+  "schema": "agent-frc/prelim-layout-checkpoint@1",
+  "checkpoint": "PD1",
+  "status": "approved",
+  "recordedAt": "2026-12-31T08:42:48.565Z",
+  "actor": {
+    "kind": "students",
+    "who": "2024 CAD & Mechanical Subteam"
+  },
+  "rationale": "Verified 53-solid Under-STAGE Pivot 1.0 layout, 0 floating, all 7 North Star premises within bounds, cargo bay containment & 119.41 mm launch-cone clearance, dry mass 48.5 kg, and min loaded V_bus 10.44 V >= 9.0 V.",
+  "objectivesCount": 5,
+  "openObjectivesCount": 0,
+  "unwaivedReopenCount": 0,
+  "reviewedRun": {
+    "issue": "under-stage-pivot-1.0",
+    "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+    "status": "layout-checked",
+    "weightRangeKg": [
+      46.1796,
+      51.291
+    ],
+    "minBusV": 10.444022561780288
+  }
+}

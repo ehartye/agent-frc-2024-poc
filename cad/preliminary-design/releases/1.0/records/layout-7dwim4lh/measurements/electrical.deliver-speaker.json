@@ -1,0 +1,179 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "electrical.deliver-speaker",
+ "job": {
+  "kind": "electrical",
+  "motion": "deliver_speaker",
+  "samples": 32
+ },
+ "result": {
+  "motion": "deliver_speaker",
+  "profile": "triangle: each commanded joint speeds up evenly over the first half of durationS and slows evenly over the second, from rest to rest; peak speed 2 * change / durationS at mid-stroke, acceleration 4 * change / durationS^2",
+  "samples": 32,
+  "durationS": {
+   "value": 0.55,
+   "range": [
+    0.46,
+    0.65
+   ]
+  },
+  "drives": {
+   "shooter_pitch": {
+    "group": "shooter_arm",
+    "kind": "rotation",
+    "moved": [
+     "shooter_arm"
+    ],
+    "count": 1,
+    "change": -15.5,
+    "load": {
+     "unit": "N m",
+     "gravity": {
+      "value": 12.464814269864425,
+      "range": [
+       11.685763377997898,
+       13.243865161730954
+      ]
+     },
+     "acceleration": {
+      "value": 1.77803411805972,
+      "range": [
+       1.1934659483278074,
+       2.7007149256031755
+      ]
+     },
+     "extra": {
+      "value": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ]
+     },
+     "hold": {
+      "value": 9.243680382813748,
+      "range": [
+       8.665950358887889,
+       9.82141040673961
+      ]
+     },
+     "peak": {
+      "value": 14.242848387924143,
+      "range": [
+       12.879229326325705,
+       15.944580087334126
+      ]
+     }
+    },
+    "peakSpeed": {
+     "unit": "deg/s",
+     "value": 56.36363636363636,
+     "range": [
+      47.69230769230769,
+      67.39130434782608
+     ]
+    },
+    "motorRadPerS": {
+     "value": 73.77982747066937,
+     "range": [
+      62.4290847828741,
+      88.21501110623512
+     ]
+    },
+    "neededA": {
+     "value": 11.653451471055591,
+     "range": [
+      9.173240260915744,
+      15.142051364989674
+     ]
+    },
+    "limitA": 40.0,
+    "clamped": false,
+    "currentA": {
+     "value": 11.653451471055591,
+     "range": [
+      9.173240260915744,
+      15.142051364989674
+     ]
+    },
+    "holdA": {
+     "value": 7.563148734097323,
+     "range": [
+      6.1723293154472145,
+      9.327075410009126
+     ]
+    },
+    "motorV": {
+     "value": 1.6993656463190692,
+     "range": [
+      1.3255348118318802,
+      2.2626692686275103
+     ]
+    },
+    "busA": {
+     "value": 11.653451471055591,
+     "range": [
+      9.173240260915744,
+      15.142051364989674
+     ]
+    },
+    "unweighed": []
+   }
+  },
+  "alsoRunning": [
+   {
+    "drive": "shooter_flywheel_drive",
+    "from": "currentA",
+    "busA": {
+     "value": 24.0,
+     "range": [
+      16.0,
+      32.0
+     ]
+    }
+   },
+   {
+    "drive": "shooter_feeder_drive",
+    "from": "currentA",
+    "busA": {
+     "value": 8.0,
+     "range": [
+      5.0,
+      12.0
+     ]
+    }
+   }
+  ],
+  "bus": {
+   "loadA": {
+    "value": 43.65345147105559,
+    "range": [
+     30.173240260915744,
+     59.142051364989676
+    ]
+   },
+   "openCircuitV": [
+    12.6,
+    12.1,
+    12.9
+   ],
+   "resistanceOhm": [
+    0.02,
+    0.016,
+    0.028
+   ],
+   "volts": {
+    "value": 11.726930970578888,
+    "range": [
+     10.444022561780288,
+     12.417228155825349
+    ]
+   }
+  },
+  "conservative": "conservative: each drive's peak current is added to the others as though the peaks came at once, and each motor's winding current is counted as drawn from the bus in full"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "envelope.drawn",
+ "job": {
+  "kind": "envelope",
+  "pose": null,
+  "absent": []
+ },
+ "result": {
+  "pose": "stowed",
+  "posesChecked": [
+   "stowed",
+   "intake_deployed",
+   "aimed_speaker",
+   "aimed_subwoofer",
+   "endgame_climb"
+  ],
+  "stowedHeightMm": 593.23,
+  "maxHeightMm": 885.0,
+  "frameLengthMm": 700.0,
+  "frameWidthMm": 700.0,
+  "bumperLengthMm": 860.0,
+  "bumperWidthMm": 860.0,
+  "maxReachMm": 155.996,
+  "stowedBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   430.0,
+   430.0,
+   593.23
+  ],
+  "maxBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   505.996,
+   430.0,
+   885.0
+  ]
+ }
+}

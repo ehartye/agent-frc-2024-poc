@@ -1,0 +1,435 @@
+{
+  "schema": "agent-frc/concept-handoff@1",
+  "handoffId": "ch-under-stage-pivot-d53926e63b",
+  "createdAt": "2026-12-31T08:08:19.114Z",
+  "origin": {
+    "mode": "promoted",
+    "selectionFile": "kickoff/concept-selection.json",
+    "studyId": "ranking-2024",
+    "candidateId": "under-stage-pivot",
+    "architectureName": "Under-STAGE pivot shooter with climb",
+    "basis": "Retained under-stage-pivot on the CP2-archetype-propagated 4-seed 3D ranking inside emergent-champion-mirror (split-lane-offense, kernel bbce5459): all 5 concepts have overlapping 95% CIs (subwoofer-dasher +13.00 [-1.76, +27.76], turret-wing +9.50 [-10.18, +29.18], reference +6.25 [-11.25, +23.75], under-stage-pivot +3.25 [-19.71, +26.21], low-turret -1.50 [-17.44, +14.44]; 0 rule violations, checkpointStatus approved, 0 warnings; 5/20 matches flagged pre-existing robot_path_oscillation in 3D traffic). under-stage-pivot preserves 100% focal ONSTAGE climb, 3-feature pivoting-arm packaging simplicity (avoiding 5-feature low-turret/turret-wing risk), and prior partner-versatility/sweep leadership.",
+    "actor": {
+      "kind": "students",
+      "who": "2024 Strategy Subteam"
+    }
+  },
+  "gameRef": {
+    "selectionFile": "kickoff/game-selection.json",
+    "season": "2024",
+    "snapshot": null
+  },
+  "conceptSnapshot": {
+    "schema": "frc-design-kernel/concept@1",
+    "id": "under-stage-pivot",
+    "name": "Under-STAGE pivot shooter with climb",
+    "basis": "Short pivoting-arm shooter that drives under the STAGE, shoots from the SUBWOOFER, PODIUM and WING poses by changing elevation, and climbs a chain.",
+    "body": {
+      "frameLength": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+      },
+      "frameWidth": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+      },
+      "bumper": {
+        "value": 0.08,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Bumper depth: backing plus pool noodle plus cover."
+      },
+      "stowedHeight": {
+        "value": 0.6,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Stowed under the STAGE with 0.11 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
+      },
+      "maxHeight": {
+        "value": 0.95,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit."
+      },
+      "maxReach": {
+        "value": 0.2,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit."
+      },
+      "groundClearance": {
+        "value": 0.04,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Carpet clearance of the frame."
+      }
+    },
+    "mass": {
+      "min": 46.7,
+      "max": 52.4,
+      "unit": "kg",
+      "label": "assumed",
+      "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+    },
+    "drive": {
+      "type": "swerve",
+      "topSpeed": {
+        "value": 4.2,
+        "unit": "m/s",
+        "label": "assumed",
+        "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      },
+      "accel": {
+        "value": 4.3,
+        "unit": "m/s2",
+        "label": "assumed",
+        "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      },
+      "rotation": {
+        "value": 460,
+        "unit": "deg/s",
+        "label": "assumed",
+        "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      }
+    },
+    "inputs": [
+      {
+        "id": "under-bumper",
+        "face": "front",
+        "pieces": [
+          "note"
+        ],
+        "width": {
+          "value": 0.6,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Full-width under-bumper roller intake ('touch it, own it')."
+        },
+        "extension": {
+          "value": 0.16,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
+        },
+        "headingTolerance": {
+          "value": 35,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "A NOTE is a ring and centres in a wide roller mouth."
+        },
+        "secondsPerPiece": {
+          "value": 0.25,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Touch-to-held time of a full-width roller intake."
+        },
+        "requiresStop": false,
+        "acquireHeight": {
+          "min": 0,
+          "max": 0.42,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Floor and SOURCE chute mouth pickup height band."
+        }
+      }
+    ],
+    "storage": {
+      "capacity": {
+        "note": {
+          "value": 1,
+          "unit": "pieces",
+          "label": "required",
+          "basis": "The in-play possession limit is one NOTE (G408 in the native rules)."
+        }
+      },
+      "transferTime": {
+        "value": 0.15,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Index from the intake to the shooter."
+      }
+    },
+    "outputs": [
+      {
+        "id": "pivot-shooter",
+        "face": "front",
+        "kind": "ranged",
+        "pieces": [
+          "note"
+        ],
+        "secondsPerPiece": {
+          "value": 0.3,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Feed into spun-up flywheels."
+        },
+        "requiresStop": true,
+        "successFraction": {
+          "value": 0.92,
+          "unit": "1",
+          "label": "assumed",
+          "basis": "Stationary SPEAKER shots inside 4 m with an aimed chassis."
+        },
+        "ranged": {
+          "releaseHeight": {
+            "value": 0.5,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Exit height of the arm-mounted flywheels."
+          },
+          "launchSpeed": {
+            "min": 2,
+            "max": 14,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Flywheel exit speed band (throttled down to ~3-4 m/s for AMP lobs, up to 14 m/s for full-WING SPEAKER shots)."
+          },
+          "elevation": {
+            "min": 25,
+            "max": 60,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Arm pivot travel."
+          },
+          "elevationSlew": {
+            "value": 180,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Arm pivot rate."
+          },
+          "aimTolerance": {
+            "value": 30,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Chassis heading error accepted by the SPEAKER/AMP openings (no turret)."
+          }
+        }
+      }
+    ],
+    "concurrency": {
+      "intakeWhileScoring": false
+    },
+    "endgame": {
+      "climbTime": {
+        "value": 2,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Hook and winch onto a chain (the 2024 rehearsal latches after min(2 s, climbTime))."
+      },
+      "reachHeight": {
+        "value": 0.88,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Hook height that reaches cleanly above a chain (chain low point about 0.72 m)."
+      }
+    }
+  },
+  "premises": [
+    {
+      "id": "ranking-2024.under-stage-pivot.envelope.stowedHeight",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope stowed height 0.6 m (600 mm), labelled assumed: Stowed under the STAGE with 0.11 m margin: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom).",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          600
+        ]
+      },
+      "observes": "envelope.stowedHeightMm",
+      "betterDirection": "lower",
+      "base": 600,
+      "authored": {
+        "value": 0.6,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.envelope.maxHeight",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max height 0.95 m (950 mm), labelled assumed: Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          950
+        ]
+      },
+      "observes": "envelope.maxHeightMm",
+      "betterDirection": "lower",
+      "base": 950,
+      "authored": {
+        "value": 0.95,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.envelope.frameLength",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame length 0.7 m (700 mm), labelled assumed: 27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameLengthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.envelope.frameWidth",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame width 0.7 m (700 mm), labelled assumed: 27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameWidthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.envelope.maxReach",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max horizontal reach 0.2 m (200 mm), labelled assumed: Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          200
+        ]
+      },
+      "observes": "envelope.maxReachMm",
+      "betterDirection": "lower",
+      "base": 200,
+      "authored": {
+        "value": 0.2,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.storage.capacity.note",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "storage",
+      "basis": "Conceptual storage capacity 1 pieces of note, labelled required: The in-play possession limit is one NOTE (G408 in the native rules).",
+      "unit": "pieces",
+      "interfaces": [
+        "storage"
+      ],
+      "criterion": {
+        "range": [
+          1,
+          200
+        ]
+      },
+      "observes": "storage.capacity.note",
+      "pointer": "/storage/capacity/note/value",
+      "betterDirection": "higher",
+      "base": 1,
+      "authored": {
+        "value": 1,
+        "unit": "pieces"
+      }
+    },
+    {
+      "id": "ranking-2024.under-stage-pivot.massKg",
+      "scenario": "under-stage-pivot as the focal blue robot in concept study ranking-2024, contexts regional.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "mass",
+      "basis": "Mass range 46.7–52.4 kg (46.7–52.4 kg), labelled assumed, from the concept document: 82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules. The drive and rate assumptions of under-stage-pivot were made for a robot at most 52.4 kg.",
+      "unit": "kg",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          52.4
+        ]
+      },
+      "observes": "mass.rangeKg",
+      "betterDirection": "lower",
+      "base": 52.4,
+      "authored": {
+        "min": 46.7,
+        "max": 52.4,
+        "unit": "kg"
+      }
+    }
+  ],
+  "designCriteriaDefaults": {
+    "minBusV": 9,
+    "massAccountingHints": {}
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "agent-frc/review-page@1",
+  "title": "Under-STAGE Pivot 1.0",
+  "context": "2024 CRESCENDO \u00b7 Preliminary Design",
+  "architecture": "Rear-chamfered 700 x 700 mm swerve drivetrain, lowered belly-pan SLA battery pocket, enclosed 1-NOTE indexer bay, over-bumper pivoting roller intake with +/-3 mm slotted bearing adjustment, under-STAGE pivoting twin-flywheel shooter arm (25-60 deg elevation, <= 586 mm stowed), and rear telescoping twin-hook STAGE chain climber (885 mm reach).",
+  "focus": "Verify <= 600 mm stowed clearance under the 711 mm STAGE beam, <= 950 mm raised height during SPEAKER launch and STAGE climb, <= 200 mm intake reach, enclosed NOTE bay containment (bayContainmentOk = true), 25-60 deg launch-port self-clearance (launchClearanceOk = true), planar floor_note_acquire with +/-3 mm slot adjustment, and 3D MuJoCo torus speaker_note_launch into the 1984-2110 mm SPEAKER hood.",
+  "alliance": "blue",
+  "notes": [
+    "Release 1.0 (56 solids, 4 physical trial fixtures) lowers the selected under-stage-pivot concept from kickoff/handoffs/under-stage-pivot.concept-handoff.json with all 7 conceptual North Star premises within bounds (0 unwaived reopens).",
+    "Stowed height stays <= 586 mm (> 124 mm below the 711 mm STAGE overhead beam) while raised shooter and climber poses stay <= 885 mm (< 950 mm conceptual bound and < 1219 mm R104 limit).",
+    "Slotted intake bearing adjustment (intake_roller_slot, +/-3 mm) tunes over-bumper NOTE compression across urethane stiffness and friction uncertainty without changing stowed envelope.",
+    "Hydrated official 2024 field CAD aligns the Blue SPEAKER and STAGE directly to the robot via fieldTransformMm, suppressing coarse synthetic fixture overlays when loaded."
+  ],
+  "links": [
+    {
+      "label": "Conceptual Showcase",
+      "href": "../../../index.html"
+    }
+  ],
+  "opening": "acquire",
+  "phases": {
+    "acquire": {
+      "title": "Deploy over-bumper intake and acquire floor NOTE",
+      "headline": true
+    },
+    "transfer": {
+      "title": "Stow intake under STAGE height and aim shooter arm",
+      "headline": true
+    },
+    "deliver": {
+      "title": "Launch NOTE through twin-flywheel shooter into SPEAKER",
+      "headline": true
+    },
+    "reset": {
+      "title": "Lower shooter arm to <= 586 mm under-STAGE transit height",
+      "headline": false
+    },
+    "endgame": {
+      "title": "Extend rear twin-hook climber to 885 mm above STAGE chain",
+      "headline": true
+    },
+    "park": {
+      "title": "Retract climber hooks inside <= 600 mm stowed envelope",
+      "headline": false
+    },
+    "service": {
+      "title": "Withdraw over-bumper intake subassembly for pit service",
+      "headline": false
+    }
+  },
+  "solids": {
+    "frame_belly_pan": {
+      "subsystem": "Chassis",
+      "material": "6061-T6 aluminum plate",
+      "description": "Rear-chamfered 700 x 700 mm belly pan at 40 mm carpet clearance."
+    },
+    "bumper_front": {
+      "subsystem": "Bumpers",
+      "material": "3/4 in plywood + 2.5 in foam + blue Cordura",
+      "description": "Continuous 80 mm front bumper segment (Z = 40-167 mm)."
+    },
+    "intake_roller": {
+      "subsystem": "Intake",
+      "material": "Urethane-treaded 50 mm OD roller",
+      "description": "560 mm wide over-bumper NOTE acquisition roller on +/-3 mm slotted bearing blocks."
+    },
+    "shooter_top_flywheel": {
+      "subsystem": "Shooter Arm",
+      "material": "101.6 mm Fairlane urethane flywheel",
+      "description": "Upper counter-rotating shooter flywheel on 25-60 deg pivoting arm."
+    },
+    "shooter_bottom_flywheel": {
+      "subsystem": "Shooter Arm",
+      "material": "101.6 mm Fairlane urethane flywheel",
+      "description": "Lower counter-rotating shooter flywheel imparting consistent NOTE exit velocity."
+    },
+    "climber_hook_l": {
+      "subsystem": "Climber",
+      "material": "6061-T6 aluminum hook plate",
+      "description": "Left telescoping STAGE chain hook reaching 885 mm in endgame_climb."
+    },
+    "battery_pack": {
+      "subsystem": "Power",
+      "material": "12 V 18 Ah SLA",
+      "description": "Low-CG battery pack nested flat on belly pan beneath indexer floor."
+    },
+    "note_staged": {
+      "subsystem": "Payload",
+      "material": "2024 CRESCENDO foam NOTE torus",
+      "description": "Single staged NOTE (355.6 mm OD, 254.0 mm ID, 50.8 mm thick, 0.2353 kg) inside enclosed indexer bay."
+    },
+    "field_carpet": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical trial floor fixture (field_carpet); hidden when official 2024 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "stage_beam": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical STAGE overhead beam fixture (Z = 711-850 mm); hidden when official 2024 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "stage_chain": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical STAGE chain fixture (Z = 720 mm); hidden when official 2024 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    },
+    "speaker_hood": {
+      "subsystem": "Field Fixtures",
+      "material": "Trial fixture fallback",
+      "description": "Physical SPEAKER hood target fixture (X = 1950-2150 mm, Z = 1984-2110 mm); hidden when official 2024 field GLB is active.",
+      "overlayHiddenWhenFieldGlb": true
+    }
+  },
+  "fieldTransformMm": [
+    1000.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1000.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1000.0,
+    0.0,
+    -6300.0,
+    1442.1,
+    0.0,
+    1.0
+  ]
+}

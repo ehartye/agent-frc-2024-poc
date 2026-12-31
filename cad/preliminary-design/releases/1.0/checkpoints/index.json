@@ -1,0 +1,171 @@
+{
+  "schema": "agent-frc/prelim-checkpoints@1",
+  "release": "1.0",
+  "updatedAt": "2026-12-31T08:44:04.030Z",
+  "steps": [
+    {
+      "id": "pd1",
+      "title": "Layout, Mass & Power",
+      "schema": "agent-frc/prelim-layout-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2024 CAD & Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:42:48.565Z",
+      "rationale": "Verified 53-solid Under-STAGE Pivot 1.0 layout, 0 floating, all 7 North Star premises within bounds, cargo bay containment & 119.41 mm launch-cone clearance, dry mass 48.5 kg, and min loaded V_bus 10.44 V >= 9.0 V.",
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    },
+    {
+      "id": "pd2",
+      "title": "Deciding Trials & Risks",
+      "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2024 Mechanisms & Controls Subteam"
+      },
+      "recordedAt": "2026-12-31T08:42:48.647Z",
+      "rationale": "Verified floor_note_acquire (planar, intake_roller_slot +/-3 mm) and speaker_note_launch (3D MuJoCo torus, shooter_pitch_trim -22.5 to -16.5 deg) both covered by adjustment with half-step agreement and control rejection; stage-chain-latch bench test registered.",
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    },
+    {
+      "id": "pd3",
+      "title": "Effective Gate & Handoff",
+      "schema": "agent-frc/prelim-effective-checkpoint@1",
+      "status": "approved",
+      "actor": {
+        "kind": "mentor",
+        "who": "2024 Lead Design Mentor"
+      },
+      "recordedAt": "2026-12-31T08:44:04.025Z",
+      "rationale": "3 of 3 effective-readiness criteria met with layout-checked verdict and zero unwaived reopens; approved for effective gate and Detailed Design handoff.",
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "e4232f88c00ce9d9b59c6e26349f26f2baa3d4a2",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    }
+  ],
+  "checkpoints": {
+    "pd1": {
+      "schema": "agent-frc/prelim-layout-checkpoint@1",
+      "checkpoint": "PD1",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:42:48.565Z",
+      "actor": {
+        "kind": "students",
+        "who": "2024 CAD & Mechanical Subteam"
+      },
+      "rationale": "Verified 53-solid Under-STAGE Pivot 1.0 layout, 0 floating, all 7 North Star premises within bounds, cargo bay containment & 119.41 mm launch-cone clearance, dry mass 48.5 kg, and min loaded V_bus 10.44 V >= 9.0 V.",
+      "objectivesCount": 5,
+      "openObjectivesCount": 0,
+      "unwaivedReopenCount": 0,
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    },
+    "pd2": {
+      "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+      "checkpoint": "PD2",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:42:48.647Z",
+      "actor": {
+        "kind": "students",
+        "who": "2024 Mechanisms & Controls Subteam"
+      },
+      "rationale": "Verified floor_note_acquire (planar, intake_roller_slot +/-3 mm) and speaker_note_launch (3D MuJoCo torus, shooter_pitch_trim -22.5 to -16.5 deg) both covered by adjustment with half-step agreement and control rejection; stage-chain-latch bench test registered.",
+      "interactionsCount": 2,
+      "missionCasesCount": 2,
+      "risksSummary": {
+        "total": 3,
+        "closedByDesign": 2,
+        "benchTests": 1,
+        "open": 0
+      },
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    },
+    "pd3": {
+      "schema": "agent-frc/prelim-effective-checkpoint@1",
+      "checkpoint": "PD3",
+      "status": "approved",
+      "recordedAt": "2026-12-31T08:44:04.025Z",
+      "actor": {
+        "kind": "mentor",
+        "who": "2024 Lead Design Mentor"
+      },
+      "rationale": "3 of 3 effective-readiness criteria met with layout-checked verdict and zero unwaived reopens; approved for effective gate and Detailed Design handoff.",
+      "prerequisites": {
+        "pd1": {
+          "status": "approved",
+          "actor": {
+            "kind": "students",
+            "who": "2024 CAD & Mechanical Subteam"
+          },
+          "recordedAt": "2026-12-31T08:42:48.565Z"
+        },
+        "pd2": {
+          "status": "approved",
+          "actor": {
+            "kind": "students",
+            "who": "2024 Mechanisms & Controls Subteam"
+          },
+          "recordedAt": "2026-12-31T08:42:48.647Z"
+        }
+      },
+      "handoff": {
+        "file": "preliminary-handoff.json",
+        "handoffId": "ph-1-0-157462d9c4"
+      },
+      "reviewedRun": {
+        "issue": "under-stage-pivot-1.0",
+        "commit": "e4232f88c00ce9d9b59c6e26349f26f2baa3d4a2",
+        "status": "layout-checked",
+        "weightRangeKg": [
+          46.1796,
+          51.291
+        ],
+        "minBusV": 10.444022561780288
+      }
+    }
+  }
+}
