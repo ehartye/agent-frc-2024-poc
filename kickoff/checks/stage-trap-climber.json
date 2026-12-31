@@ -2,15 +2,16 @@
   "valid": true,
   "feasible": true,
   "concept": "stage-trap-climber",
-  "digest": "a5f38ca60dade148924e0a0e29b4856e28fd4636076050da7fc53a2f5f8eed17",
+  "digest": "a0b1dd74a3ebb628f688dcb24ea62a8a2a4fa1e1b4472b176510e286a5b138a4",
   "labels": {
     "required": 1,
     "assumed": 32,
     "observed": 0
   },
+  "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
       "season": "2024",
       "edition": [
         {
@@ -48,7 +49,9 @@
           }
         }
       ],
-      "events": []
+      "events": [
+        "event.regional-district"
+      ]
     },
     "claims": [],
     "reply": {
@@ -10875,8 +10878,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 2.425842435,
-              "num": 485168487,
+              "si": 1.925842435,
+              "num": 385168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -10963,8 +10966,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 2.425842435,
-              "num": 485168487,
+              "si": 1.925842435,
+              "num": 385168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -11022,8 +11025,11 @@
       {
         "piece": "note",
         "claimed": 1,
+        "stowedTheoreticalMax": 87,
+        "stowedRealisticMax": 27,
         "theoreticalMax": 87,
         "realisticMax": 27,
+        "expanded": false,
         "envelopeVolumeM3": 0.2744,
         "pieceVolumeM3": 0.00247111,
         "narrowMm": 50.8,
@@ -11045,6 +11051,8 @@
       "launchObstructingStructures": [],
       "obstructingStructures": [],
       "unobstructedCapacityOk": true,
+      "isExpandable": false,
+      "stowedSlotCount": 1,
       "packedSlotCount": 1,
       "requiredCapacity": 1,
       "hopperBoundsM": {
@@ -11193,16 +11201,17 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
-      "min": 105.821886,
-      "max": 120.151933,
-      "minKg": 48,
-      "maxKg": 54.5,
+      "min": 109.12882,
+      "max": 121.254244,
+      "minKg": 49.5,
+      "maxKg": 55,
       "authoredUnit": "kg",
-      "authoredMin": 48,
-      "authoredMax": 54.5,
+      "authoredMin": 49.5,
+      "authoredMax": 55,
       "label": "assumed",
-      "basis": "84-96% of the 56.93 kg robot mass limit (limit.r103): dual shooter + elevator Trap placer + climber.",
+      "basis": "87-97% of the 56.93 kg robot mass limit (limit.r103): shooter + elevator TRAP placer + climber.",
       "default": false
     }
   }

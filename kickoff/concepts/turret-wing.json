@@ -2,7 +2,7 @@
   "schema": "frc-design-kernel/concept@1",
   "id": "turret-wing",
   "name": "Tall turret shooter, fires while moving",
-  "basis": "Turreted, hooded shooter that fires while moving from anywhere in its WING. Too tall for the STAGE, so it routes around it, and it does not climb.",
+  "basis": "Tall (0.84 m) +-180 deg turreted, hooded shooter firing while moving from anywhere in its WING with zero-extension under-bumper intake. Too tall for the STAGE, so it routes around it and omits climb.",
   "body": {
     "frameLength": {
       "value": 0.7,
@@ -38,7 +38,7 @@
       "value": 0.2,
       "unit": "m",
       "label": "assumed",
-      "basis": "Deployed intake beyond the frame perimeter, under the 12 in (0.305 m) extension limit."
+      "basis": "Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit."
     },
     "groundClearance": {
       "value": 0.04,
@@ -48,37 +48,38 @@
     }
   },
   "mass": {
-    "min": 46.7,
-    "max": 52.4,
+    "min": 46.5,
+    "max": 52.0,
     "unit": "kg",
     "label": "assumed",
-    "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules."
+    "basis": "82-91% of the 56.93 kg (125 lb) robot mass limit (limit.r103 in the native 2024 rules)."
   },
   "drive": {
     "type": "swerve",
     "topSpeed": {
-      "value": 4.38,
+      "value": 5.0,
       "unit": "m/s",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     },
     "accel": {
-      "value": 4.1,
+      "value": 5.8,
       "unit": "m/s2",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     },
     "rotation": {
-      "value": 360,
+      "value": 400,
       "unit": "deg/s",
       "label": "assumed",
-      "basis": "Standard 4-module swerve drivetrain bound (120-240 in/s top speed, 150-400 in/s2 acceleration, 180-540 deg/s rotation); replace with the chosen module, ratio and current limits."
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
     }
   },
   "inputs": [
     {
       "id": "under-bumper",
       "face": "front",
+      "mount": "under-bumper",
       "pieces": [
         "note"
       ],
@@ -86,25 +87,25 @@
         "value": 0.6,
         "unit": "m",
         "label": "assumed",
-        "basis": "Full-width under-bumper roller intake ('touch it, own it')."
+        "basis": "Full-width zero-extension under-bumper roller intake."
       },
       "extension": {
-        "value": 0.16,
+        "value": 0.0,
         "unit": "m",
         "label": "assumed",
-        "basis": "Rollers proud of the bumper (within the 0.305 m R105 extension limit)."
+        "basis": "Flush inside bumper perimeter (mount: under-bumper, zero frame protrusion)."
       },
       "headingTolerance": {
         "value": 35,
         "unit": "deg",
         "label": "assumed",
-        "basis": "A NOTE is a ring and centres in a wide roller mouth."
+        "basis": "A NOTE is a compliant ring that centers in a wide roller throat."
       },
       "secondsPerPiece": {
-        "value": 0.35,
+        "value": 0.45,
         "unit": "s",
         "label": "assumed",
-        "basis": "Touch-to-held time of a full-width roller intake."
+        "basis": "Touch-to-held time calibrated to pre-2024 playback deploy band (median 0.47 s, p25-p75 0.27-0.59 s)."
       },
       "requiresStop": false,
       "acquireHeight": {
@@ -126,10 +127,10 @@
       }
     },
     "transferTime": {
-      "value": 0.25,
+      "value": 0.2,
       "unit": "s",
       "label": "assumed",
-      "basis": "Index from the intake to the shooter."
+      "basis": "Index path from under-bumper intake to launcher."
     }
   },
   "outputs": [
@@ -141,7 +142,7 @@
         "note"
       ],
       "secondsPerPiece": {
-        "value": 0.62,
+        "value": 0.45,
         "unit": "s",
         "label": "assumed",
         "basis": "Turret indexing, hood trim, and flywheel recovery between shots."
@@ -151,31 +152,31 @@
         "value": 0.95,
         "unit": "1",
         "label": "assumed",
-        "basis": "Stationary SPEAKER shots with a high-release turret and adjustable hood."
+        "basis": "Stationary SPEAKER shots with high-release turret and adjustable hood."
       },
       "ranged": {
         "releaseHeight": {
           "value": 0.75,
           "unit": "m",
           "label": "assumed",
-          "basis": "Exit height of the turret flywheels."
+          "basis": "Exit height of the tall turret flywheels."
         },
         "launchSpeed": {
           "min": 2.0,
-          "max": 9.0,
+          "max": 12.0,
           "unit": "m/s",
           "label": "assumed",
-          "basis": "Flywheel band throttled down for close AMP lobs and up to 9.0 m/s so solvable SPEAKER shots stay reliable across the full WING interior."
+          "basis": "Flywheel band throttled for AMP lobs and full-WING SPEAKER shots."
         },
         "elevation": {
-          "min": 35,
-          "max": 65,
+          "min": 32,
+          "max": 68,
           "unit": "deg",
           "label": "assumed",
           "basis": "Hood travel."
         },
         "elevationSlew": {
-          "value": 120,
+          "value": 150,
           "unit": "deg/s",
           "label": "assumed",
           "basis": "Hood rate."
@@ -188,7 +189,7 @@
           "basis": "Full turret rotation."
         },
         "turretSlew": {
-          "value": 150,
+          "value": 240,
           "unit": "deg/s",
           "label": "assumed",
           "basis": "Turret slew rate for tall mast inertia."
@@ -201,7 +202,7 @@
         },
         "firesWhileMoving": {
           "maxRobotSpeed": {
-            "value": 1.1,
+            "value": 1.8,
             "unit": "m/s",
             "label": "assumed",
             "basis": "Speed cap for stable moving shots with a tall turret."

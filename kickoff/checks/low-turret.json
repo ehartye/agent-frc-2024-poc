@@ -2,15 +2,16 @@
   "valid": true,
   "feasible": true,
   "concept": "low-turret",
-  "digest": "ebf7a0c10a84d121705f99f3e27af6827bd51340c8c782e6933d26fc03363e91",
+  "digest": "908996ded61305d1ae8249a6fa75110240c21864a64da8ce81d12b50d4535f30",
   "labels": {
     "required": 1,
     "assumed": 30,
     "observed": 0
   },
+  "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
       "season": "2024",
       "edition": [
         {
@@ -48,7 +49,9 @@
           }
         }
       ],
-      "events": []
+      "events": [
+        "event.regional-district"
+      ]
     },
     "claims": [],
     "reply": {
@@ -10849,9 +10852,9 @@
             "status": "PASS",
             "margin": {
               "q": "Length",
-              "si": 0.2692,
-              "num": 673,
-              "den": 2500,
+              "si": 0.2392,
+              "num": 299,
+              "den": 1250,
               "base": "m",
               "shown": "in"
             },
@@ -10875,8 +10878,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 4.525842435,
-              "num": 905168487,
+              "si": 3.425842435,
+              "num": 685168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -10901,9 +10904,9 @@
             "status": "PASS",
             "margin": {
               "q": "Length",
-              "si": 0.6192,
-              "num": 387,
-              "den": 625,
+              "si": 0.5992,
+              "num": 749,
+              "den": 1250,
               "base": "m",
               "shown": "in"
             },
@@ -10937,9 +10940,9 @@
             "status": "PASS",
             "margin": {
               "q": "Length",
-              "si": 0.2692,
-              "num": 673,
-              "den": 2500,
+              "si": 0.2392,
+              "num": 299,
+              "den": 1250,
               "base": "m",
               "shown": "in"
             },
@@ -10963,8 +10966,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 4.525842435,
-              "num": 905168487,
+              "si": 3.425842435,
+              "num": 685168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -10989,9 +10992,9 @@
             "status": "PASS",
             "margin": {
               "q": "Length",
-              "si": 0.6192,
-              "num": 387,
-              "den": 625,
+              "si": 0.5992,
+              "num": 749,
+              "den": 1250,
               "base": "m",
               "shown": "in"
             },
@@ -11022,12 +11025,15 @@
       {
         "piece": "note",
         "claimed": 1,
-        "theoreticalMax": 87,
-        "realisticMax": 27,
-        "envelopeVolumeM3": 0.2744,
+        "stowedTheoreticalMax": 90,
+        "stowedRealisticMax": 28,
+        "theoreticalMax": 90,
+        "realisticMax": 28,
+        "expanded": false,
+        "envelopeVolumeM3": 0.2842,
         "pieceVolumeM3": 0.00247111,
         "narrowMm": 50.8,
-        "clearHeightMm": 560,
+        "clearHeightMm": 580,
         "status": "pass",
         "reason": null
       }
@@ -11040,11 +11046,13 @@
       "minTurretClearanceM": 0.014,
       "turretObstructingStructures": [],
       "launchClearanceOk": true,
-      "minLaunchClearanceM": 0.013727,
+      "minLaunchClearanceM": 0.012,
       "blockedYawRangesDeg": [],
       "launchObstructingStructures": [],
       "obstructingStructures": [],
       "unobstructedCapacityOk": true,
+      "isExpandable": false,
+      "stowedSlotCount": 1,
       "packedSlotCount": 1,
       "requiredCapacity": 1,
       "hopperBoundsM": {
@@ -11056,14 +11064,14 @@
         "toM": [
           0.332,
           0.332,
-          0.592
+          0.612
         ],
         "wallThicknessM": 0.018,
         "wallTopsM": {
-          "pos_x": 0.592,
-          "neg_x": 0.592,
-          "pos_y": 0.592,
-          "neg_y": 0.592
+          "pos_x": 0.593836,
+          "neg_x": 0.593836,
+          "pos_y": 0.597789,
+          "neg_y": 0.597789
         },
         "keepOutPocket": {
           "fromM": [
@@ -11074,7 +11082,7 @@
           "toM": [
             0.219709,
             0.219709,
-            0.592
+            0.612
           ]
         }
       },
@@ -11097,12 +11105,12 @@
           "centerM": [
             0.341,
             0,
-            0.356
+            0.356918
           ],
           "halfSizeM": [
             0.009,
             0.35,
-            0.236
+            0.236918
           ]
         },
         {
@@ -11110,12 +11118,12 @@
           "centerM": [
             -0.341,
             0,
-            0.356
+            0.356918
           ],
           "halfSizeM": [
             0.009,
             0.35,
-            0.236
+            0.236918
           ]
         },
         {
@@ -11123,12 +11131,12 @@
           "centerM": [
             0,
             0.341,
-            0.356
+            0.358895
           ],
           "halfSizeM": [
             0.332,
             0.009,
-            0.236
+            0.238895
           ]
         },
         {
@@ -11136,12 +11144,12 @@
           "centerM": [
             0,
             -0.341,
-            0.356
+            0.358895
           ],
           "halfSizeM": [
             0.332,
             0.009,
-            0.236
+            0.238895
           ]
         }
       ],
@@ -11170,7 +11178,7 @@
         "releaseHeightM": 0.6,
         "muzzleReachM": 0.238,
         "elevMinDeg": 28,
-        "elevMaxDeg": 65
+        "elevMaxDeg": 66
       },
       "climberMastM": {
         "name": "climber_mast",
@@ -11193,16 +11201,17 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
-      "min": 102.955876,
-      "max": 115.522225,
-      "minKg": 46.7,
-      "maxKg": 52.4,
+      "min": 105.821886,
+      "max": 117.94731,
+      "minKg": 48,
+      "maxKg": 53.5,
       "authoredUnit": "kg",
-      "authoredMin": 46.7,
-      "authoredMax": 52.4,
+      "authoredMin": 48,
+      "authoredMax": 53.5,
       "label": "assumed",
-      "basis": "82-92% of the 56.93 kg (125 lb) robot mass limit, limit.r103 in the native 2024 rules.",
+      "basis": "84-94% of the 56.93 kg robot mass limit (limit.r103): compact turret ring + climb packaging.",
       "default": false
     }
   }

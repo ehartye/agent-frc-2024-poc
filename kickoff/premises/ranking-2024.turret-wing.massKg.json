@@ -1,0 +1,29 @@
+{
+  "id": "ranking-2024.turret-wing.massKg",
+  "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "mass",
+  "basis": "Mass range 46.5–52 kg (46.5–52 kg), labelled assumed, from the concept document: 82-91% of the 56.93 kg (125 lb) robot mass limit (limit.r103 in the native 2024 rules). The drive and rate assumptions of turret-wing were made for a robot at most 52 kg.",
+  "unit": "kg",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      52
+    ]
+  },
+  "observes": "mass.rangeKg",
+  "betterDirection": "lower",
+  "base": 52,
+  "authored": {
+    "min": 46.5,
+    "max": 52,
+    "unit": "kg"
+  }
+}

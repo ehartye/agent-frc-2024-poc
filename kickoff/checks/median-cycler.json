@@ -8,9 +8,10 @@
     "assumed": 31,
     "observed": 0
   },
+  "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
       "season": "2024",
       "edition": [
         {
@@ -48,7 +49,9 @@
           }
         }
       ],
-      "events": []
+      "events": [
+        "event.regional-district"
+      ]
     },
     "claims": [],
     "reply": {
@@ -11022,8 +11025,11 @@
       {
         "piece": "note",
         "claimed": 1,
+        "stowedTheoreticalMax": 90,
+        "stowedRealisticMax": 28,
         "theoreticalMax": 90,
         "realisticMax": 28,
+        "expanded": false,
         "envelopeVolumeM3": 0.2842,
         "pieceVolumeM3": 0.00247111,
         "narrowMm": 50.8,
@@ -11045,6 +11051,8 @@
       "launchObstructingStructures": [],
       "obstructingStructures": [],
       "unobstructedCapacityOk": true,
+      "isExpandable": false,
+      "stowedSlotCount": 1,
       "packedSlotCount": 1,
       "requiredCapacity": 1,
       "hopperBoundsM": {
@@ -11193,6 +11201,7 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
       "min": 102.917516,
       "max": 115.468433,

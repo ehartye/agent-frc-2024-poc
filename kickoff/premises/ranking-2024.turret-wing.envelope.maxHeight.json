@@ -1,0 +1,28 @@
+{
+  "id": "ranking-2024.turret-wing.envelope.maxHeight",
+  "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+  "scenarioId": "ranking-2024",
+  "phase": "conceptual-design",
+  "source": {
+    "file": "kickoff/concept-selection.json"
+  },
+  "category": "geometry",
+  "basis": "Conceptual envelope max height 1.15 m (1150 mm), labelled assumed: Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit.",
+  "unit": "mm",
+  "interfaces": [
+    "robot"
+  ],
+  "criterion": {
+    "range": [
+      0,
+      1150
+    ]
+  },
+  "observes": "envelope.maxHeightMm",
+  "betterDirection": "lower",
+  "base": 1150,
+  "authored": {
+    "value": 1.15,
+    "unit": "m"
+  }
+}

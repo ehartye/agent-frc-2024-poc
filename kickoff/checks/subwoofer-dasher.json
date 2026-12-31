@@ -2,15 +2,16 @@
   "valid": true,
   "feasible": true,
   "concept": "subwoofer-dasher",
-  "digest": "7695d15ee1e69a728d3f6b6730a48d1a90bd7cf4d5dcde8cbb7c6d357e970eb8",
+  "digest": "29b1cd38700b9a02a9188de7780fe883b2eafbece6b73a6d68b5a841c424a1c9",
   "labels": {
     "required": 1,
     "assumed": 25,
     "observed": 0
   },
+  "drivetrainAdvisories": [],
   "limits": {
     "basis": {
-      "kernelRevision": "4b41457e06850392f27f1fe10c00f76ce4ba7289",
+      "kernelRevision": "41c9d3dc61ccfd21f84685fabb90ee97a23df37c",
       "season": "2024",
       "edition": [
         {
@@ -48,7 +49,9 @@
           }
         }
       ],
-      "events": []
+      "events": [
+        "event.regional-district"
+      ]
     },
     "claims": [],
     "reply": {
@@ -10875,8 +10878,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 6.925842435,
-              "num": 1385168487,
+              "si": 8.925842435,
+              "num": 1785168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -10963,8 +10966,8 @@
             "status": "PASS",
             "margin": {
               "q": "Mass",
-              "si": 6.925842435,
-              "num": 1385168487,
+              "si": 8.925842435,
+              "num": 1785168487,
               "den": 200000000,
               "base": "kg",
               "shown": "lb"
@@ -11022,8 +11025,11 @@
       {
         "piece": "note",
         "claimed": 1,
+        "stowedTheoreticalMax": 74,
+        "stowedRealisticMax": 23,
         "theoreticalMax": 74,
         "realisticMax": 23,
+        "expanded": false,
         "envelopeVolumeM3": 0.2352,
         "pieceVolumeM3": 0.00247111,
         "narrowMm": 50.8,
@@ -11045,6 +11051,8 @@
       "launchObstructingStructures": [],
       "obstructingStructures": [],
       "unobstructedCapacityOk": true,
+      "isExpandable": false,
+      "stowedSlotCount": 1,
       "packedSlotCount": 1,
       "requiredCapacity": 1,
       "hopperBoundsM": {
@@ -11193,16 +11201,17 @@
       },
       "failures": []
     },
+    "drivetrainAdvisories": [],
     "massBudget": {
-      "min": 97.003395,
-      "max": 110.231131,
-      "minKg": 44,
-      "maxKg": 50,
+      "min": 93.696461,
+      "max": 105.821886,
+      "minKg": 42.5,
+      "maxKg": 48,
       "authoredUnit": "kg",
-      "authoredMin": 44,
-      "authoredMax": 50,
+      "authoredMin": 42.5,
+      "authoredMax": 48,
       "label": "assumed",
-      "basis": "77-88% of the 56.93 kg robot mass limit (limit.r103): compact frame without turret.",
+      "basis": "75-84% of the 56.93 kg robot mass limit (limit.r103): compact frame without pivot or turret.",
       "default": false
     }
   }

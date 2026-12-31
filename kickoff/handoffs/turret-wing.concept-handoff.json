@@ -1,0 +1,449 @@
+{
+  "schema": "agent-frc/concept-handoff@1",
+  "handoffId": "ch-turret-wing-a9c47e0c5c",
+  "createdAt": "2026-12-31T20:00:47.158Z",
+  "origin": {
+    "mode": "promoted",
+    "selectionFile": "kickoff/concept-selection.json",
+    "studyId": "ranking-2024",
+    "candidateId": "turret-wing",
+    "architectureName": "Tall turret shooter, fires while moving",
+    "basis": "Empirical #1 Pareto winner across 5 Championship contexts x 6 seeds (210 matches, kernel 41c9d3dc, agent-frc v0.227.0, 0 warnings, checkpointStatus approved; 7/7 physics3d --strict-qc solo-scoring passed): turret-wing leads mean margin at +10.97+-3.58 (95% CI [+3.6, +18.3], tied-best worst margin -6.00, 2.37 mean RP, regional +7.2, wing-ferry-amp-cycle +7.8, emergent-champion-mirror +5.5, choke-and-shot-block +40.3, strong-opponents -6.0) ahead of stage-trap-climber (+9.67+-3.33, worst -8.83, 2.47 RP), low-turret (+8.67+-3.81, worst -6.83), reference (+8.43+-4.46, worst -13.50), subwoofer-dasher (+7.50+-3.77, worst -9.00), under-stage-pivot (+6.40+-3.66, worst -12.50), and amp-specialist (+6.13+-3.93, worst -6.00). Zero-extension under-bumper intake (mount: under-bumper, extension: 0, 0.45 s/NOTE) + high-release (0.75 m) moving-shot turret overcomes fixed-angle and stop-to-shoot trade-offs while omitting climb and routing around STAGE. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
+    "actor": {
+      "kind": "students",
+      "who": "2024 Strategy Subteam"
+    }
+  },
+  "gameRef": {
+    "selectionFile": "kickoff/game-selection.json",
+    "season": "2024",
+    "snapshot": null
+  },
+  "conceptSnapshot": {
+    "schema": "frc-design-kernel/concept@1",
+    "id": "turret-wing",
+    "name": "Tall turret shooter, fires while moving",
+    "basis": "Tall (0.84 m) +-180 deg turreted, hooded shooter firing while moving from anywhere in its WING with zero-extension under-bumper intake. Too tall for the STAGE, so it routes around it and omits climb.",
+    "body": {
+      "frameLength": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+      },
+      "frameWidth": {
+        "value": 0.7,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+      },
+      "bumper": {
+        "value": 0.08,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Bumper depth: backing plus pool noodle plus cover."
+      },
+      "stowedHeight": {
+        "value": 0.84,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Turret and hood stowed above the STAGE clearance on purpose: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom)."
+      },
+      "maxHeight": {
+        "value": 1.15,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit."
+      },
+      "maxReach": {
+        "value": 0.2,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit."
+      },
+      "groundClearance": {
+        "value": 0.04,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Carpet clearance of the frame."
+      }
+    },
+    "mass": {
+      "min": 46.5,
+      "max": 52,
+      "unit": "kg",
+      "label": "assumed",
+      "basis": "82-91% of the 56.93 kg (125 lb) robot mass limit (limit.r103 in the native 2024 rules)."
+    },
+    "drive": {
+      "type": "swerve",
+      "topSpeed": {
+        "value": 5,
+        "unit": "m/s",
+        "label": "assumed",
+        "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
+      },
+      "accel": {
+        "value": 5.8,
+        "unit": "m/s2",
+        "label": "assumed",
+        "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
+      },
+      "rotation": {
+        "value": 400,
+        "unit": "deg/s",
+        "label": "assumed",
+        "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
+      }
+    },
+    "inputs": [
+      {
+        "id": "under-bumper",
+        "face": "front",
+        "mount": "under-bumper",
+        "pieces": [
+          "note"
+        ],
+        "width": {
+          "value": 0.6,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Full-width zero-extension under-bumper roller intake."
+        },
+        "extension": {
+          "value": 0,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Flush inside bumper perimeter (mount: under-bumper, zero frame protrusion)."
+        },
+        "headingTolerance": {
+          "value": 35,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "A NOTE is a compliant ring that centers in a wide roller throat."
+        },
+        "secondsPerPiece": {
+          "value": 0.45,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Touch-to-held time calibrated to pre-2024 playback deploy band (median 0.47 s, p25-p75 0.27-0.59 s)."
+        },
+        "requiresStop": false,
+        "acquireHeight": {
+          "min": 0,
+          "max": 0.42,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Floor and SOURCE chute mouth pickup height band."
+        }
+      }
+    ],
+    "storage": {
+      "capacity": {
+        "note": {
+          "value": 1,
+          "unit": "pieces",
+          "label": "required",
+          "basis": "The in-play possession limit is one NOTE (G408 in the native rules)."
+        }
+      },
+      "transferTime": {
+        "value": 0.2,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Index path from under-bumper intake to launcher."
+      }
+    },
+    "outputs": [
+      {
+        "id": "turret-shooter",
+        "face": "front",
+        "kind": "ranged",
+        "pieces": [
+          "note"
+        ],
+        "secondsPerPiece": {
+          "value": 0.45,
+          "unit": "s",
+          "label": "assumed",
+          "basis": "Turret indexing, hood trim, and flywheel recovery between shots."
+        },
+        "requiresStop": false,
+        "successFraction": {
+          "value": 0.95,
+          "unit": "1",
+          "label": "assumed",
+          "basis": "Stationary SPEAKER shots with high-release turret and adjustable hood."
+        },
+        "ranged": {
+          "releaseHeight": {
+            "value": 0.75,
+            "unit": "m",
+            "label": "assumed",
+            "basis": "Exit height of the tall turret flywheels."
+          },
+          "launchSpeed": {
+            "min": 2,
+            "max": 12,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Flywheel band throttled for AMP lobs and full-WING SPEAKER shots."
+          },
+          "elevation": {
+            "min": 32,
+            "max": 68,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Hood travel."
+          },
+          "elevationSlew": {
+            "value": 150,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Hood rate."
+          },
+          "turret": {
+            "min": -180,
+            "max": 180,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Full turret rotation."
+          },
+          "turretSlew": {
+            "value": 240,
+            "unit": "deg/s",
+            "label": "assumed",
+            "basis": "Turret slew rate for tall mast inertia."
+          },
+          "aimTolerance": {
+            "value": 2.5,
+            "unit": "deg",
+            "label": "assumed",
+            "basis": "Azimuth error that still scores."
+          },
+          "firesWhileMoving": {
+            "maxRobotSpeed": {
+              "value": 1.8,
+              "unit": "m/s",
+              "label": "assumed",
+              "basis": "Speed cap for stable moving shots with a tall turret."
+            },
+            "successFraction": {
+              "value": 0.88,
+              "unit": "1",
+              "label": "assumed",
+              "basis": "Share of moving shots that score."
+            }
+          }
+        }
+      }
+    ],
+    "concurrency": {
+      "intakeWhileScoring": true
+    }
+  },
+  "premises": [
+    {
+      "id": "ranking-2024.turret-wing.envelope.stowedHeight",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope stowed height 0.84 m (840 mm), labelled assumed: Turret and hood stowed above the STAGE clearance on purpose: STAGE lowest overhead part 0.711 m (native field extracted.json, thing.stage-core band bottom).",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          840
+        ]
+      },
+      "observes": "envelope.stowedHeightMm",
+      "betterDirection": "lower",
+      "base": 840,
+      "authored": {
+        "value": 0.84,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.envelope.maxHeight",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max height 1.15 m (1150 mm), labelled assumed: Raised height while climbing or shooting, under the 48 in (1.219 m) in-play limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          1150
+        ]
+      },
+      "observes": "envelope.maxHeightMm",
+      "betterDirection": "lower",
+      "base": 1150,
+      "authored": {
+        "value": 1.15,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.envelope.frameLength",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame length 0.7 m (700 mm), labelled assumed: 27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameLengthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.envelope.frameWidth",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope frame width 0.7 m (700 mm), labelled assumed: 27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          700
+        ]
+      },
+      "observes": "envelope.frameWidthMm",
+      "betterDirection": "lower",
+      "base": 700,
+      "authored": {
+        "value": 0.7,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.envelope.maxReach",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "geometry",
+      "basis": "Conceptual envelope max horizontal reach 0.2 m (200 mm), labelled assumed: Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit.",
+      "unit": "mm",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          200
+        ]
+      },
+      "observes": "envelope.maxReachMm",
+      "betterDirection": "lower",
+      "base": 200,
+      "authored": {
+        "value": 0.2,
+        "unit": "m"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.storage.capacity.note",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "storage",
+      "basis": "Conceptual storage capacity 1 pieces of note, labelled required: The in-play possession limit is one NOTE (G408 in the native rules).",
+      "unit": "pieces",
+      "interfaces": [
+        "storage"
+      ],
+      "criterion": {
+        "range": [
+          1,
+          200
+        ]
+      },
+      "observes": "storage.capacity.note",
+      "pointer": "/storage/capacity/note/value",
+      "betterDirection": "higher",
+      "base": 1,
+      "authored": {
+        "value": 1,
+        "unit": "pieces"
+      }
+    },
+    {
+      "id": "ranking-2024.turret-wing.massKg",
+      "scenario": "turret-wing as the focal blue robot in concept study ranking-2024, contexts regional, strong-opponents, emergent-champion-mirror, wing-ferry-amp-cycle, choke-and-shot-block.",
+      "scenarioId": "ranking-2024",
+      "phase": "conceptual-design",
+      "source": {
+        "file": "kickoff/concept-selection.json"
+      },
+      "category": "mass",
+      "basis": "Mass range 46.5–52 kg (46.5–52 kg), labelled assumed, from the concept document: 82-91% of the 56.93 kg (125 lb) robot mass limit (limit.r103 in the native 2024 rules). The drive and rate assumptions of turret-wing were made for a robot at most 52 kg.",
+      "unit": "kg",
+      "interfaces": [
+        "robot"
+      ],
+      "criterion": {
+        "range": [
+          0,
+          52
+        ]
+      },
+      "observes": "mass.rangeKg",
+      "betterDirection": "lower",
+      "base": 52,
+      "authored": {
+        "min": 46.5,
+        "max": 52,
+        "unit": "kg"
+      }
+    }
+  ],
+  "designCriteriaDefaults": {
+    "minBusV": 9,
+    "massAccountingHints": {}
+  }
+}

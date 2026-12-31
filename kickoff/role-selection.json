@@ -3,7 +3,7 @@
   "role": "speaker-cycler",
   "title": "Independent SPEAKER cycler with Coop/Amp switching & Stage climb",
   "status": "selected",
-  "recordedAt": "2026-12-30T05:23:48.164Z",
+  "recordedAt": "2026-12-31T19:04:53.901Z",
   "recordedBy": "2024 Strategy Subteam",
   "actor": {
     "kind": "students",
@@ -14,17 +14,17 @@
     "sha256": "a58cbe682dbbfb83776df61a79a199d14349049123e715e8d73edd44b1c017cc"
   },
   "fallbackRole": "ferry-feeder",
-  "patternNarrative": "Split-lane independent cyclers dominate the empirical meta by minimizing double-commits and corridor blocks while staying immune to pin-and-release defense.",
+  "patternNarrative": "Split-lane independent cyclers dominate the 6-seed empirical meta (99% Nash weight) across choke, pin, ferry, and shot-blocker counter-meta lineups.",
   "season": "2024",
-  "rationale": "In the checkpoint-gated CP3a meta matrix on regional-ferry.json with all 5 CP2 archetypes bound (2 seeds, 45 matches, 10 approved archetype slots, 5 baselineControl slots, 0 unmatched), split-lane-offense (+18.81 mean margin, 8-0 W-L, nashWeight 0.9962) and baseline-cyclers (+14.88, 6-2 W-L) swept choke-control (-8.69, dominated), pin-pressure (-9.56), and feeder-synergy (-15.44). Confirmed by the earlier 4-seed matrix (split-lane +21.06, baseline +18.06) and AMP-first probe losses (-85/-122 pts), select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.",
+  "rationale": "In the 6-seed CP3a meta matrix on regional-ferry.json (186 matches, kernel 41c9d3dc, physics3d confirmation replay packed, 0 unmatched slots), split-lane-offense (25-5-0, +21.9+-2.0 mean margin, worst +0.5, 99% Nash) and baseline-cyclers (26-4-0, +16.1+-2.0, worst -0.5, 1% Nash) swept choke-control (+0.8+-1.7), feeder-synergy (-0.7+-1.6), pin-pressure (-2.7+-1.4), and shot-block-defense (-35.6+-1.4). Select independent SPEAKER cycling with Coop/Amp switching and Stage climb as the primary role, keeping ferry-feeder as fallback.",
   "evidence": [
     {
       "file": "meta-matrix.json",
-      "sha256": "95187a7901c764f6497eed9248efd2e96cec2d31929837194f0fd692f1bfccf9"
+      "sha256": "42f63eaca823ba6bdd49ee620f25640048e2a6a13c1e319a31f510eddc93cc3a"
     },
     {
       "file": "meta/meta-matrix.json",
-      "sha256": "7016e70606680ec45600eb0acf78fa2f7a132060d1640d178c5146883ade8f07"
+      "sha256": "42f63eaca823ba6bdd49ee620f25640048e2a6a13c1e319a31f510eddc93cc3a"
     },
     {
       "file": "../experiments/endgame/results.json",
