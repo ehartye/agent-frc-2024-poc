@@ -1,0 +1,180 @@
+{
+  "schema": "agent-frc/layout-judgement@2",
+  "issue": "under-stage-pivot-1.0",
+  "source": {
+    "file": "cad/preliminary-design/releases/1.0/design.json"
+  },
+  "records": {
+    "folder": "cad/preliminary-design/releases/1.0/records"
+  },
+  "requirements": {
+    "file": "cad/preliminary-design/requirements.json"
+  },
+  "narrative": {
+    "file": "cad/preliminary-design/releases/1.0/narrative.md",
+    "objectives": [
+      {
+        "objective": "Drive cleanly under the 711 mm STAGE overhead beam with <= 600 mm stowed height and <= 700 x 700 mm rear-chamfered frame",
+        "disposition": "represented",
+        "basis": "Checked across stowed, acquire, transfer, reset_arm, and park poses against envelope.stowedHeightMm <= 600 mm, frameLengthMm <= 700 mm, and frameWidthMm <= 700 mm with > 110 mm margin below stage_beam (Z = 711 mm)."
+      },
+      {
+        "objective": "Acquire 50.8 mm foam NOTE rings from the floor over a continuous front bumper within <= 200 mm reach",
+        "disposition": "represented",
+        "basis": "Over-bumper pivoting roller intake deploys 95 deg forward (<= 160 mm beyond frame perimeter, X <= 510 mm) in acquire; floor_note_acquire planar trial passes across parameter brackets with intake_roller_slot (+/-3 mm) mechanical adjustment and unpowered control rejection."
+      },
+      {
+        "objective": "Retain 1 NOTE legally (G408) in an enclosed indexer bay with full-load mass and electrical bus accounting",
+        "disposition": "represented",
+        "basis": "Verified via kernel cargo job: enclosed 520 x 440 x 85 mm note_indexer_bay (bayContainmentOk = true, packedGridCount >= 1), clear note_transit passage, 0.2353 kg staged NOTE torus on indexer_floor, dry mass <= 52.4 kg (R103 <= 56.93 kg), and swerve_drive.movingKg covering full loaded mass."
+      },
+      {
+        "objective": "Score NOTES into SPEAKER and AMP across 25-60 deg elevation without turret complexity",
+        "disposition": "represented",
+        "basis": "Pivoting twin-flywheel shooter_arm sweeps 25-60 deg in transfer/deliver_speaker within <= 950 mm maxHeightMm; cargo.launchPorts (pivot_shooter_port) verifies self-clearance across 25-60 deg elevation and 3.5-14.0 m/s, and 3D MuJoCo speaker_note_launch trial confirms torus NOTE delivery into speaker_hood (X = 1950-2150 mm, Z = 1984-2110 mm) with low-speed control rejection."
+      },
+      {
+        "objective": "Climb an open STAGE chain in Endgame for ONSTAGE / ENSEMBLE RP",
+        "disposition": "represented",
+        "basis": "Rear telescoping twin-hook climber extends 310 mm in endgame_climb to 885 mm hook height (<= 950 mm maxHeightMm), clearing above the 720 mm stage_chain while remaining <= 575 mm stowed."
+      }
+    ]
+  },
+  "conceptHandoff": {
+    "file": "cad/preliminary-design/releases/1.0/concept-handoff.json"
+  },
+  "premises": [],
+  "rules": {
+    "minGapMm": 1,
+    "depth": 9,
+    "allowanceBasis": "1 mm minimum packaging clearance reserve across blockout envelope and moving groups",
+    "pathToleranceMm": 20
+  },
+  "purposes": {
+    "park": [
+      "park"
+    ],
+    "service": {
+      "service_intake": {
+        "extract": true
+      }
+    }
+  },
+  "motions": {
+    "service_intake": {
+      "absent": [
+        "stage_beam",
+        "stage_chain",
+        "speaker_hood"
+      ]
+    }
+  },
+  "cycle": [
+    {
+      "phase": "acquire",
+      "motions": [
+        "acquire"
+      ]
+    },
+    {
+      "phase": "retain",
+      "notApplicable": "Enclosed indexer bay walls and floor retain the single staged NOTE passively during transit."
+    },
+    {
+      "phase": "transfer",
+      "motions": [
+        "transfer"
+      ]
+    },
+    {
+      "phase": "deliver",
+      "motions": [
+        "deliver_speaker"
+      ]
+    },
+    {
+      "phase": "reset",
+      "motions": [
+        "reset_arm"
+      ]
+    },
+    {
+      "phase": "endgame",
+      "motions": [
+        "endgame_climb"
+      ]
+    },
+    {
+      "phase": "park",
+      "motions": [
+        "park"
+      ]
+    },
+    {
+      "phase": "service",
+      "motions": [
+        "service_intake"
+      ]
+    }
+  ],
+  "control": {
+    "motion": "acquire",
+    "displaced": "bumper_front",
+    "moving": "intake_arm_l",
+    "offsetMm": [
+      0,
+      0,
+      150
+    ],
+    "basis": "Raise fixed bumper_front 150 mm into the sweeping path of intake_arm_l during acquire to prove collision rejection."
+  },
+  "missionCases": [
+    {
+      "name": "floor-note-acquire",
+      "trial": "floor_note_acquire",
+      "accomplishes": "acquired",
+      "objective": "Acquire 50.8 mm foam NOTE rings from the floor over a continuous front bumper within <= 200 mm reach"
+    },
+    {
+      "name": "speaker-note-launch-3d",
+      "trial": "speaker_note_launch",
+      "accomplishes": "scored",
+      "objective": "Score NOTES into SPEAKER and AMP across 25-60 deg elevation without turret complexity"
+    }
+  ],
+  "interactions": {
+    "floor_note_acquire": {
+      "decides": "Whether the over-bumper roller intake nips a 50.8 mm foam NOTE on carpet and pulls it over the 167 mm front bumper into the indexer bay across friction/stiffness tolerances, and whether +/-3 mm slotted bearing blocks cover those tolerances.",
+      "trial": "floor_note_acquire"
+    },
+    "speaker_note_launch": {
+      "decides": "Whether the 45 deg pivoted twin-flywheel shooter arm accelerates a 3D torus NOTE cleanly into the 1984-2110 mm SPEAKER hood opening at ~2 m standoff.",
+      "trial": "speaker_note_launch"
+    }
+  },
+  "risks": [
+    {
+      "id": "floor-note-nip-over-bumper",
+      "risk": "Over-bumper intake roller must nip and lift a 50.8 mm NOTE cleanly over the 167 mm front bumper across foam stiffness and roller friction variation.",
+      "closedBy": "Trial floor_note_acquire (covered by mechanical adjustment intake_roller_slot +/-3 mm across parameter brackets with half-step agreement and unpowered control rejection)."
+    },
+    {
+      "id": "speaker-3d-torus-launch",
+      "risk": "Twin-flywheel shooter arm must impart sufficient exit speed and consistent elevation to deliver a 3D torus NOTE into the SPEAKER opening without tumbling short.",
+      "closedBy": "3D MuJoCo trial speaker_note_launch (passed across parameter brackets with half-step agreement and low-speed 2.5 m/s control rejection)."
+    },
+    {
+      "id": "stage-chain-latch-bench",
+      "risk": "Rear twin-hook climber latch reliability on a swinging STAGE chain under endgame cycle pressure.",
+      "benchTest": {
+        "measure": "Successful single-pass chain latch and 5 s suspension hold rate",
+        "pass": 0.9,
+        "fail": 0.7,
+        "unit": "ratio"
+      }
+    }
+  ],
+  "page": {
+    "file": "cad/preliminary-design/releases/1.0/page.json"
+  }
+}

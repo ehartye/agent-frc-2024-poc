@@ -1,0 +1,156 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "electrical.endgame-climb",
+ "job": {
+  "kind": "electrical",
+  "motion": "endgame_climb",
+  "samples": 32
+ },
+ "result": {
+  "motion": "endgame_climb",
+  "profile": "triangle: each commanded joint speeds up evenly over the first half of durationS and slows evenly over the second, from rest to rest; peak speed 2 * change / durationS at mid-stroke, acceleration 4 * change / durationS^2",
+  "samples": 32,
+  "durationS": {
+   "value": 1.2,
+   "range": [
+    1.0,
+    1.5
+   ]
+  },
+  "drives": {
+   "climber_winch": {
+    "group": "climber",
+    "kind": "slide",
+    "moved": [
+     "climber"
+    ],
+    "count": 1,
+    "change": 310.0,
+    "load": {
+     "unit": "N",
+     "gravity": {
+      "value": 45.110589999999995,
+      "range": [
+       42.168595,
+       48.052585
+      ]
+     },
+     "acceleration": {
+      "value": 3.9611111111111112,
+      "range": [
+       2.369777777777778,
+       6.0760000000000005
+      ]
+     },
+     "extra": {
+      "value": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ]
+     },
+     "hold": {
+      "value": 45.110589999999995,
+      "range": [
+       42.168595,
+       48.052585
+      ]
+     },
+     "peak": {
+      "value": 49.0717011111111,
+      "range": [
+       44.53837277777778,
+       54.128585
+      ]
+     }
+    },
+    "peakSpeed": {
+     "unit": "mm/s",
+     "value": 516.6666666666667,
+     "range": [
+      413.3333333333333,
+      620.0
+     ]
+    },
+    "motorRadPerS": {
+     "value": 324.63124087094536,
+     "range": [
+      259.7049926967562,
+      389.55748904513433
+     ]
+    },
+    "neededA": {
+     "value": 4.736206062923823,
+     "range": [
+      3.786593047464125,
+      6.135920131994174
+     ]
+    },
+    "limitA": 40.0,
+    "clamped": false,
+    "currentA": {
+     "value": 4.736206062923823,
+     "range": [
+      3.786593047464125,
+      6.135920131994174
+     ]
+    },
+    "holdA": {
+     "value": 4.353895320977454,
+     "range": [
+      3.5851177016507383,
+      5.447155577701897
+     ]
+    },
+    "motorV": {
+     "value": 6.318388231601859,
+     "range": [
+      4.757994915585821,
+      8.17000612938508
+     ]
+    },
+    "busA": {
+     "value": 4.736206062923823,
+     "range": [
+      3.786593047464125,
+      6.135920131994174
+     ]
+    },
+    "unweighed": []
+   }
+  },
+  "alsoRunning": [],
+  "bus": {
+   "loadA": {
+    "value": 4.736206062923823,
+    "range": [
+     3.786593047464125,
+     6.135920131994174
+    ]
+   },
+   "openCircuitV": [
+    12.6,
+    12.1,
+    12.9
+   ],
+   "resistanceOhm": [
+    0.02,
+    0.016,
+    0.028
+   ],
+   "volts": {
+    "value": 12.505275878741523,
+    "range": [
+     11.928194236304163,
+     12.839414511240575
+    ]
+   }
+  },
+  "conservative": "conservative: each drive's peak current is added to the others as though the peaks came at once, and each motor's winding current is counted as drawn from the bus in full"
+ }
+}

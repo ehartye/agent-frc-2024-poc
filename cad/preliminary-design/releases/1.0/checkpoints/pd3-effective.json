@@ -1,0 +1,43 @@
+{
+  "schema": "agent-frc/prelim-effective-checkpoint@1",
+  "checkpoint": "PD3",
+  "status": "approved",
+  "recordedAt": "2026-12-31T08:44:04.025Z",
+  "actor": {
+    "kind": "mentor",
+    "who": "2024 Lead Design Mentor"
+  },
+  "rationale": "3 of 3 effective-readiness criteria met with layout-checked verdict and zero unwaived reopens; approved for effective gate and Detailed Design handoff.",
+  "prerequisites": {
+    "pd1": {
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2024 CAD & Mechanical Subteam"
+      },
+      "recordedAt": "2026-12-31T08:42:48.565Z"
+    },
+    "pd2": {
+      "status": "approved",
+      "actor": {
+        "kind": "students",
+        "who": "2024 Mechanisms & Controls Subteam"
+      },
+      "recordedAt": "2026-12-31T08:42:48.647Z"
+    }
+  },
+  "handoff": {
+    "file": "preliminary-handoff.json",
+    "handoffId": "ph-1-0-157462d9c4"
+  },
+  "reviewedRun": {
+    "issue": "under-stage-pivot-1.0",
+    "commit": "e4232f88c00ce9d9b59c6e26349f26f2baa3d4a2",
+    "status": "layout-checked",
+    "weightRangeKg": [
+      46.1796,
+      51.291
+    ],
+    "minBusV": 10.444022561780288
+  }
+}

@@ -1,0 +1,181 @@
+{
+ "schema": "frc-design-kernel/measurement-job@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "id": "cargo.drawn",
+ "job": {
+  "kind": "cargo",
+  "pose": null,
+  "absent": []
+ },
+ "result": {
+  "pose": "stowed",
+  "group": "note_payload",
+  "capacity": 1,
+  "pieceShape": "ring",
+  "pieceNarrowMm": 50.8,
+  "pieceVolumeM3": 0.00247111,
+  "packingFactor": 0.55,
+  "theoreticalPackingFraction": 0.7853981633974483,
+  "stowedEnvelopeBoundsMm": [
+   -430.0,
+   -430.0,
+   0.0,
+   430.0,
+   430.0,
+   593.23
+  ],
+  "bays": [
+   {
+    "name": "note_indexer_bay",
+    "declaredBoundsMm": [
+     -250.0,
+     -220.0,
+     200.0,
+     162.0,
+     220.0,
+     285.0
+    ],
+    "clippedBoundsMm": [
+     -250.0,
+     -220.0,
+     200.0,
+     162.0,
+     220.0,
+     285.0
+    ],
+    "exceedsEnvelope": false
+   }
+  ],
+  "bayEnvelopeOk": true,
+  "bayEnvelopeViolations": [],
+  "bayContainmentOk": true,
+  "bayContainmentFailures": [],
+  "bayContainment": [
+   {
+    "bay": "note_indexer_bay",
+    "floorCoverage": 1.0,
+    "floorHits": 100,
+    "floorSamples": 100,
+    "floorOk": true,
+    "wallCheckTopZMm": 257.06,
+    "faces": {
+     "+X": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 36,
+      "upperChecked": 48,
+      "ok": true
+     },
+     "-X": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 36,
+      "upperChecked": 48,
+      "ok": true
+     },
+     "+Y": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 36,
+      "upperChecked": 48,
+      "ok": true
+     },
+     "-Y": {
+      "lowerCoverage": 1.0,
+      "upperCoverage": 1.0,
+      "lowerChecked": 36,
+      "upperChecked": 48,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  ],
+  "clearVolumeM3": 0.015409,
+  "theoreticalMaxCount": 4,
+  "packedCapacityEstimate": 3,
+  "packedGridCount": 1,
+  "capacityOk": true,
+  "ignoredSolids": [
+   "shooter_bed",
+   "shooter_bottom_flywheel",
+   "shooter_feeder_roller"
+  ],
+  "invalidIgnoredSolids": [],
+  "ignoreAuditOk": true,
+  "passages": [
+   {
+    "name": "note_transit",
+    "samplesChecked": 8,
+    "minClearanceMm": 2.2,
+    "worstPointMm": [
+     -70.0,
+     0.0,
+     290.0
+    ],
+    "worstSolid": "indexer_wall_rear",
+    "ok": true
+   }
+  ],
+  "minPassageClearanceMm": 2.2,
+  "passagesOk": true,
+  "launchClearanceOk": true,
+  "minLaunchClearanceMm": 102.01,
+  "launchPorts": [
+   {
+    "name": "pivot_shooter_port",
+    "ok": true,
+    "minClearanceMm": 102.01,
+    "worstSolid": "intake_ramp",
+    "worstYawDeg": 0.0,
+    "worstElevationDeg": 25.0,
+    "worstPointMm": [
+     160.0,
+     0.0,
+     520.0
+    ],
+    "minClearanceLimitMm": 0.0,
+    "raysChecked": 8,
+    "samplesChecked": 543
+   }
+  ],
+  "launchClearanceFailures": [],
+  "bayBlocked": false,
+  "bayBlockages": [],
+  "dryInspectionMassKg": {
+   "value": 48.5,
+   "range": [
+    45.95,
+    51.05
+   ]
+  },
+  "modeledPayloadMassKg": {
+   "value": 0.2353,
+   "range": [
+    0.2296,
+    0.241
+   ]
+  },
+  "expectedFullLoadKg": {
+   "value": 0.2353,
+   "range": [
+    0.2296,
+    0.241
+   ]
+  },
+  "loadedOperatingMassKg": {
+   "value": 48.7353,
+   "range": [
+    46.1796,
+    51.291
+   ]
+  },
+  "payloadMassOk": true,
+  "ok": true,
+  "failures": []
+ }
+}

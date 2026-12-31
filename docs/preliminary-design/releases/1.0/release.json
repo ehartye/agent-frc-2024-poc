@@ -1,0 +1,23 @@
+{
+  "schema": "agent-frc/preliminary-release@1",
+  "release": "1.0",
+  "issue": "under-stage-pivot-1.0",
+  "phase": "preliminary-design",
+  "check": {
+    "project": "cad/preliminary-design/releases/1.0"
+  },
+  "missionCases": [
+    {
+      "name": "floor-note-acquire",
+      "trial": "floor_note_acquire",
+      "accomplishes": "acquired",
+      "objective": "Acquire 50.8 mm foam NOTE rings from the floor over a continuous front bumper within <= 200 mm reach"
+    },
+    {
+      "name": "speaker-note-launch-3d",
+      "trial": "speaker_note_launch",
+      "accomplishes": "scored",
+      "objective": "Score NOTES into SPEAKER and AMP across 25-60 deg elevation without turret complexity"
+    }
+  ]
+}

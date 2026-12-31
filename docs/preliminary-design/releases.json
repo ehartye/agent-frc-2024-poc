@@ -1,0 +1,24 @@
+{
+  "releases": [
+    "1.0"
+  ],
+  "designs": {
+    "1": {
+      "name": "Under-STAGE Pivot"
+    }
+  },
+  "revision": {
+    "1.0": {
+      "number": 2,
+      "date": "2026-12-31",
+      "commit": "e4232f88c00ce9d9b59c6e26349f26f2baa3d4a2"
+    }
+  },
+  "designStatus": {
+    "1.0": "effective"
+  },
+  "current": "1.0",
+  "accepted": {
+    "1.0": "2026-12-31"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "agent-frc/prelim-trials-risks-checkpoint@1",
+  "checkpoint": "PD2",
+  "status": "approved",
+  "recordedAt": "2026-12-31T08:42:48.647Z",
+  "actor": {
+    "kind": "students",
+    "who": "2024 Mechanisms & Controls Subteam"
+  },
+  "rationale": "Verified floor_note_acquire (planar, intake_roller_slot +/-3 mm) and speaker_note_launch (3D MuJoCo torus, shooter_pitch_trim -22.5 to -16.5 deg) both covered by adjustment with half-step agreement and control rejection; stage-chain-latch bench test registered.",
+  "interactionsCount": 2,
+  "missionCasesCount": 2,
+  "risksSummary": {
+    "total": 3,
+    "closedByDesign": 2,
+    "benchTests": 1,
+    "open": 0
+  },
+  "reviewedRun": {
+    "issue": "under-stage-pivot-1.0",
+    "commit": "614511b1d6feb35c3f1de7dcc470979a1b11b005",
+    "status": "layout-checked",
+    "weightRangeKg": [
+      46.1796,
+      51.291
+    ],
+    "minBusV": 10.444022561780288
+  }
+}

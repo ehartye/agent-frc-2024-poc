@@ -1,0 +1,256 @@
+{
+ "schema": "frc-design-kernel/adjustments@2",
+ "generator": {
+  "library": "frc-design-kernel",
+  "version": "0.1.0",
+  "commit": null
+ },
+ "adjustments": {
+  "intake_roller_slot": {
+   "parameter": "intake_slot_mm",
+   "kind": "mechanical",
+   "range": [
+    -3.0,
+    3.0
+   ],
+   "settings": [
+    {
+     "setting": -3.0,
+     "motions": {
+      "acquire": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_arm_l"
+        ],
+        "gapMm": 1.9992501367500293,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "transfer": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_arm_l"
+        ],
+        "gapMm": 1.999250136730873,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "deliver_speaker": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "indexer_wall_l",
+         "shooter_plate_l"
+        ],
+        "gapMm": 43.71464870480361,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "reset_arm": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "indexer_wall_l",
+         "shooter_plate_l"
+        ],
+        "gapMm": 32.58000000000203,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "endgame_climb": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "park": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "service_intake": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "intake_ramp",
+         "intake_roller"
+        ],
+        "gapMm": 31.81605508630048,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      }
+     },
+     "poses": [
+      {
+       "pose": null,
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "stowed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "intake_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "aimed_speaker",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "aimed_subwoofer",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "endgame_climb",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     ]
+    },
+    {
+     "setting": 3.0,
+     "motions": {
+      "acquire": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_arm_l"
+        ],
+        "gapMm": 1.9992501367500293,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "transfer": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "bumper_front",
+         "intake_arm_l"
+        ],
+        "gapMm": 1.999250136730873,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "deliver_speaker": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "indexer_wall_l",
+         "shooter_plate_l"
+        ],
+        "gapMm": 43.71464870480361,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "reset_arm": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "indexer_wall_l",
+         "shooter_plate_l"
+        ],
+        "gapMm": 32.58000000000203,
+        "t": 1.0,
+        "overlapMm3": 0.0
+       }
+      },
+      "endgame_climb": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "park": {
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      "service_intake": {
+       "closer": [],
+       "unresolved": [],
+       "closest": {
+        "pair": [
+         "intake_ramp",
+         "intake_roller"
+        ],
+        "gapMm": 25.85631390858741,
+        "t": 0.0,
+        "overlapMm3": 0.0
+       }
+      }
+     },
+     "poses": [
+      {
+       "pose": null,
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "stowed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "intake_deployed",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "aimed_speaker",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "aimed_subwoofer",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      },
+      {
+       "pose": "endgame_climb",
+       "closer": [],
+       "unresolved": [],
+       "closest": null
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-under-stage-pivot-d53926e63b",
-  "createdAt": "2026-12-31T07:39:19.316Z",
+  "createdAt": "2026-12-31T08:08:19.114Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
@@ -15,8 +15,8 @@
     }
   },
   "gameRef": {
-    "selectionFile": "kickoff/concept-selection.json",
-    "season": null,
+    "selectionFile": "kickoff/game-selection.json",
+    "season": "2024",
     "snapshot": null
   },
   "conceptSnapshot": {
