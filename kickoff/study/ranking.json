@@ -2,7 +2,7 @@
   "schema": "agent-frc/concept-study@2",
   "side": "blue",
   "mode": "kinematic",
-  "kernelRevision": "f9e87f958d0b99003c23745cd15923ba0ba94f16",
+  "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd",
   "id": "ranking-2024",
   "seeds": [
     1,
@@ -19,6 +19,18 @@
       "concept": {
         "file": "../concepts/under-stage-pivot.json",
         "sha256": "4daa9a5f15316fbb68bbee2462f446c1a862696d0eb17c1b4de98386294e1dc2"
+      },
+      "behavior": {
+        "file": "../behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      }
+    },
+    {
+      "id": "low-moving-pivot",
+      "basis": "Ultra-low (0.36 m) between-modules swerve with zero-extension under-bumper intake (0.42 s), 5.1 m/s drive, non-turret moving pivot shooter (0.94/0.87 accuracy, 0.28 s/NOTE, holonomic lead aiming), lighter mass (43.0-47.5 kg), and 2.4 s chain climb.",
+      "concept": {
+        "file": "../concepts/low-moving-pivot.json",
+        "sha256": "51e4d0d034afb05d9c6f2907d8ff392708790f29879ac508cb4673fd93341920"
       },
       "behavior": {
         "file": "../behaviors/project-cycler-climb.json",

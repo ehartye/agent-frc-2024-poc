@@ -10,7 +10,7 @@
     "file": "role-selection.json",
     "sha256": "7ca1996a5ba13d90e2c2e465dbd2bdc23e2ce7fa72ba2a8f445b2f6957420ba2"
   },
-  "rationale": "Lock 6 Championship-tier zero-extension under-bumper CRESCENDO candidates (calibrated to pre-2024 compendium bands; low-turret flywheel accuracy parity at 0.94 stationary / 0.87 moving) plus the seeded median-cycler control baseline (7/7 feasible on kernel f9e87f9) for CP4 5-context, 6-seed comparative selection with exact thing.trap placement targets.",
+  "rationale": "Lock 7 Championship-tier zero-extension under-bumper CRESCENDO candidates (including low-moving-pivot with between-modules packaging and non-turret holonomic lead aiming; calibrated to pre-2024 compendium bands) plus the seeded median-cycler control baseline (8/8 feasible on kernel bdb1be7) for CP4 5-context, 6-seed comparative selection with exact thing.trap placement targets.",
   "candidates": [
     {
       "id": "under-stage-pivot",
@@ -25,12 +25,48 @@
       },
       "checkReceipt": {
         "file": "checks/under-stage-pivot.json",
-        "sha256": "019c6cccb7d6c7da6cc6b7378f7c97e98513d7863bf34b3e15b0a97769b08619",
+        "sha256": "d62f973f110ecbf704351255d29d426f4e4199f9e317dd4eb702e9021170a647",
         "feasible": true
       },
       "betsOn": "Low-profile (0.60 m) under-STAGE transit, zero-extension under-bumper intake (0.45 s), 5.0 m/s swerve, variable pivot (25-62 deg) handling SPEAKER/AMP/ferry plus high-arc shot-blocker re-solves, and 2.5 s chain climb.",
       "givesUp": "Stop-to-shoot cadence and no rotating turret (lower close-contact perturbation attenuation than turret peers).",
       "kneeCitations": [
+        {
+          "curveId": "speaker:drive.topSpeed",
+          "pointer": "/drive/topSpeed/value",
+          "thresholdValue": 3.2
+        },
+        {
+          "curveId": "stage:climbTime",
+          "pointer": "/endgame/climbTime/value",
+          "thresholdValue": 14
+        }
+      ]
+    },
+    {
+      "id": "low-moving-pivot",
+      "name": "Low non-turret moving pivot shooter with between-modules packaging and climb",
+      "concept": {
+        "file": "concepts/low-moving-pivot.json",
+        "sha256": "51e4d0d034afb05d9c6f2907d8ff392708790f29879ac508cb4673fd93341920"
+      },
+      "behavior": {
+        "file": "behaviors/project-cycler-climb.json",
+        "sha256": "4852eae36dc0e09ce11a8fa419dc36b5dcedd6f3d787a91bb7972541c94f1bd2"
+      },
+      "checkReceipt": {
+        "file": "checks/low-moving-pivot.json",
+        "sha256": "8ae363cfb6dbae31e2e2ec738ff481d1c21a0c711540cbf19f3a3e6899841757",
+        "feasible": true
+      },
+      "betsOn": "Ultra-low (0.36 m) between-modules swerve packaging, zero-extension under-bumper intake (0.42 s), lighter non-turret mass (43.0-47.5 kg), 5.1 m/s drive, holonomic lead-aimed moving pivot shooter (0.94/0.87, 0.28 s/NOTE), and 2.4 s chain climb.",
+      "givesUp": "No rotating turret (relies on chassis yaw authority rather than independent turret ring; lower contact perturbation attenuation than turret peers).",
+      "kneeCitations": [
+        {
+          "curveId": "speaker:movingAccuracy",
+          "pointer": "/outputs/0/ranged/firesWhileMoving/successFraction/value",
+          "thresholdValue": 0.75
+        },
         {
           "curveId": "speaker:drive.topSpeed",
           "pointer": "/drive/topSpeed/value",
@@ -56,7 +92,7 @@
       },
       "checkReceipt": {
         "file": "checks/low-turret.json",
-        "sha256": "4258980ef73225827c0acc9f93a3058e56414e21f7c00cc3eb683ebff72c0b89",
+        "sha256": "6945abbf0e9571012ecc94bab127b46c9b3048d8d8d2b9134d8d68649d08c1e2",
         "feasible": true
       },
       "betsOn": "Under-STAGE (0.62 m) zero-extension under-bumper intake, 4.9 m/s swerve, +-180 deg moving-shot turret (0.35x perturbation attenuation), and 2.8 s chain climb.",
@@ -92,7 +128,7 @@
       },
       "checkReceipt": {
         "file": "checks/turret-wing.json",
-        "sha256": "db9b3fa99ee5d6a2098a5a78c28425ff873616563d377faf9ca1f85dfdb894a8",
+        "sha256": "01673f0d02ff2cbfa4712c7bbbc98ae8cc6ba4d2336b6328d62116ae3af4b895",
         "feasible": true
       },
       "betsOn": "High-release (0.75 m) +-180 deg moving-shot turret (0.95/0.88 accuracy) with zero-extension under-bumper intake and 5.0 m/s swerve, omitting climber mass.",
@@ -123,7 +159,7 @@
       },
       "checkReceipt": {
         "file": "checks/subwoofer-dasher.json",
-        "sha256": "b1659da26732fb491bf5f891e8d01b64f5d68a211da4cd8ecdc917997f6a1020",
+        "sha256": "d4af7668beac30ebd344925650728e9a04aa6280c5828db0aa584cddbaaada03",
         "feasible": true
       },
       "betsOn": "Lightest (42.5-48.0 kg) and fastest (5.2 m/s, 6.4 m/s2) robot with 0.40 s under-bumper intake, fixed 58 deg close-range shooter, and 2.2 s chain climb.",
@@ -154,7 +190,7 @@
       },
       "checkReceipt": {
         "file": "checks/stage-trap-climber.json",
-        "sha256": "fa4157525710839aa3eb63a6b2c255732e95d2fccb36568ba3dbe13cc590e5e8",
+        "sha256": "4274d50a646e891089afed07e2edf6b643dd6bcc7bb18ba46efd89d4dda4ddf7",
         "feasible": true
       },
       "betsOn": "Adds optional 5 pt TRAP placement on top of under-STAGE transit (0.60 m), variable-angle pivot shooter, and 2.8 s chain climb.",
@@ -180,7 +216,7 @@
       },
       "checkReceipt": {
         "file": "checks/amp-specialist.json",
-        "sha256": "d30ef0b53e806a9d7ce23196be522b21c8060cfc93c463d8ee7dced17b253f8b",
+        "sha256": "ccb1aff59c2ef13e0318f0f335b85c7b5eae24ce64b8ed123bc600b473b3aac5",
         "feasible": true
       },
       "betsOn": "Compact (0.58 m) 5.1 m/s swerve with 0.40 s zero-extension under-bumper intake specializing in AMP cycles, wing ferry stockpiling, and 2.3 s chain climb.",
@@ -211,7 +247,7 @@
       },
       "checkReceipt": {
         "file": "checks/median-cycler.json",
-        "sha256": "96fc85eedba02fbb8520fda5cfc73af351dae36e284a0a322662c2348b7a5bc8",
+        "sha256": "a0b07ab244ddbb7c3427d37a0da0a6a565dcd44cf014d32aa714d00c561679b9",
         "feasible": true
       },
       "betsOn": "Seeded mid-pack reference baseline (4.0 m/s, +-120 deg turret, 0.84 moving accuracy, 2.5 s climb) held constant from CP2.",

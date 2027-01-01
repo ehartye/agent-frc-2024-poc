@@ -1,0 +1,225 @@
+{
+  "schema": "frc-design-kernel/concept@1",
+  "id": "low-moving-pivot",
+  "name": "Low non-turret moving pivot shooter with between-modules packaging and climb",
+  "basis": "Ultra-low (0.36 m) between-modules swerve chassis with zero-extension under-bumper intake, non-turret variable-angle pivoting shooter firing while moving via holonomic chassis lead aiming, full under-STAGE transit clearance, and fast chain climb.",
+  "body": {
+    "frameLength": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "frameWidth": {
+      "value": 0.7,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "27.5 in square swerve frame, within the 120 in (3.048 m) frame perimeter limit."
+    },
+    "bumper": {
+      "value": 0.08,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Bumper depth: backing plus pool noodle plus cover."
+    },
+    "bellyPackaging": "between-modules",
+    "stowedHeight": {
+      "value": 0.36,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Ultra-low ~14 in stowed profile using between-modules belly packaging: clears the 0.711 m (28 in) STAGE lowest overhead part with 0.351 m margin (native field extracted.json, thing.stage-core band bottom)."
+    },
+    "maxHeight": {
+      "value": 0.9,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Raised height while climbing or pivoting to high-arc shots, under the 48 in (1.219 m) in-play limit."
+    },
+    "maxReach": {
+      "value": 0.2,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Deployed mechanism extension beyond frame perimeter, under the 12 in (0.305 m) limit."
+    },
+    "groundClearance": {
+      "value": 0.04,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Carpet clearance of the frame."
+    }
+  },
+  "mass": {
+    "min": 43.0,
+    "max": 47.5,
+    "unit": "kg",
+    "label": "assumed",
+    "basis": "76-83% of the 56.93 kg (125 lb) robot mass limit (limit.r103 in the native 2024 rules): lighter non-turret chassis without turret ring or slew drive."
+  },
+  "drive": {
+    "type": "swerve",
+    "topSpeed": {
+      "value": 5.1,
+      "unit": "m/s",
+      "label": "assumed",
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); lighter non-turret mass supports brisk acceleration."
+    },
+    "accel": {
+      "value": 6.0,
+      "unit": "m/s2",
+      "label": "assumed",
+      "basis": "Pre-2024 high-tier 4-module swerve band (measured median 4.88 m/s, p75 5.49 m/s; accel 5.5-6.5 m/s2); replace with chosen module ratio and current limits."
+    },
+    "rotation": {
+      "value": 540,
+      "unit": "deg/s",
+      "label": "assumed",
+      "basis": "Fast yaw authority for holonomic chassis lead aiming while moving without a turret."
+    }
+  },
+  "inputs": [
+    {
+      "id": "under-bumper",
+      "face": "front",
+      "mount": "under-bumper",
+      "pieces": [
+        "note"
+      ],
+      "width": {
+        "value": 0.6,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Full-width zero-extension under-bumper roller intake."
+      },
+      "extension": {
+        "value": 0.0,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Flush inside bumper perimeter (mount: under-bumper, zero frame protrusion)."
+      },
+      "headingTolerance": {
+        "value": 35,
+        "unit": "deg",
+        "label": "assumed",
+        "basis": "A NOTE is a compliant ring that centers in a wide roller throat."
+      },
+      "secondsPerPiece": {
+        "value": 0.42,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Touch-to-held time calibrated to pre-2024 playback deploy band (median 0.47 s, p25-p75 0.27-0.59 s)."
+      },
+      "requiresStop": false,
+      "acquireHeight": {
+        "min": 0.0,
+        "max": 0.42,
+        "unit": "m",
+        "label": "assumed",
+        "basis": "Floor and SOURCE chute mouth pickup height band."
+      }
+    }
+  ],
+  "storage": {
+    "capacity": {
+      "note": {
+        "value": 1,
+        "unit": "pieces",
+        "label": "required",
+        "basis": "The in-play possession limit is one NOTE (G408 in the native rules)."
+      }
+    },
+    "transferTime": {
+      "value": 0.14,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Short straight-through index path from under-bumper intake to low belly-mounted pivot launcher."
+    }
+  },
+  "outputs": [
+    {
+      "id": "moving-pivot-shooter",
+      "face": "front",
+      "kind": "ranged",
+      "pieces": [
+        "note"
+      ],
+      "secondsPerPiece": {
+        "value": 0.28,
+        "unit": "s",
+        "label": "assumed",
+        "basis": "Direct feed into spun-up low-profile variable-angle flywheels without turret indexing."
+      },
+      "requiresStop": false,
+      "successFraction": {
+        "value": 0.94,
+        "unit": "1",
+        "label": "assumed",
+        "basis": "Stationary SPEAKER shots with rigid non-turret pivot and closed-loop holonomic heading."
+      },
+      "ranged": {
+        "releaseHeight": {
+          "value": 0.32,
+          "unit": "m",
+          "label": "assumed",
+          "basis": "Low-profile flywheel exit height packaged inside the between-modules belly bay."
+        },
+        "launchSpeed": {
+          "min": 2.0,
+          "max": 14.0,
+          "unit": "m/s",
+          "label": "assumed",
+          "basis": "Flywheel exit band covering throttled AMP lobs, wing ferry passes, and long-range SPEAKER shots."
+        },
+        "elevation": {
+          "min": 22,
+          "max": 68,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Wide variable pivot range enabling flat under-STAGE entry shots and high-arc re-solves over shot blockers."
+        },
+        "elevationSlew": {
+          "value": 210,
+          "unit": "deg/s",
+          "label": "assumed",
+          "basis": "Fast lightweight pivot arm slew rate."
+        },
+        "aimTolerance": {
+          "value": 3.0,
+          "unit": "deg",
+          "label": "assumed",
+          "basis": "Chassis yaw lead-aiming tolerance accepted at the target opening (no turret)."
+        },
+        "firesWhileMoving": {
+          "maxRobotSpeed": {
+            "value": 2.4,
+            "unit": "m/s",
+            "label": "assumed",
+            "basis": "Speed cap for stable holonomic lead-aimed moving shots."
+          },
+          "successFraction": {
+            "value": 0.87,
+            "unit": "1",
+            "label": "assumed",
+            "basis": "Moving-shot accuracy using rigid non-turret pivot and chassis yaw lead aiming (matches low-turret flywheel band)."
+          }
+        }
+      }
+    }
+  ],
+  "concurrency": {
+    "intakeWhileScoring": false
+  },
+  "endgame": {
+    "climbTime": {
+      "value": 2.4,
+      "unit": "s",
+      "label": "assumed",
+      "basis": "Lightweight hook-and-winch chain climb calibrated to pre-2024 playback climb band (median 1.77 s, p75 3.20 s; team-reported p25 2.88 s)."
+    },
+    "reachHeight": {
+      "value": 0.88,
+      "unit": "m",
+      "label": "assumed",
+      "basis": "Hook height clearing a chain low point (~0.72 m)."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "agent-frc/kickoff-blind-seal@1",
+  "season": 2024,
+  "compendiumCutoffBefore": 2023,
+  "kernelRevision": "bdb1be7cb2ecc7df472d45d0aea21b8fd538e6cd",
+  "pluginVersion": "0.229.1",
+  "sealedAtUtc": "2027-01-01T00:54:52.799Z",
+  "files": {
+    "concept-selection.json": "b3a63cf20f26bf6450f8fbc224dd26226f208efefe4273ea07870819411a3218",
+    "morphological-coverage.json": "639846effd80f1407d6acab7d478398faeaf435c75d2731c975fef07f9bff45f",
+    "concepts/amp-specialist.json": "373e106476ffb693a406de352ab103795b987027bdabe3bff98e9dd7fe8ad15d",
+    "concepts/low-moving-pivot.json": "51e4d0d034afb05d9c6f2907d8ff392708790f29879ac508cb4673fd93341920",
+    "concepts/low-turret.json": "844cbce7a28770306f48a465b545fbd88893b3260962bd4560d526f0673fe09c",
+    "concepts/stage-trap-climber.json": "65c02fe52840d17485af6e8e48c8447079e1403bc2ae7c118644a7f192ad51b3",
+    "concepts/subwoofer-dasher.json": "da1d90fda9d922ea89174c1e332c7f11b7f0e467741f3aedf5eebd15be382640",
+    "concepts/turret-wing.json": "a637042bb57fa3b6dbc45b0dc7e543b8a8b162a7a13b46b7ddbedfc5af2f6d8f",
+    "concepts/under-stage-pivot.json": "4daa9a5f15316fbb68bbee2462f446c1a862696d0eb17c1b4de98386294e1dc2",
+    "handoffs/turret-wing.concept-handoff.json": "b895b2ac69036f6506d2fd275685365b81910e170c4fe234e7c5d09c71dc3d3a",
+    "handoffs/under-stage-pivot.concept-handoff.json": "30115b684c0c74753bb941ecc90f6fdc0e08f288ed1c9480f091942db0f60991"
+  }
+}
