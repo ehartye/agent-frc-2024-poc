@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-turret-wing-a9c47e0c5c",
-  "createdAt": "2027-01-01T00:53:16.709Z",
+  "createdAt": "2027-01-01T15:56:53.400Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
     "studyId": "ranking-2024",
     "candidateId": "turret-wing",
     "architectureName": "Tall turret shooter, fires while moving",
-    "basis": "Empirical #1 by mean margin (+10.60, worst -0.67, 2.300 mean RP, 0 rule violations, soloFoundation verified 8/8, 8/8 physics3d solo-expectation PASS) across 5 Championship contexts x 6 seeds (240 matches, kernel bdb1be7, agent-frc v0.229.1). Statistical status: UNDECIDED — PARETO CO-LEADERS (95% CIs overlap across 4 Pareto-undominated builds: turret-wing [+10.60, turret, 114.6 lb], amp-specialist [+9.50, non-turret, 109.1 lb], subwoofer-dasher [+7.47, non-turret, 105.8 lb], and new low-moving-pivot [+5.53, non-turret moving pivot w/ between-modules packaging, lightest 104.7 lb, 48.67 solo pts, 2.267 RP]). Select turret-wing as primary reference handoff while surfacing all 4 Pareto co-leaders transparently. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
+    "basis": "Empirical #1 by mean margin (+11.80, worst -0.50, 2.367 mean RP, 0 rule violations, soloFoundation verified 8/8, 8/8 physics3d solo-expectation PASS) across 5 Championship contexts x 6 seeds (240 matches, kernel e57861d, agent-frc v0.231.0). Trap calibration verified: stage-trap-climber dropped from 13.833 (#3) to 2.833 pts/match (#7; 17x5 pts, 13x0 pts, 0x>5 pts; solo 3/3 x 5 pts). Statistical status: UNDECIDED — paired-t co-leaders (8/8 within t_crit(df=29)=2.045; 4 Pareto-undominated: turret-wing [+11.80, turret, 114.6 lb], amp-specialist [+8.93, non-turret, 109.1 lb], subwoofer-dasher [+8.63, non-turret, 105.8 lb], low-moving-pivot [+7.20, non-turret moving pivot, 104.7 lb, 48.67 solo pts, 2.367 RP]). Select turret-wing as primary reference handoff while surfacing all paired-t co-leaders transparently. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
     "actor": {
       "kind": "students",
       "who": "2024 Strategy Subteam"

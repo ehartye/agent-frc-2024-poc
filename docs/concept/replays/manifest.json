@@ -201,13 +201,13 @@
     },
     {
       "id": "solo-reference-s1",
-      "title": "#2 reference [solo] (seed 1, 51-0)",
+      "title": "#3 reference [solo] (seed 1, 51-0)",
       "mode": "physics3d",
       "trace": "solo-reference-s1.trace.json.gz",
       "native": "solo-reference-s1.native.json",
       "score": {
-        "blue": 51.0,
-        "red": 0.0
+        "blue": 51,
+        "red": 0
       },
       "candidates": [
         {
@@ -218,7 +218,7 @@
           ]
         }
       ],
-      "why": "Rank #2 (reference) median-margin trial on solo (seed 1, margin +51 pts).",
+      "why": "Rank #3 (reference) median-margin trial on solo (seed 1, margin +51 pts).",
       "roleId": "reference",
       "contextId": "solo",
       "studyId": "solo-scoring-2024",
@@ -239,8 +239,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -277,11 +277,11 @@
           34.2,
           63.6
         ],
-        "actualTotalPts": 51.0,
+        "actualTotalPts": 51,
         "deltaPts": 2.1,
-        "autoPts": 30.0,
-        "teleopPts": 21.0,
-        "climbPts": 3.0,
+        "autoPts": 30,
+        "teleopPts": 21,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 14,
@@ -314,8 +314,8 @@
       "trace": "solo-under-stage-pivot-s1.trace.json.gz",
       "native": "solo-under-stage-pivot-s1.native.json",
       "score": {
-        "blue": 50.0,
-        "red": 0.0
+        "blue": 50,
+        "red": 0
       },
       "candidates": [
         {
@@ -347,8 +347,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -380,16 +380,16 @@
         "contextId": "solo",
         "candidateId": "under-stage-pivot",
         "botId": "B1",
-        "expectedTotalPts": 44.0,
+        "expectedTotalPts": 44,
         "expectedRangePts": [
-          30.0,
-          58.0
+          30,
+          58
         ],
-        "actualTotalPts": 50.0,
-        "deltaPts": 6.0,
-        "autoPts": 25.0,
-        "teleopPts": 25.0,
-        "climbPts": 3.0,
+        "actualTotalPts": 50,
+        "deltaPts": 6,
+        "autoPts": 25,
+        "teleopPts": 25,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 15,
@@ -422,8 +422,8 @@
       "trace": "solo-subwoofer-dasher-s2.trace.json.gz",
       "native": "solo-subwoofer-dasher-s2.native.json",
       "score": {
-        "blue": 43.0,
-        "red": 0.0
+        "blue": 43,
+        "red": 0
       },
       "candidates": [
         {
@@ -455,8 +455,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -493,11 +493,11 @@
           32.8,
           60.8
         ],
-        "actualTotalPts": 43.0,
+        "actualTotalPts": 43,
         "deltaPts": -3.8,
-        "autoPts": 20.0,
-        "teleopPts": 23.0,
-        "climbPts": 3.0,
+        "autoPts": 20,
+        "teleopPts": 23,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 14,
@@ -2323,8 +2323,8 @@
       "trace": "reference-s4.trace.json.gz",
       "native": "reference-s4.native.json",
       "score": {
-        "blue": 76.0,
-        "red": 65.0
+        "blue": 76,
+        "red": 65
       },
       "candidates": [
         {
@@ -2385,8 +2385,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2461,8 +2461,8 @@
       "trace": "low-turret-s2.trace.json.gz",
       "native": "low-turret-s2.native.json",
       "score": {
-        "blue": 88.0,
-        "red": 79.0
+        "blue": 88,
+        "red": 79
       },
       "candidates": [
         {
@@ -2524,8 +2524,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 2.0
+        "blue": 4,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2573,7 +2573,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-center red 1",
             "levelRank": 1,
-            "latchedAtS": 147.0,
+            "latchedAtS": 147,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -2620,8 +2620,8 @@
       "trace": "subwoofer-dasher-s1.trace.json.gz",
       "native": "subwoofer-dasher-s1.native.json",
       "score": {
-        "blue": 76.0,
-        "red": 68.0
+        "blue": 76,
+        "red": 68
       },
       "candidates": [
         {
@@ -2683,8 +2683,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 1.0
+        "blue": 4,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2778,8 +2778,8 @@
       "trace": "turret-wing-s1.trace.json.gz",
       "native": "turret-wing-s1.native.json",
       "score": {
-        "blue": 72.0,
-        "red": 70.0
+        "blue": 72,
+        "red": 70
       },
       "candidates": [
         {
@@ -2846,8 +2846,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -2913,8 +2913,8 @@
       "trace": "under-stage-pivot-s1.trace.json.gz",
       "native": "under-stage-pivot-s1.native.json",
       "score": {
-        "blue": 80.0,
-        "red": 72.0
+        "blue": 80,
+        "red": 72
       },
       "candidates": [
         {
@@ -2976,8 +2976,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 4.0,
-        "red": 2.0
+        "blue": 4,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3005,7 +3005,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-right blue 1",
             "levelRank": 1,
-            "latchedAtS": 142.0,
+            "latchedAtS": 142,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -3015,7 +3015,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-right blue 1",
             "levelRank": 1,
-            "latchedAtS": 150.0,
+            "latchedAtS": 150,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -3072,8 +3072,8 @@
       "trace": "cp3a-split-lane-offense-vs-baseline-cyclers.trace.json.gz",
       "native": "cp3a-split-lane-offense-vs-baseline-cyclers.native.json",
       "score": {
-        "blue": 79.0,
-        "red": 90.0
+        "blue": 79,
+        "red": 90
       },
       "candidates": [
         {
@@ -3136,8 +3136,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 1.0,
-        "red": 4.0
+        "blue": 1,
+        "red": 4
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3195,7 +3195,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-center red 1",
             "levelRank": 1,
-            "latchedAtS": 144.0,
+            "latchedAtS": 144,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -3222,8 +3222,8 @@
       "trace": "solo-reference-s3.trace.json.gz",
       "native": "solo-reference-s3.native.json",
       "score": {
-        "blue": 51.0,
-        "red": 0.0
+        "blue": 51,
+        "red": 0
       },
       "candidates": [
         {
@@ -3255,8 +3255,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3293,11 +3293,11 @@
           34.2,
           63.6
         ],
-        "actualTotalPts": 51.0,
+        "actualTotalPts": 51,
         "deltaPts": 2.1,
-        "autoPts": 30.0,
-        "teleopPts": 21.0,
-        "climbPts": 3.0,
+        "autoPts": 30,
+        "teleopPts": 21,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 14,
@@ -3325,13 +3325,13 @@
     },
     {
       "id": "solo-low-turret-s1",
-      "title": "#1 low-turret [solo] (seed 1, 51-0)",
+      "title": "#2 low-turret [solo] (seed 1, 51-0)",
       "mode": "physics3d",
       "trace": "solo-low-turret-s1.trace.json.gz",
       "native": "solo-low-turret-s1.native.json",
       "score": {
-        "blue": 51.0,
-        "red": 0.0
+        "blue": 51,
+        "red": 0
       },
       "candidates": [
         {
@@ -3342,7 +3342,7 @@
           ]
         }
       ],
-      "why": "Rank #1 (low-turret) median-margin trial on solo (seed 1, margin +51 pts).",
+      "why": "Rank #2 (low-turret) median-margin trial on solo (seed 1, margin +51 pts).",
       "roleId": "low-turret",
       "contextId": "solo",
       "studyId": "solo-scoring-2024",
@@ -3363,8 +3363,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3401,11 +3401,11 @@
           36.9,
           68.5
         ],
-        "actualTotalPts": 51.0,
+        "actualTotalPts": 51,
         "deltaPts": -1.7,
-        "autoPts": 30.0,
-        "teleopPts": 21.0,
-        "climbPts": 3.0,
+        "autoPts": 30,
+        "teleopPts": 21,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 13,
         "shots": 14,
@@ -3438,8 +3438,8 @@
       "trace": "solo-stage-trap-climber-s1.trace.json.gz",
       "native": "solo-stage-trap-climber-s1.native.json",
       "score": {
-        "blue": 50.0,
-        "red": 0.0
+        "blue": 50,
+        "red": 0
       },
       "candidates": [
         {
@@ -3471,8 +3471,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3509,11 +3509,11 @@
           28.7,
           56.7
         ],
-        "actualTotalPts": 50.0,
+        "actualTotalPts": 50,
         "deltaPts": 7.3,
-        "autoPts": 25.0,
-        "teleopPts": 25.0,
-        "climbPts": 3.0,
+        "autoPts": 25,
+        "teleopPts": 25,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 15,
@@ -3546,8 +3546,8 @@
       "trace": "solo-turret-wing-s1.trace.json.gz",
       "native": "solo-turret-wing-s1.native.json",
       "score": {
-        "blue": 47.0,
-        "red": 0.0
+        "blue": 47,
+        "red": 0
       },
       "candidates": [
         {
@@ -3579,8 +3579,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3603,15 +3603,15 @@
         "contextId": "solo",
         "candidateId": "turret-wing",
         "botId": "B1",
-        "expectedTotalPts": 44.0,
+        "expectedTotalPts": 44,
         "expectedRangePts": [
-          30.0,
-          58.0
+          30,
+          58
         ],
-        "actualTotalPts": 47.0,
-        "deltaPts": 3.0,
-        "autoPts": 25.0,
-        "teleopPts": 22.0,
+        "actualTotalPts": 47,
+        "deltaPts": 3,
+        "autoPts": 25,
+        "teleopPts": 22,
         "climbPts": 0,
         "humanPts": 0,
         "captured": 14,
@@ -3645,8 +3645,8 @@
       "trace": "solo-amp-specialist-s2.trace.json.gz",
       "native": "solo-amp-specialist-s2.native.json",
       "score": {
-        "blue": 48.0,
-        "red": 0.0
+        "blue": 48,
+        "red": 0
       },
       "candidates": [
         {
@@ -3678,8 +3678,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -3716,11 +3716,11 @@
           31.7,
           59.7
         ],
-        "actualTotalPts": 48.0,
+        "actualTotalPts": 48,
         "deltaPts": 2.3,
-        "autoPts": 25.0,
-        "teleopPts": 23.0,
-        "climbPts": 3.0,
+        "autoPts": 25,
+        "teleopPts": 23,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 14,
@@ -3753,8 +3753,8 @@
       "trace": "stage-trap-climber-s6.trace.json.gz",
       "native": "stage-trap-climber-s6.native.json",
       "score": {
-        "blue": 77.0,
-        "red": 68.0
+        "blue": 77,
+        "red": 68
       },
       "candidates": [
         {
@@ -3821,8 +3821,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3906,8 +3906,8 @@
       "trace": "low-turret-s1.trace.json.gz",
       "native": "low-turret-s1.native.json",
       "score": {
-        "blue": 81.0,
-        "red": 69.0
+        "blue": 81,
+        "red": 69
       },
       "candidates": [
         {
@@ -3974,8 +3974,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 2.0
+        "blue": 3,
+        "red": 2
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -3992,7 +3992,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-center blue 1",
             "levelRank": 1,
-            "latchedAtS": 148.0,
+            "latchedAtS": 148,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -4060,8 +4060,8 @@
       "trace": "subwoofer-dasher-s6.trace.json.gz",
       "native": "subwoofer-dasher-s6.native.json",
       "score": {
-        "blue": 81.0,
-        "red": 75.0
+        "blue": 81,
+        "red": 75
       },
       "candidates": [
         {
@@ -4128,8 +4128,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4204,8 +4204,8 @@
       "trace": "under-stage-pivot-s4.trace.json.gz",
       "native": "under-stage-pivot-s4.native.json",
       "score": {
-        "blue": 70.0,
-        "red": 67.0
+        "blue": 70,
+        "red": 67
       },
       "candidates": [
         {
@@ -4272,8 +4272,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4357,8 +4357,8 @@
       "trace": "amp-specialist-s5.trace.json.gz",
       "native": "amp-specialist-s5.native.json",
       "score": {
-        "blue": 80.0,
-        "red": 76.0
+        "blue": 80,
+        "red": 76
       },
       "candidates": [
         {
@@ -4425,8 +4425,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4501,8 +4501,8 @@
       "trace": "amp-specialist-s6.trace.json.gz",
       "native": "amp-specialist-s6.native.json",
       "score": {
-        "blue": 69.0,
-        "red": 66.0
+        "blue": 69,
+        "red": 66
       },
       "candidates": [
         {
@@ -4535,7 +4535,7 @@
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": true,
-      "peakPitchDeg": 0.0,
+      "peakPitchDeg": 0,
       "missedShots": {
         "B1": {
           "total": 1,
@@ -4569,8 +4569,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 3.0,
-        "red": 1.0
+        "blue": 3,
+        "red": 1
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4654,8 +4654,8 @@
       "trace": "stage-trap-climber-s1.trace.json.gz",
       "native": "stage-trap-climber-s1.native.json",
       "score": {
-        "blue": 75.0,
-        "red": 79.0
+        "blue": 75,
+        "red": 79
       },
       "candidates": [
         {
@@ -4688,7 +4688,7 @@
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": true,
-      "peakPitchDeg": 0.0,
+      "peakPitchDeg": 0,
       "missedShots": {
         "B1": {
           "total": 0,
@@ -4722,8 +4722,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 3.0
+        "blue": 2,
+        "red": 3
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4771,7 +4771,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-left red 1",
             "levelRank": 1,
-            "latchedAtS": 149.0,
+            "latchedAtS": 149,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -4808,8 +4808,8 @@
       "trace": "reference-s2.trace.json.gz",
       "native": "reference-s2.native.json",
       "score": {
-        "blue": 73.0,
-        "red": 76.0
+        "blue": 73,
+        "red": 76
       },
       "candidates": [
         {
@@ -4836,7 +4836,7 @@
       "offFocalViolationCount": 0,
       "focalQcPassed": true,
       "fleetQcPassed": true,
-      "peakPitchDeg": 0.0,
+      "peakPitchDeg": 0,
       "missedShots": {
         "B1": {
           "total": 1,
@@ -4870,8 +4870,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 1.0,
-        "red": 4.0
+        "blue": 1,
+        "red": 4
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -4919,7 +4919,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-center red 1",
             "levelRank": 1,
-            "latchedAtS": 147.0,
+            "latchedAtS": 147,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -4956,8 +4956,8 @@
       "trace": "solo-low-moving-pivot-s2.trace.json.gz",
       "native": "solo-low-moving-pivot-s2.native.json",
       "score": {
-        "blue": 48.0,
-        "red": 0.0
+        "blue": 48,
+        "red": 0
       },
       "candidates": [
         {
@@ -4989,8 +4989,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -5027,11 +5027,11 @@
           37.4,
           69.6
         ],
-        "actualTotalPts": 48.0,
+        "actualTotalPts": 48,
         "deltaPts": -5.5,
-        "autoPts": 25.0,
-        "teleopPts": 23.0,
-        "climbPts": 3.0,
+        "autoPts": 25,
+        "teleopPts": 23,
+        "climbPts": 3,
         "humanPts": 0,
         "captured": 14,
         "shots": 14,
@@ -5064,8 +5064,8 @@
       "trace": "solo-turret-wing-s3.trace.json.gz",
       "native": "solo-turret-wing-s3.native.json",
       "score": {
-        "blue": 45.0,
-        "red": 0.0
+        "blue": 45,
+        "red": 0
       },
       "candidates": [
         {
@@ -5097,8 +5097,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 2.0,
-        "red": 0.0
+        "blue": 2,
+        "red": 0
       },
       "bonusRankingPoints": {
         "BLUE": [],
@@ -5121,15 +5121,15 @@
         "contextId": "solo",
         "candidateId": "turret-wing",
         "botId": "B1",
-        "expectedTotalPts": 44.0,
+        "expectedTotalPts": 44,
         "expectedRangePts": [
-          30.0,
-          58.0
+          30,
+          58
         ],
-        "actualTotalPts": 45.0,
-        "deltaPts": 1.0,
-        "autoPts": 25.0,
-        "teleopPts": 20.0,
+        "actualTotalPts": 45,
+        "deltaPts": 1,
+        "autoPts": 25,
+        "teleopPts": 20,
         "climbPts": 0,
         "humanPts": 0,
         "captured": 13,
@@ -5163,8 +5163,8 @@
       "trace": "low-moving-pivot-s3.trace.json.gz",
       "native": "low-moving-pivot-s3.native.json",
       "score": {
-        "blue": 70.0,
-        "red": 73.0
+        "blue": 70,
+        "red": 73
       },
       "candidates": [
         {
@@ -5231,8 +5231,8 @@
         }
       },
       "rankingPoints": {
-        "blue": 1.0,
-        "red": 4.0
+        "blue": 1,
+        "red": 4
       },
       "bonusRankingPoints": {
         "BLUE": [
@@ -5259,7 +5259,7 @@
             "period": "TELEOP",
             "targetKey": "thing.chain-right blue 1",
             "levelRank": 1,
-            "latchedAtS": 151.0,
+            "latchedAtS": 151,
             "unlatchedAtS": null,
             "awardId": "award.onstage"
           }
@@ -5309,7 +5309,1277 @@
         "UNRESOLVED": {},
         "VIOLATION": {}
       }
+    },
+    {
+      "id": "solo-stage-trap-climber-s2",
+      "title": "#1 stage-trap-climber [solo] (seed 2, 53-0)",
+      "mode": "physics3d",
+      "trace": "solo-stage-trap-climber-s2.trace.json.gz",
+      "native": "solo-stage-trap-climber-s2.native.json",
+      "score": {
+        "blue": 53,
+        "red": 0
+      },
+      "candidates": [
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
+            "B1"
+          ]
+        }
+      ],
+      "why": "Rank #1 (stage-trap-climber) median-margin trial on solo (seed 2, margin +53 pts).",
+      "roleId": "stage-trap-climber",
+      "contextId": "solo",
+      "studyId": "solo-scoring-2024",
+      "focalSlot": "B1",
+      "solo": true,
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 4.53,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 2,
+        "red": 0
+      },
+      "bonusRankingPoints": {
+        "BLUE": [],
+        "RED": []
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      },
+      "soloAudit": {
+        "runId": "solo-stage-trap-climber-s2",
+        "studyId": "solo-scoring-2024",
+        "contextId": "solo",
+        "candidateId": "stage-trap-climber",
+        "botId": "B1",
+        "expectedTotalPts": 42.7,
+        "expectedRangePts": [
+          28.7,
+          56.7
+        ],
+        "actualTotalPts": 53,
+        "deltaPts": 10.3,
+        "autoPts": 25,
+        "teleopPts": 28,
+        "climbPts": 3,
+        "humanPts": 0,
+        "captured": 14,
+        "shots": 15,
+        "placed": 1,
+        "banked": 0,
+        "primaryLane": "underpass-stage-blue",
+        "laneSummary": "underpass-stage-blue 100% (32/32)",
+        "sharpReversals": 1,
+        "uncommandedReversals": 1,
+        "minInwardFacingDot": 0.978,
+        "mannequinAlliances": [
+          "BLUE"
+        ],
+        "serialIntakeOk": true,
+        "pathSmoothnessOk": true,
+        "laneFidelityOk": true,
+        "climbDockingOk": true,
+        "routeExercisedOk": true,
+        "humanPlayersOk": true,
+        "expectedVsActualExplainedOk": true,
+        "allChecksPassed": true,
+        "failureCodes": [],
+        "explanation": "PASS: actual 53.0 pts vs expected 42.7 [28.7, 56.7] (underpass-stage-blue 100% (32/32))."
+      }
+    },
+    {
+      "id": "turret-wing-s2",
+      "title": "#1 turret-wing (seed 2, 81-68)",
+      "mode": "physics3d",
+      "trace": "turret-wing-s2.trace.json.gz",
+      "native": "turret-wing-s2.native.json",
+      "score": {
+        "blue": 74,
+        "red": 70
+      },
+      "candidates": [
+        {
+          "id": "turret-wing",
+          "name": "Tall turret shooter, fires while moving",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #1 (turret-wing) median-margin trial on regional (seed 2, margin +13 pts).",
+      "roleId": "turret-wing",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 3.05,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 1
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 150.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [],
+        "R2": [],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "amp-specialist-s3",
+      "title": "#2 amp-specialist (seed 3, 88-81)",
+      "mode": "physics3d",
+      "trace": "amp-specialist-s3.trace.json.gz",
+      "native": "amp-specialist-s3.native.json",
+      "score": {
+        "blue": 74,
+        "red": 84
+      },
+      "candidates": [
+        {
+          "id": "amp-specialist",
+          "name": "AMP & Wing-Ferry Specialist with Climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #2 (amp-specialist) neighboring-seed trial on regional (seed 3, margin +7 pts; fallback after QC failure on median seed 6).",
+      "roleId": "amp-specialist",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": false,
+      "violationCount": 3,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 3,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "foulMarkers": [
+        {
+          "robotId": "R2",
+          "side": "red",
+          "isFocal": false,
+          "rule": "limit.g409-b",
+          "count": 3,
+          "points": 0,
+          "firstTimeS": 69.3
+        }
+      ],
+      "peakPitchDeg": 9.46,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 2,
+          "accuracyRollMiss": 2,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 4
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 149.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 147.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "subwoofer-dasher-s2",
+      "title": "#3 subwoofer-dasher (seed 2, 79-73)",
+      "mode": "physics3d",
+      "trace": "subwoofer-dasher-s2.trace.json.gz",
+      "native": "subwoofer-dasher-s2.native.json",
+      "score": {
+        "blue": 80,
+        "red": 78
+      },
+      "candidates": [
+        {
+          "id": "subwoofer-dasher",
+          "name": "Light SUBWOOFER shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #3 (subwoofer-dasher) median-margin trial on regional (seed 2, margin +6 pts).",
+      "roleId": "subwoofer-dasher",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 14.17,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 2,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 2
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 3,
+        "red": 2
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 147.8,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 152.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "low-turret-s6",
+      "title": "#4 low-turret (seed 6, 78-74)",
+      "mode": "physics3d",
+      "trace": "low-turret-s6.trace.json.gz",
+      "native": "low-turret-s6.native.json",
+      "score": {
+        "blue": 74,
+        "red": 82
+      },
+      "candidates": [
+        {
+          "id": "low-turret",
+          "name": "Low turret shooter that fits under the STAGE and climbs",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #4 (low-turret) median-margin trial on regional (seed 6, margin +4 pts).",
+      "roleId": "low-turret",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 6.21,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R2": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 3
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 144.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 149.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 150.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": []
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "low-moving-pivot-s4",
+      "title": "#5 low-moving-pivot (seed 4, 83-78)",
+      "mode": "physics3d",
+      "trace": "low-moving-pivot-s4.trace.json.gz",
+      "native": "low-moving-pivot-s4.native.json",
+      "score": {
+        "blue": 69,
+        "red": 89
+      },
+      "candidates": [
+        {
+          "id": "low-moving-pivot",
+          "name": "Low non-turret moving pivot shooter with between-modules packaging and climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #5 (low-moving-pivot) neighboring-seed trial on regional (seed 4, margin +5 pts; fallback after QC failure on median seed 3).",
+      "roleId": "low-moving-pivot",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 3.79,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 3
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 143.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 148.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 151.7,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "reference-s1",
+      "title": "#6 reference (seed 1, 72-79)",
+      "mode": "physics3d",
+      "trace": "reference-s1.trace.json.gz",
+      "native": "reference-s1.native.json",
+      "score": {
+        "blue": 84,
+        "red": 88
+      },
+      "candidates": [
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B1",
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #6 (reference) median-margin trial on regional (seed 1, margin -7 pts).",
+      "roleId": "reference",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 5.14,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R2": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R3": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 4
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 151.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center blue 1",
+            "levelRank": 1,
+            "latchedAtS": 151.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 147.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 147.2,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "stage-trap-climber-s3",
+      "title": "#7 stage-trap-climber (seed 3, 80-84)",
+      "mode": "physics3d",
+      "trace": "stage-trap-climber-s3.trace.json.gz",
+      "native": "stage-trap-climber-s3.native.json",
+      "score": {
+        "blue": 76,
+        "red": 94
+      },
+      "candidates": [
+        {
+          "id": "stage-trap-climber",
+          "name": "Under-STAGE Trap placer + Chain climber",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #7 (stage-trap-climber) neighboring-seed trial on regional (seed 3, margin -4 pts; fallback after QC failure on median seed 6).",
+      "roleId": "stage-trap-climber",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": false,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": false,
+      "peakPitchDeg": 3.41,
+      "missedShots": {
+        "B1": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R1": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 0
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 4
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody",
+          "award.ensemble"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 146,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left blue 1",
+            "levelRank": 1,
+            "latchedAtS": 150,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 149.1,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.3,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
+    },
+    {
+      "id": "under-stage-pivot-s3",
+      "title": "#8 under-stage-pivot (seed 3, 78-73)",
+      "mode": "physics3d",
+      "trace": "under-stage-pivot-s3.trace.json.gz",
+      "native": "under-stage-pivot-s3.native.json",
+      "score": {
+        "blue": 68,
+        "red": 84
+      },
+      "candidates": [
+        {
+          "id": "under-stage-pivot",
+          "name": "Under-STAGE pivot shooter with climb",
+          "slots": [
+            "B1"
+          ]
+        },
+        {
+          "id": "median-cycler",
+          "name": "Median Regional Cycler (Seeded Reference)",
+          "slots": [
+            "B2",
+            "B3",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "why": "Rank #8 (under-stage-pivot) median-margin trial on regional (seed 3, margin +5 pts).",
+      "roleId": "under-stage-pivot",
+      "contextId": "regional",
+      "studyId": "ranking-2024",
+      "focalSlot": "B1",
+      "qcPassed": true,
+      "violationCount": 0,
+      "focalViolationCount": 0,
+      "offFocalViolationCount": 0,
+      "focalQcPassed": true,
+      "fleetQcPassed": true,
+      "peakPitchDeg": 26.74,
+      "missedShots": {
+        "B1": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "B2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "B3": {
+          "total": 2,
+          "accuracyRollMiss": 1,
+          "rimOrWallCollision": 1
+        },
+        "R1": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        },
+        "R2": {
+          "total": 0,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 0
+        },
+        "R3": {
+          "total": 1,
+          "accuracyRollMiss": 0,
+          "rimOrWallCollision": 1
+        }
+      },
+      "rankingPoints": {
+        "blue": 1,
+        "red": 3
+      },
+      "bonusRankingPoints": {
+        "BLUE": [
+          "award.melody"
+        ],
+        "RED": [
+          "award.melody"
+        ]
+      },
+      "climbs": {
+        "B1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right blue 1",
+            "levelRank": 1,
+            "latchedAtS": 142.9,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "B2": [],
+        "B3": [],
+        "R1": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-left red 1",
+            "levelRank": 1,
+            "latchedAtS": 145.5,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R2": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-right red 1",
+            "levelRank": 1,
+            "latchedAtS": 146.4,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ],
+        "R3": [
+          {
+            "period": "TELEOP",
+            "targetKey": "thing.chain-center red 1",
+            "levelRank": 1,
+            "latchedAtS": 144.6,
+            "unlatchedAtS": null,
+            "awardId": "award.onstage"
+          }
+        ]
+      },
+      "bankedCounts": {
+        "B1": 0,
+        "B2": 0,
+        "B3": 0,
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "deliveryRoutes": {
+        "ALLOWED": {},
+        "UNRESOLVED": {},
+        "VIOLATION": {}
+      }
     }
   ],
-  "fieldCadSha256": "42c91b3efb9521d059c13cf25e2d7dda6315bdd6b7eb1202847bfe84ffb43c1a"
+  "fieldCadSha256": "42c91b3efb9521d059c13cf25e2d7dda6315bdd6b7eb1202847bfe84ffb43c1a",
+  "fieldGlb": "../../field-cache/42c91b3efb9521d059c13cf25e2d7dda6315bdd6b7eb1202847bfe84ffb43c1a/viewer-field.glb.gz"
 }
