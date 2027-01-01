@@ -1,14 +1,14 @@
 {
   "schema": "agent-frc/concept-handoff@1",
   "handoffId": "ch-turret-wing-a9c47e0c5c",
-  "createdAt": "2026-12-31T22:45:04.635Z",
+  "createdAt": "2027-01-01T00:53:16.709Z",
   "origin": {
     "mode": "promoted",
     "selectionFile": "kickoff/concept-selection.json",
     "studyId": "ranking-2024",
     "candidateId": "turret-wing",
     "architectureName": "Tall turret shooter, fires while moving",
-    "basis": "Empirical #1 Pareto winner across 5 Championship contexts x 6 seeds (210 matches, kernel f9e87f9, agent-frc v0.228.1, checkpointStatus approved; totalViolations 0; soloFoundation verified true across 7/7 candidates; 7/7 physics3d --strict-qc solo-scoring passed): turret-wing leads mean margin at +11.27 (worst -1.33, 2.367 mean RP, regional +3.7, wing-ferry-amp-cycle +6.8, emergent-champion-mirror +5.7, choke-and-shot-block +41.5, strong-opponents -1.3) ahead of amp-specialist (+9.87, worst -5.17, 2.200 RP, pareto), stage-trap-climber (+9.07, worst -3.67, 3.033 RP, award.note-in-trap 13.83 pts mean), low-turret (+7.07, worst -8.17, 2.267 RP; solo-scoring 51.33 with 0.94/0.87 flywheel parity), subwoofer-dasher (+6.53, worst -5.67, 2.200 RP, pareto), reference (+5.97, worst -8.50, 2.133 RP), and under-stage-pivot (+5.67, worst -6.83, 2.100 RP). Note: 39 focal strict-QC motion/progress findings (0 rule violations) stem from kernel f9e87f9 tightened match_qc_motion.py on collect_stock/score_target/ferry_stock/source_staging_loop and ferry-only B2/R2 partners in wing-ferry-amp-cycle, logged for upstream Wave 4 backlog. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
+    "basis": "Empirical #1 by mean margin (+10.60, worst -0.67, 2.300 mean RP, 0 rule violations, soloFoundation verified 8/8, 8/8 physics3d solo-expectation PASS) across 5 Championship contexts x 6 seeds (240 matches, kernel bdb1be7, agent-frc v0.229.1). Statistical status: UNDECIDED — PARETO CO-LEADERS (95% CIs overlap across 4 Pareto-undominated builds: turret-wing [+10.60, turret, 114.6 lb], amp-specialist [+9.50, non-turret, 109.1 lb], subwoofer-dasher [+7.47, non-turret, 105.8 lb], and new low-moving-pivot [+5.53, non-turret moving pivot w/ between-modules packaging, lightest 104.7 lb, 48.67 solo pts, 2.267 RP]). Select turret-wing as primary reference handoff while surfacing all 4 Pareto co-leaders transparently. Historical Preliminary 1.0 (Under-STAGE Pivot 1.0) remains intact and effective.",
     "actor": {
       "kind": "students",
       "who": "2024 Strategy Subteam"

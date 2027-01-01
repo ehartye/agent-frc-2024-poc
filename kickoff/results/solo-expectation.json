@@ -1,7 +1,7 @@
 {
   "schema": "agent-frc/solo-expectation@1",
-  "passedCount": 7,
-  "totalCount": 7,
+  "passedCount": 8,
+  "totalCount": 8,
   "allPassed": true,
   "runs": [
     {
@@ -45,6 +45,46 @@
       "explanation": "PASS: actual 50.0 pts vs expected 44.0 [30.0, 58.0] (underpass-stage-blue 100% (35/35))."
     },
     {
+      "runId": "solo-low-moving-pivot-s2",
+      "studyId": "solo-scoring-2024",
+      "contextId": "solo",
+      "candidateId": "low-moving-pivot",
+      "botId": "B1",
+      "expectedTotalPts": 53.5,
+      "expectedRangePts": [
+        37.4,
+        69.6
+      ],
+      "actualTotalPts": 48,
+      "deltaPts": -5.5,
+      "autoPts": 25,
+      "teleopPts": 23,
+      "climbPts": 3,
+      "humanPts": 0,
+      "captured": 14,
+      "shots": 14,
+      "placed": 0,
+      "banked": 0,
+      "primaryLane": "underpass-stage-blue",
+      "laneSummary": "underpass-stage-blue 100% (34/34)",
+      "sharpReversals": 4,
+      "uncommandedReversals": 0,
+      "minInwardFacingDot": 0.978,
+      "mannequinAlliances": [
+        "BLUE"
+      ],
+      "serialIntakeOk": true,
+      "pathSmoothnessOk": true,
+      "laneFidelityOk": true,
+      "climbDockingOk": true,
+      "routeExercisedOk": true,
+      "humanPlayersOk": true,
+      "expectedVsActualExplainedOk": true,
+      "allChecksPassed": true,
+      "failureCodes": [],
+      "explanation": "PASS: actual 48.0 pts vs expected 53.5 [37.4, 69.6] (underpass-stage-blue 100% (34/34))."
+    },
+    {
       "runId": "solo-low-turret-s1",
       "studyId": "solo-scoring-2024",
       "contextId": "solo",
@@ -55,20 +95,20 @@
         36.9,
         68.5
       ],
-      "actualTotalPts": 53,
-      "deltaPts": 0.3,
+      "actualTotalPts": 51,
+      "deltaPts": -1.7,
       "autoPts": 30,
-      "teleopPts": 23,
+      "teleopPts": 21,
       "climbPts": 3,
       "humanPts": 0,
-      "captured": 14,
-      "shots": 15,
+      "captured": 13,
+      "shots": 14,
       "placed": 0,
       "banked": 0,
       "primaryLane": "underpass-stage-blue",
-      "laneSummary": "underpass-stage-blue 100% (32/32)",
-      "sharpReversals": 9,
-      "uncommandedReversals": 1,
+      "laneSummary": "underpass-stage-blue 100% (31/31)",
+      "sharpReversals": 5,
+      "uncommandedReversals": 0,
       "minInwardFacingDot": 0.978,
       "mannequinAlliances": [
         "BLUE"
@@ -82,10 +122,10 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 53.0 pts vs expected 52.7 [36.9, 68.5] (underpass-stage-blue 100% (32/32))."
+      "explanation": "PASS: actual 51.0 pts vs expected 52.7 [36.9, 68.5] (underpass-stage-blue 100% (31/31))."
     },
     {
-      "runId": "solo-turret-wing-s1",
+      "runId": "solo-turret-wing-s3",
       "studyId": "solo-scoring-2024",
       "contextId": "solo",
       "candidateId": "turret-wing",
@@ -95,20 +135,20 @@
         30,
         58
       ],
-      "actualTotalPts": 47,
-      "deltaPts": 3,
+      "actualTotalPts": 45,
+      "deltaPts": 1,
       "autoPts": 25,
-      "teleopPts": 22,
+      "teleopPts": 20,
       "climbPts": 0,
       "humanPts": 0,
-      "captured": 14,
-      "shots": 15,
+      "captured": 13,
+      "shots": 14,
       "placed": 0,
       "banked": 0,
       "primaryLane": "perimeter-stage-blue",
       "laneSummary": "perimeter-stage-blue 100% (22/22)",
-      "sharpReversals": 9,
-      "uncommandedReversals": 2,
+      "sharpReversals": 8,
+      "uncommandedReversals": 0,
       "minInwardFacingDot": 0.978,
       "mannequinAlliances": [
         "BLUE"
@@ -122,7 +162,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 47.0 pts vs expected 44.0 [30.0, 58.0] (perimeter-stage-blue 100% (22/22))."
+      "explanation": "PASS: actual 45.0 pts vs expected 44.0 [30.0, 58.0] (perimeter-stage-blue 100% (22/22))."
     },
     {
       "runId": "solo-subwoofer-dasher-s2",
@@ -245,7 +285,7 @@
       "explanation": "PASS: actual 48.0 pts vs expected 45.7 [31.7, 59.7] (underpass-stage-blue 100% (29/29))."
     },
     {
-      "runId": "solo-reference-s3",
+      "runId": "solo-reference-s1",
       "studyId": "solo-scoring-2024",
       "contextId": "solo",
       "candidateId": "reference",
@@ -266,9 +306,9 @@
       "placed": 0,
       "banked": 0,
       "primaryLane": "underpass-stage-blue",
-      "laneSummary": "underpass-stage-blue 100% (29/29)",
-      "sharpReversals": 5,
-      "uncommandedReversals": 0,
+      "laneSummary": "underpass-stage-blue 100% (28/28)",
+      "sharpReversals": 11,
+      "uncommandedReversals": 1,
       "minInwardFacingDot": 0.978,
       "mannequinAlliances": [
         "BLUE"
@@ -282,7 +322,7 @@
       "expectedVsActualExplainedOk": true,
       "allChecksPassed": true,
       "failureCodes": [],
-      "explanation": "PASS: actual 51.0 pts vs expected 48.9 [34.2, 63.6] (underpass-stage-blue 100% (29/29))."
+      "explanation": "PASS: actual 51.0 pts vs expected 48.9 [34.2, 63.6] (underpass-stage-blue 100% (28/28))."
     }
   ]
 }

@@ -1,0 +1,148 @@
+{
+  "schema": "agent-frc/morphological-coverage@1",
+  "conceptsDir": "concepts",
+  "conceptCount": 7,
+  "axes": {
+    "clearance": {
+      "low": 6,
+      "tall": 1
+    },
+    "aiming": {
+      "non-turret-moving": 1,
+      "turret-moving": 2,
+      "stationary": 4
+    },
+    "scoringFaces": {
+      "single-face": 7,
+      "multi-face": 0
+    },
+    "packaging": {
+      "standard": 6,
+      "expandable": 0,
+      "bumper-containment": 0,
+      "between-modules": 1
+    },
+    "endgame": {
+      "climb": 6,
+      "no-climb": 1
+    }
+  },
+  "populatedCells": [
+    {
+      "id": "amp-specialist",
+      "file": "amp-specialist.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.58,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "low-moving-pivot",
+      "file": "low-moving-pivot.json",
+      "clearance": "low",
+      "aiming": "non-turret-moving",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "between-modules"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.36,
+      "signature": "low + non-turret-moving + single-face + between-modules + climb"
+    },
+    {
+      "id": "low-turret",
+      "file": "low-turret.json",
+      "clearance": "low",
+      "aiming": "turret-moving",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.62,
+      "signature": "low + turret-moving + single-face + standard + climb"
+    },
+    {
+      "id": "stage-trap-climber",
+      "file": "stage-trap-climber.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.6,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "subwoofer-dasher",
+      "file": "subwoofer-dasher.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.52,
+      "signature": "low + stationary + single-face + standard + climb"
+    },
+    {
+      "id": "turret-wing",
+      "file": "turret-wing.json",
+      "clearance": "tall",
+      "aiming": "turret-moving",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "no-climb",
+      "stowedHeightM": 0.84,
+      "signature": "tall + turret-moving + single-face + standard + no-climb"
+    },
+    {
+      "id": "under-stage-pivot",
+      "file": "under-stage-pivot.json",
+      "clearance": "low",
+      "aiming": "stationary",
+      "scoringFaces": "single-face",
+      "packaging": [
+        "standard"
+      ],
+      "endgame": "climb",
+      "stowedHeightM": 0.6,
+      "signature": "low + stationary + single-face + standard + climb"
+    }
+  ],
+  "missingHighValue": [
+    {
+      "id": "multi-face-place",
+      "label": "multi-face placement output",
+      "priority": "high",
+      "rationale": "Placement candidates only declare a single scoring face; a bi-directional (two-face) placer can cut turnaround time."
+    },
+    {
+      "id": "bumper-containment-packaging",
+      "label": "bumper-containment upper tray",
+      "priority": "medium",
+      "rationale": "No candidate uses a two-tier hopper extending over the bumper band above the bumper plane."
+    }
+  ],
+  "recommendations": [
+    "Evaluate a multi-face placement output (`outputs[].faces: [\"front\", \"back\"]`) to measure turnaround savings.",
+    "Evaluate `storage.bumperContainment: true` if bulk storage volume inside the frame well is binding."
+  ],
+  "complete": false,
+  "historicalCheck": {
+    "before": 2024,
+    "status": "review",
+    "exampleCount": 5,
+    "reason": null
+  }
+}
